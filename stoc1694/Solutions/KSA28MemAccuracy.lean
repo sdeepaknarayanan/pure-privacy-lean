@@ -3,7 +3,7 @@ import Solutions.PolyRationalEncoding
 
 set_option autoImplicit false
 
-/-! Error propagation for the rational height query of the A.28 lift. -/
+/-! Error propagation for the rational height query of the A28 lift. -/
 
 namespace PurePrivacy1694.KST81.A28
 

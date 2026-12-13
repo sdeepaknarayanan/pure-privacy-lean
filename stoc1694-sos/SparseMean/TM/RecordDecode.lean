@@ -1,7 +1,7 @@
 import SparseMean.TM.ConstCert
 
 /-!
-# Decoding the records in polynomial time (`TM_PLAN.md`, item C3)
+# Decoding the records in polynomial time
 
 The statement (`SparseMean/Bit/Statement.lean`) writes a coordinate `z 2^{-ℓ₀}` as its sign, the
 framed binary integer part `|z| / 2^{ℓ₀}`, and exactly `ℓ₀` fractional digits (`encCoordFun`).

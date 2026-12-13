@@ -7,7 +7,7 @@ public import ListDecoding.MainSubspaceThreshold
 
 namespace ListDecoding
 
-/-- The frozen main sample threshold suffices for the full precise threshold on the
+/-- The main sample threshold suffices for the full precise threshold on the
 publicly truncated and rescaled input. -/
 theorem exists_main_sample_reduction (C_RIP c_RIP C : ℝ)
     (hCRIP : 0 ≤ C_RIP) (hcRIP : 0 < c_RIP) (hC : 0 ≤ C) :

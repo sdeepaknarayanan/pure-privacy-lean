@@ -39,7 +39,7 @@ theorem preprocessedAlpha_polyTime :
     polytime
   · exact ComputableInPolyTime.rat_natCast.comp (ComputableInPolyTime.snd encRat encNat)
 
-/-- Preprocessing is polynomial on the frozen binary input and a binary block count. -/
+/-- Preprocessing is polynomial on the binary input and a binary block count. -/
 theorem prepareMainInput_polyTime :
     ComputableInPolyTime (fun p : Input × ℕ => prepareMainInput p.1 p.2)
       (encPair encInput encNat) encInput := by

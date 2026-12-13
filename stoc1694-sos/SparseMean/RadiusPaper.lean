@@ -2,10 +2,10 @@ import SparseMean.Radius
 import SparseMean.SampleSize
 
 /-!
-# Lemma 10.13 with the sample-size condition (10.12)
+# Lemma 10.11 with the sample-size condition (10.6)
 
-`radius_select` proves Lemma 10.13 under the two slack conditions of its proof. Here they are
-derived from (10.12), `n ≥ C ((log R + log(1/β))/ε + (log(1/δ₀) + log(1/β))/(εη))`, with an
+`radius_select` proves Lemma 10.11 under the two slack conditions of its proof. Here they are
+derived from (10.6), `n ≥ C ((log R + log(1/β))/ε + (log(1/δ₀) + log(1/β))/(εη))`, with an
 absolute constant `C` (it depends only on `C_rob`, which is absolute).
 -/
 
@@ -18,8 +18,8 @@ namespace SparseMean
 variable {F : CertFamily} {n d m : ℕ}
 
 open Classical in
-/-- **Lemma 10.13** (`lem:sparse-radius`), utility statement with the sample-size condition
-(10.12). Privacy of the two runs is `coarseMass_le` and `fineMass_le`. -/
+/-- **Lemma 10.11** (`lem:sparse-radius`), utility statement with the sample-size condition
+(10.6). Privacy of the two runs is `coarseMass_le` and `fineMass_le`. -/
 theorem lemma10_13 {Crob : ℝ} (hC : 0 < Crob) :
     ∃ C : ℝ, 0 < C ∧ ∀ {k : ℕ} {R η ε β : ℝ} {A : Vec d →ₗ[ℝ] Vec m} {μs : Vec d}
       {X : Fin n → Vec d}, 1 ≤ k → 2 ≤ R → 0 < η → η ≤ 1 / 64 → 0 < ε → 0 < β → β ≤ 1 / 2 →

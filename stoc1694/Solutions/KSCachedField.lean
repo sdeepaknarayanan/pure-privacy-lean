@@ -5,32 +5,32 @@ import Solutions.KSLemma8_14
 set_option autoImplicit false
 
 /-!
-# The cached log-integral field and the cached comparison sampler ((A.39)–(A.43), Lemma A.29, (A.50))
+# The cached log-integral field and the cached comparison sampler ((E39)–(E43), Lemma A29, (E50))
 
-Source: STOC 2027 submission 1694, Appendix A.4.5: the reduced component (A.36), "A finite cached
-field" (A.39)–(A.40), the ideal comparison walk (A.41), Lemma A.29 "The cached comparison sampler"
-(printed p.239) with (A.42) and its proof ((A.43), the symmetrization); and Appendix A.4.7, (A.50)
-(printed p.247).
+See Appendix A.4: the reduced component (E36), "A finite cached
+field" (E39)–(E40), the ideal comparison walk (E41), Lemma A29 "The cached comparison sampler"
+ with (E42) and its proof ((E43), the symmetrization); and the comparison (E50)
+in the reference-law construction.
 
-This file connects the Lemma A.28 oracle accuracy (`KSA37.A37Inputs.A28Spec`) to the abstract
-Lemma A.29 of `KSCachedWalk` (`CachedSetting`, `cachedLaw_tv`), and from there to the hypothesis
-`hTVin` ((A.50)) of `KSA37.a37Law_private_of_comparison`.
+This file connects the Lemma A28 oracle accuracy (`KSA37.A37Inputs.A28Spec`) to the abstract
+Lemma A29 of `KSCachedWalk` (`CachedSetting`, `cachedLaw_tv`), and from there to the hypothesis
+`hTVin` ((E50)) of `KSA37.a37Law_private_of_comparison`.
 
-## 1. Deterministic comparison (A.39)–(A.40)
+## 1. Deterministic comparison (E39)–(E40)
 
 * `ComponentHyp J R L₀`: positivity of `J` on `B(0, R + 1)`, log-concavity of its extension by
   zero, and the `L₀`-Lipschitz bound for `log J` there. `componentHyp_J` derives it from
-  Lemma 8.14 (`KSLogConcave.lemma8_14_marginal`, with the cited `PrekopaMarginal`, and
+  Lemma 8.9 (`KSLogConcave.lemma8_14_marginal`, with the cited `PrekopaMarginal`, and
   `lemma8_14_logLipschitz`) with `L₀ = κ (R + 2)/σ²`.
-* `target J α R`: the positive powered component `p⁺ = (J⁺)^α 1_{ℬ_R} / ∫_{ℬ_R} (J⁺)^α` of (A.36),
+* `target J α R`: the positive powered component `p⁺ = (J⁺)^α 1_{ℬ_R} / ∫_{ℬ_R} (J⁺)^α` of (E36),
   written with `(J⁺)^α = exp (α log J⁺)` (`target_eq_rpow`). It is log-concave
   (`target_logConcave`), integrable with integral one, positive exactly on `ℬ_R`, and `log p⁺` is
-  `α L₀`-Lipschitz on `ℬ_R` (`target_lipschitz`; `α L₀ = L_y` of (A.39)).
+  `α L₀`-Lipschitz on `ℬ_R` (`target_lipschitz`; `α L₀ = L_y` of (E39)).
 * `fieldWeight_compare`: if every cache value at a grid point of `B(0, R + 1)` is within `ζ` of
   `log C_σ + log J`, and `α ζ + α L₀ h √n / 2 ≤ ξ'`, then the walk weight
   `w(y) = exp(α L(κ y)) 1_{ℬ_R}(y)` satisfies `e^{-ξ'} p⁺ ≤ c w ≤ e^{ξ'} p⁺` everywhere.
   The cache key moves a point by at most `h √n / 2` (`norm_gridPt_cacheKey_sub_le`).
-  `budget_A39`: with `ζ = ξ/32`, `α ≤ 1/2` and the mesh (A.39), `ξ' = ξ/16` works;
+  `budget_A39`: with `ζ = ξ/32`, `α ≤ 1/2` and the mesh (E39), `ξ' = ξ/16` works;
   `mesh_A39`: `h_y ≤ 1/n` keeps `κ(y)` in `B(0, R + 1)`.
 
 ## 2. The `CachedSetting`
@@ -41,19 +41,19 @@ Lemma A.29 of `KSCachedWalk` (`CachedSetting`, `cachedLaw_tv`), and from there t
 * `accEvent`: the accurate-field event `𝓔`; `accEvent_compl_le`: the union bound
   `ν(𝓔ᶜ) ≤ |key cube| · ϑ` from `A28Spec` (the tape at one key is uniform, `uniform_coord`).
 * `ComponentData`, `ComponentData.Valid`: the data `B̂ = B(c, ρ)`, `u`, `K`, `F`, `a` of one graph
-  and sketch, and the hypotheses of Lemma 8.14 on them (conclusions of Lemmas 8.13 and A.26).
+  and sketch, and the hypotheses of Lemma 8.9 on them (conclusions of Lemmas 8.8 and A26).
   `logJOf` is the exact `log J⁺_{G,T} = log (C_σ J)`.
-* `FieldParams`, `WalkParams`: the public-parameter facts of (A.19), (A.39), (A.41) and A.4.5.
+* `FieldParams`, `WalkParams`: the public-parameter facts of (E19), (E39), (E41) and A.4.
 * `cachedSetting_A29`: for a certified graph and an RIP sketch with valid data, the
   `CachedSetting (cacheMeasure I) n R L_y (ξ/16) (|key cube| ϑ) p⁺ w 𝓔` of `KSCachedWalk`.
 
-## 3. Lemma A.29 for the algorithm's walk and (A.50)
+## 3. Lemma A29 for the algorithm's walk and (E50)
 
 * `lemmaA29_cached`: the field-averaged walk law is within `2^{-20n}/4 + 2^{-20n}/4` of
   `p̄⁺_{G,T} = ν(𝓔)⁻¹ ∫_𝓔 p⁺_ω dν` on every measurable set.
-* `lemmaA29_A42`: (A.42) in setwise form: the law of `S · Y` is within `2^{-20n}/2` of
+* `lemmaA29_A42`: (E42) in setwise form: the law of `S · Y` is within `2^{-20n}/2` of
   `p̄_{G,T} = sym p̄⁺_{G,T}`, and `e^{-ξ/8} p^sym ≤ p̄ ≤ e^{ξ/8} p^sym` on every measurable set
-  (`2 · ξ/16 = ξ/8`, the constant of (A.43)).
+  (`2 · ξ/16 = ξ/8`, the constant of (E43)).
 * `eventClose_bind_markov`: a common Markov kernel preserves event closeness (layer cake);
   hence the rounded laws are close (`totalVariation_posLawT_le`; `posLawT_toMeasure` identifies
   the per-sketch label law of `A37Inputs.posLaw` with the rounded `KSCached.cachedLaw`).
@@ -66,23 +66,23 @@ Lemma A.29 of `KSCachedWalk` (`CachedSetting`, `cachedLaw_tv`), and from there t
   with `e^{-12n}` from the cited [CP11] bound. `a37Law_private_of_cachedField` is
   `KSA37.a37Law_private_of_comparison` with `hTVin` discharged.
 
-## 4. The density form of (A.42) and the representation of `P̄_G`
+## 4. The density form of (E42) and the representation of `P̄_G`
 
-* `roundKernel_neg`: the rounding kernel (A.46) commutes with `y ↦ -y` (labels flip).
+* `roundKernel_neg`: the rounding kernel (E46) commutes with `y ↦ -y` (labels flip).
 * `avgDensity`: the density `p̄⁺(y) = Σ_ω ν(ω | 𝓔) w_ω(y)/∫ w_ω` of the averaged comparison law;
   `avgLaw_eq_withDensity`; `avgDensity_compare`: `e^{-2ξ'} f ≤ p̄⁺ ≤ e^{2ξ'} f` pointwise for every
   `CachedSetting` with tolerance `ξ'` on a finite field space.
-* `pbarSym`: `p̄_{G,T}(y) = (p̄⁺(y) + p̄⁺(-y))/2`; `pbarSym_compare`: (A.42) pointwise,
+* `pbarSym`: `p̄_{G,T}(y) = (p̄⁺(y) + p̄⁺(-y))/2`; `pbarSym_compare`: (E42) pointwise,
   `e^{-ξ/8} p^sym ≤ p̄_{G,T} ≤ e^{ξ/8} p^sym` with `p^sym(y) = (p⁺(y) + p⁺(-y))/2`.
 * `Pbar_eq_density`: `P̄_G(x) = ∫ ∫_{ℬ_R} p̄_{G,T}(y) ρ(y)(x) dy dπ(T)`, the form of the hypothesis
   `hP` of `KSCompare.comparison_envelope` (with `ρ = roundPMF`, `π` the RIP law of the sketches).
   Not done here: the identification of `p^sym` with `KSCompare.symDensity` for the latent data
-  of Lemma 8.15, which turns `pbarSym_compare` into `hpbar`.
+  of Lemma 8.10, which turns `pbarSym_compare` into `hpbar`.
 
 ## Deviations from the paper
 
 * The comparison tolerance in `CachedSetting` is `ξ/16`, so the averaged comparison law is within
-  `e^{±ξ/8}` of `p^sym` (the paper's (A.43) constant), stronger than the `e^{±ξ}` of (A.42).
+  `e^{±ξ/8}` of `p^sym` (the paper's (E43) constant), stronger than the `e^{±ξ}` of (E42).
 * `P̄_G` is symmetrized on labels, as `compLaw` is. By `roundKernel_neg` it is the rounding of the
   symmetric `p̄_{G,T}` (`Pbar_eq_density`).
 * The RIP hypothesis is stated for an abstract predicate `rip` on the sketch type, as
@@ -98,14 +98,14 @@ open PurePrivacy1694.Cited PurePrivacy1694.BallWalk PurePrivacy1694.KSCached
 
 noncomputable section
 
-/-! ## 1. The target density and the deterministic comparison (A.39)–(A.40) -/
+/-! ## 1. The target density and the deterministic comparison (E39)–(E40) -/
 
 section Target
 
 variable {n : ℕ}
 
 open scoped Classical in
-/-- The conclusions of Lemma 8.14 and of the regularity bound after it, for a component
+/-- The conclusions of Lemma 8.9 and of the regularity bound after it, for a component
 `J : ℝⁿ → ℝ` on the enlarged ball `B(0, R + 1)`: positivity, log-concavity of the extension by
 zero, and the `L₀`-Lipschitz bound for `log J` (in the paper `L₀ = n (R + 2)/σ²`). -/
 structure ComponentHyp (J : E n → ℝ) (R L₀ : ℝ) : Prop where
@@ -119,7 +119,7 @@ structure ComponentHyp (J : E n → ℝ) (R L₀ : ℝ) : Prop where
 def targetNorm (J : E n → ℝ) (α R : ℝ) : ℝ :=
   ∫ y in closedBall (0 : E n) R, Real.exp (α * Real.log (J y))
 
-/-- The positive powered component `p⁺ = (J⁺)^α 1_{ℬ_R} / ∫_{ℬ_R} (J⁺)^α` of (A.36), the target of
+/-- The positive powered component `p⁺ = (J⁺)^α 1_{ℬ_R} / ∫_{ℬ_R} (J⁺)^α` of (E36), the target of
 the cached walk. -/
 def target (J : E n → ℝ) (α R : ℝ) : E n → ℝ :=
   (closedBall (0 : E n) R).indicator fun y => Real.exp (α * Real.log (J y)) / targetNorm J α R
@@ -209,13 +209,13 @@ private lemma target_of_notMem {α : ℝ} {y : E n} (hy : y ∉ closedBall (0 : 
     target J α R y = 0 := by
   rw [target, Set.indicator_of_notMem hy]
 
-/-- On `ℬ_R` the target is `(J⁺)^α / ∫_{ℬ_R} (J⁺)^α`, the density `p⁺` of (A.36). -/
+/-- On `ℬ_R` the target is `(J⁺)^α / ∫_{ℬ_R} (J⁺)^α`, the density `p⁺` of (E36). -/
 theorem target_eq_rpow (hJ : ComponentHyp J R L₀) (α : ℝ) {y : E n}
     (hy : y ∈ closedBall (0 : E n) R) :
     target J α R y = J y ^ α / targetNorm J α R := by
   rw [target_of_mem hy, Real.rpow_def_of_pos (hJ.pos y (ball_subset hy)), mul_comm]
 
-/-- **The target is log-concave** (Lemma 8.14 through `ComponentHyp.logConcave`). -/
+/-- **The target is log-concave** (Lemma 8.9 through `ComponentHyp.logConcave`). -/
 theorem target_logConcave (hJ : ComponentHyp J R L₀) (hL : 0 ≤ L₀) (hR : 0 < R) {α : ℝ}
     (hα : 0 ≤ α) : LogConcave (target J α R) := by
   classical
@@ -279,7 +279,7 @@ theorem target_support (hJ : ComponentHyp J R L₀) (hL : 0 ≤ L₀) (hR : 0 < 
     exact div_pos (Real.exp_pos _) hZ
 
 /-- **Regularity of the target.** `log p⁺` is `α L₀`-Lipschitz on `ℬ_R`; in the paper
-`α L₀ = α n (R + 2)/σ² = L_y` (A.39). -/
+`α L₀ = α n (R + 2)/σ² = L_y` (E39). -/
 theorem target_lipschitz (hJ : ComponentHyp J R L₀) (hL : 0 ≤ L₀) (hR : 0 < R) {α : ℝ}
     (hα : 0 ≤ α) :
     ∀ x ∈ closedBall (0 : E n) R, ∀ y ∈ closedBall (0 : E n) R,
@@ -296,7 +296,7 @@ theorem target_lipschitz (hJ : ComponentHyp J R L₀) (hL : 0 ≤ L₀) (hR : 0 
 
 /-! ### The cache key -/
 
-/-- The grid point `h g` of a cache key `g` (the point `κ(y) = h_y · cacheKey(y)` of (A.39)). -/
+/-- The grid point `h g` of a cache key `g` (the point `κ(y) = h_y · cacheKey(y)` of (E39)). -/
 def gridPt (h : ℝ) (g : Fin n → ℤ) : E n := WithLp.toLp 2 fun i => h * g i
 
 /-- **The cache key moves a point by at most `h √n / 2`** (nearest-point rounding in each
@@ -335,7 +335,7 @@ theorem norm_gridPt_cacheKey_sub_le {h : ℝ} (hh : 0 < h) (y : E n) :
 
 /-! ### The comparison of the cached weight with the target -/
 
-/-- **(A.39)–(A.40), deterministic comparison.** Let every cache value `Lv g` at a grid point
+/-- **(E39)–(E40), deterministic comparison.** Let every cache value `Lv g` at a grid point
 `h g ∈ B(0, R + 1)` be within `ζ` of `b + log J(h g)` (the accurate-field event; `b = log C_σ`
 in the paper). If `α ζ + α L₀ h √n / 2 ≤ ξ`, then the walk weight
 `w(y) = exp(α Lv(κ y)) 1_{ℬ_R}(y)` satisfies `e^{-ξ} p⁺ ≤ c w ≤ e^{ξ} p⁺` everywhere, with
@@ -403,7 +403,7 @@ theorem fieldWeight_compare (hJ : ComponentHyp J R L₀) (hL : 0 ≤ L₀) (hR :
   · rw [target_of_notMem hx, KSWalkSim.fieldWeight, Set.indicator_of_notMem hx]
     simp
 
-/-- **The budget (A.39).** With `ζ = ξ/32` (the accuracy of the cached estimates), `α ≤ 1/2`,
+/-- **The budget (E39).** With `ζ = ξ/32` (the accuracy of the cached estimates), `α ≤ 1/2`,
 `L_y = α L₀` and `h_y ≤ ξ / (64 (1 + L_y) n)`, the error `α ζ + L_y h_y √n / 2` is at most
 `ξ/16`. -/
 theorem budget_A39 {n : ℕ} (hn : 1 ≤ n) {α ζ L₀ h ξ : ℝ} (hα0 : 0 ≤ α) (hα : α ≤ 1 / 2)
@@ -430,7 +430,7 @@ theorem budget_A39 {n : ℕ} (hn : 1 ≤ n) {α ζ L₀ h ξ : ℝ} (hα0 : 0 �
     nlinarith
   linarith
 
-/-- The mesh condition `h_y ≤ 1/n` of (A.39) gives `h_y √n / 2 ≤ 1`, so `κ(y) ∈ B(0, R + 1)` for
+/-- The mesh condition `h_y ≤ 1/n` of (E39) gives `h_y √n / 2 ≤ 1`, so `κ(y) ∈ B(0, R + 1)` for
 `y ∈ ℬ_R`. -/
 theorem mesh_A39 {n : ℕ} (hn : 1 ≤ n) {h : ℝ} (hh0 : 0 < h) (hh : h ≤ 1 / n) :
     h * Real.sqrt n / 2 ≤ 1 := by
@@ -441,7 +441,7 @@ theorem mesh_A39 {n : ℕ} (hn : 1 ≤ n) {h : ℝ} (hh0 : 0 < h) (hh : h ≤ 1 
     rwa [one_div, inv_mul_cancel₀ (by linarith)] at this
   nlinarith [mul_le_mul_of_nonneg_left hsq hh0.le]
 
-/-- **Lemma 8.14 gives `ComponentHyp`** for the component `J = ∫_{B(c,ρ)} exp(κ ψ(z, ·))` of
+/-- **Lemma 8.9 gives `ComponentHyp`** for the component `J = ∫_{B(c,ρ)} exp(κ ψ(z, ·))` of
 `KSLogConcave`, with `L₀ = κ (R + 2)/σ²`; the Prékopa marginal theorem enters only through
 `PrekopaMarginal`. -/
 theorem componentHyp_J (hPre : PrekopaMarginal) {m : ℕ} {c : E m} {ρ : ℝ} (hρ : 0 < ρ)
@@ -462,7 +462,7 @@ theorem componentHyp_J (hPre : PrekopaMarginal) {m : ℕ} {c : E m} {ρ : ℝ} (
 
 end Target
 
-/-! ## 2. The cache tapes and the `CachedSetting` of Lemma A.29 -/
+/-! ## 2. The cache tapes and the `CachedSetting` of Lemma A29 -/
 
 section Tapes
 
@@ -471,7 +471,7 @@ open PurePrivacy1694.KSA37
 variable {n : ℕ} {Sk Tp : Type}
 
 /-- The finite space of cache-tape assignments on the key cube `|g_i| ≤ K_grid` (the
-conceptually preassigned tapes of A.4.5), with the discrete σ-algebra. -/
+conceptually preassigned tapes of A.4), with the discrete σ-algebra. -/
 def Tapes (I : A37Inputs n Sk Tp) : Type := I.keyBox → Tp
 
 /-- The tapes form a finite type. -/
@@ -606,18 +606,18 @@ instance (I : A37Inputs n Sk Tp) : IsProbabilityMeasure (cacheMeasure I) := by
   unfold cacheMeasure
   infer_instance
 
-/-- The walk weight `w_ω(y) = exp(α L_ω(κ y)) 1_{ℬ_R}(y)` of (A.40) for the tapes `ω`. -/
+/-- The walk weight `w_ω(y) = exp(α L_ω(κ y)) 1_{ℬ_R}(y)` of (E40) for the tapes `ω`. -/
 def fieldW (I : A37Inputs n Sk Tp) (G : KSMain.Graph n) (T : Sk) : Tapes I → E n → ℝ :=
   fun ω => KSWalkSim.fieldWeight (I.cachedField G T (extend I ω)) I.hy I.R
 
-/-- **The accurate-field event `𝓔`** (proof of Lemma A.29): every cache estimate at a grid point
+/-- **The accurate-field event `𝓔`** (proof of Lemma A29): every cache estimate at a grid point
 of the key cube lying in `B(0, R + 1)` is within `ζ` of the exact log-integral `logJ`. -/
 def accEvent (I : A37Inputs n Sk Tp) (logJ : KSMain.Graph n → Sk → E n → ℝ) (ζ : ℝ)
     (G : KSMain.Graph n) (T : Sk) : Set (Tapes I) :=
   {ω | ∀ k : I.keyBox, ‖I.gridPoint k.1‖ ≤ I.R + 1 →
     |I.field G T k.1 (ω k) - logJ G T (I.gridPoint k.1)| ≤ ζ}
 
-/-- **The union bound of Lemma A.29**: under the Lemma A.28 specification, for a certified graph
+/-- **The union bound of Lemma A29**: under the Lemma A28 specification, for a certified graph
 and an RIP sketch, `ν(𝓔ᶜ) ≤ |key cube| · ϑ`. -/
 theorem accEvent_compl_le [Fintype Sk] [Nonempty Sk] (I : A37Inputs n Sk Tp)
     (logJ : KSMain.Graph n → Sk → E n → ℝ) (rip : Sk → Prop) {ζ ϑ Wout : ℝ}
@@ -702,9 +702,9 @@ section Data
 
 variable {m n : ℕ}
 
-/-- Data of the localized component `J⁺_{G,T}` of (A.36) for one graph and one sketch: the
-rational ball `B̂ = B(c, ρ)` of Lemma A.26, an open set `U ⊇ B̂` carrying the chart `u` of
-Lemma 8.13, its second-derivative bound `K`, the score `F = F_G` and its concavity modulus `a`. -/
+/-- Data of the localized component `J⁺_{G,T}` of (E36) for one graph and one sketch: the
+rational ball `B̂ = B(c, ρ)` of Lemma A26, an open set `U ⊇ B̂` carrying the chart `u` of
+Lemma 8.8, its second-derivative bound `K`, the score `F = F_G` and its concavity modulus `a`. -/
 structure ComponentData (m n : ℕ) where
   c : E m
   ρ : ℝ
@@ -716,13 +716,13 @@ structure ComponentData (m n : ℕ) where
 
 namespace ComponentData
 
-/-- `J⁺_{G,T}/C_σ = ∫_{B̂} exp (n (β F(z) − ‖y − u(z)‖²/(2σ²))) dz` (A.36). -/
+/-- `J⁺_{G,T}/C_σ = ∫_{B̂} exp (n (β F(z) − ‖y − u(z)‖²/(2σ²))) dz` (E36). -/
 def J (D : ComponentData m n) (β σ : ℝ) : E n → ℝ :=
   KSLogConcave.J β σ n D.ρ D.c D.F D.u
 
-/-- The hypotheses of Lemma 8.14 on the component data: they are conclusions of Lemma 8.13 (the
-chart is `C²`, unit, with second-derivative bound `K` on `B̂`) and of Lemma A.26 (the rational
-ball, concavity of `F + a‖·‖²` on it, and the scale condition (8.31)). -/
+/-- The hypotheses of Lemma 8.9 on the component data: they are conclusions of Lemma 8.8 (the
+chart is `C²`, unit, with second-derivative bound `K` on `B̂`) and of Lemma A26 (the rational
+ball, concavity of `F + a‖·‖²` on it, and the scale condition (8.24)). -/
 structure Valid (D : ComponentData m n) (β σ R : ℝ) : Prop where
   ρ_pos : 0 < D.ρ
   isOpen : IsOpen D.U
@@ -735,7 +735,7 @@ structure Valid (D : ComponentData m n) (β σ R : ℝ) : Prop where
   concave : ConcaveOn ℝ (closedBall D.c D.ρ) (fun z => D.F z + D.a * ‖z‖ ^ 2)
   scale : D.K * (R + 2) / σ ^ 2 ≤ 2 * β * D.a
 
-/-- Lemma 8.14 for valid component data, with `L₀ = n (R + 2)/σ²`. -/
+/-- Lemma 8.9 for valid component data, with `L₀ = n (R + 2)/σ²`. -/
 theorem Valid.componentHyp (hPre : PrekopaMarginal) {D : ComponentData m n} {β σ R : ℝ}
     (h : D.Valid β σ R) (hβ : 0 ≤ β) (hσ : 0 < σ) (hR : 0 ≤ R) :
     ComponentHyp (D.J β σ) R ((n : ℝ) * (R + 2) / σ ^ 2) :=
@@ -744,7 +744,7 @@ theorem Valid.componentHyp (hPre : PrekopaMarginal) {D : ComponentData m n} {β 
 
 end ComponentData
 
-/-- The exact log-integral `log J⁺_{G,T}(y) = log (C_σ J(y))` estimated by the cache (A.28). -/
+/-- The exact log-integral `log J⁺_{G,T}(y) = log (C_σ J(y))` estimated by the cache (E28). -/
 def logJOf {Sk : Type} (β σ Cσ : ℝ) (D : KSMain.Graph n → Sk → ComponentData m n) :
     KSMain.Graph n → Sk → E n → ℝ :=
   fun G T y => Real.log (Cσ * (D G T).J β σ y)
@@ -759,11 +759,11 @@ open PurePrivacy1694.KSA37
 
 variable {n : ℕ} {Sk Tp : Type}
 
-/-- `L_y = α n (R + 2)/σ²` of (A.39), the Lipschitz constant of `α log J⁺` on `B(0, R + 1)`. -/
+/-- `L_y = α n (R + 2)/σ²` of (E39), the Lipschitz constant of `α log J⁺` on `B(0, R + 1)`. -/
 def Ly (I : A37Inputs n Sk Tp) (σ : ℝ) : ℝ := I.α * ((n : ℝ) * (I.R + 2) / σ ^ 2)
 
-/-- The public-parameter facts of (A.19), (A.39) and A.4.5 used for the cached field, and the
-accuracy `ζ = ξ/32` and failure `ϑ` of the Lemma A.28 estimates (in the paper
+/-- The public-parameter facts of (E19), (E39) and A.4 used for the cached field, and the
+accuracy `ζ = ξ/32` and failure `ϑ` of the Lemma A28 estimates (in the paper
 `ϑ = ϑ_n = 2^{-20n}/(4 N_grid)` with `N_grid` the size of the key cube). -/
 structure FieldParams (I : A37Inputs n Sk Tp) (β σ ζ ϑ : ℝ) : Prop where
   one_le_n : 1 ≤ n
@@ -780,7 +780,7 @@ structure FieldParams (I : A37Inputs n Sk Tp) (β σ ζ ϑ : ℝ) : Prop where
   ϑ_nonneg : 0 ≤ ϑ
   ϑ_card : (I.keyBox.card : ℝ) * ϑ ≤ ((2 : ℝ) ^ (20 * n))⁻¹ / 4
 
-/-- The public-parameter facts of (A.41): the proposal radius and the walk length with the
+/-- The public-parameter facts of (E41): the proposal radius and the walk length with the
 constant `C_mix = C`. -/
 structure WalkParams (I : A37Inputs n Sk Tp) (C σ : ℝ) : Prop where
   ℓ_le : I.ℓ ≤ min (1 / (2 * (1 + Ly I σ))) (I.R / (10 * n))
@@ -796,9 +796,9 @@ theorem card_keyBox (I : A37Inputs n Sk Tp) : I.keyBox.card = (2 * I.Kgrid + 1) 
 
 variable [Fintype Tp] [Nonempty Tp]
 
-/-- **The `CachedSetting` of Lemma A.29 for the algorithm's cache.** For a certified graph and an
-RIP sketch on which the component data satisfy the hypotheses of Lemmas 8.13/A.26, the tapes on
-the key cube with their uniform law, the walk weights `w_ω` of (A.40), the target `p⁺` of (A.36)
+/-- **The `CachedSetting` of Lemma A29 for the algorithm's cache.** For a certified graph and an
+RIP sketch on which the component data satisfy the hypotheses of Lemmas 8.8/A26, the tapes on
+the key cube with their uniform law, the walk weights `w_ω` of (E40), the target `p⁺` of (E36)
 and the accurate-field event form a `CachedSetting` with Lipschitz constant `L_y`, comparison
 tolerance `ξ/16` and failure `|key cube| · ϑ`. -/
 theorem cachedSetting_A29 [Fintype Sk] [Nonempty Sk] (I : A37Inputs n Sk Tp)
@@ -854,7 +854,7 @@ theorem cachedSetting_A29 [Fintype Sk] [Nonempty Sk] (I : A37Inputs n Sk Tp)
 
 end Setting
 
-/-! ## 3. Lemma A.29 for the algorithm's walk and (A.50) -/
+/-! ## 3. Lemma A29 for the algorithm's walk and (E50) -/
 
 section Kernel
 
@@ -998,7 +998,7 @@ theorem totalVariation_symLabelPMF_le (p q : PMF (Fin n → Bool)) :
   unfold totalVariation
   linarith
 
-/-- **The arithmetic of (A.50)**: `e^{-12n} + 2^{-20n}/2 ≤ e^{-10n} = τ^in_n` for `n ≥ 1`. -/
+/-- **The arithmetic of (E50)**: `e^{-12n} + 2^{-20n}/2 ≤ e^{-10n} = τ^in_n` for `n ≥ 1`. -/
 theorem a50_arith {n : ℕ} (hn : 1 ≤ n) :
     Real.exp (-12 * n) + 2 * (((2 : ℝ) ^ (20 * n))⁻¹ / 4) ≤ A37Inputs.tauIn n := by
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
@@ -1114,7 +1114,7 @@ def PbarPos (logJ : KSMain.Graph n → Sk → E n → ℝ) (ζ : ℝ) (rip : Sk 
     (G : KSMain.Graph n) : PMF (Fin n → Bool) :=
   (ripLaw rip).bind (compBarLaw I logJ ζ G)
 
-/-- **The comparison family `P̄_G` of (A.50)**: the rounded average over RIP sketches of the
+/-- **The comparison family `P̄_G` of (E50)**: the rounded average over RIP sketches of the
 comparison laws `p̄_{G,T}`, symmetrized. The symmetrization is on labels, as for `compLaw`;
 it agrees with rounding the symmetric `p̄_{G,T} = E[p^sym_ω | 𝓔]` once rounding commutes with
 `y ↦ -y`. -/
@@ -1122,7 +1122,7 @@ def Pbar (logJ : KSMain.Graph n → Sk → E n → ℝ) (ζ : ℝ) (rip : Sk →
     (G : KSMain.Graph n) : PMF (Fin n → Bool) :=
   symLabelPMF (PbarPos I logJ ζ rip G)
 
-/-- **Lemma A.29 for the algorithm's walk, points.** For a walk-length constant `C`, a certified
+/-- **Lemma A29 for the algorithm's walk, points.** For a walk-length constant `C`, a certified
 graph and an RIP sketch on which the component data are valid, the field-averaged output law of
 the cached walk is within `2^{-20n}/4 + 2^{-20n}/4` of the averaged comparison law `p̄⁺_{G,T}` on
 every measurable set. -/
@@ -1155,7 +1155,7 @@ theorem lemmaA29_cached {C : ℝ} (hC0 : 0 < C) (hC : WalkConstant C) (hPre : Pr
   have hθ : (I.keyBox.card : ℝ) * ϑ ≤ δ := hP.ϑ_card
   linarith
 
-/-- **Lemma A.29 for the algorithm's walk, (A.42).** For a certified graph and an RIP sketch,
+/-- **Lemma A29 for the algorithm's walk, (E42).** For a certified graph and an RIP sketch,
 the law of `S · Y` (`Y` the walk output averaged over the tapes, `S` an independent uniform sign)
 is within `2^{-20n}/2` of the symmetrized comparison law `p̄_{G,T} = sym p̄⁺_{G,T}` on every
 measurable set, and `p̄_{G,T}` lies within `e^{±ξ/8}` (hence `e^{±ξ}`) of `p^sym_{G,T}`, the
@@ -1325,10 +1325,10 @@ theorem totalVariation_posLaw_le (logJ : KSMain.Graph n → Sk → E n → ℝ) 
   · simp only [hL, if_neg hT, totalVariation_self]
     exact hη
 
-/-- **(A.50) for Algorithm A.37**, the hypothesis `hTVin` of
+/-- **(E50) for Algorithm A37**, the hypothesis `hTVin` of
 `KSA37.a37Law_private_of_comparison`: for every certified graph, the comparison label law
 `P_G = compLaw G` is within `τ^in_n = e^{-10n}` of `P̄_G`. The terms are `2^{-20n}/2` from
-Lemma A.29 on RIP sketches and `P(RIP fails) ≤ e^{-12n}`. -/
+Lemma A29 on RIP sketches and `P(RIP fails) ≤ e^{-12n}`. -/
 theorem hTVin_A50 {C : ℝ} (hC0 : 0 < C) (hC : WalkConstant C) (hPre : PrekopaMarginal)
     {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ} (D : KSMain.Graph n → Sk → ComponentData m n)
     (rip : Sk → Prop) (hP : FieldParams I β σ ζ ϑ) (hW : WalkParams I C σ) (hCσ : 0 < Cσ)
@@ -1365,9 +1365,9 @@ end A29
 
 /-! ### The statements with the cited constant and the cited RIP bound -/
 
-/-- **(A.50) from the cited results.** [LV07, Theorem 2.5] and [LV07, Lemma 9.1] give one
-absolute constant `C` (the `C_mix` of (A.41)) for which `hTVin_A50` holds for every size and every
-input of Algorithm A.37. -/
+/-- **(E50) from the cited results.** [LV07, Theorem 2.5] and [LV07, Lemma 9.1] give one
+absolute constant `C` (the `C_mix` of (E41)) for which `hTVin_A50` holds for every size and every
+input of Algorithm A37. -/
 theorem hTVin_A50_of_LV07 (hLV : LV07Isoperimetry) (hMix : LV07Mixing) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
@@ -1385,7 +1385,7 @@ theorem hTVin_A50_of_LV07 (hLV : LV07Isoperimetry) (hMix : LV07Mixing) :
   intro n Sk Tp _ _ _ _ I hPre m β σ Cσ ζ ϑ Wout D rip hP hW hCσ hA28 hD hrip
   exact hTVin_A50 I hC0 hC hPre D rip hP hW hCσ hA28 hD hrip
 
-/-- **The RIP failure probability `e^{-12n}`** of (A.50) for the sign sketches of (A.17), from
+/-- **The RIP failure probability `e^{-12n}`** of (E50) for the sign sketches of (E17), from
 the cited [CP11] bound `KSMain.RandomSignRIP` with `c = 12`. -/
 theorem rip_prob_of_RandomSignRIP (hRIP : KSMain.RandomSignRIP) {δ : ℝ} (hδ0 : 0 < δ)
     (hδ1 : δ < 1) :
@@ -1402,9 +1402,9 @@ open PurePrivacy1694.KSA37 SBM1694FiniteWalk PurePrivacy1694KSCertifiedDepth
 variable {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
   {I : A37Inputs n Sk Tp}
 
-/-- **Privacy of Algorithm A.37 with (A.50) discharged.** `KSA37.a37Law_private_of_comparison`
-with `P̄ = Pbar` and `hTVin` supplied by `hTVin_A50`; the envelope `henv` (A.54) and the privacy
-`hPbar` of `P̄` (Lemma 8.15 with (A.42)) remain hypotheses. -/
+/-- **Privacy of Algorithm A37 with (E50) discharged.** `KSA37.a37Law_private_of_comparison`
+with `P̄ = Pbar` and `hTVin` supplied by `hTVin_A50`; the envelope `henv` (E54) and the privacy
+`hPbar` of `P̄` (Lemma 8.10 with (E42)) remain hypotheses. -/
 theorem a37Law_private_of_cachedField {C : ℝ} (hC0 : 0 < C) (hC : WalkConstant C)
     (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ}
     (D : KSMain.Graph n → Sk → ComponentData m n) (rip : Sk → Prop)
@@ -1429,7 +1429,7 @@ theorem a37Law_private_of_cachedField {C : ℝ} (hC0 : 0 < C) (hC : WalkConstant
 
 end Privacy
 
-/-! ## 4. The density form of (A.42) and the representation `hP` of `P̄_G` -/
+/-! ## 4. The density form of (E42) and the representation `hP` of `P̄_G` -/
 
 section Reflection
 
@@ -1444,7 +1444,7 @@ private lemma ber_swap (p : unitInterval) :
   rw [bernoulliMeasure_def, bernoulliMeasure_def, unitInterval.symm_symm, add_comm]
 
 /-- **The rounding kernel commutes with `y ↦ -y`**: rounding `-y` gives the flipped labels of
-rounding `y` (the rounding probabilities (A.46) satisfy `p_i(-y) = 1 - p_i(y)`). -/
+rounding `y` (the rounding probabilities (E46) satisfy `p_i(-y) = 1 - p_i(y)`). -/
 theorem roundKernel_neg {Mr : ℝ} (hMr : 0 < Mr) (y : E n) :
     KSWalkSim.roundKernel Mr (-y) = (KSWalkSim.roundKernel Mr y).map (fun x i => !x i) := by
   rw [KSWalkSim.roundKernel_eq_sourceLaw hMr, KSWalkSim.roundKernel_eq_sourceLaw hMr]
@@ -1472,7 +1472,7 @@ theorem roundKernel_neg {Mr : ℝ} (hMr : 0 < Mr) (y : E n) :
       -(2 * (1 / (2 * Mr)) * (Real.sqrt n * y i)) by ring, clip_neg]
   ring
 
-/-- The rounding kernel as discrete laws, `ρ(y) = ⊗ᵢ Bernoulli(pᵢ(y))` of (A.46). -/
+/-- The rounding kernel as discrete laws, `ρ(y) = ⊗ᵢ Bernoulli(pᵢ(y))` of (E46). -/
 def roundPMF (Mr : ℝ) (y : E n) : PMF (Fin n → Bool) := (KSWalkSim.roundKernel Mr y).toPMF
 
 private lemma preimage_flip (x : Fin n → Bool) :
@@ -1587,7 +1587,7 @@ private lemma weight_ratio_compare (h : CachedSetting ν n R L ξ θ f w Acc) {�
       _ ≤ (c * w ω y) / (c * ∫ x, w ω x) :=
           div_le_div₀ (mul_nonneg hc.le (hgw.nonneg y)) (hcw y).1 hA hI2
 
-/-- **(A.42), density form for the oriented component**: `e^{-2ξ} f ≤ p̄⁺ ≤ e^{2ξ} f`
+/-- **(E42), density form for the oriented component**: `e^{-2ξ} f ≤ p̄⁺ ≤ e^{2ξ} f`
 pointwise. -/
 theorem avgDensity_compare (h : CachedSetting ν n R L ξ θ f w Acc) (hθ1 : θ < 1) (y : E n) :
     avgDensity ν w Acc y ≤ Real.exp (2 * ξ) * f y ∧
@@ -1691,14 +1691,14 @@ open PurePrivacy1694.KSA37
 variable {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
   (I : A37Inputs n Sk Tp)
 
-/-- **The comparison density `p̄_{G,T} = E[p^sym_ω | 𝓔]`** of Lemma A.29:
+/-- **The comparison density `p̄_{G,T} = E[p^sym_ω | 𝓔]`** of Lemma A29:
 `p̄_{G,T}(y) = (p̄⁺(y) + p̄⁺(-y))/2`. -/
 def pbarSym (logJ : KSMain.Graph n → Sk → E n → ℝ) (ζ : ℝ) (G : KSMain.Graph n) (T : Sk)
     (y : E n) : ℝ :=
   (avgDensity (cacheMeasure I) (fieldW I G T) (accEvent I logJ ζ G T) y +
     avgDensity (cacheMeasure I) (fieldW I G T) (accEvent I logJ ζ G T) (-y)) / 2
 
-/-- **(A.42), pointwise.** For a certified graph and an RIP sketch with valid data,
+/-- **(E42), pointwise.** For a certified graph and an RIP sketch with valid data,
 `e^{-ξ/8} p^sym ≤ p̄_{G,T} ≤ e^{ξ/8} p^sym` at every point, with
 `p^sym(y) = (p⁺(y) + p⁺(-y))/2` the symmetrization of the target. -/
 theorem pbarSym_compare (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ}

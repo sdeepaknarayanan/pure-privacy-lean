@@ -2,7 +2,7 @@ module
 
 public import ListDecoding.DecoderMomentTransfer
 
-/-! The degree-three local proof of the A.64 bias--variance decomposition. -/
+/-! The degree-three local proof of the A64 bias--variance decomposition. -/
 
 @[expose] public section
 

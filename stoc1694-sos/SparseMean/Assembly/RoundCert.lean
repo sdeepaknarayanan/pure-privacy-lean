@@ -4,9 +4,9 @@ import SparseMean.Rounding
 /-!
 # The certificate (10.4) for rounded records (`RoundCert`)
 
-**Not in the submitted paper.** This file supports the rounding step of the proposed appendix
-lemma (`Rounding.lean`) at the level of certificates in square form. It is not used by
-`theorem10_1`.
+This file proves the rounding step in `Rounding.lean` for certificates in
+square form. The bit algorithm uses these bounds for the record map of
+Appendix A.6. The ideal law `theorem10_1` uses unrounded observations.
 
 Records `Xt` within `ζ` (entrywise) of data `Xs` carrying the minimax conclusion `MinimaxCert`
 around `μ⋆` keep a certificate of (10.4), at a slightly larger level:

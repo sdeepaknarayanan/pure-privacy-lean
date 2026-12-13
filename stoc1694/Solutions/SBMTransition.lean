@@ -5,7 +5,7 @@ import Solutions.SBMFiniteWalk
 set_option autoImplicit false
 
 /-!
-Executable cumulative-table transitions connected to the finite walk of A.16.
+Executable cumulative-table transitions connected to the finite walk of A16.
 The integer table and its interpretation are supplied explicitly; constructing
 certified score/exponential intervals remains a separate obligation.
 -/

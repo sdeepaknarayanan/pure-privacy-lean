@@ -8,8 +8,8 @@ set_option autoImplicit false
 /-!
 # Symmetric matrices close to a rank-one projector
 
-This file proves the first part of Lemma 8.13 ("Smooth eigenvector"), printed
-p.74 of submission 1694. For a symmetric matrix `M` with
+This file proves the first part of Lemma 8.8 ("Smooth eigenvector")
+in Section 8.2. For a symmetric matrix `M` with
 `‖M - w wᵀ‖_op ≤ ε` and `ε ≤ 1/100`, there is a unit eigenvector `u` with
 eigenvalue `μ ≥ 1 - ε` and `⟪w, u⟫ > 0`, the quadratic form of `M` on `u^⊥` is
 at most `ε` (so every other eigenvalue is at most `ε` and the eigengap is at

@@ -4,7 +4,7 @@ import SparseMean.SoS.SquareForm
 # A degree-4 bound for bilinear forms in sparse directions
 
 For `F` with `|F_ab| ≤ s/k` (`s ≥ 0`), `𝒜_k ⊢₄ {vᵀ F v ≤ s}`. This is the second
-identity in the proof of Lemma 10.21 (`deferred_proofs.tex`, lines 113–116), with `Z = F`; it is
+identity in the proof of Lemma 10.21 (Lemma 10.21), with `Z = F`; it is
 written here as a sum over all ordered pairs `(i, j)` (which also covers the diagonal):
 
 `4(s - vᵀFv) = ∑_{i,j} (c - F_ij)(zᵢvⱼ + zⱼvᵢ)² + (c + F_ij)(zᵢvⱼ - zⱼvᵢ)² + 4c (k - ∑ zᵢ) - R`,

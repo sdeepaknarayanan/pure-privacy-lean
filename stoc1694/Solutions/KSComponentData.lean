@@ -4,48 +4,48 @@ import Solutions.KSA37UtilityRat
 set_option autoImplicit false
 
 /-!
-# The component data of the cached comparison walk (Lemma A.26, Lemma 8.13, (8.23)–(8.31), A.4.7)
+# The component data of the cached comparison walk (Lemma A26, Lemma 8.8, (8.16)–(8.24), A.4)
 
-Source: STOC 2027 submission 1694, Lemma A.26 "Rational localization" (printed p.231, (A.30)–(A.33),
-with the orientation paragraph of its proof on printed p.233), Lemma 8.13 "Smooth eigenvector"
-(printed p.74, (8.27)–(8.28)), the latent score and the scale conditions (8.23)–(8.31), the
-component densities (A.36) of Appendix A.4.5, and the privacy assembly of Appendix A.4.7.
+See Lemma A26 "Rational localization" ((E30)–(E33),
+with the orientation paragraph of its proof), Lemma 8.8 "Smooth eigenvector"
+((8.20)–(8.21)), the latent score and the scale conditions (8.16)–(8.24), the
+component densities (E36) of Appendix A.4, and the privacy assembly of Appendix A.4.
 
-`KSField.a37Law_private_closed_dyadic` (KSEnvelopeClose) proves pure privacy of Algorithm A.37 for
+`KSField.a37Law_private_closed_dyadic` (KSEnvelopeClose) proves pure privacy of Algorithm A37 for
 an abstract family `D G T : KSField.ComponentData m n` of localized components, under four
 hypotheses on that family: `hD` (`ComponentData.Valid`), `hL` (`ComponentData.Localized`), `heig`
-(gapped top eigenvectors) and `hsens` ((8.25)). This file builds the family from the actual data
+(gapped top eigenvectors) and `hsens` (after (8.17)). This file builds the family from the actual data
 and discharges the four hypotheses.
 
 ## The data
 
-For a graph `G`, its certificate matrix `Q_G`, the rational near optimizer `X̄_G` of Lemma A.24 and
-a sign map `T` (the operator `A_T = KSGlue.signSketchCLM T` of (A.17)), `componentOf P Q X̄ G T` has
+For a graph `G`, its certificate matrix `Q_G`, the rational near optimizer `X̄_G` of Lemma A24 and
+a sign map `T` (the operator `A_T = KSGlue.signSketchCLM T` of (E17)), `componentOf P Q X̄ G T` has
 
 * centre `c = A_T(q_G q_Gᵀ)` and radius `ρ = r/2`, where `q_G = KSLocal.rationalAnchor X̄_G r` is
-  the rational power-method anchor of Lemma A.26 (A.30);
+  the rational power-method anchor of Lemma A26 (E30);
 * the open set `U = B(c, 51r/100) ⊇ B̂_{G,T}` on which the chart is `C²`;
 * the chart `u = orientedChart A_T q_G`: the tie-broken top unit eigenvector
-  `KSCompare.topEigvec (A_T* z)` of A.4.5, oriented by `q_Gᵀ u ≥ 0` (Lemma A.26); it is measurable
+  `KSCompare.topEigvec (A_T* z)` of A.4, oriented by `q_Gᵀ u ≥ 0` (Lemma A26); it is measurable
   on every sketch (`measurable_orientedChart`);
-* the second-derivative constant `K = 6(1 + r)` of (8.27) (`δ_T = r`, (A.16));
-* the latent score `F = F_G = KS1694Latent.latentScore A_T Γ η a w Q_G` of (8.24) with the rational
-  parameters (A.16), (A.18), and its concavity modulus `a`.
+* the second-derivative constant `K = 6(1 + r)` of (8.20) (`δ_T = r`, (E16));
+* the latent score `F = F_G = KS1694Latent.latentScore A_T Γ η a w Q_G` of (8.17) with the rational
+  parameters (E16), (E18), and its concavity modulus `a`.
 
 ## Main statements
 
-* `componentOf_valid`: `ComponentData.Valid β σ R` for every graph whose Lemma A.24 outputs certify
-  `G ∈ C̃` (`CertifiedGraph`) and every RIP sketch: Lemma 8.13 (smooth chart, unit norm,
-  `‖D²u[v,v]‖ ≤ 6(1+r)‖v‖²`), the orientation step of Lemma A.26, concavity of `F + a‖·‖²`
-  (`KSLogConcave.F_plus_concave_of_latentScore`) and the scale condition (8.31) in the form (A.20).
+* `componentOf_valid`: `ComponentData.Valid β σ R` for every graph whose Lemma A24 outputs certify
+  `G ∈ C̃` (`CertifiedGraph`) and every RIP sketch: Lemma 8.8 (smooth chart, unit norm,
+  `‖D²u[v,v]‖ ≤ 6(1+r)‖v‖²`), the orientation step of Lemma A26, concavity of `F + a‖·‖²`
+  (`KSLogConcave.F_plus_concave_of_latentScore`) and the scale condition (8.24) in the form (E20).
 * `componentOf_localized`: `ComponentData.Localized` from the fifth and sixth conclusions of
   `KSLocal.lemmaA26_params`, through `ComponentData.localized_of_lemmaA26`.
 * `componentOf_gapped`: the chart is a gapped top eigenvector of `A_T* z` with gap `99/100` on
-  `B̂_{G,T}` (Lemma 8.13 with `KSCompare.gapped_of_lemma8_13`).
+  `B̂_{G,T}` (Lemma 8.8 with `KSCompare.gapped_of_lemma8_13`).
 * `componentOf_sens`: `|F_G(z) − F_{G'}(z)| ≤ Δ/n` for edge-adjacent graphs (the sensitivity
-  sentence after (8.24), called (8.25) in `KSEnvelopeClose`; `KSGlue.latentScore_edge_sensitivity`,
+  sensitivity bound after (8.17), used in `KSEnvelopeClose`; `KSGlue.latentScore_edge_sensitivity`,
   `Δ = ΓL`).
-* `certifiedGraph_of_A24Spec`: on `I.certified G`, the specifications of Lemma A.24 give
+* `certifiedGraph_of_A24Spec`: on `I.certified G`, the specifications of Lemma A24 give
   `CertifiedGraph` (the input of the three theorems above).
 * `FieldParams.of_publicParams`: the facts `KSField.FieldParams` from the public parameters, with
   `ζ = ξ/32` and `ϑ = ϑ_n = 2^{-20n}/(4 N_grid)` (`cacheFailure`).
@@ -55,45 +55,45 @@ a sign map `T` (the operator `A_T = KSGlue.signSketchCLM T` of (A.17)), `compone
   witnesses `B, ℓ, k, t, s₀, K, L, η` give the utility clause and the privacy clause
   `A37PrivacyClause` for every choice of public parameters.
 * `SignRIPConst`, `signRIPConst_exists`, `rip_of_signRIPConst`: a concrete sketch-constant
-  predicate for `KSParams.KSPublicParams`, under which the RIP probability `hrip` of (A.50) follows
+  predicate for `KSParams.KSPublicParams`, under which the RIP probability `hrip` of (E50) follows
   from the public parameters, and the parameters exist under the cited `KSMain.RandomSignRIP`.
 
 ## Remaining hypotheses of `a37Law_private_componentOf`
 
 * cited: `WalkConstant C` (from `LV07Isoperimetry`, `LV07Mixing` by `KSCached.exists_walkConstant`),
   `PrekopaMarginal`; the RIP probability `hrip` (from `RandomSignRIP`, see `rip_of_signRIPConst`);
-* Lemma A.24 at every graph: `hA24` (certified lower optima) and `hXbar` (the feasible rational near
-  optimizer `X̄_G` with `s_G(X̄_G) ≥ ℓ_V`; the third conclusion of (A.24), absent from
+* Lemma A24 at every graph: `hA24` (certified lower optima) and `hXbar` (the feasible rational near
+  optimizer `X̄_G` with `s_G(X̄_G) ≥ ℓ_V`; the third conclusion of (E24), absent from
   `A37Inputs.A24Spec`);
-* Lemma A.28: `hA28` for the exact log-integral `log(C_σ J⁺_{G,T})` of the component data built
+* Lemma A28: `hA28` for the exact log-integral `log(C_σ J⁺_{G,T})` of the component data built
   here;
-* the edge sensitivity `‖Q_G − Q_{G'}‖_{1,1} ≤ L` of the certificate (Lemma A.25 / Proposition 8.5;
+* the edge sensitivity `‖Q_G − Q_{G'}‖_{1,1} ≤ L` of the certificate (Lemma A25 / Proposition 8.2;
   a conclusion of `KSA37.a37Law_utility_rat`);
 * public-parameter facts on the inputs: `KSA37.ParamsMatch` and `InputsMatch` (α, M, R, v, K_ref,
-  the mesh (A.39), the key cube, the walk parameters (A.41)).
+  the mesh (E39), the key cube, the walk parameters (E41)).
 
 ## Deviations from the paper
 
 * The chart is the tie-broken eigenvector `topEigvec (A_T* z)` with the sign fixed by
   `q_Gᵀ u ≥ 0`, not the paper's formula `Π(z) q_G/‖Π(z) q_G‖`. On `U ⊇ B̂_{G,T}` of an RIP sketch
-  it is the chart of Lemma 8.13 oriented toward `±w_G`, a gapped (hence simple) top eigenvector
+  it is the chart of Lemma 8.8 oriented toward `±w_G`, a gapped (hence simple) top eigenvector
   with `q_Gᵀ u(z) > 0` (private lemma `chart_spec`), i.e. the paper's oriented chart; the identity
   with the projector formula itself is not formalized (it is not used). The unoriented
   `topEigvec ∘ A_T*` is NOT a valid chart: its sign may jump inside `B̂_{G,T}` (the tie rule picks
   the first basis vector with nonzero top projection), so it need not be continuous there.
-* The orientation step of Lemma A.26 is proved here from the conclusions of `KSLocal.lemmaA26`
+* The orientation step of Lemma A26 is proved here from the conclusions of `KSLocal.lemmaA26`
   only (`‖q_G‖ ≤ 1` and `‖z̄ − z_G‖ < r/50`): rank-two RIP gives `⟨q_G, w_G⟩² ≥ 1/3`, so
-  `q_Gᵀ u(z) ≥ |⟨q_G, w_G⟩| − 3r > 0` for the chart of Lemma 8.13 oriented toward `±w_G`.
+  `q_Gᵀ u(z) ≥ |⟨q_G, w_G⟩| − 3r > 0` for the chart of Lemma 8.8 oriented toward `±w_G`.
   The paper's sharper `q_Gᵀ u_G(z) > 9/10` is not needed.
 * The chart is `C²` on `U = B(z̄, 51r/100)`, which lies in `B(z_G, r)` because
-  `‖z̄ − z_G‖ < r/50`; Lemma 8.13 gives the chart on `B(z_G, 2r)` and its bounds on `B(z_G, r)`.
-* Lemma 8.13 is used with `δ_T = r` (A.16), so the second-derivative constant is `6(1 + r)`, and the
-  scale condition is the second test `6(R+2)(1+r)/σ² ≤ 2βa` of (A.20).
-* `KSA37.A37Inputs` and `A37Inputs.A24Spec` carry no near optimizer `X̄_G`, although (A.24) returns
-  one and Lemma A.26 needs it. Here `X̄` is a parameter of `componentOf` and its property is the
-  separate hypothesis `hXbar` (the third conclusion of (A.24)), required on certified graphs only.
-* The closed theorem is stated for `n ≥ n₀` (the public-parameter facts (A.22) and (A.60) hold
-  there); sizes `n < n₀` are the small-size branch of Algorithm A.37 and are not treated here.
+  `‖z̄ − z_G‖ < r/50`; Lemma 8.8 gives the chart on `B(z_G, 2r)` and its bounds on `B(z_G, r)`.
+* Lemma 8.8 is used with `δ_T = r` (E16), so the second-derivative constant is `6(1 + r)`, and the
+  scale condition is the second test `6(R+2)(1+r)/σ² ≤ 2βa` of (E20).
+* `KSA37.A37Inputs` and `A37Inputs.A24Spec` carry no near optimizer `X̄_G`, although (E24) returns
+  one and Lemma A26 needs it. Here `X̄` is a parameter of `componentOf` and its property is the
+  separate hypothesis `hXbar` (the third conclusion of (E24)), required on certified graphs only.
+* The closed theorem is stated for `n ≥ n₀` (the public-parameter facts (E22) and (E60) hold
+  there); sizes `n < n₀` are the small-size branch of Algorithm A37 and are not treated here.
 -/
 
 open MeasureTheory ProbabilityTheory Metric
@@ -119,7 +119,7 @@ def orientedTop [Nontrivial (E n)] (A : EuclideanSpace ℝ (Fin n × Fin n) →L
   if 0 ≤ ⟪q, topEigvec (KSEigen.adjointFamily A z)⟫ then topEigvec (KSEigen.adjointFamily A z)
   else -topEigvec (KSEigen.adjointFamily A z)
 
-/-- The chart of Lemma A.26: `orientedTop A q`, the top unit eigenvector of `A* z` oriented by the
+/-- The chart of Lemma A26: `orientedTop A q`, the top unit eigenvector of `A* z` oriented by the
 rational anchor `q` (the zero map when `n = 0`). -/
 def orientedChart (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] E m) (q : E n) (z : E m) : E n := by
   classical
@@ -190,11 +190,11 @@ private lemma inner_sq_lower (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] 
     exact pow_le_pow_left₀ (by positivity) this 2
   nlinarith
 
-/-- **The orientation step of Lemma A.26 and the chart of Lemma 8.13 on `B(z̄, 51r/100)`.** For a
+/-- **The orientation step of Lemma A26 and the chart of Lemma 8.8 on `B(z̄, 51r/100)`.** For a
 map with rank-two RIP `r ≤ 1/2000`, an anchor `‖q‖ ≤ 1` and a unit `w` with
-`‖A(qqᵀ) − A(wwᵀ)‖ < r/50`, there is a `C²` chart `u` (Lemma 8.13 oriented toward `±w`) that equals
+`‖A(qqᵀ) − A(wwᵀ)‖ < r/50`, there is a `C²` chart `u` (Lemma 8.8 oriented toward `±w`) that equals
 `orientedChart A q` on `B(A(qqᵀ), 51r/100)`, is a gapped top eigenvector there and satisfies the
-second-derivative bound (8.27). -/
+second-derivative bound (8.20). -/
 private lemma chart_spec (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] E m) {r : ℝ}
     (hr0 : 0 < r) (hr : r ≤ 1 / 2000) (hRIP : RankTwoRIP A.toLinearMap r) (q w : E n)
     (hq : ‖q‖ ≤ 1) (hw : ‖w‖ = 1)
@@ -277,11 +277,11 @@ section Component
 
 variable {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
 
-/-- **The component data of (A.36)** for the graph `G` (certificate matrix `Q G`, rational near
-optimizer `X̄_G = Xbar G` of Lemma A.24) and the sign map `T` (operator `A_T`): the rational ball
-`B̂_{G,T} = B(A_T(q_G q_Gᵀ), r/2)` of Lemma A.26 with `q_G = rationalAnchor X̄_G r`, the chart
-`orientedChart A_T q_G` on `U = B(z̄, 51r/100)`, the constant `K = 6(1 + r)` of (8.27), and the
-latent score `F_G` of (8.24) with the parameters (A.16), (A.18) and its modulus `a`. -/
+/-- **The component data of (E36)** for the graph `G` (certificate matrix `Q G`, rational near
+optimizer `X̄_G = Xbar G` of Lemma A24) and the sign map `T` (operator `A_T`): the rational ball
+`B̂_{G,T} = B(A_T(q_G q_Gᵀ), r/2)` of Lemma A26 with `q_G = rationalAnchor X̄_G r`, the chart
+`orientedChart A_T q_G` on `U = B(z̄, 51r/100)`, the constant `K = 6(1 + r)` of (8.20), and the
+latent score `F_G` of (8.17) with the parameters (E16), (E18) and its modulus `a`. -/
 def componentOf (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
     (Q : KSMain.Graph n → Matrix (Fin n) (Fin n) ℝ)
     (Xbar : KSMain.Graph n → Matrix (Fin n) (Fin n) ℚ) (G : KSMain.Graph n)
@@ -299,9 +299,9 @@ def componentOf (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
   F := latentScore (KSGlue.signSketchCLM T) (P.Γ : ℝ) (η : ℝ) (P.a : ℝ) (P.w : ℝ) (Q G)
   a := (P.a : ℝ)
 
-/-- **The outputs of Lemma A.24 at a graph of `C̃`**: certified lower optima `ℓ_V, ℓ_W` of (A.23)
-with tolerance `τ^cert_n = min{Δ/n, h/4}` (A.26), positive numerical depth (A.27), and the feasible
-rational near optimizer `X̄_G ∈ 𝒦` with `s_G(X̄_G) ≥ ℓ_V` (the third conclusion of (A.24)). -/
+/-- **The outputs of Lemma A24 at a graph of `C̃`**: certified lower optima `ℓ_V, ℓ_W` of (E23)
+with tolerance `τ^cert_n = min{Δ/n, h/4}` (E26), positive numerical depth (E27), and the feasible
+rational near optimizer `X̄_G ∈ 𝒦` with `s_G(X̄_G) ≥ ℓ_V` (the third conclusion of (E24)). -/
 structure CertifiedGraph (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
     (Q : Matrix (Fin n) (Fin n) ℝ) (Xbar : Matrix (Fin n) (Fin n) ℚ) (lV lW : ℚ) : Prop where
   lowerV : CertifiedLower (value (P.Γ : ℝ) (η : ℝ) Q) lV (certificateTolerance n P.Δ P.h)
@@ -330,9 +330,9 @@ private lemma r_bounds (P : KSParams.KSPublicParams d γ ε K L η RIPConst) :
   push_cast at h
   linarith
 
-/-- **The conclusions of Lemma A.26 used here** (`KSLocal.lemmaA26_params` at an exact optimizer
+/-- **The conclusions of Lemma A26 used here** (`KSLocal.lemmaA26_params` at an exact optimizer
 `Y` and a top eigenvector `w_G` of `Y`): `‖q_G‖ ≤ 1`, `‖z̄ − z_G‖ < r/50` with
-`z_G = A_T(w_G w_Gᵀ)`, `B̂ ⊆ 𝒵`, and the latent tail (A.32). -/
+`z_G = A_T(w_G w_Gᵀ)`, `B̂ ⊆ 𝒵`, and the latent tail (E32). -/
 private lemma a26_conclusions (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
     (hn : P.n0 ≤ n) {Q : Matrix (Fin n) (Fin n) ℝ} {Xbar : Matrix (Fin n) (Fin n) ℚ} {lV lW : ℚ}
     (hG : CertifiedGraph P Q Xbar lV lW)
@@ -375,8 +375,8 @@ private lemma a26_conclusions (P : KSParams.KSPublicParams d γ ε K L η RIPCon
     hG.feasible hG.near
   exact ⟨hq1, ⟨_, hY.1.isHermitian.eigenvectorBasis.orthonormal.1 j, hcen⟩, hcube, htail⟩
 
-/-- The chart of `componentOf` on its open set `U`: Lemma 8.13 with the orientation step of
-Lemma A.26, from the conclusions of Lemma A.26. -/
+/-- The chart of `componentOf` on its open set `U`: Lemma 8.8 with the orientation step of
+Lemma A26, from the conclusions of Lemma A26. -/
 private lemma componentOf_chart (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
     (hn : P.n0 ≤ n) {Q : Matrix (Fin n) (Fin n) ℝ} {Xbar : Matrix (Fin n) (Fin n) ℚ} {lV lW : ℚ}
     (hG : CertifiedGraph P Q Xbar lV lW)
@@ -398,9 +398,9 @@ private lemma componentOf_chart (P : KSParams.KSPublicParams d γ ε K L η RIPC
   exact chart_spec (KSGlue.signSketchCLM T) hr0 hr (KSGlue.rankTwoRIP_bridge hT) _ w hq1 hw hcen
 
 /-- **`ComponentData.Valid` for the actual component data** (the hypothesis `hD`): for `n ≥ n₀`, a
-graph whose Lemma A.24 outputs certify `G ∈ C̃`, and a sign map with rank-two RIP of distortion
-`r`, the data `componentOf` satisfy the hypotheses of Lemma 8.14 with `β, σ, R` of (A.18), (A.20):
-Lemma 8.13 with the orientation of Lemma A.26, concavity of `F_G + a‖·‖²`, and (A.20). -/
+graph whose Lemma A24 outputs certify `G ∈ C̃`, and a sign map with rank-two RIP of distortion
+`r`, the data `componentOf` satisfy the hypotheses of Lemma 8.9 with `β, σ, R` of (E18), (E20):
+Lemma 8.8 with the orientation of Lemma A26, concavity of `F_G + a‖·‖²`, and (E20). -/
 theorem componentOf_valid (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
     (hn : P.n0 ≤ n) (Q : KSMain.Graph n → Matrix (Fin n) (Fin n) ℝ)
     (Xbar : KSMain.Graph n → Matrix (Fin n) (Fin n) ℚ) {G : KSMain.Graph n} {lV lW : ℚ}
@@ -468,7 +468,7 @@ theorem componentOf_valid (P : KSParams.KSPublicParams d γ ε K L η RIPConst) 
 
 /-- **`ComponentData.Localized` for the actual component data** (the hypothesis `hL`): the rational
 ball lies in the public cube `𝒵 = [-3,3]^m` and the latent Gibbs law gives `𝒵 \ B̂` mass at most
-`e^{-9n}` ((A.32)), by `ComponentData.localized_of_lemmaA26` from `KSLocal.lemmaA26_params`. -/
+`e^{-9n}` ((E32)), by `ComponentData.localized_of_lemmaA26` from `KSLocal.lemmaA26_params`. -/
 theorem componentOf_localized (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
     (hn : P.n0 ≤ n) (Q : KSMain.Graph n → Matrix (Fin n) (Fin n) ℝ)
     (Xbar : KSMain.Graph n → Matrix (Fin n) (Fin n) ℚ) {G : KSMain.Graph n} {lV lW : ℚ}
@@ -481,7 +481,7 @@ theorem componentOf_localized (P : KSParams.KSPublicParams d γ ε K L η RIPCon
     (P.w : ℝ) (P.β : ℝ) (Q G) rfl hcube htail
 
 /-- **The gapped chart** (the hypothesis `heig`): on `B̂_{G,T}` the chart of `componentOf` is a
-gapped top eigenvector of `A_T* z` with gap `99/100` (Lemma 8.13, `gapped_of_lemma8_13`). -/
+gapped top eigenvector of `A_T* z` with gap `99/100` (Lemma 8.8, `gapped_of_lemma8_13`). -/
 theorem componentOf_gapped (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
     (hn : P.n0 ≤ n) (Q : KSMain.Graph n → Matrix (Fin n) (Fin n) ℝ)
     (Xbar : KSMain.Graph n → Matrix (Fin n) (Fin n) ℚ) {G : KSMain.Graph n} {lV lW : ℚ}
@@ -503,7 +503,7 @@ theorem componentOf_gapped (P : KSParams.KSPublicParams d γ ε K L η RIPConst)
   rw [(hu z hz').1]
   exact (hu z hz').2.1
 
-/-- **Score sensitivity** (the sentence after (8.24); the hypothesis `hsens`): if the certificate
+/-- **Score sensitivity** (the sentence after (8.17); the hypothesis `hsens`): if the certificate
 matrices of edge-adjacent graphs differ by at most `L` in entrywise `ℓ¹`, the latent scores of
 `componentOf` differ by at most `Δ/n = ΓL/n` at every point and on every sketch. -/
 theorem componentOf_sens (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ} (hn0 : 0 < n)
@@ -542,13 +542,13 @@ open PurePrivacy1694.KSA37
 
 variable {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
 
-/-- `ϑ_n = 2^{-20n}/(4 N_grid)` of A.4.5, the failure probability of each Lemma A.28 estimate, with
+/-- `ϑ_n = 2^{-20n}/(4 N_grid)` of A.4, the failure probability of each Lemma A28 estimate, with
 `N_grid` the number of keys of the key cube. -/
 def cacheFailure {n : ℕ} {Sk Tp : Type} (I : A37Inputs n Sk Tp) : ℝ :=
   ((2 : ℝ) ^ (20 * n))⁻¹ / (4 * I.keyBox.card)
 
 /-- **`FieldParams` from the public parameters**: for `n ≥ n₀`, inputs whose `α, ξ` are those of
-`KSParams.KSPublicParams`, a mesh `0 < h_y ≤ min{1/n, ξ/(64(1+L_y)n)}` (A.39) and a key cube with
+`KSParams.KSPublicParams`, a mesh `0 < h_y ≤ min{1/n, ξ/(64(1+L_y)n)}` (E39) and a key cube with
 `K_grid ≥ (R+1)/h_y`, the facts of `KSField.FieldParams` hold with `ζ = ξ/32`, `ϑ = ϑ_n`. -/
 theorem FieldParams.of_publicParams (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
     (hn : P.n0 ≤ n) {Sk Tp : Type} (I : A37Inputs n Sk Tp) (hα : I.α = (P.α : ℝ))
@@ -584,9 +584,9 @@ theorem FieldParams.of_publicParams (P : KSParams.KSPublicParams d γ ε K L η 
     apply le_of_eq
     field_simp
 
-/-- **Public-parameter facts on the inputs of Algorithm A.37** used by the privacy proof besides
-`KSA37.ParamsMatch`: `α, M, R` of (A.19)–(A.21); `v = σ²/(αn)` and `K_ref = 12n` of (A.53); the
-mesh (A.39) and the key cube `K_grid ≥ (R+1)/h_y` of A.4.5; the walk parameters (A.41) with the
+/-- **Public-parameter facts on the inputs of Algorithm A37** used by the privacy proof besides
+`KSA37.ParamsMatch`: `α, M, R` of (E19)–(E21); `v = σ²/(αn)` and `K_ref = 12n` of (E53); the
+mesh (E39) and the key cube `K_grid ≥ (R+1)/h_y` of A.4; the walk parameters (E41) with the
 mixing constant `C`. -/
 structure InputsMatch (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ} {Sk Tp : Type}
     (I : A37Inputs n Sk Tp) (C : ℝ) : Prop where
@@ -600,9 +600,9 @@ structure InputsMatch (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n :
   key_cube : (I.R + 1) / I.hy ≤ I.Kgrid
   walk : WalkParams I C (P.σ : ℝ)
 
-/-- **`CertifiedGraph` from the Lemma A.24 specifications**: on a graph of `C̃` (`I.certified G`),
+/-- **`CertifiedGraph` from the Lemma A24 specifications**: on a graph of `C̃` (`I.certified G`),
 the certified optima of `A37Inputs.A24Spec` and the near optimizer `X̄_G` give the data of
-Lemma A.26. -/
+Lemma A26. -/
 theorem certifiedGraph_of_A24Spec (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
     {Sk Tp : Type} (I : A37Inputs n Sk Tp) (hm : ParamsMatch P I)
     (Q : KSMain.Graph n → Matrix (Fin n) (Fin n) ℝ)
@@ -627,11 +627,11 @@ theorem certifiedGraph_of_A24Spec (P : KSParams.KSPublicParams d γ ε K L η RI
   rw [hΓ] at h1 h2 h4
   exact ⟨h1, h2, h3, h4, h5⟩
 
-/-- **Privacy of Algorithm A.37 with the actual component data** (`a37Law_private_closed_dyadic`
-with `D := componentOf P Q X̄`): for `n ≥ n₀`, the sign sketches of (A.17), a certificate family `Q`
-of edge sensitivity `L` (Lemma A.25), the outputs of Lemma A.24 (`hA24`, `hXbar`), the Lemma A.28
-estimates of `log(C_σ J⁺_{G,T})` (`hA28`), the RIP probability of (A.50) and the cited constants,
-the output law of the dyadic Algorithm A.37 is `ε`-edge private. The hypotheses `hD`, `hL`, `heig`,
+/-- **Privacy of Algorithm A37 with the actual component data** (`a37Law_private_closed_dyadic`
+with `D := componentOf P Q X̄`): for `n ≥ n₀`, the sign sketches of (E17), a certificate family `Q`
+of edge sensitivity `L` (Lemma A25), the outputs of Lemma A24 (`hA24`, `hXbar`), the Lemma A28
+estimates of `log(C_σ J⁺_{G,T})` (`hA28`), the RIP probability of (E50) and the cited constants,
+the output law of the dyadic Algorithm A37 is `ε`-edge private. The hypotheses `hD`, `hL`, `heig`,
 `hsens` of the component data and the public-parameter facts `hP`, `hE`, `hεa`, `hb1`, `hq0`,
 `hweight`, `hε` are discharged. -/
 theorem a37Law_private_componentOf {C : ℝ} (hC0 : 0 < C) (hC : KSCached.WalkConstant C)
@@ -715,11 +715,11 @@ theorem a37Law_private_componentOf {C : ℝ} (hC0 : 0 < C) (hC : KSCached.WalkCo
     hrip Q (KSGlue.ksGamma K η) L hΔ hΓ0 (η : ℝ) (P.ν : ℝ) hQ hA24 cutoff P.q0 ε hεa hb1 hq0
     hweight hε
 
-/-- **The privacy clause of Algorithm A.37** for a certificate family `Q` and public parameters
+/-- **The privacy clause of Algorithm A37** for a certificate family `Q` and public parameters
 `P`: for every mixing constant `C` (`WalkConstant`), under `PrekopaMarginal`, at every size
-`n ≥ n₀` and for all inputs matching `P`, the specifications of Lemmas A.24 (`hA24`, `X̄_G`) and
-A.28 for the component data `componentOf P (Q n) X̄`, and the RIP probability of (A.50), the
-dyadic Algorithm A.37 is `ε`-edge private. -/
+`n ≥ n₀` and for all inputs matching `P`, the specifications of Lemmas A24 (`hA24`, `X̄_G`) and
+A28 for the component data `componentOf P (Q n) X̄`, and the RIP probability of (E50), the
+dyadic Algorithm A37 is `ε`-edge private. -/
 def A37PrivacyClause (P : KSParams.KSPublicParams d γ ε K L η RIPConst)
     (Q : ∀ n : ℕ, KSMain.Graph n → Matrix (Fin n) (Fin n) ℝ) : Prop :=
   ∀ {C : ℝ}, 0 < C → KSCached.WalkConstant C → PrekopaMarginal →
@@ -752,7 +752,7 @@ theorem a37Law_privacyClause (P : KSParams.KSPublicParams d γ ε K L η RIPCons
     hA28 hrip cutoff
 
 /-- **Privacy and utility with the same rational certificate**: from the published inputs of
-Lemma 8.6 (`1 < d`), the witnesses `B, ℓ, k, t, s₀, K, L, η` of `KSA37.a37Law_utility_rat` (rational
+Lemma 8.22 (`1 < d`), the witnesses `B, ℓ, k, t, s₀, K, L, η` of `KSA37.a37Law_utility_rat` (rational
 `t`, `s₀`) give, for every choice of public parameters, both the utility clause and the privacy
 clause for the certificate `certQ B ℓ k t (certK₀ B t) s₀`. -/
 theorem a37Law_private_rat (hd : 1 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
@@ -776,9 +776,9 @@ theorem a37Law_private_rat (hd : 1 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
 /-! ### The RIP probability from the public parameters -/
 
 /-- **A concrete sketch-constant predicate for `KSParams.KSPublicParams`**: `C` is sufficient for
-distortion `δ` if the sign maps (A.17) with `m = sketchDim C n` have rank-two RIP of distortion `δ`
+distortion `δ` if the sign maps (E17) with `m = sketchDim C n` have rank-two RIP of distortion `δ`
 except with probability `e^{-12n}`, for every `n ≥ 1` (the requirement of [CP11, Theorem 2.3] on
-`C_T` in Appendix A.4.3). -/
+`C_T` in Appendix A.4). -/
 def SignRIPConst (δ : ℚ) (C : ℕ) : Prop :=
   ∀ n : ℕ, 1 ≤ n → 1 - Real.exp (-12 * n) ≤
     KSMain.eventProb (sketchLaw (Fin (KSParams.sketchDim C n) → Fin n → Fin n → Bool))
@@ -800,7 +800,7 @@ theorem signRIPConst_exists (hRIP : KSMain.RandomSignRIP) :
     _ = (((⌈C⌉₊ + 1) * n : ℕ) : ℝ) := by push_cast; ring
     _ ≤ (KSParams.sketchDim (⌈C⌉₊ + 1) n : ℝ) := by exact_mod_cast h1
 
-/-- **The RIP probability of (A.50) from the public parameters**: with `RIPConst = SignRIPConst`,
+/-- **The RIP probability of (E50) from the public parameters**: with `RIPConst = SignRIPConst`,
 the sketch constant `C_T` of `P` gives `P(rank-two RIP of distortion r) ≥ 1 − e^{-12n}`. -/
 theorem rip_of_signRIPConst (P : KSParams.KSPublicParams d γ ε K L η SignRIPConst) {n : ℕ}
     (hn : 1 ≤ n) :

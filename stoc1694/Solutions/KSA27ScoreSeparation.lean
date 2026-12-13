@@ -4,7 +4,7 @@ import Solutions.KSA27ScoreRadius
 
 set_option autoImplicit false
 
-/-! A uniform weak separation oracle for the A.27 score lift. -/
+/-! A uniform weak separation oracle for the A27 score lift. -/
 
 namespace PurePrivacy1694.KST81.A27
 
@@ -78,7 +78,7 @@ private theorem pc_liftedSep (CT : ℕ) {sep : List Bool → List Bool} (hs : Po
   exact cond (fst.comp ha) hbase
     (cond hcap hunit (cond hbad ((const (cβ := Codec.bool) true).pair hcut) (const (false, []))))
 
-/-- The lift is separated using the frozen A.24 oracle and exact rational tangents. -/
+/-- The lift is separated using the A24 oracle and exact rational tangents. -/
 theorem exists_scoreSep {d γ ε : ℝ} (pub : KSA37.A37Public d γ ε) :
     ∃ sep : List Bool → List Bool, PolyBit sep ∧
       ScoreSepValid pub sep := by

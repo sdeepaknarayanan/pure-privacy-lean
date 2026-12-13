@@ -5,28 +5,28 @@ import Solutions.KSPublicParams
 set_option autoImplicit false
 
 /-!
-# Latent localization: Lemma 8.12 and Lemma A.26 (work package WP-D)
+# Latent localization: Lemma 8.7 and Lemma A26
 
-Source: STOC 2027 submission 1694, Lemma 8.12 "Localization of the latent distribution"
-(printed p.73, (8.23)–(8.26)) and Lemma A.26 "Rational localization" (printed p.231,
-(A.30)–(A.33)), as in the submitted TeX at commit `eb5d2df`.
+Lemma 8.7 on localization of the latent distribution, (8.16)–(8.19),
+and the rational implementation of the localization step in Appendix A.4
+(A26, formulas (E30)–(E33) in THEOREM_8_1_MAP.md).
 
 1. **Generic Gibbs tail** (`gibbs_tail_of_midpoint`, `gibbs_tail_of_concave`). The homothety
    `z ↦ (z + z*)/2` toward a maximizer has Jacobian `2^{-m}`, and midpoint concavity gives
    `f((z + z*)/2) ≥ (f z + max f)/2`. Comparing `∫ e^{κ(f + max f)/2}` with `2^m ∫ e^{κ f}`
    gives the mass bound `2^m e^{-κt/2}` on `{f ≤ max f - t}`. Normalizers of Gibbs laws on
    compact sets of positive volume are positive and finite.
-2. **Lemma 8.12** (`latentLaw`, `latent_tail_small_ball`, `lemma8_12`, `lemma8_12_params`).
+2. **Lemma 8.7** (`latentLaw`, `latent_tail_small_ball`, `lemma8_12`, `lemma8_12_params`).
    The latent law `μ_G ∝ exp(nβ F_G)` on the public cube is a genuine probability measure
    (continuity of `F_G`, positive volume of the cube). The tail outside `B(z_G, r/100)` is at
-   most `2^m e^{-nβh/200}`, and the margin `m log 2 - nβh/200 ≤ -10n` gives `e^{-9n}` (8.26).
-3. **Lemma A.26** (`powerAnchor`, `rationalAnchor`, `powerAnchor_spec`, `lemmaA26_direction`,
+   most `2^m e^{-nβh/200}`, and the margin `m log 2 - nβh/200 ≤ -10n` gives `e^{-9n}` (8.19).
+3. **Lemma A26** (`powerAnchor`, `rationalAnchor`, `powerAnchor_spec`, `lemmaA26_direction`,
    `lemmaA26`, `lemmaA26_params`). The anchor is computable over `ℚ`: the maximal-norm column of
    `X̄^k`, divided by an upper bound for its norm from rational bisection. Its accuracy
    `min_s ‖q - s v̄‖ < r/1000` is proved from the eigendecomposition of `X̄`. Then
-   `‖𝒜(qqᵀ) - z_G‖ < r/50`, the inclusions (A.31) and the tail (A.32) follow.
+   `‖𝒜(qqᵀ) - z_G‖ < r/50`, the inclusions (E31) and the tail (E32) follow.
    The paper's nuclear-norm estimates are replaced by rank-two RIP on rank-two differences.
-   The smooth orientation `q_Gᵀ u_G(z) > 0` (last assertion of Lemma A.26) needs Lemma 8.13 and
+   The smooth orientation `q_Gᵀ u_G(z) > 0` (last assertion of Lemma A26) needs Lemma 8.8 and
    is not proved here.
 -/
 
@@ -67,7 +67,7 @@ private theorem lintegral_midpoint_map (c : EuclideanSpace ℝ (Fin m))
     rw [abs_of_pos (by positivity), one_div, inv_pow, inv_inv]
   rw [h3, smul_eq_mul, ENNReal.ofReal_pow (by norm_num), ENNReal.ofReal_ofNat]
 
-/-- The core estimate behind Lemma 8.12: a midpoint contraction of the score gap toward one
+/-- The core estimate behind Lemma 8.7: a midpoint contraction of the score gap toward one
 point gives a Gibbs tail `2^m exp(-κt/2)` on every measurable set where the gap is at least `t`. -/
 theorem gibbs_tail_of_midpoint (C T : Set (EuclideanSpace ℝ (Fin m)))
     (hC : MeasurableSet C) (hT : MeasurableSet T)
@@ -163,7 +163,7 @@ theorem gibbs_normalizer_ne_top (C : Set (EuclideanSpace ℝ (Fin m))) (hCc : Is
   exact (lt_of_le_of_lt hle (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
     (hCc.measure_lt_top))).ne
 
-/-- The generic Gibbs tail of Lemma 8.12: for a concave continuous `f` on a compact convex
+/-- The generic Gibbs tail of Lemma 8.7: for a concave continuous `f` on a compact convex
 `C` of positive volume, the law `∝ exp(κ f)` on `C` gives mass at most `2^m exp(-κt/2)` to the
 points of `C` whose value is below `max f - t`. -/
 theorem gibbs_tail_of_concave (C : Set (EuclideanSpace ℝ (Fin m))) (hC : Convex ℝ C)
@@ -231,7 +231,7 @@ open KS1694Latent KS1694RIP PurePrivacy1694KSScoreSensitivity KS1694ActualUseful
 
 variable {n m : ℕ}
 
-/-- The latent score `F_G` of (8.24) is continuous in the sketch variable. -/
+/-- The latent score `F_G` of (8.17) is continuous in the sketch variable. -/
 theorem latentScore_continuous {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [CompleteSpace F] (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] F) (Γ η a w : ℝ)
     (Q : Matrix (Fin n) (Fin n) ℝ) :
@@ -258,7 +258,7 @@ theorem publicCube_volume_pos (m : ℕ) : 0 < volume (publicCube m) := by
     exact this.le
   exact lt_of_lt_of_le (Metric.measure_ball_pos volume 0 (by norm_num)) (measure_mono hball)
 
-/-- The latent distribution `μ_G(dz) ∝ exp(nβ F_G(z)) dz` on the public cube, (8.24); its
+/-- The latent distribution `μ_G(dz) ∝ exp(nβ F_G(z)) dz` on the public cube, (8.17); its
 normalizer is proved positive and finite. -/
 def latentLaw (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] EuclideanSpace ℝ (Fin m))
     (Γ η a w : ℝ) (Q : Matrix (Fin n) (Fin n) ℝ) (β : ℝ) :
@@ -269,7 +269,7 @@ def latentLaw (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] EuclideanSpace 
     (gibbs_normalizer_ne_top _ (publicCube_compact m) _
       (continuous_const.mul (latentScore_continuous A Γ η a w Q)).continuousOn)
 
-/-- The exponential-moment tail of Lemma 8.12 around the exact center `z_G`, at the
+/-- The exponential-moment tail of Lemma 8.7 around the exact center `z_G`, at the
 localization radius `r/100`: mass at most `2^m exp(-nβh/200)`. -/
 theorem latent_tail_small_ball
     (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -320,7 +320,7 @@ theorem latent_tail_small_ball
   congr 2
   ring_nf
 
-/-- The arithmetic of the last display of the proof of Lemma 8.12. -/
+/-- The arithmetic of the last display of the proof of Lemma 8.7. -/
 private theorem tail_arith (m n : ℕ) (β h : ℝ)
     (htail : (m : ℝ) * Real.log 2 - n * β * h / 200 ≤ -10 * n) :
     2 ^ m * Real.exp (-((n : ℝ) * β * h) / 200) ≤ Real.exp (-9 * n) := by
@@ -331,9 +331,9 @@ private theorem tail_arith (m n : ℕ) (β h : ℝ)
   have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   linarith
 
-/-- Lemma 8.12 (Localization of the latent distribution): on a certified graph and a map with
+/-- Lemma 8.7 (Localization of the latent distribution): on a certified graph and a map with
 rank-two RIP, the good ball lies in the cube, near-maximal points are `r/100`-close to `z_G`,
-and `μ_G(𝒵 \ B_G) ≤ e^{-9n}` (8.26) under the margin `m log 2 - nβh/200 ≤ -10n`. -/
+and `μ_G(𝒵 \ B_G) ≤ e^{-9n}` (8.19) under the margin `m log 2 - nβh/200 ≤ -10n`. -/
 theorem lemma8_12
     (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] EuclideanSpace ℝ (Fin m))
     (Γ η h r W β : ℝ) (hη : 0 ≤ η) (hh : 0 < h) (hr : 0 < r)
@@ -377,7 +377,7 @@ open KS1694Latent KS1694RIP PurePrivacy1694KSScoreSensitivity PurePrivacy1694.KS
 
 variable {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
 
-/-- The public constants `a, w, ν` of (A.16)–(A.18) are `regularization h r`,
+/-- The public constants `a, w, ν` of (E16)–(E18) are `regularization h r`,
 `residualWeight h r` and `spectralTolerance r` at the public rationals `h, r`. -/
 theorem publicParams_latent_constants (P : KSPublicParams d γ ε K L η RIPConst) :
     ((P.a : ℚ) : ℝ) = regularization (P.h : ℝ) (P.r : ℝ) ∧
@@ -388,7 +388,7 @@ theorem publicParams_latent_constants (P : KSPublicParams d γ ε K L η RIPCons
   · rw [P.w_eq]; unfold residualWeight; push_cast; ring
   · rw [P.ν_eq]; unfold spectralTolerance; push_cast; ring
 
-/-- Lemma 8.12 with the public parameters of Appendix A.4 (`m = sketchDim C_T n`): the good
+/-- Lemma 8.7 with the public parameters of Appendix A.4 (`m = sketchDim C_T n`): the good
 ball lies in the cube and `μ_G(𝒵 \ B_G) ≤ e^{-9n}`, the margin being
 `KSPublicParams.latent_tail`. -/
 theorem lemma8_12_params (P : KSPublicParams d γ ε K L η RIPConst) (n : ℕ)
@@ -448,7 +448,7 @@ def sqrtBisect (s : ℚ) : ℕ → ℚ × ℚ
     let c := (p.1 + p.2) / 2
     if c * c < s then (c, p.2) else (p.1, c)
 
-/-- The power-method anchor of Lemma A.26: the maximal column `y` of `X^k`, divided by a
+/-- The power-method anchor of Lemma A26: the maximal column `y` of `X^k`, divided by a
 rational upper bound `D_y ≥ ‖y‖` from `2k` bisection steps. -/
 def powerAnchor (X : Matrix (Fin n) (Fin n) ℚ) (k : ℕ) : Fin n → ℚ :=
   let y := maxColumn (X ^ k)
@@ -466,7 +466,7 @@ theorem exists_anchorExponent (r : ℚ) (hr : 0 < r) (n : ℕ) :
   have h2 : (0 : ℚ) ≤ (1 / 2) ^ k := by positivity
   nlinarith
 
-/-- The least `k` with `2^{-k} ≤ r/(32000n)` (Lemma A.26); `0` if `r ≤ 0`. -/
+/-- The least `k` with `2^{-k} ≤ r/(32000n)` (Lemma A26); `0` if `r ≤ 0`. -/
 def anchorExponent (r : ℚ) (n : ℕ) : ℕ :=
   if h : 0 < r then Nat.find (exists_anchorExponent r h n) else 0
 
@@ -501,7 +501,7 @@ theorem anchorExponent_spec (r : ℚ) (hr : 0 < r) (n : ℕ) :
   rw [dif_pos hr]
   exact Nat.find_spec (exists_anchorExponent r hr n)
 
-/-- The rational anchor `q_G` of Lemma A.26 computed from the rational near optimizer `X̄_G`. -/
+/-- The rational anchor `q_G` of Lemma A26 computed from the rational near optimizer `X̄_G`. -/
 def rationalAnchor (X : Matrix (Fin n) (Fin n) ℚ) (r : ℚ) : Fin n → ℚ :=
   powerAnchor X (anchorExponent r n)
 
@@ -715,7 +715,7 @@ private theorem normalize_close {E : Type*} [NormedAddCommGroup E] [InnerProduct
 /-- The real Euclidean vector of a rational vector. -/
 def ratVec (v : Fin n → ℚ) : EuclideanSpace ℝ (Fin n) := WithLp.toLp 2 (fun i => (v i : ℝ))
 
-/-- Power-method accuracy in Lemma A.26: if `X̄` is PSD of trace one with an eigenvalue
+/-- Power-method accuracy in Lemma A26: if `X̄` is PSD of trace one with an eigenvalue
 `λ > 1 - ν`, `ν ≤ 1/3`, and `2^{-k} · 32000 n ≤ r`, then `‖q‖ ≤ 1` and
 `‖q - s v̄‖ < r/1000` for a sign `s` and the corresponding unit eigenvector `v̄`. -/
 theorem powerAnchor_spec (X : Matrix (Fin n) (Fin n) ℚ) (hn : 0 < n)
@@ -903,8 +903,8 @@ private theorem rip_projector_sub_sq_le
   have := (abs_le.mp hr).2
   linarith
 
-/-- The first two steps of the proof of Lemma A.26: the near optimizer `X̄_G` has an eigenvalue
-`λ₁(X̄_G) > 1 - ν`, and its eigenvector satisfies `⟨v̄_G, w_G⟩² > 1 - 6ν` (A.33). -/
+/-- The first two steps of the proof of Lemma A26: the near optimizer `X̄_G` has an eigenvalue
+`λ₁(X̄_G) > 1 - ν`, and its eigenvector satisfies `⟨v̄_G, w_G⟩² > 1 - 6ν` (E33). -/
 theorem lemmaA26_direction (Γ ν η h W : ℝ) (hη : 0 ≤ η) (hh : 0 < h) (hν0 : 0 ≤ ν)
     (hν1 : ν < 1) (Q Y : Matrix (Fin n) (Fin n) ℝ) (hY : Y ∈ feasibleSet Γ)
     (hW : IsGreatest (penalizedScore η Q '' cappedFeasibleSet Γ ν) W)
@@ -923,9 +923,9 @@ theorem lemmaA26_direction (Γ ν η h W : ℝ) (hη : 0 ≤ η) (hh : 0 < h) (h
     (hY.1.isHermitian.eigenvectorBasis j) (hY.1.isHermitian.eigenvectorBasis.orthonormal.1 j)
   linarith
 
-/-- Lemma A.26 (Rational localization), for the power-method anchor `q = powerAnchor X̄ k`:
-`‖q‖ ≤ 1`, `‖z̄ - z_G‖ < r/50` for `z̄ = 𝒜(qqᵀ)`, the ball inclusions (A.31), the rational ball
-lies in the cube, and `μ_G(𝒵 \ B(z̄, r/2)) ≤ e^{-9n}` (A.32). -/
+/-- Lemma A26 (Rational localization), for the power-method anchor `q = powerAnchor X̄ k`:
+`‖q‖ ≤ 1`, `‖z̄ - z_G‖ < r/50` for `z̄ = 𝒜(qqᵀ)`, the ball inclusions (E31), the rational ball
+lies in the cube, and `μ_G(𝒵 \ B(z̄, r/2)) ≤ e^{-9n}` (E32). -/
 theorem lemmaA26
     (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] EuclideanSpace ℝ (Fin m))
     (Γ η h r W β : ℝ) (hη : 0 ≤ η) (hh : 0 < h) (hr : 0 < r)
@@ -1041,8 +1041,8 @@ open PurePrivacy1694KSCertifiedDepth
 
 variable {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
 
-/-- Lemma A.26 for a graph in `C̃` with the public parameters: certified lower optima
-(Lemma A.24) with positive numerical depth (A.27) and a feasible rational `X̄` scoring at least
+/-- Lemma A26 for a graph in `C̃` with the public parameters: certified lower optima
+(Lemma A24) with positive numerical depth (E27) and a feasible rational `X̄` scoring at least
 `ℓ_V` give all conclusions of `lemmaA26` for the computable anchor `rationalAnchor X̄ r`. -/
 theorem lemmaA26_params (P : KSPublicParams d γ ε K L η RIPConst) (n : ℕ)
     (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] EuclideanSpace ℝ (Fin (sketchDim P.CT n)))

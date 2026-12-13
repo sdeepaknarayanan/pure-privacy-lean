@@ -8,13 +8,13 @@ import Mathlib.MeasureTheory.Function.Floor
 set_option autoImplicit false
 
 /-!
-# Finite Gaussian and uniform-ball sources (Lemma A.31)
+# Finite Gaussian and uniform-ball sources (Lemma A31)
 
-Submitted paper #1694, "Pure privacy for structured problems in polynomial time",
-Lemma A.31 (Finite Gaussian and uniform-ball sources), printed p.241 (proof pp.242–243).
+Appendix A.4, finite implementation of weak recovery,
+Lemma A31 (Finite Gaussian and uniform-ball sources).
 This file proves the mathematical content of that lemma in exact real arithmetic. The bit-work
 and random-bit counts, and the rational interval evaluation of `log`, `√`, `cos`, `sin` and of
-`w ↦ w^{1/d}` (Lemma A.30), are not treated here. Instead, every finite output is allowed to be
+`w ↦ w^{1/d}` (Lemma A30), are not treated here. Instead, every finite output is allowed to be
 any vector within the paper's evaluation tolerance of the exact real value at the dyadic inputs.
 
 ## Representation of the coupling
@@ -34,7 +34,7 @@ any vector within the paper's evaluation tolerance of the exact real value at th
 ## Main results
 
 * `boxMuller_law`, `boxMullerVec_law`: the Box–Muller transform gives standard Gaussians.
-* `gaussianSource_error`: Equation (A.44), `P{‖Ĝ − G‖₂ > 2^{-2q}} ≤ d 2^{-2q}`.
+* `gaussianSource_error`: Equation (E44), `P{‖Ĝ − G‖₂ > 2^{-2q}} ≤ d 2^{-2q}`.
 * `gaussianSource_norm_le`: the public bound `‖Ĝ‖₂ ≤ 4 √(d (q+1))`, which implies the paper's
   `‖Ĝ‖₂ ≤ 4 d (q+1)` (`gaussianSource_norm_le_paper`).
 * `lemmaA31_gaussian`: the Gaussian assertion at `q = k + ⌈log₂(d+1)⌉ + 20`.
@@ -629,7 +629,7 @@ theorem tapeOf_law (q d : ℕ) : (inputLaw d).map (tapeOf q d) = tapeLaw q d := 
 /-! ### Deterministic error analysis of the Gaussian source -/
 
 /-- The finite Box–Muller vector: the exact real Box–Muller value at the dyadic inputs read from
-the tape (the rational interval evaluation of Lemma A.30 is not modelled here). -/
+the tape (the rational interval evaluation of Lemma A30 is not modelled here). -/
 def finiteBoxMuller (q d : ℕ) (t : Fin (numPairs d) → Fin (gridSize q) × Fin (gridSize q)) :
     EuclideanSpace ℝ (Fin d) :=
   WithLp.toLp 2 (pairsToVec d (fun j => boxMuller (dyadicU q (t j).1, dyadicV q (t j).2)))
@@ -769,7 +769,7 @@ private lemma pairLaw_compl {a : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) :
   congr 1
   ring
 
-/-- Equation (A.44): if `Ĝ` is within `2^{-3q}` per coordinate of the exact Box–Muller value at
+/-- Equation (E44): if `Ĝ` is within `2^{-3q}` per coordinate of the exact Box–Muller value at
 the dyadic inputs, then under the rounding coupling `P{‖Ĝ − G‖₂ > 2^{-2q}} ≤ d 2^{-2q}`, where
 `G` is the ideal Box–Muller vector. -/
 theorem gaussianSource_error (d q : ℕ) (hq : 1 ≤ q) (hdq : 16 * d ≤ 2 ^ (2 * q))
@@ -978,7 +978,7 @@ private lemma gaussianSource_at (d k q : ℕ) (hq1 : 1 ≤ q) (h16 : 16 * d ≤ 
           nlinarith
         exact_mod_cast h1
 
-/-- Lemma A.31 (Gaussian source): at `q = k + ⌈log₂(d+1)⌉ + 20` and for any output `Ĝ` within
+/-- Lemma A31 (Gaussian source): at `q = k + ⌈log₂(d+1)⌉ + 20` and for any output `Ĝ` within
 `2^{-3q}` per coordinate of the exact Box–Muller value at the dyadic inputs, the ideal vector `G`
 is `N(0, I_d)`, the rounded tape has the law of the finite tape, `P{‖Ĝ − G‖₂ > 2^{-k}} ≤ 2^{-k}`
 under this coupling, and `‖Ĝ‖₂ ≤ 4 √(d (q+1))` on every tape. -/
@@ -1042,7 +1042,7 @@ theorem scaledGaussian_law (d : ℕ) (v : ℝ) (hv : 0 ≤ v) :
   ext
   simp [Real.sq_sqrt hv, Real.coe_toNNReal _ hv]
 
-/-- Lemma A.31 (variance `v`): if the Gaussian source runs at a precision `k'` with
+/-- Lemma A31 (variance `v`): if the Gaussian source runs at a precision `k'` with
 `2^{-k'} · 2 max{1,v} ≤ 2^{-k}` and `ŝ` satisfies `|ŝ − √v| · 2 B₀ ≤ 2^{-k}` for the public norm
 bound `B₀ = 4 √(d (q'+1))`, then `√v G` has the law `N(0, v I_d)` and
 `P{‖ŝ Ĝ − √v G‖₂ > 2^{-k}} ≤ 2^{-k}`. -/
@@ -1499,7 +1499,7 @@ private lemma ballSource_at (d k q : ℕ) (hd : 1 ≤ d) (hq : 1 ≤ q) (hdq : 1
             ≤ 1 / (2 * (2 : ℝ) ^ k) + 1 / (2 * (2 : ℝ) ^ k) := add_le_add hb2 hb1
           _ = 1 / (2 : ℝ) ^ k := by field_simp; ring
 
-/-- Lemma A.31 (uniform-ball source, coupling part): at
+/-- Lemma A31 (uniform-ball source, coupling part): at
 `q = k + ⌈log₂(d+1)⌉ + ⌈log₂(1+r)⌉ + 20` and for `Ĝ`, `â`, `D` meeting the evaluation tolerances,
 the rounded inputs have the law of the finite tape, `Û = r â Ĝ/D` lies in `B^d_2(r)` on every
 tape, and `P{‖Û − U‖₂ > 2^{-k}} ≤ 2^{-k}` for the ideal point `U = r W^{1/d} G/‖G‖₂`. -/
@@ -1857,7 +1857,7 @@ theorem ballInput_law (d : ℕ) (hd : 1 ≤ d) {r : ℝ} (hr : 0 < r) :
     Measure.map_id]
   exact ballPoint_law d hd hr
 
-/-- Lemma A.31 (uniform-ball source): at `q = k + ⌈log₂(d+1)⌉ + ⌈log₂(1+r)⌉ + 20` and for `Ĝ`,
+/-- Lemma A31 (uniform-ball source): at `q = k + ⌈log₂(d+1)⌉ + ⌈log₂(1+r)⌉ + 20` and for `Ĝ`,
 `â`, `D` meeting the evaluation tolerances, the ideal point `U = r W^{1/d} G/‖G‖₂` is uniform on
 `B^d_2(r)`, the rounded inputs have the law of the finite tape, `Û = r â Ĝ/D` lies in `B^d_2(r)`
 on every tape, and `P{‖Û − U‖₂ > 2^{-k}} ≤ 2^{-k}` under the rounding coupling. -/

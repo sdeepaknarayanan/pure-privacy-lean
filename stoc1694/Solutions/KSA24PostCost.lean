@@ -179,7 +179,7 @@ private theorem pc_runtimePost {d γ ε : ℝ} (pub : A37Public d γ ε) :
   have hlarge := (pc_runtimeVals pub).comp (hm.pair (hQ.pair (hv.pair hw')))
   exact (cond hs hzero hlarge).congr (fun x => by simp [runtimePost, Bool.cond_eq_ite])
 
-/-- Polynomial post-processing for both weak optimization answers in their frozen format. -/
+/-- Polynomial post-processing for both weak optimization answers in their format. -/
 theorem poly_post {d γ ε : ℝ} (pub : A37Public d γ ε) :
     ∃ p : List Bool → List Bool, PolyBit p ∧
       (∀ (n : ℕ) (Q : Matrix (Fin n) (Fin n) ℚ) (w : List Bool), n < 4 →

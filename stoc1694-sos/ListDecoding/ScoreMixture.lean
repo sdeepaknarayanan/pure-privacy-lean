@@ -5,7 +5,7 @@ public import ListDecoding.Statement
 /-!
 # The finite score mixture
 
-Theorem A.69 (`thm:app-efficient`) writes the discretized certificate-score density as a
+Theorem A69 (`app:formal:listdecoding`) writes the discretized certificate-score density as a
 positive mixture over the accepted grids of its threshold oracles. This file proves the
 telescoping and multiplicative error bounds for that mixture.
 -/
@@ -68,7 +68,7 @@ theorem mono {a b c d x y : ℝ} (h : ExpBounds a b x y) (hy : 0 ≤ y)
 
 end ExpBounds
 
-/-- The differences in A.69's mixture, including its final coefficient. -/
+/-- The differences in A69's mixture, including its final coefficient. -/
 def tailCoefficient (f : ℕ → ℝ) (last j : ℕ) : ℝ :=
   if j < last then f j - f (j + 1) else f last
 
@@ -157,7 +157,7 @@ theorem weighted_mixture_bounds {ι : Type*} {s : Finset ι} {a b c : ℝ}
   have hw' : 0 ≤ weight i / ∑ j ∈ s, weight j := div_nonneg (hw i hi) htotal.le
   simpa only [div_mul_eq_mul_div] using hs.mul (hlocal i hi) hw' (hl i hi)
 
-/-- The conditional approximation factor in the proof of Theorem A.69. -/
+/-- The conditional approximation factor in the proof of Theorem A69. -/
 theorem conditional_bounds {ζ γ₆ actual ideal rounded : ℝ}
     (hγ : γ₆ ≤ ζ / 4) (h : ExpBounds (ζ / 4 + (ζ + ζ / 8 + (ζ + ζ / 8)) + 2 * γ₆)
       (ζ / 4 + (ζ + ζ / 8 + (ζ + ζ / 8)) + 2 * γ₆) actual rounded)
@@ -262,7 +262,7 @@ private theorem exponential_sum_le {lam : ℝ} (hlam : 0 < lam) (m : ℕ) :
       _ = Real.exp (lam * (m : ℝ)) * (baseline lam + Real.exp lam) := by rw [← hsucc]; ring
       _ = _ := by rw [baseline_shift hlam, ← mul_assoc, hsucc, mul_comm]
 
-/-- Bounds used to control the smallest ideal atom in the proof of Theorem A.69. -/
+/-- Bounds used to control the smallest ideal atom in the proof of Theorem A69. -/
 theorem density_bounds {lam : ℝ} (hlam : 0 < lam) (m : ℕ) (score : ℕ → ℝ)
     (hscore : ∀ i < m, score (i + 1) ≤ (i : ℝ) + 1) :
     baseline lam ≤ density lam m score ∧
@@ -306,7 +306,7 @@ theorem ideal_atom_lower {ι : Type*} {grid : Finset ι} {point : ι}
       div_le_div_of_nonneg_left hb.le hpos hup
     _ ≤ _ := div_le_div_of_nonneg_right (hlo point hp) hpos.le
 
-/-- Bad-event mass in A.69 can be absorbed pointwise into the exponential error. -/
+/-- Bad-event mass in A69 can be absorbed pointwise into the exponential error. -/
 theorem absorb_failure {ζ β actual target : ℝ} (hζ : 0 ≤ ζ) (hζ₁ : ζ ≤ 1)
     (hp : 0 ≤ target) (hp₁ : target ≤ 1) (hβ : β ≤ ζ * target / 2)
     (hlo : (1 - β) * Real.exp (-(6 * ζ)) * target ≤ actual)

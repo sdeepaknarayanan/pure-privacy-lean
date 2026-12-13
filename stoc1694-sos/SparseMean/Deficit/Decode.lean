@@ -2,10 +2,10 @@ import SparseMean.Deficit.Oracle
 import SparseMean.BasisPursuit
 
 /-!
-# Decoding by basis pursuit with the sum-of-squares solver (`PLAN.md`, row "Decoding")
+# Decoding by basis pursuit with the sum-of-squares solver
 
-Step 5 of Algorithm 10.19, decoding by basis pursuit (`numerical_implementation.tex`, lines
-445–451), solved by the sos-lean solver as a degree-`2` problem. The indeterminates are
+Step 5 of Algorithm 10.18, decoding by basis pursuit (Appendix A.6),
+solved by the sos-lean solver as a degree-`2` problem. The indeterminates are
 `zⱼ, sⱼ` (`BVar d = Fin d ⊕ Fin d`). For a sketch matrix `A`, a sketch `θ`, a radius `E`, an
 `ℓ₁` bound `Lb` and a ball constant `B`, the system `bpSys` has the inequalities
 * `sⱼ - zⱼ ≥ 0` and `sⱼ + zⱼ ≥ 0`;
@@ -251,7 +251,7 @@ theorem solverAnswer_isSome {γ : ℝ} (ha : 0 ≤ a) {μ : Vec d}
     exact absurd (((ofPoint_satisfies_bpSys hfit hl1 hball).approxSatisfies).weaken ha) (hans _)
   | some _ => rfl
 
-/-- **Decoding** (`numerical_implementation.tex`, lines 445–451). Let `A` satisfy RIP at sparsity
+/-- **Decoding** (Appendix A.6). Let `A` satisfy RIP at sparsity
 `2k` with constant `1/10`, let `μ` be `k`-sparse with `‖A μ - θ‖₂ ≤ E`, `‖μ‖₁ ≤ Lb` and
 `∑ⱼ (μⱼ² + |μⱼ|²) ≤ B`. If the solver answers `F` with accuracies `a, γ ≥ 0` small enough that
 `E² + (a + γ) ‖E² - ‖Az - θ‖²‖₂ ≤ (E + ξ)²` and `(a + γ) ∑ⱼ (‖sⱼ - zⱼ‖₂ + ‖sⱼ + zⱼ‖₂) + γ ≤ ξ`,

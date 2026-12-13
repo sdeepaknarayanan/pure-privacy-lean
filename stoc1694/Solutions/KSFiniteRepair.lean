@@ -1,7 +1,7 @@
 import Solutions.KSPrivacyRepair
 
 /-!
-# General finite-output TV repair, Lemma 8.20
+# General finite-output TV repair, Lemma 8.15
 
 The exact paper weight is used, with no small-ε approximation. The repair is an
 actual normalized PMF mixture. The theorem includes τ=0, εa=0, and every larger
@@ -95,7 +95,7 @@ theorem mixtureLaw_tv_reference (w : ℝ) (hw : 0 ≤ w) (hw1 : w ≤ 1) (P U R 
   unfold totalVariation
   linarith
 
-/-- Both utility conclusions of Lemma 8.20 hold for any mixture component U. -/
+/-- Both utility conclusions of Lemma 8.15 hold for any mixture component U. -/
 theorem mixtureLaw_utility (w : ℝ) (hw : 0 ≤ w) (hw1 : w ≤ 1)
     (P U R : PMF Ω) (τ : ℝ) (hTV : totalVariation P R ≤ τ) :
     totalVariation (mixtureLaw w hw hw1 P U) P ≤ w ∧
@@ -111,7 +111,7 @@ theorem mixtureLaw_utility (w : ℝ) (hw : 0 ≤ w) (hw1 : w ≤ 1)
         (mul_le_mul_of_nonneg_left (totalVariation_le_one U R) hw)
       _ = _ := by ring
 
-/-- The exact coefficient in (8.49), with N the output cardinality. -/
+/-- The exact coefficient in (8.42), with N the output cardinality. -/
 def repairWeight (N : ℕ) (εa εp τ : ℝ) : ℝ :=
   (N : ℝ) * (1 + Real.exp εa) * τ /
     (Real.exp εp - 1 + (N : ℝ) * (1 + Real.exp εa) * τ)
@@ -209,7 +209,7 @@ def uniformRepairLaw (w : ℝ) (hw : 0 ≤ w) (hw1 : w ≤ 1) (P : PMF Ω) : PMF
 theorem uniform_mass (x : Ω) : mass (PMF.uniformOfFintype Ω) x = (Fintype.card Ω : ℝ)⁻¹ := by
   simp [mass, PMF.uniformOfFintype_apply, ENNReal.toReal_inv]
 
-/-- Full privacy conclusion of Lemma 8.20, including every larger mixing weight. -/
+/-- Full privacy conclusion of Lemma 8.15, including every larger mixing weight. -/
 theorem uniformRepair_private {D : Type*} (adj : D → D → Prop)
     (P R : D → PMF Ω) (εa εp τ w : ℝ)
     (hεp : 0 < εp) (_hεa : 0 ≤ εa) (hε : εa ≤ εp) (hτ : 0 ≤ τ)
@@ -248,7 +248,7 @@ theorem lemma8_20 {D : Type*} (adj : D → D → Prop) (P R : D → PMF Ω)
       (repairWeight_mem _ _ _ _ hεp hτ).2 (P d) (PMF.uniformOfFintype Ω) (R d) τ (hTV d)
 
 /-- The full statement for any larger mixing weight, with that weight substituted
-in both utility bounds as required in the final sentence of Lemma 8.20. -/
+in both utility bounds as required in the final sentence of Lemma 8.15. -/
 theorem lemma8_20_largerWeight {D : Type*} (adj : D → D → Prop) (P R : D → PMF Ω)
     (εa εp τ w : ℝ) (hεp : 0 < εp) (hεa : 0 ≤ εa) (hε : εa ≤ εp) (hτ : 0 ≤ τ)
     (hw : repairWeight (Fintype.card Ω) εa εp τ ≤ w) (hw1 : w ≤ 1)

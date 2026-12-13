@@ -9,10 +9,10 @@ public import SumOfSquares.Calculus
 
 The statements use indexed records, fixed-size replacement adjacency, and finite fair-coin
 laws on lists of rational vectors. The precise machine statement takes its sample-size and
-bit-complexity bounds from Theorem A.80 (`thm:completeimplementation`). The distributional
+bit-complexity bounds from Appendix A.7 (`app:formal:listdecoding`). The distributional
 statements place the universal quantifier over corruptions inside the good event of the clean
 samples, as in `SparseMean/Statement.lean`. See `STATEMENT_NOTES.md` for the correspondence
-with the paper and the approved input quantization.
+with the paper and the input quantization.
 -/
 
 @[expose] public section
@@ -196,11 +196,11 @@ def PrivateLists {E : Type} {n : ℕ} (P : (Fin n → E) → PMF Output)
   Cslib.Privacy.DifferentiallyPrivate Replacement P ε 0 ∧
     ∀ X, ∀ L ∈ (P X).support, OutputSize d cap L
 
-/-- Uniform bit time bound from Theorem A.80. The exponents `c` and `b` are absolute. -/
+/-- Uniform bit time bound of Appendix A.7. The exponents `c` and `b` are absolute. -/
 def bitBound (K c b n d t : ℕ) (β : ℚ) (ell : ℕ) : ℕ :=
   K * (n + d ^ t + 1) ^ (c * t) * (ell + 1) ^ b * (⌈(1 : ℚ) / β⌉₊ + 1) ^ b
 
-/-- Subspace rank parameter `r` of Theorems 11.46 and 11.48. -/
+/-- Subspace rank parameter `r` of Theorems 11.37 and 11.38. -/
 noncomputable def rank (model : Model) (α : ℝ) (t : ℕ) : ℕ :=
   ⌈(if model = .additive then 12 else 17) * α ^ (-2 + 2 / (t : ℝ))⌉₊
 
@@ -208,32 +208,32 @@ noncomputable def rank (model : Model) (α : ℝ) (t : ℕ) : ℕ :=
 noncomputable def recoveryRank (model : Model) (α : ℝ) (t : ℕ) : ℕ :=
   ⌈(if model = .additive then 324 else 784) * α ^ (-4 + 4 / (t : ℝ))⌉₊
 
-/-- Definition 11.51 (`def:subsamplesizefactor`). -/
+/-- Appendix A.7 uses `r^t` for even `t ≥ 4`. Lemma 11.41 in the paper sharpens this to `r^(t/2)`. -/
 def subsampleFactor (t r : ℕ) : ℕ := if t = 2 then r else r ^ t
 
-/-- The sketch dimension of Appendix A.6.1 (`app:our-case`), with failure budget `β/4`. -/
+/-- The sketch dimension of Appendix A.7 (`app:formal:listdecoding`), with failure budget `β/4`. -/
 noncomputable def sketchDimension (C_RIP c_RIP : ℝ) (p : Parameters) (d : ℕ) : ℕ :=
   ⌈Real.sqrt (4 * C_RIP * d * recoveryRank p.model p.α p.t +
     (⌈Real.log (16 / (p.β : ℝ)) / Real.log 2⌉₊ : ℝ) / c_RIP)⌉₊ ^ 2
 
-/-- The largest dyadic sketch tolerance below the cutoff of Appendix A.6.1. -/
+/-- The largest dyadic sketch tolerance below the cutoff of Appendix A.7. -/
 noncomputable def sketchTolerance (p : Parameters) : ℝ :=
   let k : ℝ := if p.model = .additive then 2 else 4
   let cutoff := min ((p.t : ℝ) * (p.α : ℝ) ^ (1 - k / p.t) / 6) ((p.R : ℝ) ^ 2)
   (2 : ℝ) ^ (⌊Real.log cutoff / Real.log 2⌋ : ℤ)
 
-/-- The exact A.73 subspace-size threshold with privacy `ε/2` and failure `β/4`. -/
+/-- The first inequality of (A.1) with privacy `ε/2` and failure `β/4`. -/
 noncomputable def subspaceThreshold (C_RIP c_RIP : ℝ) (p : Parameters) (d : ℕ) : ℝ :=
   let η := sketchTolerance p
   32768 / ((p.ε : ℝ) * (p.α : ℝ) ^ 3) *
     (sketchDimension C_RIP c_RIP p d * Real.log ((2 * (p.R : ℝ) ^ 2 + η) / η) +
       Real.log (12 / (p.β : ℝ)) + Real.log (32768 / ((p.ε : ℝ) * (p.α : ℝ) ^ 2)))
 
-/-- The public block shape in Algorithm 11.57 and Theorem A.80. -/
+/-- The public block shape in Algorithm 11.46 and Appendix A.7. -/
 def BlockShape (p : Parameters) (n T : ℕ) : Prop :=
   0 < T ∧ T ∣ n ∧ (T : ℝ) ≤ (p.α : ℝ) * n / 4
 
-/-- The exact sample conditions of Theorem A.80, with the two block inequalities from 11.58. -/
+/-- All three sample conditions in (A.1) for the finite-bit form of Theorem 11.47. -/
 def PreciseSamples (C_RIP c_RIP C : ℝ) (p : Parameters) (n d T : ℕ) : Prop :=
   let r := rank p.model p.α p.t
   subspaceThreshold C_RIP c_RIP p d ≤ n ∧
@@ -245,10 +245,10 @@ def PreciseSamples (C_RIP c_RIP C : ℝ) (p : Parameters) (n d T : ℕ) : Prop :
 noncomputable def errorFactor (model : Model) (t : ℕ) (α : ℝ) : ℝ :=
   Real.sqrt t * α ^ (-(if model = .additive then 1 else 2) / (t : ℝ))
 
-/-- Theorem 11.58 (`thm:mainprecise`) as implemented by A.80, for both models. All public
+/-- Theorem 11.47 (`thm:mainprecise`) as stated in Appendix A.7, for both models. All public
 parameters and points read by the machine are rational. Privacy and list size apply to every
 dataset with valid public parameters and block shape. The machine bounds and utility use the
-public size conditions of A.80. -/
+public size conditions in (A.1). -/
 def Theorem11_58 : Prop :=
   ∃ (C_RIP c_RIP C : ℚ) (K c b : ℕ) (A : Program),
     0 < C_RIP ∧ 0 < c_RIP ∧ 0 < C ∧ 0 < K ∧ 0 < c ∧ 0 < b ∧
@@ -283,7 +283,7 @@ theorem mainPublicLog_le_publicLog (p : Parameters) {d : ℕ} (hd : 0 < d) :
   push_cast
   gcongr
 
-/-- The coefficient bounding `r Dₜ(r)/α³` in the proof of Theorems 11.6 and 11.7. -/
+/-- The coefficient bounding `r Dₜ(r)/α³` for the Appendix A.7 versions of Theorems 11.6 and 11.7. -/
 noncomputable def blockTerm (t : ℕ) (α : ℝ) : ℝ :=
   if t = 2 then 70 ^ 2 / α ^ 5
   else (70 : ℝ) ^ (t + 1) * α ^ (-2 * (t : ℝ) - 3 + 2 / (t : ℝ))
@@ -311,7 +311,7 @@ def MainRuntime (A : Program) : Prop :=
 def mainErrorConstant (model : Model) : ℝ := if model = .additive then 258 else 364
 
 /-- The common proposition for the fixed-model main theorems. The paper's
-(O(1/α)) list size is at most `324/α` by the reduction to Theorem 11.58. -/
+(O(1/α)) list size is at most `324/α` by the reduction to Theorem 11.47. -/
 def MainTheorem (model : Model) : Prop :=
   ∃ (C : ℚ) (A : Program), 0 < C ∧ MainRuntime A ∧
     ∀ (p : Parameters) (n d : ℕ), p.model = model → p.Valid n d 2 →
@@ -445,7 +445,7 @@ noncomputable def gaussianThreshold (C : ℝ) (p : Parameters) (d : ℕ) : ℝ :
 
 /-- Corollary 11.9 (`cor:ldme-gaussian`) for identity-covariance Gaussian inliers in both
 models. The degree choice makes the rational algorithm quasi-polynomial in the sample
-size, with the input bit length factor from A.80. -/
+size, with the input bit length factor from Appendix A.7. -/
 def CorollaryC : Prop :=
   ∃ (C Cerror : ℚ) (dMin : ℕ → ℕ) (A : Program),
     0 < C ∧ 0 < Cerror ∧ MainRuntime A ∧

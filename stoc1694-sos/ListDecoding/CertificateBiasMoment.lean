@@ -55,7 +55,7 @@ theorem powerDifference_eval_abs {L : MvPolynomial σ ℝ →ₗ[ℝ] ℝ} {D t 
   rw [hId, map_sub] at hResidual
   exact hResidual
 
-/-- A single selected sample contributes to the A.64 high-moment numerator.
+/-- A single selected sample contributes to the A64 high-moment numerator.
 The three displayed defects come from the agreement row, the even-power
 triangle certificate, and dropping the selector in each summand. -/
 theorem localBiasMoment {L : MvPolynomial σ ℝ →ₗ[ℝ] ℝ} {D k : ℕ}

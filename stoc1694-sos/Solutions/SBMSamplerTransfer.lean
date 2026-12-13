@@ -6,7 +6,7 @@ public import Solutions.SBMFiniteWalk
 @[expose] public section
 
 /-!
-# From the implemented finite walk to pure privacy (Lemma A.16)
+# From the implemented finite walk to pure privacy (Lemma A16)
 
 The law here is the actual pushforward of the uniformly sampled finite Boolean tape
 under `SBM1694FiniteWalk.run`.  Its transition approximation and ideal-chain mixing
@@ -118,7 +118,7 @@ theorem run_eventMass_error_le (step : S → BitBlock q → S)
     (run_totalVariation_le step K π hrow T s hmix)
 
 /-- A public atom floor converts the implemented walk's accumulated TV error into
-the two-sided exponential envelope used in Lemma A.16. -/
+the two-sided exponential envelope used in Lemma A16. -/
 theorem run_exp_envelope_of_error_budget (step : S → BitBlock q → S)
     (K : S → PMF S) (π : PMF S) (T : ℕ) (s : S) (η μ a p₀ : ℝ)
     (hrow : ∀ x, totalVariation (kernel step x) (K x) ≤ η)
@@ -156,7 +156,7 @@ theorem run_finitePureDP_of_error_budget
   exact run_eventMass_error_le (step d) (K d) (π d) T (start d) η μ
     (hrow d) (hmix d) A
 
-/-- Lemma A.16's stated allocation: half the error budget for numerical transitions,
+/-- Lemma A16's stated allocation: half the error budget for numerical transitions,
 half for ideal-chain mixing, with the paper's small-`a` range. -/
 theorem run_finitePureDP_of_half_budgets
     (adj : D → D → Prop) (step : D → S → BitBlock q → S)

@@ -10,13 +10,13 @@ namespace PurePrivacy1694.KSCert
 variable {n : ℕ}
 
 /-!
-# Lemma 8.7 for the nonbacktracking walk matrix
+# Lemma 8.23 for the nonbacktracking walk matrix
 
 `walkMatrix B ℓ G` counts nonbacktracking walks with `ℓ` steps in the truncated
 graph `G_B`. This file derives its row, column and edge-sensitivity bounds from
 those of `truncAdjMatrix B G`, which are a hypothesis here.
 
-Source: STOC 2027 submission 1694, Lemma 8.7 (printed p.68).
+See Lemma 8.23.
 
 Write `A = truncAdjMatrix B G`. For a path `w : Fin (ℓ + 1) → Fin n` let
 `pathProd A w = ∏ s, A (w s) (w (s + 1))`. Since `A` has entries `0` and `1`,
@@ -312,9 +312,9 @@ theorem abs_walkMatrix_sub_le (B ℓ : ℕ) (G G' : Graph n) (i j : Fin n) :
     exact abs_nonneg _
   · rw [sub_zero, abs_zero]
 
-/-! ## Lemma 8.7 for the walk matrix -/
+/-! ## Lemma 8.23 for the walk matrix -/
 
-/-- Lemma 8.7 for the walk matrix `W_G`, from the bounds for `Adj(G_B)`. -/
+/-- Lemma 8.23 for the walk matrix `W_G`, from the bounds for `Adj(G_B)`. -/
 theorem walkMatrix_localBounds (B ℓ : ℕ) {L : ℝ}
     (hA : LocalBounds (fun G : Graph n => truncAdjMatrix B G) (B : ℝ) L) :
     LocalBounds (fun G : Graph n => walkMatrix B ℓ G)

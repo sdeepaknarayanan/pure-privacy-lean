@@ -2,9 +2,9 @@ import Solutions.KSSDPGeometrySpectral
 import Solutions.KSSDPExistence
 
 /-!
-# The full deterministic penalized SDP certificate (equation 8.5)
+# The full deterministic penalized SDP certificate (equation 8.2)
 
-Submitted paper 1694, printed pp. 63–64. Optimizer existence, first-order
+Section 8.1. Optimizer existence, first-order
 optimality, the gradient's inertia, rank one, the diagonal cap, planted
 correlation, the objective gap, and uniqueness are all derived here from the
 actual matrix certificate hypotheses. No optimizer or rank-one conclusion is

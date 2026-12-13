@@ -11,7 +11,7 @@ namespace ListDecoding
 
 open Turing.MultiTapeTM
 
-/-- A.73 alone supplies the magnitude used for the unary count precision. -/
+/-- A73 alone supplies the magnitude used for the unary count precision. -/
 theorem precise_inverse_epsilon_le {p : Parameters} {n d T : ℕ} {C_RIP c_RIP C : ℝ}
     (hv : p.Valid n d 1) (hs : PreciseSamples C_RIP c_RIP C p n d T) :
     1 / p.ε ≤ (n : ℚ) := by
@@ -279,7 +279,7 @@ theorem config_scoreValid (a : ValidScoreInput c) (hc : 0 < c.C_RIP) (hc' : 0 < 
 
 end ValidScoreInput
 
-/-- The precise public input family, additionally satisfying A.80's sample conditions. -/
+/-- The precise public input family, additionally satisfying A80's sample conditions. -/
 structure PreciseScoreInput (c : FiniteConstants) (C : ℝ) extends ValidScoreInput c where
   samples : PreciseSamples c.C_RIP c.c_RIP C p n d blocks
 

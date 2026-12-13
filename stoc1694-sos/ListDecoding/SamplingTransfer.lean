@@ -311,7 +311,7 @@ theorem corollaryA_of_main (hHL : Cited.HopkinsLiEmpiricalMoments)
   intro L hL hHit
   exact hL (doubled_hits hCenter hHit)
 
-/-- The frozen Gaussian degree is an exact power of two of degree at least four. -/
+/-- The Gaussian degree is an exact power of two of degree at least four. -/
 theorem gaussianDegree_power (α : ℚ) : ∃ j : ℕ, 2 ≤ j ∧ gaussianDegree α = 2 ^ j := by
   let M := max 4 (2 * Nat.clog 2 ⌈α⁻¹⌉₊)
   have h := Nat.clog_mono_right 2 (le_max_left 4 (2 * Nat.clog 2 ⌈α⁻¹⌉₊))

@@ -2,14 +2,14 @@ import SparseMean.Profile
 import SparseMean.Crossing
 
 /-!
-# Private radius selection (Lemma 10.13, `lem:sparse-radius`)
+# Private radius selection (Lemma 10.11, `lem:sparse-radius`)
 
-* `coarseMass_le`, `fineMass_le`: each crossing run is `ε/4`-private (Lemma 10.12 with the
-  sensitivity bound of Lemma 10.11).
-* `radius_select`: the utility statement of Lemma 10.13, under the two slack conditions
-  `τ_coarse ≤ n/128` and `τ_fine ≤ η n / 2` that the proof derives from (10.12).
+* `coarseMass_le`, `fineMass_le`: each crossing run is `ε/4`-private (Lemma 10.10 with the
+  sensitivity bound of Lemma 10.9).
+* `radius_select`: the utility statement of Lemma 10.11, under the two slack conditions
+  `τ_coarse ≤ n/128` and `τ_fine ≤ η n / 2` that the proof derives from (10.6).
 * `lemma10_13` (in `SparseMean/RadiusPaper.lean`): the utility statement with the sample-size
-  condition (10.12).
+  condition (10.6).
 -/
 
 open scoped BigOperators
@@ -76,13 +76,13 @@ theorem sum_coarseMass (k : ℕ) (R η ε : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (
 theorem sum_fineMass (k : ℕ) (R η ε Crob : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (X : Fin n → Vec d)
     (j₁ : ℕ) : ∑ j, fineMass F k R η ε Crob A X j₁ j = 1 := sum_expMass _ _
 
-/-- The conclusion of Lemma 10.13 for a radius `L`. -/
+/-- The conclusion of Lemma 10.11 for a radius `L`. -/
 def RadiusGood (F : CertFamily) {n d m : ℕ} (k : ℕ) (R η Crob : ℝ) (A : Vec d →ₗ[ℝ] Vec m)
     (μs : Vec d) (X : Fin n → Vec d) (L : ℝ) : Prop :=
   (profile F k R η A X L : ℝ) ≤ 5 / 2 * η * n ∧ L ≤ l1Norm μs + Real.sqrt k * delta0 Crob η
 
 open Classical in
-/-- The utility statement of **Lemma 10.13** (`lem:sparse-radius`), under the slack conditions
+/-- The utility statement of **Lemma 10.11** (`lem:sparse-radius`), under the slack conditions
 `τ_coarse ≤ n/128` and `τ_fine ≤ η n/2` of its proof. Here `τ = (log(J+1) + log(2/β))/(ε/8)`
 for each run (privacy `ε/4`, failure probability `β/2`). The bad pairs `(ĵ₁, ĵ₂)` have total
 probability at most `β`. -/

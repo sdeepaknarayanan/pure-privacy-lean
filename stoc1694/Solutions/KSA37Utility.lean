@@ -5,53 +5,53 @@ import Solutions.KSCachedField
 set_option autoImplicit false
 
 /-!
-# Utility of Algorithm A.37: the count (A.62) for its output law
+# Utility of Algorithm A37: the count (E62) for its output law
 
-Source: STOC 2027 submission 1694, the utility part of the proof of Proposition A.23 and
-Theorem 8.1, equation (A.62) (printed pp.250–251), for the output law of Algorithm A.37
-(printed p.250); Lemma A.25 (printed p.230); (A.51)–(A.52), (A.57)–(A.61) (printed pp.246–249).
+See the utility part of the proof of Proposition A23 and
+Theorem 1.1, equation (E62), for the output law of Algorithm A37.
+See also Lemma A25 and (E51)–(E52), (E57)–(E61).
 
 1. **The SBM-averaged split** (`eventProb_bind_le_of_good`). If every graph of an event `U`
    fails with probability at most `B ≥ 0`, the failure probability averaged over the graph law is
-   at most `Pr[G ∉ U] + B`. This is the first step of (A.62), with `U` the useful-graph event
-   (A.29) of Lemma A.25 (`usefulEvent`).
+   at most `Pr[G ∉ U] + B`. This is the first step of (E62), with `U` the useful-graph event
+   (E29) of Lemma A25 (`usefulEvent`).
 2. **The per-graph bound** (`a37Law_fail_le_of_useful`). On a graph whose exact optima have gap
-   at least `2h` (the first half of (A.29)) and whose certified lower optima meet Lemma A.24, the
-   output law `a37Law` of Algorithm A.37 has overlap below `a_*` with probability at most the sum
-   of terms 2–6 of (A.62):
+   at least `2h` (the first half of (E29)) and whose certified lower optima meet Lemma A24, the
+   output law `a37Law` of Algorithm A37 has overlap below `a_*` with probability at most the sum
+   of terms 2–6 of (E62):
    `2e^{2ξ}·11e^{-c_u n} + C_ε̄ e^{-(10-log 2)n} + 5e^{2ξ}e^{-3shn/(32Δ)} + 2^{-30n} + 2q₀2^{-29n}`.
-   The terms come, in this order, from the final mixture (A.60)–(A.61) (`a37Law_eventProb`),
-   Lemma A.35 / (A.59) (`Pfin_eventProb_le`), canonicalization (A.58) (`P0_eventProb`,
-   `KSGlue.absOverlap_canonicalize`), the extension (A.57) (`extLaw_real_of_certified`,
-   `KSUtility.a62_extension_loss` with the depth bound `d̃ ≥ hn/(8Δ)` of (A.28)), the inner repair
-   (A.51)–(A.52) (`repairedLaw_toMeasure`, `KSUtility.a62_inner_loss`) and term 2.
+   The terms come, in this order, from the final mixture (E60)–(E61) (`a37Law_eventProb`),
+   Lemma A35 / (E59) (`Pfin_eventProb_le`), canonicalization (E58) (`P0_eventProb`,
+   `KSGlue.absOverlap_canonicalize`), the extension (E57) (`extLaw_real_of_certified`,
+   `KSUtility.a62_extension_loss` with the depth bound `d̃ ≥ hn/(8Δ)` of (E28)), the inner repair
+   (E51)–(E52) (`repairedLaw_toMeasure`, `KSUtility.a62_inner_loss`) and term 2.
 3. **The exponential bound** (`a37Law_utility_of_lemmaA25`, `a37Law_utility`). With term 1 and the
-   depth bound from `KSGlue.lemmaA25` (Lemma A.25 for the actual certificate, from the cited
-   Lemma 8.6), the count `KSUtility.a62_utility_count` gives `c₁ > 0` and `n₀` with
+   depth bound from `KSGlue.lemmaA25` (Lemma A25 for the actual certificate, from the cited
+   Lemma 8.22), the count `KSUtility.a62_utility_count` gives `c₁ > 0` and `n₀` with
    `1 − e^{−c₁ n} ≤ Pr[|⟨x̂, x⟩|/n ≥ a_*]` for every even `n ≥ n₀`, every balanced `x`, and every
-   input of Algorithm A.37 built from the public parameters (`ParamsMatch`) whose certified lower
-   optima meet Lemma A.24 and whose finite simulation meets Lemma A.35 (`A37UtilityClause`).
-4. **(A.50) from the cached field** (`A37UtilityClause.cachedField`): for the comparison family
+   input of Algorithm A37 built from the public parameters (`ParamsMatch`) whose certified lower
+   optima meet Lemma A24 and whose finite simulation meets Lemma A35 (`A37UtilityClause`).
+4. **(E50) from the cached field** (`A37UtilityClause.cachedField`): for the comparison family
    `KSField.Pbar …` of the cached comparison sampler, `hTVin` is discharged by
    `KSField.hTVin_A50`.
 
 ## The two comparison hypotheses
 
-Term 2 of (A.62) is not proved here. The utility statements take exactly two statements about a
+Term 2 of (E62) is not proved here. The utility statements take exactly two statements about a
 comparison family `P̄ : Graph n → PMF (Fin n → Bool)` (a parameter, so that this file does not
 depend on how `P̄` is built):
 
 * `hTVin`: `‖P_G − P̄_G‖_TV ≤ τ^in_n = e^{-10n}` on every certified graph, with `P_G = compLaw G`.
-  This is (A.50), exactly the conclusion of `KSField.hTVin_A50` with `P̄ = KSField.Pbar …`.
+  This is (E50), exactly the conclusion of `KSField.hTVin_A50` with `P̄ = KSField.Pbar …`.
 * `hterm2`: on every useful graph, `P̄_G` gives overlap below `a_*` probability at most
   `2e^{2ξ}·11e^{-c_u n}` (`C_u = 11`, `c_u = KSUtility.utilityRate prm`). This is the conclusion
-  of (A.42) with Lemmas 8.16–8.18, in the form proved per sketch by `KSUtility.a62_term2`.
+  of (E42) with Lemmas 8.11–8.13, in the form proved per sketch by `KSUtility.a62_term2`.
 
 ## Deviations from the paper
 
 * The paper says that `P_G` fails with probability at most `2e^{2ξ}C_u e^{-c_u n}` and then adds
-  the (A.52) loss `λ_n + (1−λ_n)τ^in_n`, which is a bound on `‖P'_G − P̄_G‖_TV`, not on
-  `‖P'_G − P_G‖_TV`. The density comparison (A.42) controls `P̄_G`, so term 2 is stated here for
+  the (E52) loss `λ_n + (1−λ_n)τ^in_n`, which is a bound on `‖P'_G − P̄_G‖_TV`, not on
+  `‖P'_G − P_G‖_TV`. The density comparison (E42) controls `P̄_G`, so term 2 is stated here for
   `P̄_G`: with `P'_G = (1−λ_n) P_G + λ_n U` and `‖P_G − P̄_G‖_TV ≤ τ^in_n`, `P'_G` fails with
   probability at most `P̄_G(fail) + λ_n + (1−λ_n)τ^in_n`, the paper's terms 2 and 3.
 * The paper's useful event is used only through its first half (gap `≥ 2h`, for the depth bound
@@ -125,7 +125,7 @@ end EventHelpers
 
 /-! ## 1. The SBM-averaged split -/
 
-/-- **The SBM-averaged split** (first step of (A.62)): if every graph in `U` fails with
+/-- **The SBM-averaged split** (first step of (E62)): if every graph in `U` fails with
 probability at most `B ≥ 0`, then the failure probability averaged over `μ` is at most
 `Pr_μ[G ∉ U] + B`. -/
 theorem eventProb_bind_le_of_good {Γ Ω : Type*} (μ : PMF Γ) (A : Γ → PMF Ω) (U : Set Γ)
@@ -161,49 +161,49 @@ theorem eventProb_bind_le_of_good {Γ Ω : Type*} (μ : PMF Γ) (A : Γ → PMF 
         ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hfin1, ENNReal.ofReal_ne_top⟩) htot
     _ = _ := by rw [ENNReal.toReal_add hfin1 ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hB0]
 
-/-! ## 2. The inputs of Algorithm A.37 and the public parameters -/
+/-! ## 2. The inputs of Algorithm A37 and the public parameters -/
 
 section Params
 
 variable {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
 
-/-- **The public parameters inside the inputs of Algorithm A.37**: the constants of (A.16) and
-(A.19)–(A.20) carried by the inputs `I` are those of `prm`. These equations hold by construction
+/-- **The public parameters inside the inputs of Algorithm A37**: the constants of (E16) and
+(E19)–(E20) carried by the inputs `I` are those of `prm`. These equations hold by construction
 when `I` is built from `prm`. -/
 structure ParamsMatch (prm : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
     {Sk Tp : Type} (I : A37Inputs n Sk Tp) : Prop where
-  /-- (A.16): `Δ = ΓL`. -/
+  /-- (E16): `Δ = ΓL`. -/
   Δ_eq : I.Δ = prm.Δ
-  /-- (A.16): `h = ην/16`. -/
+  /-- (E16): `h = ην/16`. -/
   h_eq : I.h = prm.h
-  /-- (A.19): `ε_a = ε̄/4`. -/
+  /-- (E19): `ε_a = ε̄/4`. -/
   εa_eq : I.εa = (prm.εa : ℝ)
-  /-- (A.19): `ε_p = ε̄/2`. -/
+  /-- (E19): `ε_p = ε̄/2`. -/
   εp_eq : I.εp = (prm.εp : ℝ)
-  /-- (A.19): `s = ε̄/2`. -/
+  /-- (E19): `s = ε̄/2`. -/
   s_eq : I.s = (prm.s : ℝ)
-  /-- (A.19): `ξ = ε̄/64`. -/
+  /-- (E19): `ξ = ε̄/64`. -/
   ξ_eq : I.ξ = (prm.ξ : ℝ)
-  /-- (A.20): `b_σ = αR/σ²`. -/
+  /-- (E20): `b_σ = αR/σ²`. -/
   bσ_eq : I.bσ = (prm.bσ : ℝ)
 
 variable (prm : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ} {Sk Tp : Type}
   {I : A37Inputs n Sk Tp}
 
-/-- `λ_n` of (A.51) in the form of `KSUtility.a62_utility_count`. -/
+/-- `λ_n` of (E51) in the form of `KSUtility.a62_utility_count`. -/
 private lemma lamIn_eq_prm (hm : ParamsMatch prm I) :
     I.lamIn = KS.FiniteRepair.repairWeight (2 ^ n) prm.εa prm.εp (Real.exp (-10 * n)) := by
   rw [I.lamIn_eq_paper, hm.εa_eq, hm.εp_eq]
   rfl
 
-/-- `R_{2,n}` of (A.55) is `KSUtility.outerConstant`. -/
+/-- `R_{2,n}` of (E55) is `KSUtility.outerConstant`. -/
 private lemma R2_eq_prm (hm : ParamsMatch prm I) :
     I.R2 = KSUtility.outerConstant prm n I.lamIn := by
   unfold A37Inputs.R2 KSCompare.outerR KSCompare.outerA KSCompare.outerB A37Inputs.Kn
     A37Inputs.tauIn KSUtility.outerConstant
   rw [hm.bσ_eq, hm.ξ_eq]
 
-/-- The extension weight `v_n(t)` of (A.57) is `PurePrivacy1694Utility.mixingWeight`. -/
+/-- The extension weight `v_n(t)` of (E57) is `PurePrivacy1694Utility.mixingWeight`. -/
 private lemma weight_eq_prm (hm : ParamsMatch prm I) (t : ℝ) :
     PurePrivacy1694.weight I.R2 I.s t =
       PurePrivacy1694Utility.mixingWeight (KSUtility.outerConstant prm n I.lamIn) prm.s t := by
@@ -212,7 +212,7 @@ private lemma weight_eq_prm (hm : ParamsMatch prm I) (t : ℝ) :
 
 end Params
 
-/-! ## 3. The per-graph chain of (A.62) -/
+/-! ## 3. The per-graph chain of (E62) -/
 
 section PerGraph
 
@@ -227,9 +227,9 @@ private lemma preimage_fail (x : KSMain.Label n) (c : ℝ) :
   ext ω
   simp only [Set.mem_preimage, Set.mem_ofPred_eq, KSGlue.absOverlap_canonicalize]
 
-/-- **The stage identities and inequalities of (A.62) on one certified graph**, in the variables
-of `KSUtility.a62_utility_count`: (A.61), (A.59) with (A.58), (A.57), and the inner repair
-(A.51)–(A.52) with (A.50) for the comparison family `Pb`. -/
+/-- **The stage identities and inequalities of (E62) on one certified graph**, in the variables
+of `KSUtility.a62_utility_count`: (E61), (E59) with (E58), (E57), and the inner repair
+(E51)–(E52) with (E50) for the comparison family `Pb`. -/
 private lemma a62_chain (F : A37Finite I) (hm : ParamsMatch prm I) (hA35 : F.A35Holds)
     (hn : prm.n0 ≤ n) (cutoff : ℕ) (hcut : cutoff ≤ n) (x : KSMain.Label n)
     (G : KSMain.Graph n) (hc : I.certified G) (Pb : PMF (Fin n → Bool))
@@ -260,13 +260,13 @@ private lemma a62_chain (F : A37Finite I) (hm : ParamsMatch prm I) (hA35 : F.A35
     (I.repairedLaw G).toMeasure.real S, eventProb_nonneg _ _, eventProb_nonneg _ _,
     eventProb_le_one _ _, a37Law_eventProb F cutoff prm.q0 G hn0 hcut hthr S, ?_,
     measureReal_nonneg, measureReal_le_one, measureReal_nonneg, ?_, ?_⟩
-  · -- (A.59) and (A.58)
+  · -- (E59) and (E58)
     have h1 := Pfin_eventProb_le F hA35 G (KSGlue.canonicalToLabel n ⁻¹' S)
     rw [P0_eventProb (I := I), hpre] at h1
     exact h1
-  · -- (A.57)
+  · -- (E57)
     rw [extLaw_real_of_certified G hc S, weight_eq_prm prm hm]
-  · -- (A.51)–(A.52) with (A.50)
+  · -- (E51)–(E52) with (E50)
     have hrep : (I.repairedLaw G).toMeasure.real S =
         (1 - I.lamIn) * (I.compLaw G).toMeasure.real S + I.lamIn * (U1 n).real S := by
       rw [I.repairedLaw_toMeasure G, real_mix _ _ (sub_nonneg.mpr hl1) hl0]
@@ -308,11 +308,11 @@ private lemma ext_le (lam : ℝ) (hl0 : 0 ≤ lam) (hl1 : lam ≤ 1) (dtil uRef 
   have hv1 := PurePrivacy1694Utility.mixingWeight_le_one (s := (prm.s : ℝ)) (t := dtil) hR1
   nlinarith [mul_le_mul_of_nonneg_left hu1 (sub_nonneg.mpr hv1), mul_le_mul_of_nonneg_right hv1 hf']
 
-/-- **The per-graph bound of (A.62)** on a useful graph: if the exact optima `V, W` of `G` have
-gap at least `2h` (the first half of the useful event (A.29)), the computed lower optima meet the
-Lemma A.24 tolerance, Lemma A.35 holds, and the comparison family `P̄_G` satisfies (A.50)
+/-- **The per-graph bound of (E62)** on a useful graph: if the exact optima `V, W` of `G` have
+gap at least `2h` (the first half of the useful event (E29)), the computed lower optima meet the
+Lemma A24 tolerance, Lemma A35 holds, and the comparison family `P̄_G` satisfies (E50)
 (`hTVin`) and fails with probability at most `2e^{2ξ}·11e^{-c_u n}` (`hterm2`), then Algorithm
-A.37 outputs overlap below `a_*` with probability at most terms 2–6 of (A.62). -/
+A37 outputs overlap below `a_*` with probability at most terms 2–6 of (E62). -/
 theorem a37Law_fail_le_of_useful (F : A37Finite I) (hm : ParamsMatch prm I) (hA35 : F.A35Holds)
     (hn : prm.n0 ≤ n) (cutoff : ℕ) (hcut : cutoff ≤ n) (x : KSMain.Label n)
     (G : KSMain.Graph n) (V W : ℝ)
@@ -329,7 +329,7 @@ theorem a37Law_fail_le_of_useful (F : A37Finite I) (hm : ParamsMatch prm I) (hA3
         5 * Real.exp (2 * prm.ξ) * Real.exp (-(3 * prm.s * prm.h / (32 * prm.Δ)) * n) +
         ((2 : ℝ) ^ (30 * n))⁻¹ + 2 * (prm.q0 : ℝ) * ((2 : ℝ) ^ (29 * n))⁻¹ := by
   have hn0 : 0 < n := lt_of_lt_of_le (by have := prm.four_le_n0; omega) hn
-  -- the depth bound (A.28)
+  -- the depth bound (E28)
   have hcut4 : 4 * prm.Δ / prm.h ≤ (n : ℚ) :=
     prm.depth_le_n0.trans (by exact_mod_cast hn)
   rw [hm.Δ_eq, hm.h_eq] at hV hW
@@ -379,7 +379,7 @@ section Exponential
 
 variable {d γ ε : ℝ}
 
-/-- **The useful-graph event (A.29)** of Lemma A.25 for the certificate `Q_G = certQ … G`,
+/-- **The useful-graph event (E29)** of Lemma A25 for the certificate `Q_G = certQ … G`,
 `Γ = 2 + 4K/η`, `h = ην/16`, `b = η/(16K)` and planted labels `x`: the gap of the exact optima
 is at least `2h` and every maximizer of the score has planted signal above `b`. -/
 def usefulEvent (B ℓ k : ℕ) (t s₀ : ℝ) (K η ν : ℚ) {n : ℕ} (x : KSMain.Label n) :
@@ -395,12 +395,12 @@ def usefulEvent (B ℓ k : ℕ) (t s₀ : ℝ) (K η ν : ℚ) {n : ℕ} (x : KS
           ⟪KS1694Rounding.normalizedPlanted (fun i => KSMain.sign (x i)),
             X.toEuclideanLin (KS1694Rounding.normalizedPlanted (fun i => KSMain.sign (x i)))⟫}
 
-/-- **The utility clause of Theorem 8.1 for Algorithm A.37** with public parameters `prm` and
+/-- **The utility clause of Theorem 1.1 for Algorithm A37** with public parameters `prm` and
 the certificate `certQ B ℓ k t (certK₀ B t) s₀`: there are `c₁ > 0` and `n₀ ≥ n₀(prm)` such that
-for every even `n ≥ n₀`, every balanced `x`, every input `I` of Algorithm A.37 built from `prm`
-whose lower optima meet Lemma A.24 for the exact optima of (A.23), every finite simulation `F`
-meeting Lemma A.35, every cutoff `≤ n`, and every comparison family `P̄` meeting (A.50)
-(`hTVin`) and term 2 of (A.62) on useful graphs (`hterm2`), the output overlaps `x` by at least
+for every even `n ≥ n₀`, every balanced `x`, every input `I` of Algorithm A37 built from `prm`
+whose lower optima meet Lemma A24 for the exact optima of (E23), every finite simulation `F`
+meeting Lemma A35, every cutoff `≤ n`, and every comparison family `P̄` meeting (E50)
+(`hTVin`) and term 2 of (E62) on useful graphs (`hterm2`), the output overlaps `x` by at least
 `a_*` except with probability at most `e^{-c₁ n}` over the graph and the algorithm. -/
 def A37UtilityClause {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
     (prm : KSParams.KSPublicParams d γ ε K L η RIPConst) (B ℓ k : ℕ) (t s₀ : ℝ) : Prop :=
@@ -426,8 +426,8 @@ def A37UtilityClause {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
         KSMain.eventProb ((KSMain.sbmLaw d γ x).bind (F.a37Law cutoff prm.q0))
           {y | (prm.aStar : ℝ) ≤ KSMain.absOverlap y x}
 
-/-- **The exponential utility bound from the conclusions of Lemma A.25**: the depth bound (A.28)
-and the useful-event probability (A.29), with `ν = ν(prm)`, give the utility clause through
+/-- **The exponential utility bound from the conclusions of Lemma A25**: the depth bound (E28)
+and the useful-event probability (E29), with `ν = ν(prm)`, give the utility clause through
 `KSUtility.a62_utility_count`. -/
 theorem a37Law_utility_of_lemmaA25 {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
     (prm : KSParams.KSPublicParams d γ ε K L η RIPConst) (B ℓ k : ℕ) (t s₀ : ℝ)
@@ -475,7 +475,7 @@ theorem a37Law_utility_of_lemmaA25 {K L η : ℚ} {RIPConst : ℚ → ℕ → Pr
   set U := usefulEvent B ℓ k t s₀ K η prm.ν x with hUdef
   set Sfail : Set (KSMain.Label n) := {y | KSMain.absOverlap y x < (prm.aStar : ℝ)} with hSf
   set pBad := KSMain.eventProb (KSMain.sbmLaw d γ x) Uᶜ with hpBad
-  -- term 1: Lemma A.25 (A.29)
+  -- term 1: Lemma A25 (E29)
   have hsize : d * (1 + γ) ≤ n := by
     have h1 := prm.edge_le_n0
     have h2 : (prm.n0 : ℝ) ≤ n := by exact_mod_cast hn0
@@ -501,7 +501,7 @@ theorem a37Law_utility_of_lemmaA25 {K L η : ℚ} {RIPConst : ℚ → ℕ → Pr
   have hgood : ∀ G ∈ U, KSMain.eventProb (F.a37Law cutoff prm.q0 G) Sfail ≤
       Real.exp (-c₁ * n) - pBad := by
     intro G hG
-    -- the depth bound (A.28) from Lemma A.25
+    -- the depth bound (E28) from Lemma A25
     have hVc := (hA24 G).1
     have hWc := (hA24 G).2
     rw [hm.Δ_eq, hm.h_eq, ← hΓ, ← hhh] at hVc hWc
@@ -533,8 +533,8 @@ theorem a37Law_utility_of_lemmaA25 {K L η : ℚ} {RIPConst : ℚ → ℕ → Pr
   rw [hcompl, eventProb_compl]
   linarith
 
-/-- **Utility of Algorithm A.37 above the Kesten–Stigum threshold** (the probability bound of
-Theorem 8.1 at law level): from the cited Lemma 8.6, there is a certificate with rational bounds
+/-- **Utility of Algorithm A37 above the Kesten–Stigum threshold** (the probability bound of
+Theorem 1.1 at law level): from the cited Lemma 8.22, there is a certificate with rational bounds
 `K, L, η` (row bound and edge sensitivity as in `KSGlue.lemmaA25`) such that for all public
 parameters with these `K, L, η`, the utility clause `A37UtilityClause` holds. -/
 theorem a37Law_utility (hd : 0 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
@@ -555,9 +555,9 @@ theorem a37Law_utility (hd : 0 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
   obtain ⟨_, _, hdeep, huseful⟩ := hν prm.ν prm.ν_pos hν1
   exact a37Law_utility_of_lemmaA25 prm B ℓ k t s₀ hdeep huseful
 
-/-- **The utility clause with (A.50) discharged by the cached field**: for the comparison family
-`P̄ = KSField.Pbar …` of the cached comparison sampler, `hTVin` is `KSField.hTVin_A50` (Lemma A.29
-with the Lemma A.28 specification, the cited walk constant and Prékopa–Leindler, and the RIP
+/-- **The utility clause with (E50) discharged by the cached field**: for the comparison family
+`P̄ = KSField.Pbar …` of the cached comparison sampler, `hTVin` is `KSField.hTVin_A50` (Lemma A29
+with the Lemma A28 specification, the cited walk constant and Prékopa–Leindler, and the RIP
 probability of the sketch), and only term 2 remains as a hypothesis. -/
 theorem A37UtilityClause.cachedField {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
     {prm : KSParams.KSPublicParams d γ ε K L η RIPConst} {B ℓ k : ℕ} {t s₀ : ℝ}

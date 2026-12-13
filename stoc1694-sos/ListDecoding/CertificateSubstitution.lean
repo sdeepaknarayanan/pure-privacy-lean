@@ -94,7 +94,7 @@ theorem zeroAt_moment_norm_le {σ : Type*} [DecidableEq σ] (j : σ)
   split <;> simp [sq_nonneg]
 
 
-/-- A local matrix condition in A.52, written as a lower bound for every test polynomial.
+/-- A local matrix condition in A52, written as a lower bound for every test polynomial.
 The quadratic coefficient norm makes the condition homogeneous in the test. -/
 def LocalCertificate {σ : Type*} (L : MvPolynomial σ ℝ →ₗ[ℝ] ℝ)
     (D : ℕ) (g : MvPolynomial σ ℝ) (slack : ℝ) : Prop :=

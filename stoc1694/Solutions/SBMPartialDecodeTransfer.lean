@@ -8,7 +8,7 @@ set_option autoImplicit false
 # Rank-four RIP transfer for finite SBM decoding
 
 This proves the decoding estimate used by `sha:lem:empirical-decoding` and
-`sha:prop:finite-current`. It uses the encoded sign map and the same two
+`app:formal:partial`. It uses the encoded sign map and the same two
 unit-residual premises as the paper.
 
 The proof only needs to bound the deficit along the planted direction. For

@@ -3,8 +3,8 @@ import Mathlib
 /-!
 # Bit complexity of rational symmetric elimination
 
-This file formalizes the separation oracle used in Lemma A.13 (printed p. 209) and Lemma A.24
-(printed p. 229) of STOC 2027 submission 1694. For a rational symmetric matrix `M`, rational
+This file formalizes the separation oracle used in Lemma A13 and Lemma A24
+of the implementation. For a rational symmetric matrix `M`, rational
 symmetric elimination either certifies that `M` is positive semidefinite or returns a rational
 vector `v` with `vᵀ M v < 0`. The paper states without proof that all certificates have bit
 length polynomial in the input. We prove this here for reduced rational arithmetic.

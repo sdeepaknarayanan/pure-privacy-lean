@@ -68,7 +68,7 @@ theorem randAlg (I : TapeImplementation) (hI : I.Computable) :
 
 end TapeImplementation
 
-/-- The output-law reduction for the exact frozen Theorem 7.1 statement. -/
+/-- The output-law reduction for the exact Theorem 7.1 statement. -/
 theorem privatePartialRecovery_of_tape {C : ℝ} (hC : 0 < C)
     (h : ∀ ε : ℝ, 0 < ε → ∃ I : TapeImplementation, I.Computable ∧
       ∀ α : ℝ, 0 < α → α < 1 / 2 → ∀ m : ℕ, AccuracyEncoding α m →

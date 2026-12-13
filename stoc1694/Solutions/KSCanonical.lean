@@ -1,6 +1,6 @@
 import Solutions.SBMFiniteWalk
 
-/-! Canonical sign labels in submitted equations (A.58)--(A.61).
+/-! Canonical sign labels in equations (E58)--(E61).
 The first sign is implicitly positive, so only `n-1` Boolean signs are stored.
 For `n=0` this is the unique empty vector. -/
 

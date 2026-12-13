@@ -4,9 +4,9 @@ import SparseMean.Bit.GaussTail
 import SparseMean.Assembly.Constants
 
 /-!
-# The data event of the utility statement (`ASSEMBLY_PLAN.md`, utility chain, steps 1–3)
+# The data event of the utility statement
 
-For the parameters of the frozen statement (`SparseMean/Bit/Statement.lean`, `Theorem10_1`), a
+For the parameters of the statement (`SparseMean/Bit/Statement.lean`, `Theorem10_1`), a
 `k`-sparse `μ⋆` with `‖μ⋆‖ ≤ R` and an admissible `R̄`, the data event is
 `Gdata = CoreEvent(η̂/4) ∩ {‖X⋆ᵢ‖_∞ ≤ R̄}` with `η̂ = etaQ c α`. `GaussianCore` at level `η̂/4`
 with failure `β/4` and `GaussTail` with failure `β/8` give `P(Gdataᶜ) ≤ 3β/8 ≤ β/2`.

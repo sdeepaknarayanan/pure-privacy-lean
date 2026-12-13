@@ -8,7 +8,7 @@ public import ListDecoding.FiniteParameterBounds
 
 namespace ListDecoding
 
-/-- Even the individual failure-log term of A.73 forces more than two
+/-- Even the individual failure-log term of A73 forces more than two
 units of normalized inlier mass. -/
 theorem preciseSamples_mass {p : Parameters} {n d T : ℕ} {C_RIP c_RIP C : ℝ}
     (hv : p.Valid n d 1) (h : PreciseSamples C_RIP c_RIP C p n d T) :

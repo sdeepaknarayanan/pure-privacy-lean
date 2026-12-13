@@ -2,7 +2,7 @@ import Solutions.KSA27Lift
 
 set_option autoImplicit false
 
-/-! Correctness of the base, epigraph cap and tangent cuts for the A.27 lift. -/
+/-! Correctness of the base, epigraph cap and tangent cuts for the A27 lift. -/
 
 namespace PurePrivacy1694.KST81.A27
 

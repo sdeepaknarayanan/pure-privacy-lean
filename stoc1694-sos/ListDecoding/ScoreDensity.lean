@@ -3,7 +3,7 @@ module
 public import ListDecoding.ScoreFirstStage
 public import ListDecoding.ScoreThreshold
 
-/-! Exact coefficient and accepted-grid identities for the scheduled A.69 density. -/
+/-! Exact coefficient and accepted-grid identities for the scheduled A69 density. -/
 
 @[expose] public section
 

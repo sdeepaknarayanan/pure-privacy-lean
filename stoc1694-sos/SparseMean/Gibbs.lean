@@ -1,12 +1,12 @@
 import SparseMean.Statement
 
 /-!
-# Laws with density proportional to `g` (step 4 and Fact 10.17)
+# Laws with density proportional to `g` (step 4 and Fact 10.15)
 
 * `gibbs_apply`, `gibbs_isProbability`: the normalized law.
 * `gibbs_le_of_le`: the likelihood-ratio bound behind the exponential mechanism
   (Corollary 6.8, `cor:exponential-mechanism`), for arbitrary (possibly non-measurable) events.
-* `gibbs_tail`: **Fact 10.17** (`fact:sparse-em`) with `C = 8`, proved here by dyadic peeling.
+* `gibbs_tail`: **Fact 10.15** (`fact:sparse-em`) with `C = 8`, proved here by dyadic peeling.
   The paper attributes it to Hopkins, Kamath, Majid and Narayanan (2023), Theorem 4.1, in a form
   they do not state, so it is proved rather than cited.
 -/
@@ -57,7 +57,7 @@ theorem gibbs_le_of_le {Θ : Set (Vec m)} {g g' : Vec m → ℝ≥0∞} {c : ℝ
 def sublevelVol (Θ : Set (Vec m)) (S : Vec m → ℝ) (t : ℝ) : ℝ :=
   (volume (Θ ∩ {θ | S θ ≤ t})).toReal
 
-/-- **Fact 10.17** (`fact:sparse-em`, accuracy of the sampler) with `C = 8`. Let
+/-- **Fact 10.15** (`fact:sparse-em`, accuracy of the sampler) with `C = 8`. Let
 `S : Θ → [0, N]` have null-measurable sublevel sets, and let `θ` have density proportional to
 `e^{-ε S(θ)}` on `Θ` (finite volume). Let `η, β ∈ (0, 1)` and `V_{η'} = vol{θ ∈ Θ : S(θ) ≤ η'N}`.
 If `V_η > 0` and `N ≥ 8 (log(V_{η'}/V_η) + log(1/(βη)))/(εη')` for all `η' ∈ [η, 1]`, then

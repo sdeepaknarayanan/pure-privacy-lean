@@ -29,7 +29,7 @@ open scoped ENNReal BigOperators Matrix.Norms.L2Operator
 
 namespace ListDecoding.Cited
 
-/-- Ferone–Nitsch–Trombetti, Theorem 1.1 at `p = 2` as used in Appendix A.2.
+/-- Ferone–Nitsch–Trombetti, Theorem 1.1 at `p = 2`, shared with the grid sampler in Appendix A.3.
 See <https://arxiv.org/abs/1207.0680>. -/
 abbrev WeightedPoincare : Prop := PurePrivacy1694.SBMPartial.Cited.WeightedPoincare
 
@@ -46,7 +46,7 @@ structure DensestBallInput where
   beta : ℚ
   points : Multiset (List ℚ)
 
-/-- The domain of Fact 11.54. Each list has exactly the declared dimension and represents
+/-- The domain of Fact 11.43. Each list has exactly the declared dimension and represents
 a point in the closed Euclidean unit ball. -/
 def DensestBallInput.Valid (a : DensestBallInput) : Prop :=
   0 < a.dimension ∧ 0 < a.radius ∧ a.radius < 1 ∧ 0 < a.epsilon ∧ a.epsilon ≤ 1 ∧
@@ -102,7 +102,7 @@ def densestBallBudget (K D : ℕ) (a : DensestBallInput) : ℕ :=
   K * ((encDensestBallInput a).length + a.dimension + 1) ^ D *
     ((Rat.ceil (1 / a.beta)).toNat + 1) ^ D
 
-/-- Fact 11.54 (`fact:densestball`), attributed to Ghazi–Kumar–Manurangsi,
+/-- Fact 11.43 (`fact:densestball`), attributed to Ghazi–Kumar–Manurangsi,
 *Differentially private clustering: tight approximation ratios*, Theorem 62,
 <https://arxiv.org/pdf/2008.08007#page=49>. The source is in real arithmetic.
 The finite-bit, fair-coin form below is assumed, not derived. Constants and the machine may
@@ -147,7 +147,7 @@ structure HKMNGridParams where
   outerRadius : ℚ
   meshAccuracy : ℚ
 
-/-- The common parameter range for A.9 and A.10. -/
+/-- The common parameter range for A9 and A10. -/
 def HKMNGridParams.Valid (p : HKMNGridParams) : Prop :=
   0 < p.dimension ∧ 0 < p.innerRadius ∧ p.innerRadius < 1 ∧ 1 < p.outerRadius ∧
     0 < p.meshAccuracy ∧ (p.meshAccuracy : ℝ) ≤ ((p.dimension : ℝ) ^ 100)⁻¹
@@ -156,13 +156,13 @@ def HKMNGridParams.Valid (p : HKMNGridParams) : Prop :=
 def HKMNGridParams.mesh (p : HKMNGridParams) : ℚ :=
   p.innerRadius * p.meshAccuracy / (p.dimension : ℚ) ^ 3
 
-/-- Definition A.8 (`def:hkmn-oracle)) on rational queries. On the shell the
+/-- Definition A8 (`LevelOracle`) on rational queries. On the shell the
 oracle can answer either way. Words that encode no query are unrestricted. -/
 def HKMNMembershipOracle {d : ℕ} (K₁ K₂ : Set (Vec d)) (O : Set (List Bool)) : Prop :=
   ∀ x : QPoint d, (ofRat x ∈ K₁ → Encoding.encList Encoding.encRat (List.ofFn x) ∈ O) ∧
     (Encoding.encList Encoding.encRat (List.ofFn x) ∈ O → ofRat x ∈ K₂)
 
-/-- The nested convex bodies and volume condition in Lemmas A.9 and A.10. -/
+/-- The nested convex bodies and volume condition in Lemmas A9 and A10. -/
 def HKMNBodyPromise (p : HKMNGridParams) (γ₁ : ℝ) (K₁ K₂ : Set (Vec p.dimension)) : Prop :=
   IsCompact K₁ ∧ IsCompact K₂ ∧ Convex ℝ K₁ ∧ Convex ℝ K₂ ∧
     Metric.closedBall 0 (p.innerRadius : ℝ) ⊆ K₁ ∧ K₁ ⊆ K₂ ∧
@@ -188,7 +188,7 @@ def hkmnCountBits (p : HKMNGridParams) (ζ β₀ : ℚ) : List Bool :=
 /-- The nonnegative integer ceiling of the binary logarithm. -/
 def hkmnCeilLog (x : ℝ) : ℕ := ⌈Real.log x / Real.log 2⌉₊
 
-/-- The three arguments of the polynomial oracle resource bound in A.9. -/
+/-- The three arguments of the polynomial oracle resource bound in A9. -/
 def hkmnSize (p : HKMNGridParams) : ℕ :=
   1 + p.dimension + hkmnCeilLog ((p.outerRadius : ℝ) / p.innerRadius) +
     hkmnCeilLog (1 / (p.meshAccuracy : ℝ))
@@ -234,7 +234,7 @@ def hkmnLaw {k : ℕ} {State : Type}
       (hkmnReplay M input (List.ofFn coins))
     if cfg.tapes.state.isNone then cfg.tapes.output else fallback
 
-/-- Lemma A.9 (`lem:hkmn-sample)), Hopkins–Kamath–Majid–Narayanan, Lemma 4.4.
+/-- Lemma A9 (`OracleReplay)), Hopkins–Kamath–Majid–Narayanan, Lemma 4.4.
 The source is in real arithmetic with unit-cost oracle calls. The finite-bit, fair-coin form
 below is assumed, not derived. The machine uses a supplied polynomial-length fair coin tape.
 The query bound uses the source parameters. The bit clock also charges the rational input
@@ -261,7 +261,7 @@ def HKMNConvexBodySampling : Prop :=
           ENNReal.ofReal ((1 - (p.meshAccuracy : ℝ)) / (grid.ncard : ℝ)) ≤ law (enc z) ∧
           law (enc z) ≤ ENNReal.ofReal ((1 + (p.meshAccuracy : ℝ)) / (grid.ncard : ℝ))
 
-/-- Lemma A.10 (`lem:hkmn-count`), Hopkins–Kamath–Majid–Narayanan, Lemma 4.5.
+/-- Lemma A10 (`OracleReplay`), Hopkins–Kamath–Majid–Narayanan, Lemma 4.5.
 The source is in real arithmetic with unit-cost oracle calls. The finite-bit, fair-coin form
 below is assumed, not derived. The smaller-mesh inequality permits the rational dyadic choice
 of the paper's implementation and follows the formulation in HKMN Appendix Lemma A.13.
@@ -296,7 +296,7 @@ def matrixMean {N m : ℕ} (A : Fin N → Matrix (Fin m) (Fin m) ℝ)
     (G : Finset (Fin N)) : Matrix (Fin m) (Fin m) ℝ :=
   ((G.card : ℝ)⁻¹) • ∑ i ∈ G, A i
 
-/-- Fact 11.62 (`fact:matrixconcentration`). The constants are those in the paper's
+/-- Fact 11.50 (`fact:matrixconcentration`). The constants are those in the paper's
 operator-norm statement of the Hoeffding and Bernstein inequalities. Tropp's
 with-replacement estimates are combined with Gross–Nesme's comparison of the matrix
 Laplace transforms. See <https://arxiv.org/abs/1004.4389> and

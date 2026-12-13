@@ -1,7 +1,7 @@
 import Solutions.KSA27VectorCost
 import Solutions.PolyNatDivision
 
-/-! An explicit, uniformly polynomial off-diagonal enumeration for A.18. -/
+/-! An explicit, uniformly polynomial off-diagonal enumeration for A18. -/
 
 namespace PurePrivacy1694.SBMPartial.A18
 

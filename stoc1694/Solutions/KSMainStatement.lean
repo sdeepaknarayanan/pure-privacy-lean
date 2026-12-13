@@ -3,27 +3,27 @@ import Solutions.PolyBit
 set_option autoImplicit false
 
 /-!
-# Theorem 8.1: statement, and the two cited inputs that are pure mathematics
+# Weak recovery above KS and its mathematical inputs
 
-Source: STOC 2027 submission 1694, `stoc27-paper1694-2.pdf`,
-SHA-256 6b3f99d55885bba401a72bfd6df1d1d133e9c2ebf227ea4c41b84604bd9ddab8.
-Theorem 8.1 is on printed p.60, its finite-bit form Proposition A.23 on p.222.
+Theorem 1.1 is proved in Section 8.2. Appendix A.4 describes the finite
+algorithm, with the implementation steps indexed in THEOREM_8_1_MAP.md.
+This module defines the graph model and the target proposition.
 
-THIS FILE CONTAINS DEFINITIONS ONLY. NOTHING IN IT IS PROVED OR ASSUMED.
+## Statement and hypotheses
 
-* `WeakRecoveryAboveKS d γ ε` is the claim of Theorem 8.1 in the bit-time model
-  of `Solutions/PolyBit.lean`.
-* `WalkWitnessAndInertia d γ` is Lemma 8.6 (p.67), the paper's packaging of
-  [MRW24, Algorithm 4.1 and Lemmas 5.4, 5.14] and [BLM18, Section 3.2,
-  Theorem 4]. It is meant as a hypothesis of the final theorem.
-* `RandomSignRIP` is the consequence of [CP11, Theorem 2.3] that the paper
-  invokes on pp.62, 73 and 227. It is meant as a hypothesis of the final theorem.
+* `WeakRecoveryAboveKS d γ ε` is the assertion of Theorem 1.1 in the
+  bit-time model of `Solutions/PolyBit.lean`.
+* `WalkWitnessAndInertia d γ` packages the spectral input to Lemma 8.22.
+  The final theorem uses the two hypotheses in `KSLemma8_6Forms` separately,
+  `WalkWitness` and `BetheHessianInertia`, from [MRW24] and [BLM18].
+* `RandomSignRIP` gives the consequence of [CP11, Theorem 2.3] used in
+  the sketch and the implementation.
+`CitedAnalysis` states the Prékopa and isoperimetry hypotheses [LV07].
+`LV07MixingProof` proves the mixing lemma used in the walk analysis.
+`CitedAlgorithms` gives the two oracle contracts [GLS93] and [LV06].
 
-The remaining cited inputs ([GLS93], [LV06], [LV07]) are not stated here yet.
-Two of them speak about algorithms, so their form depends on the cost model.
-
-The two input statements below record how THE PAPER uses the cited results.
-They have not been compared with the cited papers themselves.
+See `KSTheorem81Seven` for the result with all seven inputs explicit,
+and `KSTheorem82` for the constant-privacy specialization in Theorem 8.1.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -110,9 +110,9 @@ def decodeLabel (n : ℕ) (word : List Bool) : Label n :=
 noncomputable def labelLaw (A : RandAlg) {n : ℕ} (G : Graph n) : PMF (Label n) :=
   (A.law (encodeGraph G)).map (decodeLabel n)
 
-/-! ## Theorem 8.1 -/
+/-! ## Theorem 1.1 -/
 
-/-- **Theorem 8.1 / Proposition A.23.** For the fixed parameters `d, γ, ε` there
+/-- **Theorem 1.1 / Proposition A23.** For the fixed parameters `d, γ, ε` there
 are one algorithm `A`, constants `c₀, c₁ > 0` and a size `n₀` such that
 
 1. `A` has polynomial bit-time and uses polynomially many fair random bits, on
@@ -137,7 +137,7 @@ def WeakRecoveryAboveKS (d γ ε : ℝ) : Prop :=
         eventProb ((sbmLaw d γ x).bind fun G => labelLaw A G)
           {y | c₀ ≤ absOverlap y x})
 
-/-! ## Cited input 1: Lemma 8.6, from [MRW24] and [BLM18] -/
+/-! ## Cited input 1: Lemma 8.22, from [MRW24] and [BLM18] -/
 
 /-- Adjacency as a symmetric Boolean relation without loops. -/
 def adj {n : ℕ} (G : Graph n) (i j : Fin n) : Bool :=
@@ -174,7 +174,7 @@ vertices, and zero at the vertices of degree above `B`. -/
 def retainedDegrees {n : ℕ} (B : ℕ) (G : Graph n) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.diagonal fun i => if degree G i ≤ B then (degree G i : ℝ) else 0
 
-/-- Equation (8.14): `H_G = t · Adj(G_B) − I − t² (D°_G − I)`. -/
+/-- Equation (8.57): `H_G = t · Adj(G_B) − I − t² (D°_G − I)`. -/
 noncomputable def filteredBetheHessian {n : ℕ} (B : ℕ) (t : ℝ) (G : Graph n) :
     Matrix (Fin n) (Fin n) ℝ :=
   t • truncAdjMatrix B G - 1 - t ^ 2 • (retainedDegrees B G - 1)
@@ -193,7 +193,7 @@ noncomputable def positiveEigenvalues {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ)
 noncomputable def randomLabelSBM (d γ : ℝ) (n : ℕ) : PMF (Label n × Graph n) :=
   (PMF.uniformOfFintype (Label n)).bind fun σ => (sbmLaw d γ σ).map fun G => (σ, G)
 
-/-- **Lemma 8.6 (Walk witness and inertia).** There are a degree cutoff `B`,
+/-- **Lemma 8.22 (Walk witness and inertia).** There are a degree cutoff `B`,
 a walk length `ℓ ≥ 1`, a parameter `1/(dγ) < t < 1/√d` and `α_w > 0` with:
 
 * under uniformly random labels `σ` and `G ∼ SBM(d, γ, σ)`, the event
@@ -239,8 +239,8 @@ def RankTwoRIP {n m : ℕ} (δ : ℝ) (ξ : Fin m → Fin n → Fin n → Bool) 
 /-- **The use of [CP11, Theorem 2.3] in the paper.** For every distortion
 `δ ∈ (0, 1)` and every rate `c > 0` there is a constant `C` such that, whenever
 `m ≥ C n`, independent uniform signs give a map with rank-two RIP constant `δ`
-except with probability at most `exp (-c n)`. The paper uses `c = 1` on p.62
-and `c = 12` on pp.73 and 227. -/
+except with probability at most `exp (-c n)`. The paper uses `c = 1`
+and `c = 12` and 227. -/
 def RandomSignRIP : Prop :=
   ∀ δ : ℝ, 0 < δ → δ < 1 → ∀ c : ℝ, 0 < c → ∃ C : ℝ, 0 < C ∧
     ∀ n m : ℕ, 1 ≤ n → C * n ≤ m →

@@ -100,10 +100,10 @@ theorem rpow_div_pow_nat {a : ℝ} (ha : 0 < a) {p : ℕ} (hp : 0 < p) (b : ℝ)
   rw [← Real.rpow_natCast (a ^ (b / (p : ℝ))) p, ← Real.rpow_mul ha.le]
   rw [div_mul_cancel₀ _ hp']
 
-/-- The exponent in the A.64 projection error. -/
+/-- The exponent in the A64 projection error. -/
 def utilityExponent (model : Model) : ℝ := if model = .additive then 1 else 2
 
-/-- The nuclear-tail coefficient in A.64. -/
+/-- The nuclear-tail coefficient in A64. -/
 def utilityTailCoefficient (model : Model) : ℝ := if model = .additive then 9 else 14
 
 /-- The exact real root of the rational certificate moment cap. -/
@@ -179,7 +179,7 @@ theorem utilityTraceCap_bounds {p : Parameters} (hα : (0 : ℝ) < p.α)
   · exact ⟨htR.trans (by simpa only [mul_one] using mul_le_mul_of_nonneg_left h1 hT),
       mul_le_mul_of_nonneg_left h2 hT⟩
 
-/-- A.64 uses the trace cap in the additive model and the computable
+/-- A64 uses the trace cap in the additive model and the computable
 covariance cap in the strong model. -/
 noncomputable def finiteUtilityVariance (p : Parameters) : ℝ :=
   if p.model = .additive then (p.t : ℝ) else (finiteCovarianceBound p : ℝ)

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 namespace PurePrivacy1694
 
-/-- The polynomial-bit weak recovery theorem after proving the mixing input. -/
+/-- Theorem 1.1 (Appendix A.4), with the mixing input proved in Lean. -/
 theorem theorem8_1_seven {d γ ε : ℝ} (hε : 0 < ε) (hγ0 : 0 < γ) (hγ1 : γ < 1)
     (hKS : 1 < d * γ ^ 2)
     (hW : KSMain.WalkWitness d γ) (hI : KSMain.BetheHessianInertia d γ)

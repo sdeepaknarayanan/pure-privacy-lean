@@ -39,7 +39,7 @@ theorem evalAffineScalarList_polyTime {A : Type} {encA : A ↪ List Bool}
   exact ComputableInPolyTime.rat_add' hc
     (MaxCut.TM.ratSum_polyTime.comp ((ComputableInPolyTime.map hm).comp hz))
 
-/-- Compile the exact A.57 estimate using a single packed feasibility-test certificate. -/
+/-- Compile the exact A57 estimate using a single packed feasibility-test certificate. -/
 theorem estimateCertificateDeficit_polyTime {A : Type} {encA : A ↪ List Bool}
     (solve : SoS.Solver.Input → SoS.Solver.Output)
     {p : A → CertificateProgramParams} {q : A → ℕ}

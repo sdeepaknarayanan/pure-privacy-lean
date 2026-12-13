@@ -6,7 +6,7 @@ import Solutions.KSA28VolumeRescale
 
 set_option autoImplicit false
 
-/-! The guarded, tape-computable A.28 field and its amplified probability guarantee. -/
+/-! The guarded, tape-computable A28 field and its amplified probability guarantee. -/
 
 namespace PurePrivacy1694.KST81.A28
 

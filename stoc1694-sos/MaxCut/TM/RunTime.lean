@@ -6,7 +6,7 @@ public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.B
 @[expose] public section
 
 /-!
-# Milestone 2: the running time
+# Running time for Theorem 9.1
 
 `runsWithin_alg`: for a solver function computed within `timeBound C₀`, there are absolute
 `Ec, D', Ep, C` such that for every `c` with `e > 0` the algorithm `alg solve c.par` with
@@ -117,7 +117,7 @@ theorem exp_eq (Ec D' C Ep x : ℕ) : Ec * (D' * (C * x * Ep) + D' + 1) = Ec * (
   ring
 
 set_option maxHeartbeats 1000000 in
-/-- **Milestone 2.** -/
+/-- **Running time for Theorem 9.1.** -/
 theorem runsWithin_alg (solve : Input → Output) (C₀ : ℕ)
     (hs₀ : ComputableInTimeAndSpace solve encInput encOutput (timeBound C₀)
       (fun x ↦ timeBound C₀ x + (encInput x).length)) :

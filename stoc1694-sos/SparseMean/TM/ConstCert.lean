@@ -3,7 +3,7 @@ import SparseMean.Assembly.Constants
 import SparseMean.Bit.Statement
 
 /-!
-# Polynomial-time certificates for the rational constants (`TM_PLAN.md`, item C1)
+# Polynomial-time certificates for the rational constants
 
 The rational stand-ins of `SparseMean/Assembly/Constants.lean` are computable in polynomial time
 (cslib-frontier's `ComputableInPolyTime`), with rationals in `encRat`, naturals in binary

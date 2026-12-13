@@ -5,10 +5,10 @@ import SparseMean.Assembly.DeficitInstance
 import SparseMean.Assembly.DataEvents
 
 /-!
-# Utility of the sketch and the radius stages of `alg` (`ASSEMBLY_PLAN.md`, utility chain, steps 4–6)
+# Utility of the sketch and the radius stages of `alg`
 
 The hypotheses `hsk` and `hrad` of `alg_outBad_le_half` (`AlgUtility.lean`) for the concrete
-components `parts T solve S coinsS` (`Concrete.lean`), on the utility inputs of the frozen
+components `parts T solve S coinsS` (`Concrete.lean`), on the utility inputs of the specified
 statement: the input `((k, d, R, ε, α, β), ℓ₀, records (π ∘ X))` with `ℓ₀ = meshOf k η̂`,
 `η̂ = etaQ c α`, and `X` an `η₀`-corruption (`η₀ ≤ η`) of `X⋆` in the data event.
 

@@ -3,7 +3,7 @@ import SparseMean.Assembly.AlgUtility
 import SparseMean.TM.RecordDecode
 
 /-!
-# Polynomial-time certificates for the normalization and the sketch (`TM_PLAN.md`, §5)
+# Polynomial-time certificates for the normalization and the sketch
 
 ## Normalization (`normRec`)
 

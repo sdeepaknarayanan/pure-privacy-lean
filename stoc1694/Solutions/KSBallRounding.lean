@@ -1,9 +1,9 @@
 import Solutions.KSRoundingProbability
 
 /-!
-# Final ball rounding in Proposition A.23 / Algorithm A.37
+# Final ball rounding in Proposition A23 / Algorithm A37
 
-Submitted paper 1694, printed p. 250. We use explicit scaled coordinates
+Appendix A.4, step A37. We use explicit scaled coordinates
 `yᵢ = sqrt(n) * rawYᵢ` and binary planted labels `zᵢ`, so the source bounds are
 `∑ yᵢ² ≤ n R²` and `|∑ yᵢ zᵢ| ≥ n t_b/8`. The latter follows from the paper's
 `|<rawY,v*>| ≥ sqrt(b)/8` and `t_b ≤ sqrt(b)`.
@@ -114,7 +114,7 @@ theorem ball_expectation_abs (R t_b M : ℝ) (y z : ι → ℝ)
   exact expectation_abs_ge_of_mean (ballBiases M y) z _ σ
     (2 * signalThreshold t_b M) hn hσ hmean
 
-/-- The exact exponential rounding failure bound used in the proof of A.23.
+/-- The exact exponential rounding failure bound used in the proof of A23.
 The threshold is `a*=t_b/(32M)` and the exponent is `n t_b²/(2048M²)`. -/
 theorem ball_rounding_failure (R t_b M : ℝ) (y z : ι → ℝ)
     (hn : 0 < Fintype.card ι) (hR : 0 < R) (ht : 0 < t_b)

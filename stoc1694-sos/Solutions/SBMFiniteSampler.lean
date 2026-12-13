@@ -8,7 +8,7 @@ public import Solutions.SBMSamplerTransfer
 set_option autoImplicit false
 
 /-!
-The finite sampler of A.16 from certified rational transition intervals onward.
+The finite sampler of A16 from certified rational transition intervals onward.
 This theorem joins the actual downward rounding, cumulative-ticket sampling,
 Boolean-tape execution, TV telescoping and pure-privacy transfer.
 
@@ -22,7 +22,7 @@ namespace PurePrivacy1694.SBM
 open SBM1694FiniteWalk
 
 /-- Pure privacy of the implemented rounded-neighbor walk, from certified lower
-intervals and the reference-chain estimates in the submitted appendix. -/
+intervals and the reference-chain estimates in the finite construction. -/
 theorem finite_sampler_pureDP_from_intervals
     {D S : Type*} [Fintype S] {q m : ℕ}
     (adj : D → D → Prop) (lower : D → S → Fin m → ℚ)

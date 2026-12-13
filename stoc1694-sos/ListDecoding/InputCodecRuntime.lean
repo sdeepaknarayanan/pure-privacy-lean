@@ -7,7 +7,7 @@ public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.P
 /-!
 # Bit complexity of the input and output codecs
 
-The deterministic machines use the frozen bit layouts and reject the same malformed
+The deterministic machines use the bit layouts and reject the same malformed
 words as the executable decoders, with polynomial time and encoded output length.
 -/
 

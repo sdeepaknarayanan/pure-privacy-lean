@@ -9,11 +9,11 @@ import Solutions.KSCertificateBridge
 set_option autoImplicit false
 
 /-!
-# Interfaces and glue for Theorem 8.1 (work package WP-A)
+# Interfaces and glue for Theorem 1.1
 
-Source: STOC 2027 submission 1694, Section 8.2 (printed pp.71–80) and
-Appendix A.4 (printed pp.222–251), in particular (8.6), (8.23)–(8.25),
-(8.34)–(8.37), (A.58)–(A.61) and Lemma A.25 (printed p.230).
+See Section 8.2 and
+Appendix A.4, in particular (8.6), (8.16)–(8.17),
+(8.27)–(8.30), (E58)–(E61) and Lemma A25.
 
 This file connects definitions made independently in other files.
 
@@ -29,13 +29,13 @@ This file connects definitions made independently in other files.
    measurable events agree.
 3. **Sign conventions.** `KS.sign false = 1` whereas `KSMain.sign true = 1`.
    `canonicalToLabel` converts canonical labels, and both absolute overlaps agree.
-4. **Latent score sensitivity** (8.25): `|F_G − F_{G'}| ≤ Γ L / n` for the actual
+4. **Latent score sensitivity** (8.17): `|F_G − F_{G'}| ≤ Γ L / n` for the actual
    latent score whenever the certificate matrices differ by at most `L` in
    entrywise `ℓ¹`.
-5. **Lemma A.25 for the actual certificate.** Rational bounds `K, L, η` for the
-   certificate matrix of (A.15), and all four assertions of Lemma A.25 for
+5. **Lemma A25 for the actual certificate.** Rational bounds `K, L, η` for the
+   certificate matrix of (E15), and all four assertions of Lemma A25 for
    `numericalDepth` with the parameters `Γ = 2 + 4K/η`, `Δ = Γ L`, `h = ην/16`,
-   `b = η/(16K)` of (A.4.2), with Lemma 8.6 as the only hypothesis about graphs.
+   `b = η/(16K)` of (A.4), with Lemma 8.22 as the only hypothesis about graphs.
    Sensitivity is stated for edge-adjacent graphs `KSMain.Graph n` and the useful
    event for the SBM law of the main statement; `bitsOfGraph` transfers between
    the bit-vector model of `KS1694Graph` and `KSMain.Graph n`.
@@ -243,7 +243,7 @@ theorem absOverlap_eq_absoluteOverlap {n : ℕ} (x y : Fin n → Bool) :
   simp only [mainSign_eq_neg_sign, neg_mul_neg]
 
 /-- A canonical label as a main-statement label; its first sign is `+1` in the
-`KSMain` convention, as in the output set `Ω_n = {x : x₁ = 1}` of Proposition A.23. -/
+`KSMain` convention, as in the output set `Ω_n = {x : x₁ = 1}` of Proposition A23. -/
 def canonicalToLabel (n : ℕ) (c : KS.CanonicalLabel n) : KSMain.Label n :=
   fun i => !(KS.expandCanonical n c i)
 
@@ -284,7 +284,7 @@ theorem absOverlap_canonicalize (n : ℕ) (x y : KSMain.Label n) :
   rw [absOverlap_canonicalToLabel, KS.canonicalization_preserves_absoluteOverlap,
     absOverlap_eq_absoluteOverlap]
 
-/-- The success event of Theorem 8.1 for a canonical output law, read on canonical labels. -/
+/-- The success event of Theorem 1.1 for a canonical output law, read on canonical labels. -/
 theorem eventProb_map_canonicalToLabel (n : ℕ) (P : PMF (KS.CanonicalLabel n))
     (x : KSMain.Label n) (c₀ : ℝ) :
     KSMain.eventProb (P.map (canonicalToLabel n)) {y | c₀ ≤ KSMain.absOverlap y x} =
@@ -307,7 +307,7 @@ private theorem entrywiseL1_nonneg {n : ℕ} (Q : Matrix (Fin n) (Fin n) ℝ) :
     0 ≤ entrywiseL1 Q :=
   Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => abs_nonneg (Q i j)
 
-/-- (8.25): for every linear map `A` and latent point `z`, the latent score changes by at
+/-- (8.17): for every linear map `A` and latent point `z`, the latent score changes by at
 most `Γ L / n` when the certificate matrix changes by at most `L` in entrywise `ℓ¹`. -/
 theorem latentScore_sensitivity {n : ℕ} (hn : 0 < n)
     (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] F) (Γ η a w L : ℝ) (hΓ : 0 ≤ Γ)
@@ -336,7 +336,7 @@ theorem latentScore_sensitivity {n : ℕ} (hn : 0 < n)
     simp only [Set.image_empty, sub_self, abs_zero]
     positivity
 
-/-- (8.25) on graphs: if the certificate matrices of edge-adjacent graphs are at
+/-- (8.17) on graphs: if the certificate matrices of edge-adjacent graphs are at
 entrywise-`ℓ¹` distance at most `L`, the latent scores are at distance at most `Γ L / n`. -/
 theorem latentScore_edge_sensitivity {n : ℕ} (hn : 0 < n)
     (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] F) (Γ η a w L : ℝ) (hΓ : 0 ≤ Γ)
@@ -349,17 +349,17 @@ theorem latentScore_edge_sensitivity {n : ℕ} (hn : 0 < n)
 
 end Latent
 
-/-! ## 5. Lemma A.25 for the actual certificate -/
+/-! ## 5. Lemma A25 for the actual certificate -/
 
 section LemmaA25
 
-/-- The SDP diagonal cap `Γ = 2 + 4K/η` of (A.4.2). -/
+/-- The SDP diagonal cap `Γ = 2 + 4K/η` of (A.4). -/
 def ksGamma (K η : ℚ) : ℚ := 2 + 4 * K / η
 
-/-- The depth margin `h = ην/16` of (A.4.2). -/
+/-- The depth margin `h = ην/16` of (A.4). -/
 def ksMargin (η ν : ℚ) : ℚ := η * ν / 16
 
-/-- The planted-signal threshold `b = η/(16K)` of (A.4.2). -/
+/-- The planted-signal threshold `b = η/(16K)` of (A.4). -/
 def ksSignal (K η : ℚ) : ℚ := η / (16 * K)
 
 /-- Optimum sensitivity over a compact graph-independent subset of the feasible set,
@@ -378,7 +378,7 @@ private theorem optimum_sensitivity_compact {n : ℕ} (hn : 0 < n) (Γ L η : �
     simp only [Set.image_empty, sub_self, abs_zero]
     positivity
 
-/-- Lemma A.25, sensitivity, for two matrices at entrywise-`ℓ¹` distance at most `L`: the
+/-- Lemma A25, sensitivity, for two matrices at entrywise-`ℓ¹` distance at most `L`: the
 numerical depths computed from any certified lower values of their optima differ by at most one. -/
 theorem numericalDepth_sensitivity_of_matrices {n : ℕ} (Γ L h : ℚ) (hΓ : 0 < Γ) (hL : 0 < L)
     (η ν : ℝ) (Q Q' : Matrix (Fin n) (Fin n) ℝ) (hQ : entrywiseL1 (Q - Q') ≤ (L : ℝ))
@@ -435,8 +435,8 @@ theorem entrywiseL1_le_of_edgeAdjacent {n : ℕ} (f : KSMain.Graph n → Matrix 
   have hb := hbits i _ _ hi
   rwa [graphOfBits_bitsOfGraph, graphOfBits_bitsOfGraph] at hb
 
-/-- Proposition 8.5 with rational bounds (A.4.1–A.4.2): from Lemma 8.6, the certificate
-matrix of (A.15) has rational row bound `K`, rational edge bound `L` and a rational
+/-- Proposition 8.2 with rational bounds (A.4): from Lemma 8.22, the certificate
+matrix of (E15) has rational row bound `K`, rational edge bound `L` and a rational
 planted lower bound `η ≤ K` on an event of probability tending to one. -/
 theorem rationalCertificate {d γ : ℝ} (hd : 0 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
     (h86 : KSMain.WalkWitnessAndInertia d γ) :
@@ -478,7 +478,7 @@ theorem rationalCertificate {d γ : ℝ} (hd : 0 < d) (hγ0 : 0 < γ) (hγ1 : γ
   rintro ω ⟨heig, hquad⟩
   exact ⟨heig, hηη₀.trans hquad⟩
 
-/-- Lemma A.25, statistical part (A.29), for the actual certificate with rational bounds
+/-- Lemma A25, statistical part (E29), for the actual certificate with rational bounds
 `K, L, η` and rational `ν ∈ (0, 1)`, with `Γ = 2 + 4K/η`, `h = ην/16` and `b = η/(16K)`. -/
 theorem lemmaA25_useful_event {d γ : ℝ} (hd : 0 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
     (B ℓ k : ℕ) (t s₀ : ℝ) (K L η : ℚ) (hη : 0 < η) (hηK : η ≤ K) (hL : 0 < L)
@@ -568,7 +568,7 @@ private theorem labelOfSigns_mainSign {n : ℕ} (x : KSMain.Label n) :
   unfold KSCert.labelOfSigns
   cases h : x i <;> norm_num [KSMain.sign, h]
 
-/-- Lemma A.25, statistical part (A.29), under the SBM law of the main statement on
+/-- Lemma A25, statistical part (E29), under the SBM law of the main statement on
 `KSMain.Graph n`, for every balanced labelling `x` and planted vector `x/√n`. -/
 theorem lemmaA25_useful_event_main {d γ : ℝ} (hd : 0 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
     (B ℓ k : ℕ) (t s₀ : ℝ) (K L η : ℚ) (hη : 0 < η) (hηK : η ≤ K) (hL : 0 < L)
@@ -615,12 +615,12 @@ theorem lemmaA25_useful_event_main {d γ : ℝ} (hd : 0 < d) (hγ0 : 0 < γ) (h�
     map_measureReal_apply (measurable_of_finite _) (Set.toFinite _).measurableSet]
   exact h
 
-/-- **Lemma A.25 for the actual certificate.** With Lemma 8.6 as the only hypothesis about
+/-- **Lemma A25 for the actual certificate.** With Lemma 8.22 as the only hypothesis about
 graphs, there are certificate parameters and rational bounds `K, L, η` such that, for every
 rational `ν ∈ (0, 1)`, with `Γ = 2 + 4K/η`, `Δ = Γ L`, `h = ην/16`, `b = η/(16K)`, the
-numerical depth (A.27) computed from any certified lower optima (Lemma A.24) has edge
-sensitivity at most one on every graph, vanishes off `C = {A_G > h}`, satisfies (A.28),
-and the useful-graph event (A.29) fails with probability at most `2 e^{-cn}`. -/
+numerical depth (E27) computed from any certified lower optima (Lemma A24) has edge
+sensitivity at most one on every graph, vanishes off `C = {A_G > h}`, satisfies (E28),
+and the useful-graph event (E29) fails with probability at most `2 e^{-cn}`. -/
 theorem lemmaA25 {d γ : ℝ} (hd : 0 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
     (h86 : KSMain.WalkWitnessAndInertia d γ) :
     ∃ (B ℓ k : ℕ) (t s₀ : ℝ) (K L η : ℚ), 0 < η ∧ η ≤ K ∧ 0 < L ∧

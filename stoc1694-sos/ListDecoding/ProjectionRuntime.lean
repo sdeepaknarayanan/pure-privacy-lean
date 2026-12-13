@@ -7,7 +7,7 @@ public import MaxCut.TM.Prim
 # Bit complexity of recordwise projection
 
 The column matrix is represented as a list of rational columns. The ambient dimension is
-unary, while all coordinates use the frozen binary rational encoding.
+unary, while all coordinates use the binary rational encoding.
 -/
 
 @[expose] public section

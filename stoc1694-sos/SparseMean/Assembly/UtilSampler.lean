@@ -9,7 +9,7 @@ import SparseMean.Assembly.UtilRadius
 /-!
 # Utility of the sampler and decoding stages of `alg (parts T solve S coinsS)`
 
-`ASSEMBLY_PLAN.md`, "The utility chain (A5)", steps 5, 7 and 8, and "Error terms". This file
+For the utility proof of the bit algorithm in Appendix A.6, this file
 discharges the hypothesis `hsamp` of `alg_outBad_le_half` for the concrete algorithm of
 `Concrete.lean`: for every sketch whose matrix is RIP of order `2k` with constant `1/10`, and
 every radius `L̂` with the conclusion of radius selection (`f(L̂) ≤ (5/2) η̂ n` and

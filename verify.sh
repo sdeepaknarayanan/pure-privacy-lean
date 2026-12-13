@@ -137,21 +137,23 @@ verify_stoc1694() {
   (
     cd "$ROOT_DIR/stoc1694"
     lake exe cache get
-    lake build Solutions.KSTheorem81Seven Solutions.SBMPartialFinal \
+    lake build Solutions.KSTheorem81Seven Solutions.KSTheorem82 Solutions.SBMPartialFinal \
                Solutions.Lemma41 Solutions.PrivacyExtension
     out=$(lake env lean --stdin <<'EOF'
 import Solutions.KSTheorem81Seven
+import Solutions.KSTheorem82
 import Solutions.SBMPartialFinal
 import Solutions.Lemma41
 import Solutions.PrivacyExtension
 #print axioms PurePrivacy1694.theorem8_1_seven
+#print axioms PurePrivacy1694.theorem8_2
 #print axioms PurePrivacy1694.theorem7_1
 #print axioms PurePrivacy1694.lemma4_1
 #print axioms PurePrivacy1694.lemma4_1_exponential
 #print axioms PurePrivacy1694.lemma_5_1
 EOF
     )
-    check_axioms_output "$out" 5
+    check_axioms_output "$out" 6
   )
 }
 

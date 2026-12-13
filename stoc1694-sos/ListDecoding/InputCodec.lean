@@ -3,11 +3,11 @@ module
 public import ListDecoding.OracleReplay
 
 /-!
-# Executable decoders for the frozen binary layouts
+# Executable decoders for the binary layouts
 
 The same framed decoding used for the oracle calls reads the main rational dataset,
 its public parameters, and the output list. The canonical check rejects malformed
-words while leaving the frozen embeddings intact.
+words while leaving the embeddings intact.
 -/
 
 @[expose] public section
@@ -53,7 +53,7 @@ def inputFields : List Bool → Option Input :=
   readPair decodeHKMNRat <| readPair decodeHKMNRat <| readPair decodeHKMNRat <|
   readPair decodeHKMNRat (readList (readList decodeHKMNRat))
 
-/-- Decode the binary input only when it is in the frozen embedding's image. -/
+/-- Decode the binary input only when it is in the embedding's image. -/
 def decodeInput (w : List Bool) : Option Input :=
   (inputFields w).filter (fun x => decide (encInput x = w))
 

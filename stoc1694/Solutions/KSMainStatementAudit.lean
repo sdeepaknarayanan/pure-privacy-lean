@@ -3,7 +3,7 @@ import Solutions.KSMainStatement
 set_option autoImplicit false
 
 /-!
-# Concrete checks of the definitions behind the Theorem 8.1 statement
+# Concrete checks of the definitions behind the Theorem 1.1 statement
 
 Each `#guard` evaluates a definition of `Solutions/KSMainStatement.lean` or
 `Solutions/PolyBit.lean` on a small example whose value was computed by hand.

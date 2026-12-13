@@ -3,7 +3,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Analysis.Convex.Basic
 
 /-!
-# Counting grid points in a convex body ([HKMN23, Fact 4.6], `fact:hkmn-grid`)
+# Counting grid points in a convex body ([HKMN23, Fact 4.6], `LatticeVolume`)
 
 Let `K ⊆ ℝ^D` be bounded and convex with `ball x₀ r ⊆ K`, and `γ > 0`.  Each grid point `p` of
 `γℤ^D` gets the cell `p + [0, γ)^D` (volume `γ^D`, norms `< γ√D`); the cells partition space.
@@ -312,7 +312,7 @@ theorem grid_count_sharp (hD : 0 < D) {K : Set (EuclideanSpace ℝ (Fin D))} (hK
       ENNReal.toReal_ofReal (pow_nonneg (by linarith : (0 : ℝ) ≤ 1 + γ * √(D : ℝ) / r) D)]
       using h
 
-/-- **Fact 4.6 of [HKMN23]** (`fact:hkmn-grid`).  Let `K ⊆ ℝ^D` (`D ≥ 1`) be a bounded
+/-- **Fact 4.6 of [HKMN23]** (`LatticeVolume`).  Let `K ⊆ ℝ^D` (`D ≥ 1`) be a bounded
 convex set containing an open ball of radius `r`, and let `0 < γ ≤ r / (2 D³)`.  Then
 `N = #(γℤ^D ∩ K)` is finite and
 `(1 - γ D² / r) vol(K) / γ^D ≤ N ≤ (1 + 2 γ D² / r) vol(K) / γ^D`. -/

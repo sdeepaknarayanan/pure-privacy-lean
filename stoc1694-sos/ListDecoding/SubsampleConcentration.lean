@@ -158,7 +158,7 @@ theorem tensorMatrix_sampling_withoutReplacement (hMat : Cited.MatrixSamplingWit
   rwa [hMean, subsample_reindex_opNorm]
 
 
-/-- The two cases of Lemma 11.52's matrix tail use exactly its dimension factor.
+/-- Matrix tail for the Appendix A.7 version of Lemma 11.41, using the Hoeffding bound for `t ≥ 4`.
 The constant 80000 simultaneously covers Hoeffding and Bernstein. -/
 theorem trimmedTensor_sampling_tail (hMat : Cited.MatrixSamplingWithoutReplacement)
     {N d k s : ℕ} (hd : 0 < d) (hk : 0 < k)

@@ -4,7 +4,7 @@ public import ListDecoding.MixtureWeights
 public import MaxCut.TM.ParamsCert
 public import MaxCut.TM.WalkCert
 
-/-! Bit-machine certificates for the rational exponential coefficients of A.69. -/
+/-! Bit-machine certificates for the rational exponential coefficients of A69. -/
 
 @[expose] public section
 

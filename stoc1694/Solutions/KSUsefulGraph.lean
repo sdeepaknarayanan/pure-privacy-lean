@@ -4,9 +4,9 @@ import Solutions.KSScoreSensitivity
 /-!
 # Exponential useful-graph bounds from the matrix-certificate event
 
-Source: submitted STOC 2027 paper 1694, “Pure privacy for structured problems
-in polynomial time”, Lemma 8.11, printed page 72 (PDF page 73), and Lemma A.25,
-printed pages 230–231 (PDF pages 231–232).
+See “Pure privacy for structured problems
+in polynomial time”, Lemma 8.6, and Lemma A25,
+the certified depth estimate used in Appendix A.4.
 
 The upstream matrix-certificate probability and its two deterministic gap
 bounds remain explicit inputs.  The expectation lower bounds, exponential
@@ -202,7 +202,7 @@ theorem sourceRate_pos {d Δ η ν ρ : ℝ} (hd : 0 < d) (hΔ : 0 < Δ)
   unfold sourceRate
   exact lt_min (gapRate_pos hd hΔ (by positivity)) (gapRate_pos hd hΔ (by positivity))
 
-/-- The two statistical bounds in Lemma 8.11 / (A.29), before replacing the
+/-- The two statistical bounds in Lemma 8.6 / (E29), before replacing the
 positive `J` bound by its exact-optimizer consequence. -/
 theorem source_useful_probability_ge {n : ℕ} (hn : 0 < n)
     (p : Fin (n.choose 2) → unitInterval)

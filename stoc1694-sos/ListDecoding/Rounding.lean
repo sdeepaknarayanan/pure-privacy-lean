@@ -256,7 +256,7 @@ private theorem roundingSlack (k : ℕ) :
     rw [hbase]
     linarith
 
-/-- Public coordinatewise rounding preserves the frozen empirical moment certificates. -/
+/-- Public coordinatewise rounding preserves the empirical moment certificates. -/
 theorem certificateTransfer : CertificateTransfer := by
   intro n d X I μ j hd hj hI
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, j = k + 1 := ⟨j - 1, by omega⟩

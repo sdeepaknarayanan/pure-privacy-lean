@@ -3,17 +3,17 @@ import Solutions.KSWeakRecoveryLaw
 set_option autoImplicit false
 
 /-!
-# Theorem 8.1 at law level for every finite instance meeting the specification
+# Theorem 1.1 at law level for every finite instance meeting the specification
 
-Source: STOC 2027 submission 1694, Theorem 8.1 (printed p.60) and Proposition A.23 (printed
-p.222), proved in "Proof of Proposition A.23 and Theorem 8.1" (printed pp.250–251) with
-Algorithm A.37 (printed p.250); Lemma A.35 (printed p.248) and the precisions chosen in its proof;
-the computable evaluators of Lemmas A.30 and A.31.
+See Theorem 1.1 and Proposition A23
+in the implementation index, where the proof uses
+Algorithm A37; Lemma A35 and the precisions chosen in its proof;
+the computable evaluators of Lemmas A30 and A31.
 
-`KSWeakRecoveryLaw` proves Theorem 8.1 at law level for the dyadic instance `dyadicFinite I` of
+`KSWeakRecoveryLaw` proves Theorem 1.1 at law level for the dyadic instance `dyadicFinite I` of
 `KSA35`, whose evaluators are floors of exact reals. This file proves the same statements for every
-finite instance `F : A37Finite I` that meets the specification used by Lemma A.35, so that the
-[C] layer can plug in any computable instance (for example rational evaluators from Lemma A.30).
+finite instance `F : A37Finite I` that meets the specification used by Lemma A35, so that the
+[C] layer can plug in any computable instance (for example rational evaluators from Lemma A30).
 
 ## Main statements
 
@@ -21,11 +21,11 @@ finite instance `F : A37Finite I` that meets the specification used by Lemma A.3
    tolerances `F.FiniteSpec`, the tape form `F.DyadicData`, walk precision
    `kW ≥ walkPrecision n N R ℓ h_y M`, reference precision `kRef ≥ refPrecision n K_ref R v M`,
    and at least `30n + 4` bits for each of the three branch coins. `A37FiniteSpecOK.a35Holds` is
-   Lemma A.35 for such an instance (`KSA37.lemmaA35_of_precision`).
+   Lemma A35 for such an instance (`KSA37.lemmaA35_of_precision`).
 2. **Privacy for every finite instance** (`a37Law_private_componentOf_gen`): the general form of
    `KSField.a37Law_private_componentOf` (stated there for `dyadicFinite I`), proved from
    `KSField.a37Law_private_closed`, which holds for every `F` with `A35Holds`.
-3. **Theorem 8.1 at law level** (`weakRecovery_lawLevel_gen`): the conclusions of
+3. **Theorem 1.1 at law level** (`weakRecovery_lawLevel_gen`): the conclusions of
    `weakRecovery_lawLevel` for the law `F.a37Law n₀(pub) q₀(pub)` of every `F` with
    `A37FiniteSpecOK pub I F`, with the same public data `pub` and constants for all such `F`.
 4. **The same for the tape function** (`weakRecovery_lawLevel_run_gen`): the law of `F.a37Run` on
@@ -57,11 +57,11 @@ section Spec
 
 variable {d γ ε : ℝ}
 
-/-- **The specification of a finite instance of Algorithm A.37** for inputs `I` built from `pub`:
+/-- **The specification of a finite instance of Algorithm A37** for inputs `I` built from `pub`:
 the evaluator tolerances, the dyadic tape form and the precisions of `KSA37.lemmaA35_of_precision`. -/
 structure A37FiniteSpecOK (pub : A37Public d γ ε) {n : ℕ} {Tp : Type}
     (I : A37Inputs n (SignSketch pub.prm.CT n) Tp) (F : A37Finite I) : Prop where
-  /-- Lemmas A.30, A.31 at the precisions of Lemmas A.33–A.35: the evaluator tolerances. -/
+  /-- Lemmas A30, A31 at the precisions of Lemmas A33–A35: the evaluator tolerances. -/
   finiteSpec : F.FiniteSpec
   /-- The tape form of the evaluators and coins (dyadic outputs, numerators `≤ 2^b`). -/
   dyadicData : F.DyadicData
@@ -69,14 +69,14 @@ structure A37FiniteSpecOK (pub : A37Public d γ ε) {n : ℕ} {Tp : Type}
   kW_ge : walkPrecision n I.N I.R I.ℓ I.hy I.Mr ≤ F.kW
   /-- The reference precision: `kRef ≥ refPrecision n K_ref R v M`. -/
   kRef_ge : refPrecision n I.Kref I.R I.v I.Mr ≤ F.kRef
-  /-- At least `30n + 4` bits for the extension coin `v̂` of (A.57). -/
+  /-- At least `30n + 4` bits for the extension coin `v̂` of (E57). -/
   bV_ge : 30 * n + 4 ≤ F.bV
-  /-- At least `30n + 4` bits for the inner repair coin `λ̂` of (A.51). -/
+  /-- At least `30n + 4` bits for the inner repair coin `λ̂` of (E51). -/
   bL_ge : 30 * n + 4 ≤ F.bL
-  /-- At least `30n + 4` bits for the reference coin `ρ̂` of (A.55). -/
+  /-- At least `30n + 4` bits for the reference coin `ρ̂` of (E55). -/
   bR_ge : 30 * n + 4 ≤ F.bR
 
-/-- **Lemma A.35 for a finite instance meeting the specification**:
+/-- **Lemma A35 for a finite instance meeting the specification**:
 `‖P^fin_G − P⁰_G‖_TV ≤ 2^{-30n}` on every graph. -/
 theorem A37FiniteSpecOK.a35Holds {pub : A37Public d γ ε} {n : ℕ} {Tp : Type} [Fintype Tp]
     [Nonempty Tp] {I : A37Inputs n (SignSketch pub.prm.CT n) Tp} {F : A37Finite I}
@@ -104,7 +104,7 @@ private lemma pos_of_n0_gen (P : KSParams.KSPublicParams d γ ε K L η RIPConst
     (hn : P.n0 ≤ n) : 0 < n :=
   lt_of_lt_of_le (by have := P.four_le_n0; omega) hn
 
-/-- Below the size cutoff, the output law of Algorithm A.37 is graph-independent, hence private. -/
+/-- Below the size cutoff, the output law of Algorithm A37 is graph-independent, hence private. -/
 private lemma a37Law_small_private_gen {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonempty Sk]
     [Fintype Tp] [Nonempty Tp] {I : A37Inputs n Sk Tp} (F : A37Finite I) {cutoff q0 : ℕ}
     (hn : n < cutoff) {ε' : ℝ} (hε : 0 ≤ ε') :
@@ -114,8 +114,8 @@ private lemma a37Law_small_private_gen {n : ℕ} {Sk Tp : Type} [Fintype Sk] [No
     KS.finalLaw_small_private _ n cutoff q0 _ ε' (Or.inr hn) hε
   exact KSGlue.pureDP_map _ _ _ _ ((KSGlue.pureDP_iff_gated _ _ _).mpr hgated)
 
-/-- **Privacy of Algorithm A.37 with the actual component data, for every finite instance with
-Lemma A.35**: the statement of `KSField.a37Law_private_componentOf` for any `F` with `A35Holds`
+/-- **Privacy of Algorithm A37 with the actual component data, for every finite instance with
+Lemma A35**: the statement of `KSField.a37Law_private_componentOf` for any `F` with `A35Holds`
 in place of `dyadicFinite I`. -/
 theorem a37Law_private_componentOf_gen {C : ℝ} (hC0 : 0 < C) (hC : KSCached.WalkConstant C)
     (hPre : Cited.PrekopaMarginal) (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
@@ -200,13 +200,13 @@ theorem a37Law_private_componentOf_gen {C : ℝ} (hC0 : 0 < C) (hC : KSCached.Wa
 
 end Privacy
 
-/-! ## 3. Theorem 8.1 at law level for every finite instance -/
+/-! ## 3. Theorem 1.1 at law level for every finite instance -/
 
 section Main
 
 variable {d γ ε : ℝ}
 
-/-- **Theorem 8.1 at law level for every finite instance meeting the specification**: as
+/-- **Theorem 1.1 at law level for every finite instance meeting the specification**: as
 `weakRecovery_lawLevel`, with the same public data `pub` and constants `c₀, c₁, n₀` for the law
 `F.a37Law n₀(pub) q₀(pub)` of every `F : A37Finite I` with `A37FiniteSpecOK pub I F`. -/
 theorem weakRecovery_lawLevel_gen (hε : 0 < ε) (hγ0 : 0 < γ) (hγ1 : γ < 1)
@@ -232,7 +232,7 @@ theorem weakRecovery_lawLevel_gen (hε : 0 < ε) (hγ0 : 0 < γ) (hγ1 : γ < 1)
     push Not at h
     have hγ2 : γ ^ 2 < 1 := by nlinarith
     nlinarith [sq_nonneg γ]
-  -- the rational certificate (Lemma A.25 from Lemma 8.6), with utility for every `prm`
+  -- the rational certificate (Lemma A25 from Lemma 8.22), with utility for every `prm`
   obtain ⟨B, ℓ, k, t, s₀, K, L, η, hη, hηK, hL, -, hedge, hU⟩ :=
     a37Law_utility_rat (ε := ε) hd1 hγ0 hγ1.le hW hI
   -- the mixing constant ([LV07]) and the public parameters ([CP11] for the sketch constant)
@@ -287,7 +287,7 @@ theorem weakRecovery_lawLevel_gen (hε : 0 < ε) (hγ0 : 0 < γ) (hγ1 : γ < 1)
       (KS1694Latent.publicCube_compact _) (KSLocal.publicCube_volume_pos _).ne' hD hL hsig
       (KSField.rip_of_signRIPConst prm hn1) hm hA24 hF.a35Holds hn0
 
-/-- **Theorem 8.1 at law level for the tape function `a37Run` of every finite instance meeting the
+/-- **Theorem 1.1 at law level for the tape function `a37Run` of every finite instance meeting the
 specification**: as `weakRecovery_lawLevel_gen`, for the law of `F.a37Run` on a uniform tape of
 `F.bitsA37 mS mT` fair bits, with any encodings `eS`, `eT` of the sketch and the cache tapes. -/
 theorem weakRecovery_lawLevel_run_gen (hε : 0 < ε) (hγ0 : 0 < γ) (hγ1 : γ < 1)

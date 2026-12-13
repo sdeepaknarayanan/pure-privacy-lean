@@ -3,8 +3,8 @@ import Solutions.KSBernstein
 /-!
 # Independent sparse Bernoulli bounded differences
 
-Source: submitted STOC 2027 paper 1694, “Pure privacy for structured problems
-in polynomial time”, Lemma 8.4, printed page 66 (PDF page 67).
+See “Pure privacy for structured problems
+in polynomial time”, Lemma 8.4.
 
 The probability law is an actual finite product of Bernoulli measures.  The
 proof exposes its coordinates recursively; it assumes neither a martingale
@@ -216,7 +216,7 @@ theorem graph_variance_le {n : ℕ} (hn : 0 < n) (p : Fin (n.choose 2) → unitI
     _ ≤ (Λ / n) ^ 2 * (d * n) := mul_le_mul_of_nonneg_left hsum (sq_nonneg _)
     _ = _ := by field_simp <;> ring
 
-/-- **Submitted Lemma 8.4, sparse bounded differences**, with its exact exponent.
+/-- **Lemma 8.4, sparse bounded differences**, with its exact exponent.
 `Fin (n.choose 2)` enumerates the unordered graph edges.  Its independent bit law
 has the given edge probabilities; the variance estimate is derived here from
 `pᵢ ≤ 2d/n`, rather than required as an additional assumption. -/

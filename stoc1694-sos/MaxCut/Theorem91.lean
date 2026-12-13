@@ -141,43 +141,43 @@ The sum-of-squares solver is not a hypothesis: sos-lean's `SoS.Solver.exists_sol
 provides a function `solve` with a proof of correctness and a multitape Turing machine computing it
 within its polynomial time bound.
 
-**The algorithm and its deviations from Algorithm 9.8** (`mc:algorithm` in
-`sections/max_cut/main_new.tex`). The algorithm is `alg solve c.par` (`MaxCut/Algorithm.lean`), with
+**The algorithm and its deviations from Algorithm 9.6** (`mc:algorithm` in
+Section 9). The algorithm is `alg solve c.par` (`MaxCut/Algorithm.lean`), with
 `coinsFn c.par` coins, for constants `c : Const` chosen from `(d₀, η, τ, ε, r)` and the RIP constants
 (`law_theorem'`), with rationals `e ∈ (ε/2, ε)` and `ηq ∈ (η/2, η)`. Everything is exact rational
 arithmetic on fair coins; each random choice of a rational law is a dyadic draw from a fixed number of
 coins, whose law is within a multiplicative factor of the exact one (`Envelope`). The parameters use
 `r` where the paper uses `r_n = min(r, n)`. The paper's internal accuracy and budget are
-`α ∈ (η/2, η]` and `ε̂ ∈ (ε/2, ε]` (`mc:rational-choices`); `ηq` and `e` play these roles here.
+`α ∈ (η/2, η]` and `ε̂ ∈ (ε/2, ε]` (`app:formal:maxcut`); `ηq` and `e` play these roles here.
 1. *Degree weights.* Each `zᵢ ∈ {0, …, n - 1}` is drawn with probability proportional to
    `β_R^{-|dᵢ - zᵢ|}`, rational base with `log β_R ∈ [e/96, e/48]`, dyadically from `q_R` coins. The
    weights entering the sketch, decoder and rounding are `bᵢ = ⌊√(zᵢ q²)⌋ / q`, `q = 3 n² w`, so
    `bᵢ² ≈ zᵢ`, and `bᵢ = 0` when `zᵢ = 0`.
-   (Algorithm 9.8, `mc:ideal-degrees`: rate `ε_D/8 = ε̂/32`, `wᵢ = zᵢ`, or `¼ min(1, ε_D⁻²)` when
+   (Algorithm 9.6, `mc:ideal-degrees`: rate `ε_D/8 = ε̂/32`, `wᵢ = zᵢ`, or `¼ min(1, ε_D⁻²)` when
    `zᵢ = 0`, and `S = diag(√wᵢ)`.)
 2. *Public map.* `k = s²` with `s = ⌊√X⌋ + 1`, `X = ⌈D_RIP⌉ · n · 4s' + K₀`, `s' ≥ 900 r/η²`, entries
    `±1/s = ±1/√k`, RIP at rank `min(4s', n)` with constant `1/10` from the cited Candès–Plan statement.
-   (Algorithm 9.8: `k = ⌈C₀ n s⌉` with `s = ⌈900 r_n/α²⌉`, entries `±1/√k`, RIP at rank `4s`.)
+   (Algorithm 9.6: `k = ⌈C₀ n s⌉` with `s = ⌈900 r_n/α²⌉`, entries `±1/√k`, RIP at rank `4s`.)
 3. *Private sketch.* The score is the value of the degree-`D` sum-of-squares relaxation,
    `D = 6 + 2·2^t`, of the cut objective minus the squared penalty `∑ₗ (l_p (pₗ - vₗ))²` with
    `l_p ≥ 180 r/η`, on the box of radius `R = n³`, at inverse temperature `λ = e/8`. It is certified
    at each grid point by one solver call (an interval `[lo, hi]`, repair weight `θ₁`). The sketch is
    drawn by a certified Metropolis walk on a grid of mesh `2R/M`, with transition probabilities
    bounded below by Taylor polynomials of `exp` and rounded to dyadic tables, run for `walkSteps`
-   steps. (Algorithm 9.8: exact sampling from `mc:ideal-density` with `λ = ε̂/8`, penalty `L ‖·‖₂`,
+   steps. (Algorithm 9.6: exact sampling from `mc:ideal-density` with `λ = ε̂/8`, penalty `L ‖·‖₂`,
    `L = n²`, box `[-n⁴, n⁴]^k`, relaxation degree `2t = 2(ℓ + 1)`.)
 4. *Public decoding.* One solver call on the decoder problem at the walk's endpoint, followed by the
    repair `(1 - θ₂) T + θ₂ 1_∅`; the uniform table if the solver reports infeasibility.
-   (Algorithm 9.8: an exact minimizer `mc:decoder-ideal` over degree-`2t` pseudoexpectations.)
+   (Algorithm 9.6: an exact minimizer `mc:decoder-ideal` over degree-`2t` pseudoexpectations.)
 5. *Public rounding.* `16` independent runs of weighted propagation rounding. Each draws a depth
    `h` uniformly from `{0, …, 2^t - 1}`, `2^t ≥ 225 r/η²`, conditions `h` times on a seed `j` drawn
    with probability `bⱼ² / ∑ᵢ bᵢ²` and a sign from the conditional pseudoexpectation, and draws the
    cut from the one-variable marginals; all draws dyadic.
-   (Algorithm 9.8: `J = 10` runs of Algorithm 9.6, depth uniform in `{0, …, ℓ - 1}`,
+   (Algorithm 9.6: `J = 10` runs of Algorithm 9.4, depth uniform in `{0, …, ℓ - 1}`,
    `ℓ = ⌈256 r_n/α²⌉`, seeds with probability `wⱼ/W`, exact draws.)
 6. *Private selection.* Index `j` drawn with probability proportional to `β_S^{c_G(x⁽ʲ⁾)}`, rational
    base with `log β_S ∈ [e/48, e/24]`, dyadically from `q_S` coins.
-   (Algorithm 9.8: probability proportional to `e^{ε_S c_G(x⁽ʲ⁾)/4}`, `ε_S = ε̂/4`.)
+   (Algorithm 9.6: probability proportional to `e^{ε_S c_G(x⁽ʲ⁾)/4}`, `ε_S = ε̂/4`.)
 
 **Running time.** One multitape machine computes `alg solve c.par` on coin strings of length
 `coinsFn |x|`: it pads its input with `2^{νF}` in unary and runs one uniform polynomial-time

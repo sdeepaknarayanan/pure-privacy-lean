@@ -63,7 +63,7 @@ theorem allBasis_polynomial_eq {n D : ℕ} (p : MvPolynomial (Fin n) ℝ) (hp : 
       rw [notMem_support_iff.mp ha, monomial_zero]
     _ = _ := (p.as_sum).symm
 
-/-- One computed localizing row yields the corresponding A.52 local inequality. -/
+/-- One computed localizing row yields the corresponding A52 local inequality. -/
 theorem localizingProgram_lower {n D : ℕ} (g : RawPoly) (slack : ℚ) (δ : ℝ)
     (y : Fin (momentDimension n D) → ℝ)
     (hrow : ∀ x : Fin (testDimension n D g) → ℝ,

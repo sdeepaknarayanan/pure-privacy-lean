@@ -7,7 +7,7 @@ import SparseMean.Bit.QueryRound
 /-!
 # The deficit as a score of `HKMNPure` (T4, mathematics only)
 
-`ASSEMBLY_PLAN.md` item T4 and `DEFICIT.md` §0.1. For a solver function `solve` that answers every
+See `DEFICIT.md` §0.1. For a solver function `solve` that answers every
 valid problem correctly (`SolverCorrect`), this file builds the score instance of `HKMNPure` and
 proves every clause of `HKMNScore.Hyp` except the time bounds.
 

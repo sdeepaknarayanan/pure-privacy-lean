@@ -3,7 +3,7 @@ import Solutions.PolyEvalBoxMullerVector
 
 set_option autoImplicit false
 
-/-! Dyadic rational Box–Muller values and the exact Contract E bit encoding. -/
+/-! Dyadic rational Box–Muller values and the exact `ContractEvaluators` bit encoding. -/
 
 namespace PurePrivacy1694.PolyEval
 

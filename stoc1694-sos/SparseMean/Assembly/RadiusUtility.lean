@@ -2,7 +2,7 @@ import SparseMean.Assembly.AlgPrivacy
 import SparseMean.Assembly.RadiusRational
 
 /-!
-# Utility of the two radius stages of `alg` (`ASSEMBLY_PLAN.md`, utility chain, step 6)
+# Utility of the two radius stages of `alg`
 
 For a fixed sketch (and fixed data), the coarse stage of `alg` draws `j₁` from
 `radiusLaw w₁ (ivOf g₁ thr₁ J_c L_c) q₁ b₁` (`Parts.law₁`), the fine stage draws `j₂` from

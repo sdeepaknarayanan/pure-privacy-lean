@@ -198,7 +198,7 @@ def FinitePreciseScoreWidth (c : FiniteConstants) (p : Parameters) {n d : ℕ} (
 
 set_option maxHeartbeats 1200000 in
 /-- Privacy and list size on every valid input shape, and the precise utility on
-the frozen sample domain, from the E1 contracts and the two public padding bounds. -/
+the sample domain, from the E1 contracts and the two public padding bounds. -/
 theorem finitePreciseProgram_guarantees {ks kc : ℕ} {S CS : Type}
     (sample : Turing.MultiTapePTM ks Bool S Unit) (count : Turing.MultiTapePTM kc Bool CS Unit)
     (solve : SoS.Solver.Input → SoS.Solver.Output)

@@ -6,7 +6,7 @@ public import Mathlib.Data.List.Sort
 /-!
 # The finite random-key partition
 
-The numerical implementation of Algorithm 11.57 uses independent binary keys, with
+The numerical implementation of Algorithm 11.46 uses independent binary keys, with
 record indices for ties. The following definitions act on a supplied coin list.
 -/
 

@@ -7,21 +7,21 @@ import SumOfSquares.Gram
 /-!
 # The sum-of-squares program of Section 10.2 (`sec:sparse-program`)
 
-Definitions for Milestone 2: the system `𝒜_k` (10.3) (`eqn:ksparse`), certifiably bounded sparse
+The system for certifiable means includes the system `𝒜_k` (10.3) (`eqn:ksparse`), certifiably bounded sparse
 variance (10.4) (`eqn:sparse-cert`), the interface `SparseEncoding` for the encoding `𝒱_Y`
 with the properties the paper uses, the program `𝒫_{X,T}`, and the certifiable means
-`𝓜_T(X)` of Definition 10.5 (`def:sparse-estimates`).
+`𝓜_T(X)` of Definition 10.3 (`def:sparse-estimates`).
 
 ## Conventions
 
 * Pseudoexpectations, satisfaction of a system and sum-of-squares proofs are those of sos-lean
   (`SoS.PseudoExpectation`, `SoS.PseudoExpectation.Satisfies`, `SoS.Derives`). `Satisfies`
-  includes products of inequality constraints, as in the proof of Lemma 10.6.
+  includes products of inequality constraints, as in the proof of Lemma 10.4.
 * The free variables of `𝒜_k` are `FVar d = Fin d ⊕ Fin d` (`v_i`, then `z_i`).
 * The program's variables are `PVar n d ι = Fin n ⊕ ((Fin n × Fin d) ⊕ ι)`: the selectors `w_i`,
   the points `Y_{i,a}`, and the auxiliary variables `ι` of the encoding.
 * An encoding (`SparseEncoding`) is a set of equations in the variables `Y` and `ι` only (this is
-  property (P3), used in the proof of Lemma 10.11), of degree at most `2`, with
+  property (P3), used in the proof of Lemma 10.9), of degree at most `2`, with
   (P1) the extension property (plain, and with the auxiliary norm bounded by the norm of a
   certificate in square form, `SqCert`), and (P2) the degree-`2` derivation of
   `uᵀ Σ_Y u ≤ 1 + η log(1/η)` for every fixed `k`-sparse unit vector `u`.
@@ -192,7 +192,7 @@ def meanP (a : Fin d) : MvPolynomial (PVar n d ι) ℝ := C (1 / n : ℝ) * ∑ 
 def pEMean {ℓ : ℕ} (E : PseudoExpectation (PVar n d ι) ℓ) : Vec d :=
   WithLp.toLp 2 fun a => E (meanP a)
 
-/-- **Certifiable means** `𝓜_T(X)` (Definition 10.5, `def:sparse-estimates`) for an encoding:
+/-- **Certifiable means** `𝓜_T(X)` (Definition 10.3, `def:sparse-estimates`) for an encoding:
 the `μ̃` for which a degree-`8` pseudoexpectation satisfying `𝒫_{X,T}` has
 `‖μ̃ - Ẽ[μ]‖_{2,k} ≤ ψ(η)`, `‖μ̃‖₂ ≤ R` and `‖A(μ̃)‖₂ ≤ 2R` (10.5). -/
 def certMeans {m : ℕ} (eqs : Set (MvPolynomial ((Fin n × Fin d) ⊕ ι) ℝ)) (k : ℕ) (R η : ℝ)

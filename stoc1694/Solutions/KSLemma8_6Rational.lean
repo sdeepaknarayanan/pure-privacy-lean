@@ -6,18 +6,18 @@ import Solutions.KSWalkBounds
 set_option autoImplicit false
 
 /-!
-# Lemma 8.6 at a rational parameter
+# Lemma 8.22 at a rational parameter
 
-Source: STOC 2027 submission 1694, Lemma 8.6 (printed p.67) and the finite
-algorithm of Appendix A.4.1 (printed p.223), which computes the certificate
+See Lemma 8.22 and the finite
+algorithm of Appendix A.4, which computes the certificate
 matrix in exact rational arithmetic and therefore needs a RATIONAL parameter `t`.
 
-`Solutions/KSLemma8_6Forms.lean` splits Lemma 8.6 into its two published inputs,
+`Solutions/KSLemma8_6Forms.lean` splits Lemma 8.22 into its two published inputs,
 `WalkWitness` (one real `t`) and `BetheHessianInertia` (every `t` in the
 interval, for the UNTRUNCATED Bethe-Hessian). This file derives the form that the
 finite algorithm needs.
 
-1. **Truncation** (the interlacing argument of p.67). Deleting the edges at the
+1. **Truncation** (the interlacing argument in Lemma 8.22). Deleting the edges at the
    vertices of degree above `B` does not increase the number of positive
    eigenvalues of `-H(t)`, for `0 ≤ t < 1`
    (`positiveEigenvalues_filteredBetheHessian_le`). On the retained vertices the
@@ -277,7 +277,7 @@ private theorem posIndexLE_filtered {B : ℕ} {t : ℝ} (ht : t ^ 2 ≤ 1) (G : 
   rw [← hdim]
   exact h _ hpos
 
-/-- **Truncation step of Lemma 8.6 (p.67).** For `0 ≤ t < 1`, the filtered
+/-- **Truncation step of Lemma 8.22.** For `0 ≤ t < 1`, the filtered
 Bethe-Hessian has at most as many positive eigenvalues as the negative of the
 untruncated Bethe-Hessian. -/
 theorem positiveEigenvalues_filteredBetheHessian_le (B : ℕ) {t : ℝ} (ht0 : 0 ≤ t)
@@ -297,7 +297,7 @@ private theorem one_div_sqrt_lt_one {d : ℝ} (hd : 1 < d) : 1 / Real.sqrt d < 1
   rw [div_lt_one (by linarith)]
   exact h1
 
-/-- **Inertia clause of Lemma 8.6 for the truncated matrix**, at every `t` in
+/-- **Inertia clause of Lemma 8.22 for the truncated matrix**, at every `t` in
 `(1/(dγ), 1/√d)` and every cutoff `B`, from the untruncated inertia bound. -/
 theorem truncatedInertiaAt_of_betheHessianInertia {d γ : ℝ} (hd : 1 < d) (hγ : 0 < γ)
     (hI : BetheHessianInertia d γ) (t : ℝ) (ht1 : 1 / (d * γ) < t)
@@ -442,9 +442,9 @@ theorem walkWitnessAt_of_near {d γ : ℝ} {B ℓ : ℕ} {t t' αw : ℝ}
 
 /-! ## Step 4: the rational form -/
 
-/-- **Lemma 8.6 at a rational parameter.** The two published inputs give a degree
+/-- **Lemma 8.22 at a rational parameter.** The two published inputs give a degree
 cutoff `B`, a walk length `ℓ ≥ 1`, a RATIONAL `t ∈ (1/(dγ), 1/√d)` and `α_w > 0`
-at which both clauses of Lemma 8.6 hold for the truncated matrix. -/
+at which both clauses of Lemma 8.22 hold for the truncated matrix. -/
 theorem exists_rat_walkWitnessAndInertiaAt {d γ : ℝ} (hd : 1 < d) (hγ : 0 < γ)
     (hW : WalkWitness d γ) (hI : BetheHessianInertia d γ) :
     ∃ (B ℓ : ℕ) (t : ℚ) (αw : ℝ), 1 ≤ ℓ ∧ 1 / (d * γ) < t ∧ (t : ℝ) < 1 / Real.sqrt d ∧
@@ -480,7 +480,7 @@ theorem exists_rat_walkWitnessAndInertiaAt {d γ : ℝ} (hd : 1 < d) (hγ : 0 < 
   · exact walkWitnessAt_of_lip_le hw habs_t habs_q hclose
   · exact truncatedInertiaAt_of_betheHessianInertia hd hγ hI q hq_lo1 hq_hi1 B
 
-/-- The two published inputs of Lemma 8.6 imply its original packaging
+/-- The two published inputs of Lemma 8.22 imply its original packaging
 `WalkWitnessAndInertia` of `Solutions/KSMainStatement.lean`. -/
 theorem walkWitnessAndInertia_of_published {d γ : ℝ} (hd : 1 < d) (hγ : 0 < γ)
     (hW : WalkWitness d γ) (hI : BetheHessianInertia d γ) : WalkWitnessAndInertia d γ := by

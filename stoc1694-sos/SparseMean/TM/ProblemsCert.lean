@@ -1,7 +1,7 @@
 import SparseMean.TM.ProblemsCertDefs
 
 /-!
-# Polynomial-time certificates for the problem generators (`TM_PLAN.md`, §2)
+# Polynomial-time certificates for the problem generators
 
 The list versions of `TM/ProblemsCertDefs.lean` are computable in polynomial time, with the
 dimensions `n, d, k, m` and the top-`k` parameter `kq` in unary, the rationals in `encRat`, the

@@ -185,7 +185,7 @@ private theorem exists_certificate_of_deficit_lt {n d q : ℕ} {ι : Type}
       exact h T h₀ hh L hL
   exact (not_le_of_gt hu) ht
 
-/-- The level sets used by A.68 are convex even at a capped deficit. -/
+/-- The level sets used by A68 are convex even at a capped deficit. -/
 theorem certificateDeficit_sublevel_convex {n d q : ℕ} {ι : Type}
     (S : CertificateSystem n d q ι) (data : QData n d) {inverseTemperature : ℝ}
     (hTemperature : 0 < inverseTemperature) (k : ℕ) (hk : (k : ℝ) ≤ S.inliers)

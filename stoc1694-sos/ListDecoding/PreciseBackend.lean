@@ -3,7 +3,7 @@ module
 public import ListDecoding.ConfiguredPrecise
 public import SumOfSquaresSolver.Main
 
-/-! One concrete finite implementation from the approved Section 11 contracts. -/
+/-! One concrete finite implementation from the Section 11 contracts. -/
 
 @[expose] public section
 

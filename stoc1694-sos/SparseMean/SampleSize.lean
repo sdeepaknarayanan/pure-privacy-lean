@@ -4,8 +4,8 @@ import SparseMean.Statement
 /-!
 # The sample size (proof of Theorem 10.1, "The sample size")
 
-Each condition used in the proof, (10.15)–(10.17) together with the two slack conditions of
-Lemma 10.13, is bounded by a constant multiple of one of the three terms
+Each condition used in the proof, the three sample bounds together with the two slack conditions of
+Lemma 10.11, is bounded by a constant multiple of one of the three terms
 `T₁ = (k² log d + log(1/β))/α²`, `T₂ = √(log(1/α))/(αε) (k log d + log(1/(αβ)))` and
 `T₃ = log R/ε (k log d + log(1/β))` of (10.1).
 -/
@@ -44,7 +44,7 @@ theorem one_le_logInv_beta {β : ℝ} (hβ : 0 < β) (hβ1 : β < 1 / 10) : 1 �
   have := one_le_log_inv hβ (by linarith)
   exact this
 
-/-- (10.15): the sample size of Lemma 10.8 with failure probability `β/4`. -/
+/-- The sample size of Lemma 10.6 with failure probability `β/4`. -/
 theorem cond_sound {Csnd c α β ψη K2 : ℝ} (hC : 0 ≤ Csnd) (hc : 0 < c) (hα : 0 < α)
     (hβ : 0 < β) (hβ1 : β < 1 / 10) (hK2 : 0 ≤ K2) (hψ : c * α ≤ ψη) :
     Csnd * (K2 + Real.log (1 / (β / 4))) / ψη ^ 2 ≤
@@ -63,7 +63,7 @@ theorem cond_sound {Csnd c α β ψη K2 : ℝ} (hC : 0 ≤ Csnd) (hc : 0 < c) (
     _ ≤ 2 * Csnd / c ^ 2 * ((K2 + Real.log (1 / β)) / α ^ 2) * ψη ^ 2 :=
         mul_le_mul_of_nonneg_left hsq (by positivity)
 
-/-- Lemma 10.13, coarse slack: `τ_coarse ≤ 16 (log R + log(1/β))/ε` for failure `β/4`. -/
+/-- Lemma 10.11, coarse slack: `τ_coarse ≤ 16 (log R + log(1/β))/ε` for failure `β/4`. -/
 theorem cond_coarse {R β ε : ℝ} (hR : 2 ≤ R) (hβ : 0 < β) (hβ1 : β < 1 / 10) (hε : 0 < ε) :
     (Real.log ((coarseJ R : ℝ) + 1) + Real.log (1 / (β / 4 / 2))) / (ε / 4 / 2) ≤
       16 * (Real.log R / ε + Real.log (1 / β) / ε) := by
@@ -79,7 +79,7 @@ theorem cond_coarse {R β ε : ℝ} (hR : 2 ≤ R) (hβ : 0 < β) (hβ1 : β < 1
       2 * Real.log R + 2 * Real.log (1 / β) := by field_simp; ring
   rw [this]; linarith
 
-/-- Lemma 10.13, fine slack: `τ_fine ≤ 8 (B₀ + log(1/α) + 2 log(1/β))/ε`, where
+/-- Lemma 10.11, fine slack: `τ_fine ≤ 8 (B₀ + log(1/α) + 2 log(1/β))/ε`, where
 `B₀ = log(4 + C₀) + |log(1/(C_rob c))|`. -/
 theorem cond_fine {Crob c α η β ε : ℝ} (hC : 0 < Crob) (hc : 0 < c) (hα : 0 < α)
     (hβ : 0 < β) (hβ1 : β < 1 / 10) (hε : 0 < ε) (hδ1 : delta0 Crob η ≤ 1)
@@ -123,7 +123,7 @@ theorem log_inv_delta_le {Crob c α δ0 : ℝ} (hC : 0 < Crob) (hc : 0 < c) (hα
     Real.log_mul (by positivity) (by positivity)] at this
   linarith [le_abs_self (Real.log (1 / (Crob * c)))]
 
-/-- The first range of Fact 10.17's condition, with Lemma 10.18's bound `(9η'/η)^m`. -/
+/-- The first range of Fact 10.15's condition, with Lemma 10.16's bound `(9η'/η)^m`. -/
 theorem cond_em1 {m η ε η' ℓ : ℝ} (hm : 0 ≤ m) (hη : 0 < η) (hε : 0 < ε) (hℓ : 0 ≤ ℓ)
     (h3 : 3 * η ≤ η') :
     8 * (m * Real.log (9 * η' / η) + ℓ) / (ε / 4 * η') ≤ (64 * m + 11 * ℓ) / (ε * η) := by
@@ -144,7 +144,7 @@ theorem cond_em1 {m η ε η' ℓ : ℝ} (hm : 0 ≤ m) (hη : 0 < η) (hε : 0 
   rw [add_div]
   linarith
 
-/-- The second range of Fact 10.17's condition, with Lemma 10.18's bound `(3R/δ₀)^m`. -/
+/-- The second range of Fact 10.15's condition, with Lemma 10.16's bound `(3R/δ₀)^m`. -/
 theorem cond_em2 {X η ε η' : ℝ} (hX : 0 ≤ X) (hη64 : η ≤ 1 / 64) (hε : 0 < ε)
     (h : 1 / 8 - η < η') : 8 * X / (ε / 4 * η') ≤ 512 * X / ε := by
   have h16 : 1 / 16 ≤ η' := by linarith
@@ -201,7 +201,7 @@ theorem fine_final {B0 a lb s c α ε n Q : ℝ} (hB0 : 0 ≤ B0) (ha : 1 ≤ a)
     le_div_iff₀ (by positivity)]
   nlinarith
 
-/-- From `n ≥ P₁/c · T₂` to the first range of Fact 10.17's condition. -/
+/-- From `n ≥ P₁/c · T₂` to the first range of Fact 10.15's condition. -/
 theorem em1_final {m ℓ M0 E1 kd lb a Q s c α ε n : ℝ} (hm : m ≤ M0 * (kd + lb))
     (hℓ : ℓ ≤ 2 * lb + E1 * a) (hE1 : 2 ≤ E1) (hM0 : 0 ≤ M0) (hkd : 0 ≤ kd) (hlb : 0 ≤ lb)
     (ha : 0 ≤ a) (hQ : kd + a + lb ≤ Q) (hs : 1 ≤ s) (hc : 0 < c) (hα : 0 < α) (hε : 0 < ε)
@@ -217,7 +217,7 @@ theorem em1_final {m ℓ M0 E1 kd lb a Q s c α ε n : ℝ} (hm : m ≤ M0 * (kd
   exact le_trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right h1 hs0.le)
     (by positivity)) hn
 
-/-- The second range of Fact 10.17's condition, split between `T₂` and `T₃`. -/
+/-- The second range of Fact 10.15's condition, split between `T₂` and `T₃`. -/
 theorem em2_final {mL ℓ M0 B1 E1 K a lR ε T2 T3 : ℝ}
     (hmL : mL ≤ M0 * K * (3 * lR + (1 + B1) * a)) (hℓ : ℓ ≤ (2 + E1) * (a + K))
     (hM0 : 0 ≤ M0) (hB1 : 0 ≤ B1) (hE1 : 0 ≤ E1) (hε : 0 < ε)
@@ -253,7 +253,7 @@ theorem ell_le_mul {ℓ lb E1 a kd : ℝ} (hℓ : ℓ ≤ 2 * lb + E1 * a) (hE1 
     (hkd : 0 ≤ kd) (hlb : 0 ≤ lb) : ℓ ≤ (2 + E1) * (a + (kd + lb)) := by
   nlinarith [mul_nonneg hE1 hkd, mul_nonneg hE1 hlb]
 
-/-- The second range of Fact 10.17's condition, from `n ≥ k₅ T₂ + k₆ T₃`. -/
+/-- The second range of Fact 10.15's condition, from `n ≥ k₅ T₂ + k₆ T₃`. -/
 theorem em2_condition {m L3 ℓ M0 B1 E1 kd lb a lR ε η T2 T3 n : ℝ}
     (hm : m ≤ M0 * (kd + lb)) (hm0 : 0 ≤ m) (hL3 : 0 ≤ L3) (hL3' : L3 ≤ 3 * lR + (1 + B1) * a)
     (hℓ0 : 0 ≤ ℓ) (hℓ : ℓ ≤ 2 * lb + E1 * a) (hM0 : 0 ≤ M0) (hB1 : 0 ≤ B1) (hE1 : 0 ≤ E1)

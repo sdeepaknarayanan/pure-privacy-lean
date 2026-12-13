@@ -4,8 +4,8 @@ import Solutions.PrivacyExtension
 set_option autoImplicit false
 
 /-!
-The numerical depth of Lemma A.25 plugged into the actual probability-measure
-extension (A.57). The computed depth's sensitivity is derived from certified
+The numerical depth of Lemma A25 plugged into the actual probability-measure
+extension (E57). The computed depth's sensitivity is derived from certified
 optimum errors. Privacy of the certified component and reference domination
 remain explicit hypotheses; these require the localized-powering analysis.
 -/
@@ -27,7 +27,7 @@ theorem computedDepth_nonnegative {D : Type*} (n : ℕ) (Δ h : ℚ)
   unfold computedDepth
   exact_mod_cast numericalDepth_nonnegative n Δ h (lowerV d) (lowerW d) hΔ
 
-/-- Equation (A.57), with the exact rational computed depth and certified class. -/
+/-- Equation (E57), with the exact rational computed depth and certified class. -/
 noncomputable def numericalExtension {D Ω : Type*} [MeasurableSpace Ω]
     (n : ℕ) (Δ h : ℚ) (lowerV lowerW : D → ℚ)
     (U : ProbabilityMeasure Ω)
@@ -70,7 +70,7 @@ theorem numerical_extension_private {D Ω : Type*} [MeasurableSpace Ω]
   · exact hdom
   · exact hpriv
 
-/-- The useful graph margin produces the exponential extension-loss bound used in A.62. -/
+/-- The useful graph margin produces the exponential extension-loss bound used in A62. -/
 theorem numerical_extension_tv_on_deep_input {D Ω : Type*} [MeasurableSpace Ω]
     (n : ℕ) (Δ h : ℚ) (lowerV lowerW : D → ℚ) (V W : D → ℝ)
     (hn : 0 < n) (hΔ : 0 < Δ) (hh : 0 < h) (hcutoff : 4 * Δ / h ≤ (n : ℚ))

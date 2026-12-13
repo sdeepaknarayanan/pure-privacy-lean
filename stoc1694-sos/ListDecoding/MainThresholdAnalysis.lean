@@ -85,7 +85,7 @@ theorem rpow_ge_one {a z : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) (hz : z ≤ 0) :
     1 ≤ a ^ z := by
   simpa using Real.rpow_le_rpow_of_exponent_ge ha ha1 hz
 
-/-- The rank at half the original inlier fraction is covered by the frozen base 70. -/
+/-- The rank at half the original inlier fraction is covered by the base 70. -/
 theorem halfFraction_rank_le {p : Parameters} {n d : ℕ} (hv : p.Valid n d 2) :
     (rank p.model ((p.α : ℝ) / 2) p.t : ℝ) ≤
       70 * (p.α : ℝ) ^ (-2 + 2 / (p.t : ℝ)) := by
@@ -160,7 +160,7 @@ theorem blockTerm_dominates_halfFraction {p : Parameters} {n d : ℕ} (hv : p.Va
 noncomputable def dimensionMass (p : Parameters) (d : ℕ) : ℝ :=
   d * (p.α : ℝ) ^ (-7 + 4 / (p.t : ℝ))
 
-/-- The part of the frozen threshold independent of the absolute coefficient. -/
+/-- The part of the threshold independent of the absolute coefficient. -/
 noncomputable def mainScale (p : Parameters) (d : ℕ) : ℝ := mainThreshold 1 p d
 
 theorem mainThreshold_eq_mul_scale (K : ℝ) (p : Parameters) (d : ℕ) :
@@ -280,7 +280,7 @@ theorem mainMass_bounds {p : Parameters} {n d : ℕ} (hv : p.Valid n d 2) :
       nlinarith [Real.log_two_lt_d9]
 
 
-/-- The quantitative size and logarithm estimates for the frozen sample scale. -/
+/-- The quantitative size and logarithm estimates for the sample scale. -/
 theorem mainScale_bounds {p : Parameters} {n d : ℕ} (hv : p.Valid n d 2) :
     4 ≤ mainScale p d ∧ 4 ≤ (p.α : ℝ) * mainScale p d ∧
       Real.log (mainScale p d) ≤ 27 * ((p.t : ℝ) + 1) * publicLog p d := by

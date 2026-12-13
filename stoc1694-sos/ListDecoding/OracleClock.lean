@@ -23,7 +23,7 @@ theorem hkmnCeilLog_eq_clogQ {q : ℚ} (hq : 0 < q) :
     Real.log_le_log_iff (by exact_mod_cast hq) (by positivity)]
   exact_mod_cast (Iff.rfl : _ ↔ _)
 
-/-- The exact rational sampler size used in the frozen clock. -/
+/-- The exact rational sampler size used in the clock. -/
 def samplerSize (p : Cited.HKMNGridParams) : ℕ :=
   1 + p.dimension + MaxCut.clogQ (p.outerRadius / p.innerRadius) +
     MaxCut.clogQ (1 / p.meshAccuracy)
@@ -47,11 +47,11 @@ theorem counterSize_eq (p : Cited.HKMNGridParams) (hp : p.Valid) (ζ β₀ : ℚ
   push_cast at ha
   rw [counterSize, Cited.hkmnCountSize, samplerSize_eq p hp, ha]
 
-/-- Public clock and fair-tape length for one A.9 call. -/
+/-- Public clock and fair-tape length for one A9 call. -/
 def sampleClock (C c : ℕ) (p : Cited.HKMNGridParams) : ℕ :=
   C * (samplerSize p + (Cited.hkmnGridBits p).length) ^ c
 
-/-- Public clock and fair-tape length for one A.10 call. -/
+/-- Public clock and fair-tape length for one A10 call. -/
 def countClock (C c : ℕ) (p : Cited.HKMNGridParams) (ζ β₀ : ℚ) : ℕ :=
   C * (counterSize p ζ β₀ + (Cited.hkmnCountBits p ζ β₀).length) ^ c
 
@@ -66,7 +66,7 @@ theorem countClock_eq (C c : ℕ) (p : Cited.HKMNGridParams) (hp : p.Valid)
   rw [countClock, counterSize_eq p hp ζ β₀ hβ]
 
 
-/-- The public grid parameters of A.69. The outer radius is chosen for local coordinates. -/
+/-- The public grid parameters of A69. The outer radius is chosen for local coordinates. -/
 def scoreGridParams (d : ℕ) (ε ρ η : ℚ) : Cited.HKMNGridParams :=
   let r := min η 1 / 4
   let outer := 2 * ρ + 2

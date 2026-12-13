@@ -21,7 +21,7 @@ theorem gridCodec_encodeRect_eq_encQMat {n : ℕ} (Q : Matrix (Fin n) (Fin n) �
     funext (listEncode_eq_encList citedCodec)
   rw [h]
 
-/-- Discharge the certificate computation contract of Theorem 8.1. -/
+/-- Discharge the certificate computation contract of Theorem 1.1. -/
 theorem contractCertQ {d γ ε : ℝ} : ∀ pub : A37Public d γ ε, ContractCertQ pub := by
   intro pub
   obtain ⟨f, hf, he⟩ := poly_certQ pub.B pub.ℓ pub.k pub.t pub.s₀

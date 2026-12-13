@@ -9,9 +9,9 @@ import SparseMean.Assembly.SampleSize
 
 For the constants `T = tuneOf C_res C_A Cp` (`Tuning.lean`) and the constant
 `C = 2 · Cfinal C_G ⌈C_A⌉ ⌈Cp⌉ C_rob (1 + 2 C₀) c` (`Cut`), the concrete algorithm
-`alg (parts T solve S coinsS)` satisfies the utility clause of the frozen
+`alg (parts T solve S coinsS)` satisfies the utility clause of the specified
 `SparseMean.Bit.Theorem10_1`, for every coin count `coinsN` with `CoinsEnough`
-(`utility_concrete`), and `etaQ c` satisfies the frozen `etaQ` clause (`tuneOf_etaQ_clause`).
+(`utility_concrete`), and `etaQ c` satisfies the `etaQ` clause (`tuneOf_etaQ_clause`).
 
 ## From `C · sampleBound ≤ n` to the conditions of the chain
 
@@ -66,7 +66,7 @@ theorem Cut_pos {CG : ℝ} (hCG : 0 ≤ CG) : 0 < Cut CG Cres CA Cp := by
   unfold Cut Cfinal
   linarith
 
-/-- **The frozen `etaQ` clause**: `η ≤ etaQ c α ≤ 2η` for `0 < α ≤ c`. -/
+/-- **The `etaQ` clause**: `η ≤ etaQ c α ≤ 2η` for `0 < α ≤ c`. -/
 theorem tuneOf_etaQ_clause (Cres CA Cp : ℝ) :
     ∀ α : ℚ, 0 < α → (α : ℝ) ≤ (((tuneOf Cres CA Cp).c : ℚ) : ℝ) →
       etaOf (((tuneOf Cres CA Cp).c : ℚ) : ℝ) α ≤ etaQ (tuneOf Cres CA Cp).c α ∧
@@ -142,7 +142,7 @@ theorem log_twenty_le {A β : ℝ} (hA : 0 ≤ A) (hβ0 : 0 < β) (hβ : β ≤ 
 
 /-! ### The parameter hypotheses and the size condition -/
 
-/-- The parameter hypotheses of the frozen statement (utility part), for the constant `c`. -/
+/-- The parameter hypotheses of the statement (utility part), for the constant `c`. -/
 structure FrozenHyp (c : ℝ) (d k : ℕ) (R ε α β : ℚ) : Prop where
   hk : 1 ≤ k
   hkd : k ≤ d
@@ -496,7 +496,7 @@ constants `T = tuneOf C_res C_A Cp`, `c = T.c`, `etaQ = etaQ T.c` and `C = Cut C
 for the cited constants `C_G, C_res` (`GaussianCoreWith`), `C_A` (`SparseRIPWith`) and `Cp` (the
 privacy constant in the sampler's law clauses `SampLaw`, with grid clause `SampGrid`), a correct
 solver, and every coin count `coinsN` with `CoinsEnough`. The quantifiers and the conclusion are
-those of the frozen statement, after its privacy clause. -/
+those of the statement, after its privacy clause. -/
 theorem utility_concrete {CG Cres CA Cp : ℝ} (hG : GaussianCoreWith CG Cres) (hCG : 0 < CG)
     (hCres : 0 < Cres) (hRIP : UtilRad.SparseRIPWith CA) (hCA : 0 ≤ CA)
     {solve : Input → Output} (hsolve : SolverCorrect solve)

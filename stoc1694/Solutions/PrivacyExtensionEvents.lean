@@ -36,7 +36,7 @@ noncomputable def extendedMass {D : Type*} (cert : D → Prop) (depth p : D → 
   exact if cert d then mix R s (depth d) u (p d) else u
 
 /-- All adjacency cases of Lemma 5.1, including both boundary directions.
-Source: submitted paper #1694, PDF pp.29–30 (printed pp.28–29).
+See Section 5 and Appendix A.2.
 This event-level lemma does not require discreteness or a density. -/
 theorem extendedMass_private {D : Type*} (cert : D → Prop) (adj : D → D → Prop)
     (depth p : D → ℝ) (R s u ε : ℝ)

@@ -3,23 +3,23 @@ import Solutions.KSTheorem81
 set_option autoImplicit false
 
 /-!
-# Algorithm A.37 as one bit algorithm, stage 1: codecs, tape and control (layer [C])
+# Algorithm A37 as one bit algorithm, stage 1: codecs, tape and control (layer [C])
 
-Source: STOC 2027 submission 1694, Algorithm A.37 (Finite-bit private weak recovery above KS),
-printed p.250, and the running-time part of "Proof of Proposition A.23 and Theorem 8.1",
-printed p.251: every step of Algorithm A.37 reads a polynomial number of fair bits from one
+Appendix A.4, implementation of the finite algorithm (A37) for Theorem 1.1.
+This module accounts for the random bits of the tape program.
+Every step reads a polynomial number of fair bits from one
 tape (blocks of public sizes, a lazily filled cache of tape blocks indexed by grid keys) and
 performs a polynomial number of exact operations on numbers of polynomial bit length.
 
 This file is the first of three that are to discharge `KST81.ContractRun` (KSTheorem81). It is
 the tape and control layer only: it is independent of the formats of the evaluator and oracle
 contracts (`RatEvaluators.Computable`, `A28Outputs.Computable`) and uses no rational
-arithmetic beyond the codec of `Cited.encRat`. The arithmetic (Codex, package A) and the walk
+arithmetic beyond the codec of `Cited.encRat`. The arithmetic and the walk
 are stages 2 and 3.
 
 ## Contents
 
-1. **Rational codec.** `ratCodec`, whose encoder is `Cited.encRat` (the encoder of Codex's
+1. **Rational codec.** `ratCodec`, whose encoder is `Cited.encRat` (the encoder of the
    `PolyRational.citedCodec`, so `PolyComputable` statements about the two codecs are the same
    propositions), with the decoder `ratDecode`.
 2. **Unary naturals** (`unaryCodec`, the format `KST81.unary` of the contracts): zero test,
@@ -43,14 +43,14 @@ are stages 2 and 3.
    decoding of `BitCodec` blocks as list operations (`bitCodec_prod_symm`, `bitCodec_pi_symm`,
    `bitCodec_pow2_symm`, `bitCodec_bool_symm`); `CacheProg.runMemo` on reads and queries; the
    simulation of CPS-iterated cache programs by a state machine (`runMemo_cacheCpsIter`,
-   `stepsProg_eq_cacheCpsIter` for the walk of A.37); and the lazy-cache query on a list memo
+   `stepsProg_eq_cacheCpsIter` for the walk of A37); and the lazy-cache query on a list memo
    table (`cacheQuery`, `runMemo_query_cacheQuery`, `pc_cacheQuery`).
 
 ## Caveat on cost
 
 `PolyBit` (Solutions/PolyBit.lean) is an inductive class of bit-string maps. Its equivalence with
-polynomial-time Turing machines is the standard simulation argument and is NOT formalized
-(Mathlib's `TM2ComputableInPolyTime.comp` is `proof_wanted`). Every cost statement here is a
+polynomial-time Turing machines is proved on paper in Appendix A.8. The Lean
+formalization uses the inductive definition directly. Every cost statement here is a
 statement in the `PolyBit`/`RandAlg` model.
 -/
 
@@ -94,7 +94,7 @@ theorem ratDecode_encRat (q : ℚ) : ratDecode (Cited.encRat q) = q := by
   rw [hnum]
   exact Rat.num_div_den q
 
-/-- Rationals in the format `Cited.encRat` (the encoder of Codex's `PolyRational.citedCodec`). -/
+/-- Rationals in the format `Cited.encRat` (the encoder of `PolyRational.citedCodec`). -/
 def ratCodec : Codec ℚ where
   encode := Cited.encRat
   decode := ratDecode
@@ -1003,7 +1003,7 @@ theorem runMemo_cacheCpsIter {S : Type} (m : ℕ) (dec : (Fin m → Bool) → τ
     · rw [Function.iterate_succ_apply']; exact h₂
     · exact e₁.trans e₂
 
-/-- The walk of Algorithm A.37 is a CPS iteration of its step program. -/
+/-- The walk of Algorithm A37 is a CPS iteration of its step program. -/
 theorem stepsProg_eq_cacheCpsIter {n : ℕ} {Sk Tp : Type} {I : A37Inputs n Sk Tp}
     (F : A37Finite I) [Nonempty Tp] (G : KSMain.Graph n) (T : Sk) {β : Type} :
     ∀ (j : ℕ) (y : Cited.E n) (k : Cited.E n → WalkProg n Tp β),

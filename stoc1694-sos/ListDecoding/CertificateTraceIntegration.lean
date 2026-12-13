@@ -3,7 +3,7 @@ module
 public import ListDecoding.CertificateTrace
 public import ListDecoding.CertificateWeightedMoment
 
-/-! The residual-vector substitution in the A.64 trace argument. -/
+/-! The residual-vector substitution in the A64 trace argument. -/
 
 @[expose] public section
 

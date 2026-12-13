@@ -7,12 +7,12 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import SumOfSquares.Soundness
 
 /-!
-# Resilience survives rounding (a lemma PROPOSED for the paper's appendix)
+# Resilience survives rounding for the record map in Appendix A.6
 
-**Not in the submitted paper.** This file proves a lemma proposed for the appendix; it is not
-used by `theorem10_1`.
+This file proves resilience under rounding for the bit algorithm in Appendix A.6.
+The ideal law `theorem10_1` uses unrounded observations.
 
-Lemma (resilience survives rounding). Let `1 ≤ k ≤ d`, `η ∈ (0, 1/8]` (the proposal also assumes
+Lemma (resilience survives rounding). Let `1 ≤ k ≤ d`, `η ∈ (0, 1/8]` (one can also assume
 `C_res ≥ 0`; the proof does not need it). If
 `X⋆₁, …, X⋆ₙ` are `(η/4)`-resilient around `μ⋆` with constant `C_res`, and `‖X̃ᵢ - X⋆ᵢ‖_∞ ≤ τ` for
 all `i`, with `0 ≤ τ ≤ ψ(η)/(20k)`, then `X̃₁, …, X̃ₙ` are `η`-resilient around `μ⋆` with
@@ -139,7 +139,7 @@ theorem cert_eval {k : ℕ} {η : ℝ} {y : Fin n → Vec d} (h : CertBounded k 
 
 /-! ### The lemma -/
 
-/-- **Resilience survives rounding** (PROPOSED for the paper's appendix; not in the paper). -/
+/-- **Resilience survives rounding** (Appendix A.6). -/
 theorem resilient_of_rounding {k : ℕ} (hk : 1 ≤ k) (hkd : k ≤ d) {η Cres τ : ℝ} (hη : 0 < η)
     (hη8 : η ≤ 1 / 8) {μs : Vec d} {Xs Xt : Fin n → Vec d}
     (hres : Resilient k (η / 4) Cres μs Xs) (hτ0 : 0 ≤ τ) (hτ : τ ≤ psi η / (20 * k))

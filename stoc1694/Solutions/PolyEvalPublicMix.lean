@@ -14,7 +14,7 @@ open KSA37 PolyComputable PolyRational
 the envelope constant, together with the positive repair rate. -/
 abbrev MixInputs := ℚ × ℚ × ℚ × ℚ × ℚ
 
-/-- A stable implementation of the quotient of (A.51) and the outer terms of (A.55).
+/-- A stable implementation of the quotient of (E51) and the outer terms of (E55).
 The outputs hold the repair probability, the numerator of the uniform component,
 and the outer domination constant. -/
 def mixTerms (v : MixInputs) : ℚ × ℚ × ℚ :=

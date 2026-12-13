@@ -74,7 +74,7 @@ private theorem exp_bounds_quarter {a : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1) :
         by nlinarith only [ha, mul_nonneg ha (sub_nonneg.mpr ha1)]
   · linarith only [ha, hlin]
 
-/-- A.19's public choice `2^(-q) ≤ a p₀/(8(m+1))` gives the pointwise
+/-- A19's public choice `2^(-q) ≤ a p₀/(8(m+1))` gives the pointwise
 exponential envelope, including the atom receiving the residual mass. -/
 theorem tapeSampleLaw_exp_envelope {m : ℕ} (q : ℕ) (lower : Fin m → ℚ)
     (p : PMF (Option (Fin m))) (a p₀ : ℝ) (ha : 0 ≤ a) (ha1 : a ≤ 1)

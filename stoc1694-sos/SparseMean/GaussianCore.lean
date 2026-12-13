@@ -5,24 +5,24 @@ import SparseMean.SoS.Extension
 /-!
 # Lemma 10.21 after the minimax step (`GaussianCore`)
 
-The proof of Lemma 10.21 (`lem:sparse-regular`, `deferred_proofs.tex` lines 55–124) has a
-probabilistic part and a deterministic part. The probabilistic part ends at line 104: with high
-probability, the samples satisfy conditions 1–3 of Definition 10.20, and there is a symmetric
+The proof of Lemma 10.21 (`lem:sparse-regular`) has a
+probabilistic part and a deterministic part. The probabilistic part ends at the minimax step. With high
+probability, the samples satisfy conditions 1–3 of Definition 10.19, and there is a symmetric
 matrix `Z` with `‖Z‖_max ≤ s/k` and `K ⪯ (1 + s) I_d + Z`. Here
-`K = (1/n) ∑ᵢ (X⋆ᵢ - μ⋆)(X⋆ᵢ - μ⋆)ᵀ` and `s = η log(1/η)/2`. The deterministic part (lines
-105–123) turns `Z` into the degree-`4` certificate (10.4).
+`K = (1/n) ∑ᵢ (X⋆ᵢ - μ⋆)(X⋆ᵢ - μ⋆)ᵀ` and `s = η log(1/η)/2`. The deterministic argument
+below turns `Z` into the degree-`4` certificate (10.4).
 
 This file states the probabilistic part as the hypothesis `GaussianCore` and proves the
 deterministic part:
 
-* `bilinear_identity`: the second identity of the proof (lines 113–116), in the ordered-pair form
+* `bilinear_identity`: the second identity of the proof, in the ordered-pair form
   of `cert_bilinear`;
 * `coreSqCert`: an explicit certificate in square form (`SqCert`) of (10.4) for the samples, from
   `Z`, with `normSq ≤ d ‖mean - μ⋆‖² + 10 (d + 1)³` (`coreSqCert_normSq`). The bound uses only the
   mean and `Z`, not the data;
 * `certBounded_of_sqCert`: a certificate in square form is a sum-of-squares proof (10.4);
 * `resilient_of_core`, `gaussianResilient_of_core`: `GaussianCore` implies `GaussianResilient`
-  (the M3 hypothesis), so `theorem10_1_of_core : GaussianCore → SparseRIP → Theorem10_1_Law`.
+  (the resilience hypothesis), so `theorem10_1_of_core : GaussianCore → SparseRIP → Theorem10_1_Law`.
 -/
 
 open MvPolynomial SoS MeasureTheory
@@ -41,7 +41,7 @@ def secMom {n d : ℕ} (μs : Vec d) (Xs : Fin n → Vec d) (a b : Fin d) : ℝ 
 /-- `s = η log(1/η) / 2`. -/
 def sHalf (η : ℝ) : ℝ := η * Real.log (1 / η) / 2
 
-/-- The conclusion of the minimax step (`deferred_proofs.tex` lines 103–104): a symmetric `Z` with
+/-- The conclusion of the minimax step (Lemma 10.21): a symmetric `Z` with
 `‖Z‖_max ≤ s/k` and `K ⪯ (1 + s) I_d + Z`, the Loewner order written as an inequality of quadratic
 forms. -/
 def MinimaxCert {n d : ℕ} (k : ℕ) (η : ℝ) (μs : Vec d) (Xs : Fin n → Vec d) : Prop :=
@@ -49,7 +49,7 @@ def MinimaxCert {n d : ℕ} (k : ℕ) (η : ℝ) (μs : Vec d) (Xs : Fin n → V
     ∀ x : Fin d → ℝ, ∑ a, ∑ b, secMom μs Xs a b * (x a * x b) ≤
       (1 + sHalf η) * ∑ a, x a ^ 2 + ∑ a, ∑ b, Z a b * (x a * x b)
 
-/-- Conditions 1–3 of Definition 10.20 (`def:sparse-regular`), as in `Resilient`, and the
+/-- Conditions 1–3 of Definition 10.19 (`def:sparse-regular`), as in `Resilient`, and the
 conclusion of the minimax step. -/
 def CoreEvent {n d : ℕ} (k : ℕ) (η Cres : ℝ) (μs : Vec d) (Xs : Fin n → Vec d) : Prop :=
   sparseNorm k ((1 / n : ℝ) • ∑ i, Xs i - μs) ≤ psi η ∧
@@ -60,21 +60,21 @@ def CoreEvent {n d : ℕ} (k : ℕ) (η Cres : ℝ) (μs : Vec d) (Xs : Fin n �
       (1 / n : ℝ) * ∑ i ∈ B, inner ℝ (Xs i - μs) u ^ 2 ≤ Cres * (ρ * Real.log (1 / ρ))) ∧
   MinimaxCert k η μs Xs
 
-/-- **Lemma 10.21, probabilistic part** (`lem:sparse-regular`, `deferred_proofs.tex` lines
-55–104). There are absolute constants `C, C_res > 0` such that for `η ∈ (0, 1/8]`, `β ∈ (0, 1)`
+/-- **Lemma 10.21, probabilistic part** (`lem:sparse-regular`, through the
+minimax step). There are absolute constants `C, C_res > 0` such that for `η ∈ (0, 1/8]`, `β ∈ (0, 1)`
 and `n ≥ C (k² log d + log(1/β))/ψ(η)²`, independent samples from `N(μ⋆, I_d)` satisfy, with
 probability at least `1 - β`:
 
-* conditions 1 and 2 of Definition 10.20 (lines 59–66: Gaussian norm and smallest-eigenvalue
+* conditions 1 and 2 of Definition 10.19 (Gaussian norm and smallest-eigenvalue
   bounds on each `k × k` block [vershynin2018high], union bound over the supports);
-* condition 3 with the constant `C_res` (lines 68–83: χ² tails, a `1/4`-net, union bound over the
+* condition 3 with the constant `C_res` (χ² tails, a `1/4`-net, union bound over the
   sets `B`);
-* the conclusion of the minimax step (lines 85–104): (`eqn:sparse-entrywise`) holds by Gaussian
+* the conclusion of the minimax step: (`eqn:sparse-entrywise`) holds by Gaussian
   concentration of a Lipschitz function, and the minimax theorem on
   `(M, Z) ↦ ⟨K - (1 + s) I_d - Z, M⟩` gives a symmetric `Z` with `‖Z‖_max ≤ s/k` and
-  `K ⪯ (1 + s) I_d + Z` (lines 103–104).
+  `K ⪯ (1 + s) I_d + Z`.
 
-The rest of the proof of Lemma 10.21 (lines 105–123: condition 4 from `Z`) is proved below
+The rest of the proof of Lemma 10.21 (condition 4 from `Z`) is proved below
 (`resilient_of_core`). A lemma of the paper; an explicit hypothesis here. -/
 def GaussianCore : Prop :=
   ∃ C Cres : ℝ, 0 < C ∧ 0 < Cres ∧
@@ -97,7 +97,7 @@ def bilP (c : ℝ) (F : Fin d → Fin d → ℝ) : AxIdx d → MvPolynomial (FVa
   | Sum.inr (Sum.inl i) => -(∑ j, C (4 * F i j) * (zX j * vX j) + ∑ j, C (4 * F j i) * vX j)
   | Sum.inr (Sum.inr _) => C (4 * c) * ∑ j, zX j
 
-/-- **The second identity in the proof of Lemma 10.21** (`deferred_proofs.tex` lines 113–116),
+/-- **The second identity in the proof of Lemma 10.21** (Lemma 10.21),
 over ordered pairs: `4 (ck - vᵀ F v) = ∑_{i,j} (c - F_ij)(zᵢvⱼ + zⱼvᵢ)² + (c + F_ij)(zᵢvⱼ - zⱼvᵢ)²
 + 4c (k - ∑ zᵢ) - ∑ₗ aₗ pₗ` with the axioms `aₗ` of `𝒜_k`. -/
 theorem bilinear_identity (k : ℕ) (c : ℝ) (F : Fin d → Fin d → ℝ) :
@@ -278,7 +278,7 @@ theorem sum_sub_mu (hn : (n : ℝ) ≠ 0) (μs : Vec d) (Xs : Fin n → Vec d) (
     Fintype.card_fin, nsmul_eq_mul]
   field_simp
 
-/-- The empirical covariance is `K - m mᵀ` (`deferred_proofs.tex` line 106). -/
+/-- The empirical covariance is `K - m mᵀ` (Lemma 10.21). -/
 theorem covR_eq_secMom (hn : (n : ℝ) ≠ 0) (μs : Vec d) (Xs : Fin n → Vec d) (a b : Fin d) :
     covR Xs a b = secMom μs Xs a b - meanDev μs Xs a * meanDev μs Xs b := by
   have e : ∀ i, (Xs i a - meanR Xs a) * (Xs i b - meanR Xs b) =
@@ -324,7 +324,7 @@ theorem coeffNorm_linV_sq_le (b : Fin d → ℝ) : coeffNorm (linV b) ^ 2 ≤ d 
   have := sq_sum_le_card_mul_sum_sq (s := (Finset.univ : Finset (Fin d))) (f := fun a => |b a|)
   simpa [sq_abs] using this
 
-/-- The squares of the identity at `deferred_proofs.tex` lines 113–116, over ordered pairs. -/
+/-- The squares of the identity at Lemma 10.21, over ordered pairs. -/
 def pairQ (c : ℝ) (Z : Fin d → Fin d → ℝ) : Fin d × Fin d × Bool → MvPolynomial (FVar d) ℝ
   | (i, j, true) => C (Real.sqrt ((c - Z i j) / 4)) * (zX i * vX j + zX j * vX i)
   | (i, j, false) => C (Real.sqrt ((c + Z i j) / 4)) * (zX i * vX j - zX j * vX i)
@@ -434,7 +434,7 @@ theorem four_mul_C_neg_quarter :
   rw [show (4 : MvPolynomial (FVar d) ℝ) = C 4 from (map_ofNat C 4).symm, ← C_mul]
   norm_num
 
-/-- **The certificate identity** (`deferred_proofs.tex` lines 106–116). -/
+/-- **The certificate identity** (Lemma 10.21). -/
 theorem core_identity {k : ℕ} {η : ℝ} (hn : (n : ℝ) ≠ 0) (hk : 1 ≤ k) (hs0 : 0 ≤ sHalf η)
     (μs : Vec d) (Xs : Fin n → Vec d) (Z B : Fin d → Fin d → ℝ)
     (hZ : ∀ a b, |Z a b| ≤ sHalf η / k)
@@ -580,7 +580,7 @@ theorem sum_gram_le {c s : ℝ} (hc1 : c ≤ 1) (hs1 : s ≤ 1) {Z B : Fin d →
         linarith
     _ = 3 * d ^ 2 := by simp; ring
 
-/-- **The certificate of (10.4) from `Z`, with its size** (`deferred_proofs.tex` lines 105–123):
+/-- **The certificate of (10.4) from `Z`, with its size** (Lemma 10.21):
 on `MinimaxCert`, the samples have a certificate in square form with
 `normSq ≤ d ‖m‖² + 16 (d + 1)³`, `m = (1/n) ∑ᵢ X⋆ᵢ - μ⋆`. -/
 theorem exists_coreSqCert {k : ℕ} {η : ℝ} (hn : (n : ℝ) ≠ 0) (hk : 1 ≤ k) (hs0 : 0 ≤ sHalf η)
@@ -666,7 +666,7 @@ theorem sHalf_le_one {η : ℝ} (h0 : 0 < η) : sHalf η ≤ 1 := by
   linarith
 
 /-- On `CoreEvent`, the samples are resilient: conditions 1–3 are part of the event, and
-condition 4 (`CertBounded`) follows from `Z` (`deferred_proofs.tex` lines 105–123). -/
+condition 4 (`CertBounded`) follows from `Z` (Lemma 10.21). -/
 theorem resilient_of_core {n : ℕ} {k : ℕ} {η Cres : ℝ} {μs : Vec d} {Xs : Fin n → Vec d}
     (hn : 0 < n) (hk : 1 ≤ k) (hη : 0 < η) (hη1 : η ≤ 1) (h : CoreEvent k η Cres μs Xs) :
     Resilient k η Cres μs Xs := by
@@ -675,7 +675,7 @@ theorem resilient_of_core {n : ℕ} {k : ℕ} {η Cres : ℝ} {μs : Vec d} {Xs 
     (sHalf_le_one hη) h4
   exact ⟨h1, h2, h3, derives_of_sqCert c⟩
 
-/-- **`GaussianCore` implies Lemma 10.21** (`GaussianResilient`, the M3 hypothesis). -/
+/-- **`GaussianCore` implies Lemma 10.21** (`GaussianResilient`, the resilience hypothesis). -/
 theorem gaussianResilient_of_core (hG : GaussianCore) : GaussianResilient := by
   obtain ⟨C, Cres, hC, hCres, hG⟩ := hG
   refine ⟨C, Cres, hC, hCres, fun n d k η β μs hk hkd hd hη hη8 hβ hβ1 hn => ?_⟩

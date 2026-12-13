@@ -1,9 +1,9 @@
 import SparseMean.Deficit.Restrict
 
 /-!
-# The program in the variables `PVar`, for the approximate M3 chain (`DEFICIT.md` §5.3)
+# The program in the variables `PVar`, for the approximate soundness proof (`DEFICIT.md` §5.3)
 
-`progSystemA eqs X T` is M3's program `𝒫_{X,T}` (`progSystem`), with a real threshold `T` and with
+`progSystemA eqs X T` is the exact proof's program `𝒫_{X,T}` (`progSystem`), with a real threshold `T` and with
 the Boolean bounds `wᵢ ≥ 0`, `1 - wᵢ ≥ 0` as inequalities. Restricting a pseudoexpectation of the
 deficit's program `𝒫^L_T` (variables `DVar = PVar ⊕ CVar`) along `Sum.inl` gives one that satisfies
 `progSystemA` up to the same slack (`approxSatisfies_progSystemA`).

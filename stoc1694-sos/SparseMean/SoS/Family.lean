@@ -3,13 +3,13 @@ import SparseMean.Basic
 import SparseMean.Psi
 
 /-!
-# Certifiable means form a `CertFamily` (Lemma 10.6 and Lemma 10.11, part 1)
+# Certifiable means form a `CertFamily` (Lemma 10.4 and Lemma 10.9, part 1)
 
 For every encoding with the paper's properties:
 
-* `certMeans_convex`, `certMeans_mono`, `zero_mem_certMeans`: Lemma 10.6 (`lem:sparse-basic`);
+* `certMeans_convex`, `certMeans_mono`, `zero_mem_certMeans`: Lemma 10.4 (`lem:sparse-basic`);
 * `certMeans_neighbor`: the inclusion `𝓜_T(X) ⊆ 𝓜_{T+1}(X')` for neighbors in the first part of
-  Lemma 10.11 (`lem:sparse-profile`), by the substitution `w_j = 0`;
+  Lemma 10.9 (`lem:sparse-profile`), by the substitution `w_j = 0`;
 * `sosFamily`: the resulting `CertFamily`.
 -/
 
@@ -120,7 +120,7 @@ theorem cardPoly_totalDegree_le (T T' : ℕ) :
 
 end Card
 
-/-! ### Lemma 10.6 -/
+/-! ### Lemma 10.4 -/
 
 section Basic
 
@@ -131,7 +131,7 @@ theorem pEMean_convex (E₁ E₂ : PseudoExpectation (PVar n d ι) 8) {t : ℝ} 
   ext a
   simp [pEMean]
 
-/-- **Lemma 10.6** (`lem:sparse-basic`), part 1: `𝓜_T(X)` is convex. -/
+/-- **Lemma 10.4** (`lem:sparse-basic`), part 1: `𝓜_T(X)` is convex. -/
 theorem certMeans_convex (k : ℕ) (R η : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (X : Fin n → Vec d)
     (T : ℕ) : Convex ℝ (certMeans eqs k R η A X T) := by
   intro x₁ hx₁ x₂ hx₂ a b ha hb hab
@@ -185,7 +185,7 @@ theorem progSystem_satisfies_mono {ℓ : ℕ} {E : PseudoExpectation (PVar n d �
     have := mul_nonneg this h2
     linarith
 
-/-- **Lemma 10.6** (`lem:sparse-basic`), part 2: `𝓜_T(X) ⊆ 𝓜_{T'}(X)` for `T ≤ T'`. -/
+/-- **Lemma 10.4** (`lem:sparse-basic`), part 2: `𝓜_T(X) ⊆ 𝓜_{T'}(X)` for `T ≤ T'`. -/
 theorem certMeans_mono (k : ℕ) (R η : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (X : Fin n → Vec d)
     {T T' : ℕ} (hTT : T ≤ T') : certMeans eqs k R η A X T ⊆ certMeans eqs k R η A X T' := by
   rintro x ⟨E, hE, h1, h2, h3⟩
@@ -211,7 +211,7 @@ theorem certBounded_zero {k : ℕ} {η : ℝ} (hη : 0 < η) (hη1 : η ≤ 1) :
 
 end Basic
 
-/-- **Lemma 10.6** (`lem:sparse-basic`), part 3: `0 ∈ 𝓜_n(X)`. -/
+/-- **Lemma 10.4** (`lem:sparse-basic`), part 3: `0 ∈ 𝓜_n(X)`. -/
 theorem zero_mem_certMeans {n d m : ℕ} {k : ℕ} {η : ℝ} (enc : SparseEncoding n d k η)
     (R : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (X : Fin n → Vec d) (hη : 0 < η) (hη8 : η ≤ 1 / 8)
     (hR : 0 ≤ R) : (0 : Vec d) ∈ certMeans enc.eqs k R η A X n := by
@@ -235,7 +235,7 @@ theorem zero_mem_certMeans {n d m : ℕ} {k : ℕ} {η : ℝ} (enc : SparseEncod
   rw [hmean, sub_zero, sparseNorm_zero]
   exact psi_nonneg hη.le
 
-/-! ### The neighbor inclusion (Lemma 10.11, part 1) -/
+/-! ### The neighbor inclusion (Lemma 10.9, part 1) -/
 
 section Neighbor
 
@@ -278,7 +278,7 @@ theorem sum_ite_ne_eq {R : Type*} [AddCommGroup R] (f : Fin n → R) (j : Fin n)
   rw [Finset.sum_add_distrib, Finset.sum_ite_eq']
   simp
 
-/-- **Lemma 10.11** (`lem:sparse-profile`), part 1: `𝓜_T(X) ⊆ 𝓜_{T+1}(X')` for neighbors
+/-- **Lemma 10.9** (`lem:sparse-profile`), part 1: `𝓜_T(X) ⊆ 𝓜_{T+1}(X')` for neighbors
 `X, X'` and `T < n`. -/
 theorem certMeans_neighbor (eqs : Set (MvPolynomial ((Fin n × Fin d) ⊕ ι) ℝ)) (k : ℕ)
     (R η : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (X X' : Fin n → Vec d) (T : ℕ) (hXX : Neighbor X X')
@@ -387,8 +387,8 @@ theorem certMeans_neighbor (eqs : Set (MvPolynomial ((Fin n × Fin d) ⊕ ι) �
 end Neighbor
 
 /-- **The certifiable means of the paper as a `CertFamily`**: for an encoding of (10.4) for each
-`n, d, k, η` (`SparseEncoding`), the family `𝓜_T(X)` of Definition 10.5 has the properties of
-Lemma 10.6, the neighbor inclusion of Lemma 10.11 and the link bound of (10.5). -/
+`n, d, k, η` (`SparseEncoding`), the family `𝓜_T(X)` of Definition 10.3 has the properties of
+Lemma 10.4, the neighbor inclusion of Lemma 10.9 and the link bound of (10.5). -/
 def sosFamily (enc : ∀ (n d k : ℕ) (η : ℝ), SparseEncoding n d k η) : CertFamily where
   M {n d _} k R η A X T := certMeans (enc n d k η).eqs k R η A X T
   convex k R η A X T := certMeans_convex _ k R η A X T

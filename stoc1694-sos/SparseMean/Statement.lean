@@ -6,9 +6,9 @@ import Mathlib.Probability.ProbabilityMassFunction.Constructions
 # Theorem 10.1 (private sparse mean estimation): law-level statement
 
 This file states Theorem 10.1 (`thm:sparse-main`) of *Pure privacy for structured problems in
-polynomial time* (STOC 2027 submission 1694) for the ideal Algorithm 10.19 (`alg:sparse`), without
-the running-time sentence. It is the only file a reader has to check, together with Mathlib.
-Results are cited by their number in the submitted PDF and by their tex label.
+polynomial time* for the ideal Algorithm 10.18 (`alg:sparse`), without
+the running-time claim. `Robust/Sound.lean` proves the result for `paperFamily`.
+See `Bit/Statement.lean` for the Turing-machine version in Appendix A.6.
 
 ## Conventions
 
@@ -18,18 +18,18 @@ Results are cited by their number in the submitted PDF and by their tex label.
   follow Section 6.5.2 (`sec:rip-vectors`).
 * **Data sets and adjacency.** A data set is `X : Fin n → Vec d`. Two data sets of the same size
   `n` are adjacent (`Neighbor`) when they agree outside one index (replacement adjacency).
-  `IsCorruption η X⋆ X` is Definition 10.7 (`def:sparse-corruption`): `X i ≠ X⋆ i` for at most
+  `IsCorruption η X⋆ X` is Definition 10.5 (`def:sparse-corruption`): `X i ≠ X⋆ i` for at most
   `η n` indices.
-* **Certifiable means, abstractly.** Milestone 1 works with an abstract family
-  `M_T(X) ⊆ ℝ^d` (`CertFamily`) that carries exactly the properties of Definition 10.5
-  (`def:sparse-estimates`) that the later proofs use: Lemma 10.6 (`lem:sparse-basic`: convex,
+* **Certifiable means, abstractly.** The ideal proof works with an abstract family
+  `M_T(X) ⊆ ℝ^d` (`CertFamily`) that carries exactly the properties of Definition 10.3
+  (`def:sparse-estimates`) that the later proofs use: Lemma 10.4 (`lem:sparse-basic`: convex,
   monotone in `T`, `0 ∈ M_n(X)`), the neighbor inclusion `M_T(X) ⊆ M_{T+1}(X')` proved in the
-  first part of Lemma 10.11 (`lem:sparse-profile`), and the third link condition
+  first part of Lemma 10.9 (`lem:sparse-profile`), and the third link condition
   `‖A(x)‖₂ ≤ 2R` of (10.5). The family depends on `k, R, η` and the sketch `A`.
-* **Robust estimator.** `SparseSound F` is Lemma 10.8 (`lem:sparse-sound`) for the family `F`.
+* **Robust estimator.** `SparseSound F` is Lemma 10.6 (`lem:sparse-sound`) for the family `F`.
   "With probability at least `1 - β`" is the outer measure bound `P(bad) ≤ β`, under the law of
   `n` independent samples from `N(μ⋆, I_d)` (`sampleLaw`).
-* **Random-sign maps.** `signMatrix σ` has entries `±1/√m`; `SparseRIP` is Fact 6.24
+* **Random-sign maps.** `signMatrix σ` has entries `±1/√m`; `SparseRIP` is Fact 6.26
   (`fact:sparse-rip`, Baraniuk et al., Theorem 5.2) under the uniform law of the signs.
   Step 2 of the algorithm uses the identity map when `m = d` (`sketchMap`); the signs `σ` are then
   drawn and ignored.
@@ -38,8 +38,8 @@ Results are cited by their number in the submitted PDF and by their tex label.
   `gibbs Θ g (B) = ∫_{B ∩ Θ} g / ∫_Θ g` is "the density on `Θ` proportional to `g`" (Lebesgue
   measure on `ℝ^m`; the formula is the outer measure for non-measurable `B`).
 * **The algorithm.** For a fixed linear sketch `A`, `algLaw` is the joint law of the transcript
-  `(L̂, θ)` of steps 3 and 4 of Algorithm 10.19: the radius `L̂` of the two crossing mechanisms of
-  Lemma 10.13 (`lem:sparse-radius`) and the point `θ ∈ 3R·B_m` of step 4. Step 5 ("output a
+  `(L̂, θ)` of steps 3 and 4 of Algorithm 10.18: the radius `L̂` of the two crossing mechanisms of
+  Lemma 10.11 (`lem:sparse-radius`) and the point `θ ∈ 3R·B_m` of step 4. Step 5 ("output a
   minimizer of `‖z‖₁` subject to `‖A(z) - θ‖₂ ≤ 10 δ₀`, or `0`") does not have a unique output.
   Privacy is therefore stated for the transcript and for every measurable post-processing of it,
   and utility for every minimizer, together with feasibility of the program.
@@ -109,11 +109,11 @@ def signMatrix {m d : ℕ} (σ : Fin m → Fin d → Bool) : Matrix (Fin m) (Fin
 def idMatrix (m d : ℕ) : Matrix (Fin m) (Fin d) ℝ :=
   fun i j => if (i : ℕ) = j then 1 else 0
 
-/-- Step 2 of Algorithm 10.19: the identity map if `m = d`, otherwise the random-sign map. -/
+/-- Step 2 of Algorithm 10.18: the identity map if `m = d`, otherwise the random-sign map. -/
 def sketchMap {m d : ℕ} (σ : Fin m → Fin d → Bool) : Vec d →ₗ[ℝ] Vec m :=
   matMap (if m = d then idMatrix m d else signMatrix σ)
 
-/-- Definition 6.23 (`def:sparse-rip`): RIP at sparsity `s` with constant `δ`. -/
+/-- Definition 6.25 (`def:sparse-rip`): RIP at sparsity `s` with constant `δ`. -/
 def IsRIP {d m : ℕ} (s : ℕ) (δ : ℝ) (A : Vec d →ₗ[ℝ] Vec m) : Prop :=
   ∀ x : Vec d, IsSparse s x → (1 - δ) * ‖x‖ ^ 2 ≤ ‖A x‖ ^ 2 ∧ ‖A x‖ ^ 2 ≤ (1 + δ) * ‖x‖ ^ 2
 
@@ -122,7 +122,7 @@ open Classical in
 def signProb (m d : ℕ) (G : Set (Fin m → Fin d → Bool)) : ℝ≥0∞ :=
   ((Finset.univ.filter fun σ => σ ∈ G).card : ℝ≥0∞) / Fintype.card (Fin m → Fin d → Bool)
 
-/-- **Fact 6.24** (`fact:sparse-rip`; Baraniuk, Davenport, DeVore and Wakin, *A simple proof of
+/-- **Fact 6.26** (`fact:sparse-rip`; Baraniuk, Davenport, DeVore and Wakin, *A simple proof of
 the restricted isometry property for random matrices*, Theorem 5.2). There is an absolute
 constant `C_A ≥ 2` such that for `1 ≤ s ≤ d`, `d ≥ 2`, `β ∈ (0, 1)` and
 `m ≥ C_A (s log d + log(1/β))`, the random-sign map satisfies RIP at sparsity `s` with constant
@@ -138,7 +138,7 @@ def SparseRIP : Prop :=
 /-- Replacement adjacency for data sets of a fixed size `n`. -/
 def Neighbor {n d : ℕ} (X X' : Fin n → Vec d) : Prop := ∃ j, ∀ i, i ≠ j → X i = X' i
 
-/-- Definition 10.7 (`def:sparse-corruption`): `X` is an `η`-corruption of `X⋆`. -/
+/-- Definition 10.5 (`def:sparse-corruption`): `X` is an `η`-corruption of `X⋆`. -/
 def IsCorruption {n d : ℕ} (η : ℝ) (Xs X : Fin n → Vec d) : Prop :=
   ((Finset.univ.filter fun i => X i ≠ Xs i).card : ℝ) ≤ η * n
 
@@ -155,20 +155,20 @@ def PureDP {D Ω : Type*} [MeasurableSpace Ω] (Adj : D → D → Prop) (P : D �
 /-! ### Certifiable means (abstract) -/
 
 /-- An abstract family of certifiable means `M_T(X) = F.M k R η A X T`, with the properties of
-Definition 10.5 (`def:sparse-estimates`) used by the proof of Theorem 10.1. -/
+Definition 10.3 (`def:sparse-estimates`) used by the proof of Theorem 10.1. -/
 structure CertFamily where
   /-- `M_T(X)` for sparsity `k`, radius `R`, corruption level `η` and sketch `A`. -/
   M : ∀ {n d m : ℕ}, ℕ → ℝ → ℝ → (Vec d →ₗ[ℝ] Vec m) → (Fin n → Vec d) → ℕ → Set (Vec d)
-  /-- Lemma 10.6 (`lem:sparse-basic`), part 1. -/
+  /-- Lemma 10.4 (`lem:sparse-basic`), part 1. -/
   convex : ∀ {n d m : ℕ} (k : ℕ) (R η : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (X : Fin n → Vec d) (T : ℕ),
     Convex ℝ (M k R η A X T)
-  /-- Lemma 10.6 (`lem:sparse-basic`), part 2. -/
+  /-- Lemma 10.4 (`lem:sparse-basic`), part 2. -/
   mono : ∀ {n d m : ℕ} (k : ℕ) (R η : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (X : Fin n → Vec d)
     (T T' : ℕ), T ≤ T' → M k R η A X T ⊆ M k R η A X T'
-  /-- Lemma 10.6 (`lem:sparse-basic`), part 3 (under the standing assumptions on `η, R`). -/
+  /-- Lemma 10.4 (`lem:sparse-basic`), part 3 (under the standing assumptions on `η, R`). -/
   zero_mem : ∀ {n d m : ℕ} (k : ℕ) (R η : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (X : Fin n → Vec d),
     0 < η → η ≤ 1 / 8 → 0 ≤ R → (0 : Vec d) ∈ M k R η A X n
-  /-- Lemma 10.11 (`lem:sparse-profile`), part 1: `M_T(X) ⊆ M_{T+1}(X')` for neighbors. -/
+  /-- Lemma 10.9 (`lem:sparse-profile`), part 1: `M_T(X) ⊆ M_{T+1}(X')` for neighbors. -/
   neighbor : ∀ {n d m : ℕ} (k : ℕ) (R η : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (X X' : Fin n → Vec d)
     (T : ℕ), Neighbor X X' → T < n → M k R η A X T ⊆ M k R η A X' (T + 1)
   /-- The third link condition of (10.5): `‖A(x)‖₂ ≤ 2R`. -/
@@ -177,15 +177,15 @@ structure CertFamily where
 
 variable (F : CertFamily)
 
-/-- The two conclusions of Lemma 10.8 (`lem:sparse-sound`) for one data set `X`. -/
+/-- The two conclusions of Lemma 10.6 (`lem:sparse-sound`) for one data set `X`. -/
 def SoundConclusions {n d m : ℕ} (k : ℕ) (R η Crob : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (μs : Vec d)
     (X : Fin n → Vec d) : Prop :=
   (∀ T : ℕ, T ≤ n → ⌊η * n⌋₊ ≤ T → μs ∈ F.M k R η A X T) ∧
   (∀ T : ℕ, T ≤ n → η + T / n ≤ 1 / 8 →
     ∀ x ∈ F.M k R η A X T, sparseNorm k (x - μs) ≤ Crob * psi (η + T / n))
 
-/-- **Lemma 10.8** (`lem:sparse-sound`, robust estimator) for the family `F`. A lemma of the
-paper, proved there by sum of squares (Section 10.7.2); an explicit hypothesis in Milestone 1. -/
+/-- **Lemma 10.6** (`lem:sparse-sound`, robust estimator) for the family `F`. A lemma of the
+paper, proved there by sum of squares (Section 10.7.2); proved for `paperFamily` in `Robust/Sound.lean`. -/
 def SparseSound : Prop :=
   ∃ C Crob : ℝ, 0 < C ∧ 0 < Crob ∧
     ∀ (n d m k : ℕ) (R η β : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (μs : Vec d),
@@ -196,9 +196,9 @@ def SparseSound : Prop :=
           {Xs | ¬ ∀ X : Fin n → Vec d, IsCorruption η Xs X →
             SoundConclusions F k R η Crob A μs X} ≤ ENNReal.ofReal β
 
-/-! ### Algorithm 10.19 (`alg:sparse`) -/
+/-! ### Algorithm 10.18 (`alg:sparse`) -/
 
-/-- Definition 10.10 (`def:sparse-profile`): the radius profile
+/-- Definition 10.8 (`def:sparse-profile`): the radius profile
 `f_X(L) = min {T ∈ {0, …, n} : M_T(X) ∩ 𝓑₁(L) ≠ ∅}`. -/
 def profile {n d m : ℕ} (k : ℕ) (R η : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (X : Fin n → Vec d)
     (L : ℝ) : ℕ :=
@@ -230,14 +230,14 @@ def fineGrid (k : ℕ) (δ0 Lc : ℝ) (j : ℕ) : ℝ := max 0 (Lc - Real.sqrt k
 /-- The number of fine steps `⌈(1 + C₀)/δ₀⌉ + 1`. -/
 def fineJ (Crob η : ℝ) : ℕ := ⌈(1 + constC0 Crob) / delta0 Crob η⌉₊ + 1
 
-/-- Lemma 10.13 (`lem:sparse-radius`): the coarse crossing law (privacy `ε/4`, target `n/32`). -/
+/-- Lemma 10.11 (`lem:sparse-radius`): the coarse crossing law (privacy `ε/4`, target `n/32`). -/
 def coarseMass {n d m : ℕ} (k : ℕ) (R η ε : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (X : Fin n → Vec d)
     (j : Fin (coarseJ R + 1)) : ℝ :=
   expMass (fun i : Fin (coarseJ R + 1) =>
       crossScore (fun i => (profile F k R η A X (coarseGrid k i) : ℝ)) (n / 32) i)
     (ε / 4 / 2) j
 
-/-- Lemma 10.13: the fine crossing law after coarse index `j₁` (privacy `ε/4`, target `2ηn`). -/
+/-- Lemma 10.11: the fine crossing law after coarse index `j₁` (privacy `ε/4`, target `2ηn`). -/
 def fineMass {n d m : ℕ} (k : ℕ) (R η ε Crob : ℝ) (A : Vec d →ₗ[ℝ] Vec m)
     (X : Fin n → Vec d) (j₁ : ℕ) (j : Fin (fineJ Crob η + 1)) : ℝ :=
   expMass (fun i : Fin (fineJ Crob η + 1) =>
@@ -265,7 +265,7 @@ def thetaLaw {n d m : ℕ} (k : ℕ) (R η ε Crob : ℝ) (A : Vec d →ₗ[ℝ]
   gibbs (Metric.closedBall 0 (3 * R))
     fun θ => ENNReal.ofReal (Real.exp (-(ε / 4) * score F k R η A X L (delta0 Crob η) θ))
 
-/-- Steps 3 and 4 of Algorithm 10.19 for a fixed sketch `A`: the joint law of `(L̂, θ)`. -/
+/-- Steps 3 and 4 of Algorithm 10.18 for a fixed sketch `A`: the joint law of `(L̂, θ)`. -/
 def algLaw {n d m : ℕ} (k : ℕ) (R η ε Crob : ℝ) (A : Vec d →ₗ[ℝ] Vec m)
     (X : Fin n → Vec d) : Measure (ℝ × Vec m) :=
   ∑ q : Fin (coarseJ R + 1) × Fin (fineJ Crob η + 1),
@@ -292,7 +292,7 @@ def sampleBound (d k : ℕ) (ε β α R : ℝ) : ℝ :=
 
 /-! ### Theorem 10.1 -/
 
-/-- **Theorem 10.1** (`thm:sparse-main`), without the running-time sentence, for Algorithm 10.19
+/-- **Theorem 10.1** (`thm:sparse-main`), without the running-time sentence, for Algorithm 10.18
 with the family `F` of certifiable means. There are absolute constants `C, c > 0` (and constants
 `C_rob, C_A > 0` used by the algorithm) such that for `1 ≤ k ≤ d`, `d ≥ 2`, `ε ∈ (0, 1]`,
 `β ∈ (0, 1/10)`, `α ∈ (0, c]` and `R ≥ 2`:

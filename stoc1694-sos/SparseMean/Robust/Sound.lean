@@ -3,9 +3,9 @@ import SparseMean.SoS.DK
 import SumOfSquares.Soundness
 
 /-!
-# Lemma 10.8 from resilience, and Theorem 10.1 from Lemma 10.21
+# Lemma 10.6 from resilience, and Theorem 10.1 from Lemma 10.21
 
-* `certMeans_sound`: the deterministic content of **Lemma 10.8** (`lem:sparse-sound`): for every
+* `certMeans_sound`: the deterministic content of **Lemma 10.6** (`lem:sparse-sound`): for every
   encoding with the paper's properties, if the uncorrupted points are `η`-resilient around a
   `μ⋆` with `‖μ⋆‖₂ ≤ R` and `‖A(μ⋆)‖₂ ≤ 2R`, then every `η`-corruption satisfies both conclusions
   with `C_rob = 1 + √(15 + 10 C_res)`.
@@ -48,7 +48,7 @@ theorem pE_mP {ι : Type} (E : PseudoExpectation (PVar n d ι) 8) (u μs : Vec d
   simp [pEMean]
   ring
 
-/-- **The bound in a fixed direction** (end of the proof of Lemma 10.8):
+/-- **The bound in a fixed direction** (end of the proof of Lemma 10.6):
 `⟨Ẽ[μ] - μ⋆, u⟩² ≤ (15 + 10 C_res) ψ(ρ)²`. -/
 theorem pE_direction_bound {k : ℕ} {η Cres : ℝ} (enc : SparseEncoding n d k η)
     {X Xs : Fin n → Vec d} {T : ℕ} {μs : Vec d}
@@ -91,7 +91,7 @@ theorem pE_direction_bound {k : ℕ} {η Cres : ℝ} (enc : SparseEncoding n d k
     nlinarith
   linarith
 
-/-- **Lemma 10.8** (`lem:sparse-sound`), deterministic content, for every encoding: if `X⋆` is
+/-- **Lemma 10.6** (`lem:sparse-sound`), deterministic content, for every encoding: if `X⋆` is
 `η`-resilient around `μ⋆` with constant `C_res ≥ 0`, `‖μ⋆‖₂ ≤ R` and `‖A(μ⋆)‖₂ ≤ 2R`, then every
 `η`-corruption `X` of `X⋆` satisfies (1) `μ⋆ ∈ 𝓜_T(X)` for `⌊ηn⌋ ≤ T ≤ n`, and (2)
 `‖μ̃ - μ⋆‖_{2,k} ≤ (1 + √(15 + 10 C_res)) ψ(ρ)` for `μ̃ ∈ 𝓜_T(X)`, `ρ = η + T/n ≤ 1/8`. -/
@@ -151,7 +151,7 @@ theorem certMeans_sound {m k : ℕ} {R η Cres : ℝ} (enc : SparseEncoding n d 
     refine (sparseNorm_add_le k _ _).trans ?_
     nlinarith
 
-/-- Lemma 10.8, deterministic content, for the paper's family of certifiable means. -/
+/-- Lemma 10.6, deterministic content, for the paper's family of certifiable means. -/
 theorem soundConclusions_paper {m k : ℕ} {R η Cres : ℝ} (A : Vec d →ₗ[ℝ] Vec m) {μs : Vec d}
     {Xs : Fin n → Vec d} (hn : 0 < n) (hη : 0 < η) (hC : 0 ≤ Cres)
     (hres : Resilient k η Cres μs Xs) (hμR : ‖μs‖ ≤ R) (hAμ : ‖A μs‖ ≤ 2 * R)
@@ -159,7 +159,7 @@ theorem soundConclusions_paper {m k : ℕ} {R η Cres : ℝ} (A : Vec d →ₗ[�
     SoundConclusions paperFamily k R η (1 + Real.sqrt (15 + 10 * Cres)) A μs X :=
   certMeans_sound (dkEncoding n d k η) A hn hη hC hres hμR hAμ X hX
 
-/-- **Lemma 10.8** for the paper's family, from Lemma 10.21 (`GaussianResilient`). -/
+/-- **Lemma 10.6** for the paper's family, from Lemma 10.21 (`GaussianResilient`). -/
 theorem sparseSound_paper (hG : GaussianResilient) : SparseSound paperFamily := by
   obtain ⟨C, Cres, hC, hCres, hG⟩ := hG
   refine ⟨C, 1 + Real.sqrt (15 + 10 * Cres), hC, by positivity, ?_⟩
@@ -177,7 +177,7 @@ theorem sparseSound_paper (hG : GaussianResilient) : SparseSound paperFamily := 
     soundConclusions_paper A hnpos hη hCres.le hres hμR hAμ X hX
 
 /-- **Theorem 10.1** at law level for the paper's algorithm (the family of certifiable means of
-Definition 10.5 with the encoding of Section 10.2), from Lemma 10.21 and Fact 6.24. -/
+Definition 10.3 with the encoding of Section 10.2), from Lemma 10.21 and Fact 6.26. -/
 theorem theorem10_1 (hG : GaussianResilient) (hR : SparseRIP) :
     Theorem10_1_Law paperFamily :=
   theorem10_1_law_paper (sparseSound_paper hG) hR

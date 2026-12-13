@@ -4,8 +4,8 @@ import Solutions.KSActualUsefulGraph
 set_option autoImplicit false
 
 /-!
-The deterministic latent-score localization in submitted Lemma 8.12 (p.73)
-and the repeated localization argument of Lemma A.26 (p.233). The score is an
+The deterministic latent-score localization in Lemma 8.7
+and the repeated localization argument of Lemma A26. The score is an
 actual attained maximum over the specified matrix feasible set. Its residual
 and matrix-score errors are derived, not assumed. The exponential latent tail,
 and the algorithm computing a rational center, are separate obligations.
@@ -46,7 +46,7 @@ theorem latentObjective_continuous
   exact (hs.sub (continuous_const.mul (((A.continuous.comp hf).sub
     continuous_const).norm.pow 2))).sub continuous_const
 
-/-- Compactness proves attainment of the inner optimization in (8.24). -/
+/-- Compactness proves attainment of the inner optimization in (8.17). -/
 theorem latentScore_isGreatest
     (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] F)
     (Γ η a w : ℝ) (Q : Matrix (Fin n) (Fin n) ℝ)
@@ -140,8 +140,8 @@ theorem sketch_radius (r t : ℝ) (hr : 0 < r) (hrsmall : r ≤ 1 / 2000)
   unfold spectralTolerance at hs
   nlinarith
 
-/-- The deterministic conclusion of Lemma 8.12, with the exact parameters
-from (8.19) and (8.23). Only comparison with the baseline sketch is required;
+/-- The deterministic conclusion of Lemma 8.7, with the exact parameters
+from (8.12) and (8.16). Only comparison with the baseline sketch is required;
 every point within `h/100` of the global maximum satisfies that comparison. -/
 theorem near_optimal_latent_localization
     (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] F)
@@ -295,7 +295,7 @@ theorem near_global_latent_localization {m : ℕ}
   exact near_optimal_latent_localization A Γ η h r W hη hh hr hrsmall hRIP Q Y hY
     hopt hW hgap j hmax z (hnear _ (psd_sketch_mem_cube A r hr.le hrsmall hRIP Y hY.1 hY.2.1))
 
-/-- The geometric ball inclusions in (A.31), conditional only on the stated
+/-- The geometric ball inclusions in (E31), conditional only on the stated
 center approximation. This does not assert that an algorithm computed it. -/
 theorem approximating_center_ball_inclusions (center approxCenter : F) (r : ℝ)
     (hr : 0 < r) (hc : ‖approxCenter - center‖ < r / 50) :

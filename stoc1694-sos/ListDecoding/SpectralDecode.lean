@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 /-!
 # Rational plane rotations for approximate spectral decoding
 
-Algorithm A.48 (`alg:approxdecoding`) requires exactly orthonormal rational columns.
+Algorithm A48 (`NumericalDecode`) requires exactly orthonormal rational columns.
 The rotations here use rational points on the unit circle, so conjugation introduces
 no orthogonality error. A sign bracket for the pivot gives a rational rotation
 without computing an eigenvector or dividing by an eigenvalue gap.

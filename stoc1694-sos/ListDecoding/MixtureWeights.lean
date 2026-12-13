@@ -5,7 +5,7 @@ public import MaxCut.ParamTools
 public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# Rational approximation of the A.69 weights
+# Rational approximation of the A69 weights
 
 A Taylor polynomial is only evaluated at arguments of magnitude at most one. Larger
 arguments are handled by division by an integer and powering. The logarithm of the

@@ -4,10 +4,10 @@ import SparseMean.Arith
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
-# Rational stand-ins for the irrational constants of Algorithm 10.19
+# Rational stand-ins for the irrational constants of Algorithm 10.18
 
-The bit-level algorithm (`numerical_implementation.tex`, lines 25–44) replaces the irrational
-numbers of Algorithm 10.19 by rational upper bounds within a constant factor. This file gives
+The bit-level algorithm (Appendix A.6) replaces the irrational
+numbers of Algorithm 10.18 by rational upper bounds within a constant factor. This file gives
 these rational numbers as plain computable functions of the rational parameters (only `ℕ`/`ℚ`
 arithmetic, `Nat.sqrt`, `Nat.log`, `Nat.clog`, floors and ceilings), and proves their real bounds.
 

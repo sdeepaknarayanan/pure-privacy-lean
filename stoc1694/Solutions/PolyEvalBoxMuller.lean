@@ -165,7 +165,7 @@ private theorem bmProduct_error {r c R C T δ : ℝ} (hR : 0 ≤ R) (hRle : R �
   have h := (abs_add_le _ _).trans (add_le_add h1 h2)
   nlinarith [mul_nonneg (sub_nonneg.mpr hT) hδ]
 
-/-- Coordinate accuracy with half the A.31 error budget available for dyadic rounding. -/
+/-- Coordinate accuracy with half the A31 error budget available for dyadic rounding. -/
 theorem bmApprox_half_spec (q d : ℕ)
     (r : Fin (KSFinite.gridSize q) → ℚ) (c : Bool → Fin (KSFinite.gridSize q) → ℚ)
     (hr : ∀ a, |(r a : ℝ) - KSFinite.bmRadius (KSFinite.dyadicU q a)| ≤

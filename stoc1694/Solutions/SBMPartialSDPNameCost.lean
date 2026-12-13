@@ -3,7 +3,7 @@ import Solutions.SBMPartialSDPCoefficientEntries
 import Solutions.SBMPartialSDPGLS
 import Solutions.PolyCertificateGridOps
 
-/-! Uniform construction of the named rational A.18 GLS family from its raw parameters. -/
+/-! Uniform construction of the named rational A18 GLS family from its raw parameters. -/
 
 namespace PurePrivacy1694.SBMPartial.A18
 

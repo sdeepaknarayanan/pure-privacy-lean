@@ -107,7 +107,7 @@ private theorem poly_acceptedProgram (N : Numerics C₀ ε₀) (hC : 0 < C₀) (
   rw [eg G _ _ hn, rawPoint_eq, ed G _ _ hn]
   exact er _ _
 
-/-- Compile the exact execution trace of A.21, including the gate and both
+/-- Compile the exact execution trace of A21, including the gate and both
 independent scalar blocks, into the common `PolyBit` execution model. -/
 theorem implementation_computable (N : Numerics C₀ ε₀) (hC : 0 < C₀) (hε : 0 < ε₀)
     (hN : N.Computable) : N.implementation.Computable := by

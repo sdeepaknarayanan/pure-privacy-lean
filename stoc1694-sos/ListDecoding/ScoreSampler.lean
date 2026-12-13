@@ -6,7 +6,7 @@ public import ListDecoding.OracleClock
 public import ListDecoding.MixtureWeights
 
 /-!
-# Finite schedule for the A.69 level mixture
+# Finite schedule for the A69 level mixture
 
 All parameters, thresholds, rounded centers, and mixture coefficients below are
 computed by rational or integer arithmetic. The score and low-ball routines receive

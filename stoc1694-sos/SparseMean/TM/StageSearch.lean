@@ -2,7 +2,7 @@ import SparseMean.TM.WeightCert
 import SparseMean.Assembly.AlgPrivacy
 
 /-!
-# Polynomial-time certificates for the binary searches and `ivOf` (`TM_PLAN.md`, §5)
+# Polynomial-time certificates for the binary searches and `ivOf`
 
 ## The form of the profile
 

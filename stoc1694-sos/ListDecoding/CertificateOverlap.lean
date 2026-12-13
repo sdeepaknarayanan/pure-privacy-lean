@@ -5,7 +5,7 @@ public import MaxCut.LinAlg
 /-!
 # Quantitative overlap for certificates
 
-Lemma A.63 (`lem:certoverlap`). The proof uses only the scalar cardinality
+Lemma A63 (`CertificateOverlap`). The proof uses only the scalar cardinality
 and spread tests, the score comparisons, and infeasibility of a mixed
 functional below the minimum threshold. In particular it applies to the
 finite vector of first moments of an approximate certificate.
@@ -300,7 +300,7 @@ theorem overlap_of_near_minimum (hn : 0 < n) {α ν k T₀ σ : ℝ}
     α / 2 * (α * n) = K / 2 := by unfold K; ring
     _ < _ := hO
 
-/-- The level and overlap conclusions of A.63 from its numerical certificate data. -/
+/-- The level and overlap conclusions of A63 from its numerical certificate data. -/
 theorem certificateOverlap (hn : 0 < n) {α ν k T₀ σ Sbest B : ℝ}
     (hα : 0 < α) (hα₁ : α ≤ 1) (hν : 0 ≤ ν)
     (hN₂ : ν * (α * n + 1) ≤ α / 30)

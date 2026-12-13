@@ -3,7 +3,7 @@ import Solutions.KSA27Optimization
 
 set_option autoImplicit false
 
-/-! The A.27 latent score, approximated by a single cited GLS optimization map. -/
+/-! The A27 latent score, approximated by a single cited GLS optimization map. -/
 
 namespace PurePrivacy1694.KST81.A27
 

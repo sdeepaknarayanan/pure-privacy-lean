@@ -6,9 +6,9 @@ set_option autoImplicit false
 /-!
 # Algebra of the certificate matrix on a good graph
 
-Source: STOC 2027 submission 1694, proof of Proposition 8.5 (printed p.70).
+See proof of Proposition 8.2.
 
-Two deterministic identities about `Q_G` of (A.15):
+Two deterministic identities about `Q_G` of (E15):
 
 * `certQ_eq_of_floor_inactive`: when the denominator floor is inactive,
   `Q_G = W_G (H_G − (H_G h_G)(H_G h_G)ᵀ / (h_Gᵀ H_G h_G)) W_G − s₀ I`.

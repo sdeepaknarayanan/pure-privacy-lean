@@ -23,7 +23,7 @@ theorem logError_le_one_thousandth (lam : ℚ) : (logError lam : ℝ) ≤ 1 / 10
     exact_mod_cast (min_le_right (lam / 4) (1 / 1000))
   simpa only [Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using h
 
-/-- The two-sided pointwise envelope of Lemma A.16 for the actual dyadic sampler.
+/-- The two-sided pointwise envelope of Lemma A16 for the actual dyadic sampler.
 The row interval hypotheses are for the same executable rounding and schedule
 as in `finiteGrid_private`. -/
 theorem finiteGrid_exp_envelope {k M : ℕ} (hk : 0 < k) (hM : 0 < M)

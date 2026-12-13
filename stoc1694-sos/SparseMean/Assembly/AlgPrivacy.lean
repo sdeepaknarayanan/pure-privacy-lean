@@ -4,7 +4,7 @@ import SparseMean.Assembly.SamplerDP
 import SparseMean.Assembly.RadiusCoins
 
 /-!
-# The algorithm over abstract components, and its privacy (`ASSEMBLY_PLAN.md`, items A3, A4)
+# The algorithm over abstract components, and its privacy
 
 `alg C : Inst × List Bool → List ℚ` is the algorithm of Theorem 10.1 for a record `C : Parts` of
 abstract components (plain functions, no specification inside the structure). The solver-based
@@ -170,7 +170,7 @@ theorem SamplerStage.ratio {D Ω : Type*} {Adj : D → D → Prop} {law : D → 
     law Y θ ≤ ENNReal.ofReal (Real.exp (2 * c + 2 * ε)) * law Y' θ :=
   sampler_ratio_le h.finite h.eps_nonneg h.supp h.env h.sens hY θ
 
-/-- **From `HKMNScore.Concl`.** At one public input `p`, the conclusion of `thm:hkmn-pure`
+/-- **From `HKMNScore.Concl`.** At one public input `p`, the conclusion of `HKMNPure`
 (support on the grid points of `Θ`, the envelope `e^{±Cp ε}`), a finite grid, and sensitivity `1`
 of the score give `SamplerStage` with good set the grid points of `Θ`, `ε = I.eps p` and
 `c = Cp · I.eps p`. -/

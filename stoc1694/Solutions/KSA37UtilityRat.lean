@@ -5,25 +5,25 @@ import Solutions.KSLemma8_6Rational
 set_option autoImplicit false
 
 /-!
-# Utility of Algorithm A.37 with a rational certificate
+# Utility of Algorithm A37 with a rational certificate
 
-Source: STOC 2027 submission 1694, the utility part of the proof of Proposition A.23 and
-Theorem 8.1, equation (A.62) (printed pp.250–251); Lemma A.25 (printed p.230); Lemma 8.6
-(printed p.67); the finite algorithm of Appendix A.4.1 (printed p.223).
+See the utility part of the proof of Proposition A23 and
+Theorem 1.1, equation (E62); Lemma A25; Lemma 8.22
+and the finite algorithm of Appendix A.4.
 
 `KSA37.a37Law_utility` (`Solutions/KSA37Utility.lean`) obtains the certificate parameters
 `B ℓ k t s₀ K L η` from `KSGlue.lemmaA25`, in which `t` and `s₀` are REAL. The finite algorithm
-of Appendix A.4.1 computes the certificate matrix `certQ B ℓ k t (certK₀ B t) s₀` in exact
+of Appendix A.4 computes the certificate matrix `certQ B ℓ k t (certK₀ B t) s₀` in exact
 rational arithmetic, so it needs RATIONAL `t` and `s₀`. For rational `t` the row bound
 `certK₀ B t = |t| B + 1 + t² (B + 1)` is rational as well (`KSCert.certK₀_ratCast`).
 
-1. **Fixed Lemma 8.6 parameters** (`a37Law_utility_at`). From
+1. **Fixed Lemma 8.22 parameters** (`a37Law_utility_at`). From
    `WalkWitnessAndInertiaAt d γ B ℓ t α_w`, the conclusions of `KSGlue.lemmaA25_at` (rational
    shift `s₀`, rational `K, L, η`, the given `B, ℓ, t`) feed `a37Law_utility_of_lemmaA25`, exactly
    as `KSGlue.lemmaA25` feeds it in `a37Law_utility`. The shapes match without bridging lemmas.
 2. **Rational form** (`a37Law_utility_rat`). From the two published inputs `WalkWitness` and
    `BetheHessianInertia`, `exists_rat_walkWitnessAndInertiaAt` gives a RATIONAL `t` at which both
-   clauses of Lemma 8.6 hold, and item 1 applies at that `t`.
+   clauses of Lemma 8.22 hold, and item 1 applies at that `t`.
 3. **The original hypothesis** (`a37Law_utility_ratShift`). From `WalkWitnessAndInertia` alone
    only the shift `s₀` becomes rational; `t` stays the real parameter of the hypothesis.
 
@@ -54,7 +54,7 @@ open PurePrivacy1694KSCertifiedDepth KS1694ActualUsefulGraph PurePrivacy1694KSSc
 
 variable {d γ ε : ℝ}
 
-/-- **Utility of Algorithm A.37 at fixed Lemma 8.6 parameters**: for the certificate
+/-- **Utility of Algorithm A37 at fixed Lemma 8.22 parameters**: for the certificate
 `certQ B ℓ k t (certK₀ B t) s₀` at the given `B, ℓ, t`, with a rational shift `s₀` and rational
 bounds `K, L, η` from `KSGlue.lemmaA25_at`, the utility clause holds for all public parameters
 with these `K, L, η`. -/
@@ -78,8 +78,8 @@ theorem a37Law_utility_at (hd : 0 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
   obtain ⟨_, _, hdeep, huseful⟩ := hν prm.ν prm.ν_pos hν1
   exact a37Law_utility_of_lemmaA25 prm B ℓ k t (s₀ : ℝ) hdeep huseful
 
-/-- **Utility of Algorithm A.37 with a rational certificate** (the probability bound of
-Theorem 8.1 at law level, from the published inputs of Lemma 8.6): there is a certificate
+/-- **Utility of Algorithm A37 with a rational certificate** (the probability bound of
+Theorem 1.1 at law level, from the published inputs of Lemma 8.22): there is a certificate
 `certQ B ℓ k t (certK₀ B t) s₀` with RATIONAL `t, s₀` and rational bounds `K, L, η` (row bound
 and edge sensitivity as in `a37Law_utility`) such that the utility clause holds for all public
 parameters with these `K, L, η`. -/
@@ -99,7 +99,7 @@ theorem a37Law_utility_rat (hd : 1 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
     a37Law_utility_at (ε := ε) (by linarith) hγ0 hγ1 B ℓ (t : ℝ) αw hℓ ht1 ht2 hαw h86
   exact ⟨B, ℓ, k, t, s₀, K, L, η, hη, hηK, hL, hrow, hedge, hU⟩
 
-/-- **Utility of Algorithm A.37 from the original hypothesis, with a rational shift**: from
+/-- **Utility of Algorithm A37 from the original hypothesis, with a rational shift**: from
 `WalkWitnessAndInertia` the certificate `certQ B ℓ k t (certK₀ B t) s₀` has a rational shift
 `s₀` and rational bounds `K, L, η`, while `t` stays the real parameter of the hypothesis. -/
 theorem a37Law_utility_ratShift (hd : 0 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)

@@ -7,7 +7,7 @@ set_option autoImplicit false
 /-!
 # The certificate holds on every good graph
 
-Source: STOC 2027 submission 1694, proof of Proposition 8.5 (printed p.70).
+See proof of Proposition 8.2.
 
 This file is deterministic. It shows that the two certificate properties of
 `Q_G` follow, graph by graph, from three properties of the graph: the filtered
@@ -18,7 +18,7 @@ large, and the cross term is small.
   most two for `H_G` and the pivot bound. This is the Schur-elimination and
   congruence argument of the paper.
 * `certificate_on_good_graph`: the complete deterministic statement. The
-  exponent `k` comes from Lemma 8.9 and depends only on `B, ℓ, t, η_w`.
+  exponent `k` comes from Lemma 8.25 and depends only on `B, ℓ, t, η_w`.
 -/
 
 open scoped BigOperators
@@ -50,7 +50,7 @@ theorem certQ_posIndexLE_one (B ℓ k : ℕ) (t K₀ s₀ : ℝ) (hK₀ : 0 < K�
   exact ((hH.rankOne_sub (filteredBetheHessian_isSymm B t G) _ hq).conj
     (walkMatrix_isSymm B ℓ G)).sub_smul_one hs₀
 
-/-! ## Applying Lemma 8.9 -/
+/-! ## Applying Lemma 8.25 -/
 
 /-- The row bound `K₀ = |t| B + 1 + t² (B + 1)` of the filtered Bethe-Hessian. -/
 noncomputable def certK₀ (B : ℕ) (t : ℝ) : ℝ := |t| * B + 1 + t ^ 2 * (B + 1)

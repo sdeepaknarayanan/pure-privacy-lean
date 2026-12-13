@@ -5,8 +5,8 @@ set_option autoImplicit false
 /-!
 # Permutation equivariance of the certificate construction
 
-Source: STOC 2027 submission 1694, Lemma 8.8 and Proposition 8.5 (printed
-pp.68-70): "all operations are permutation-equivariant, so the probability
+See Lemma 8.24 and Proposition 8.2
+for the symmetry argument: "all operations are permutation-equivariant, so the probability
 estimates are uniform over balanced planted vectors".
 
 With `relabel π G` and `MatEquivariant` from `Solutions/KSRelabel.lean`, this

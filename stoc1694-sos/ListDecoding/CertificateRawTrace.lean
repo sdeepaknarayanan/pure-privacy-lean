@@ -3,7 +3,7 @@ module
 public import ListDecoding.CertificateRawMoment
 public import ListDecoding.CertificateTraceBudget
 
-/-! The A.64 residual trace bound from the concrete main certificate rows. -/
+/-! The A64 residual trace bound from the concrete main certificate rows. -/
 
 @[expose] public section
 

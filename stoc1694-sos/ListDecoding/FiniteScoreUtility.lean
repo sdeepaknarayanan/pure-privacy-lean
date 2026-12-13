@@ -6,7 +6,7 @@ public import ListDecoding.CertificateOverlap
 public import ListDecoding.BadGridProbability
 
 /-!
-# The E1 score bound with the unchanged A.73 sample-size threshold
+# The E1 score bound with the A73 sample-size threshold
 -/
 
 @[expose] public section

@@ -3,7 +3,7 @@ import Solutions.PolyEvalTrig
 
 set_option autoImplicit false
 
-/-! Logarithm of π for the two public normalizing factors in A.28. -/
+/-! Logarithm of π for the two public normalizing factors in A28. -/
 
 namespace PurePrivacy1694.PolyEval
 

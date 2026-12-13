@@ -15,7 +15,7 @@ namespace ListDecoding.CertificateDecoder
 
 variable {n d p : ℕ}
 
-/-- The finite A.48 output is a projector of the requested rank whenever
+/-- The finite A48 output is a projector of the requested rank whenever
 the recovery phase returns a matrix. -/
 theorem decode_geometry_of_nonzero
     (solve : SoS.Solver.Input → SoS.Solver.Output) (Z : Fin p → Matrix (Fin d) (Fin d) ℚ)
@@ -36,9 +36,9 @@ theorem decode_geometry_of_nonzero
     · rw [Matrix.IsSymm, ← Matrix.transpose_map, hSym.eq]
     · simpa only [Matrix.map_mul] using congrArg (fun M => M.map (Rat.castHom ℝ)) hId
 
-/-- The numerical A.64 projection bound from the evaluated certificate
+/-- The numerical A64 projection bound from the evaluated certificate
 inequalities. This applies the concrete recovery program and spectral
-iterations in A.48 after deriving their eigenvalue and tail inputs. -/
+iterations in A48 after deriving their eigenvalue and tail inputs. -/
 theorem certificateDecode_of_evaluated
     {t s r : ℕ} (hd : 0 < d) (ht : 2 ≤ t)
     {α e Rbar j Q μ κ k overlap : ℝ} {η R : ℚ}

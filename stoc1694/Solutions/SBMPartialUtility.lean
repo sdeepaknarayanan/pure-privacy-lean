@@ -7,7 +7,7 @@ set_option autoImplicit false
 /-!
 # Utility of the exact gated law of the finite SBM algorithm
 
-The five failure events in Proposition A.22 are the SBM noise event, two
+The five failure events in Proposition A22 are the SBM noise event, two
 scalar errors, rank-four RIP failure, and the conditional sketch error.
 This module composes the actual `SBM.Gated.algorithmLaw` and proves the
 total failure bound with the same rational test and rational spectral
@@ -59,7 +59,7 @@ def sketchWitness {m : ℕ} (G : Graph n) (ξ : Fin m → Fin n → Fin n → Bo
   ∃ X ∈ elliptope n, empiricalOpt G - u ≤ empiricalScore G X ∧
     PurePrivacy1694.Cited.eNorm (fun k => KSMain.signSketch ξ X k - point k) ≤ 3 / 4
 
-/-- Proposition A.22's (1-7e^{-n}) utility bound for the exact finite gated law.
+/-- Proposition A22's (1-7e^{-n}) utility bound for the exact finite gated law.
 The map law is the independent uniform sign law. The two scalar tails are
 conditional on the graph, and the sketch tail is conditional on the graph,
 accepted scalar output, and public map. -/

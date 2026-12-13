@@ -3,7 +3,7 @@ import Solutions.KSA24PostCost
 
 set_option autoImplicit false
 
-/-! Discharge of the weak-optimization contract for Lemma A.24. -/
+/-! Discharge of the weak-optimization contract for Lemma A24. -/
 
 namespace PurePrivacy1694.KST81
 

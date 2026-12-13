@@ -4,13 +4,13 @@ import Solutions.KSA28QueryBound
 
 set_option autoImplicit false
 
-/-! Assemble the exact A.28 cache contract for Theorem 8.1. -/
+/-! Assemble the exact A28 cache contract for Theorem 1.1. -/
 
 namespace PurePrivacy1694.KST81
 
 open KSA37 KSField A28
 
-/-- Lemma A.28 with the exact output and probability specification of the frozen contract. -/
+/-- Lemma A28 with the exact output and probability specification of the contract. -/
 theorem contractA28 {d γ ε : ℝ} (hLV : Cited.LVVolume) (hGLS : Cited.GLSWeakOptimization) :
     ∀ pub : A37Public d γ ε, ContractA28 pub := by
   intro pub hCert a24 ha24 hSpec

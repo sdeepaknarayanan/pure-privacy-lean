@@ -2,7 +2,7 @@ import SparseMean.SoS.Family
 import SparseMean.Resilience
 
 /-!
-# Tools for the proof of Lemma 10.8 (Section 10.7.2, `sec:sparse-robust`)
+# Tools for the proof of Lemma 10.6 (Section 10.7.2, `sec:sparse-robust`)
 
 Throughout, `Ẽ` is a degree-`8` pseudoexpectation satisfying `𝒫_{X,T}`, `X` is a corruption of
 `X⋆`, and `w⋆ᵢ = 𝟙[Xᵢ = X⋆ᵢ]`. The sum-of-squares steps of the paper are used through their
@@ -316,7 +316,7 @@ include hE
 
 /-- **Lemma 10.23** (`lem:sparse-selector`), in pseudoexpectation form, applied to
 `bᵢ = 1 - wᵢw⋆ᵢ` and `q = T + ∑ᵢ (1 - w⋆ᵢ)`: if `aᵢ ≥ 0`, `q < n` and `∑_{i ∈ B} aᵢ ≤ κ` for every
-`|B| ≤ q`, then `Ẽ[∑ᵢ aᵢ bᵢ] ≤ κ`. The certificate is the identity (10.20) of the paper with a
+`|B| ≤ q`, then `Ẽ[∑ᵢ aᵢ bᵢ] ≤ κ`. The certificate is the identity (10.13) of the paper with a
 dominating `q`-set in place of a sorted order. -/
 theorem pE_selector (a : Fin n → ℝ) (ha : ∀ i, 0 ≤ a i) (κ : ℝ) (q : ℕ)
     (hq : (q : ℝ) = T + ∑ i, (1 - wStar X Xs i)) (hqn : q < n)
@@ -345,7 +345,7 @@ theorem pE_selector (a : Fin n → ℝ) (ha : ∀ i, 0 ≤ a i) (κ : ℝ) (q : 
   have h3 : ∀ i, 0 ≤ E (b i) := fun i => by
     simpa using pE_sq_mul_b hE (p := 1) DegLE.one i
   have hκB : ∑ i ∈ B, a i ≤ κ := hκ B hBc.le
-  -- the identity (10.20)
+  -- the identity (10.13)
   have hlin : E (∑ i, C (a i) * b i) = ∑ i, a i * E (b i) := by
     rw [map_sum]; simp [PseudoExpectation.map_C_mul]
   have hE1 : ∀ i, E (1 - b i) = 1 - E (b i) := fun i => by rw [map_sub, PseudoExpectation.map_one]

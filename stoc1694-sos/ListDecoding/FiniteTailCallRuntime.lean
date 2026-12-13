@@ -3,7 +3,7 @@ module
 public import ListDecoding.FiniteTailRuntime
 public import ListDecoding.AggregationCallRuntime
 
-/-! Native aggregation with the approved DensestBall machine. -/
+/-! Native aggregation with the DensestBall machine. -/
 
 @[expose] public section
 

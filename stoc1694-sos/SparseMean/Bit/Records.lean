@@ -3,21 +3,21 @@ import SparseMean.Rounding
 import SparseMean.Robust.Sound
 
 /-!
-# The record map: privacy, corruptions, resilience, Lemma 10.8 for records
+# The record map: privacy, corruptions, resilience, Lemma 10.6 for records
 
-`numerical_implementation.tex`, `def:sparse-record-map` (lines 54–64) and the items after
-`lem:sparse-rounding` (lines 186–214), for the record map `π` of `SparseMean/Bit/Statement.lean`
+Definition A.1 (`def:formal-sparse-record-map`) in Appendix A.6.
+This file analyzes the record map `π` of `SparseMean/Bit/Statement.lean`
 (`roundRec` returns the integers `2^{ℓ₀} π(x)_j`; `recReal` is `π(x)` as a real point).
 
-* `recReal_close`: `‖π(x) - x‖_∞ ≤ 2^{-ℓ₀}` when `‖x‖_∞ ≤ R̄` (line 69).
+* `recReal_close`: `‖π(x) - x‖_∞ ≤ 2^{-ℓ₀}` when `‖x‖_∞ ≤ R̄`.
 * `mesh_le`, `mesh_le_psi`: `2^{-ℓ₀} ≤ η/(20k) ≤ ψ(η)/(20k)` for `ℓ₀ = meshOf k η`
-  (lines 56 and 70–74, (eqn:sparse-mesh)).
-* `dp_records` (privacy, lines 188–190): an algorithm that is private on all integer records stays
+  (Definition A.1).
+* `dp_records` (privacy): an algorithm that is private on all integer records stays
   private on the records of real points, since `π` maps neighbors to neighbors.
-* `corruption_records` (corruptions, lines 192–195).
-* `resilient_records` (resilience, lines 197–206): `lem:sparse-rounding` with `ζ = 2^{-ℓ₀}`
+* `corruption_records` (corruptions).
+* `resilient_records` (resilience): `app:formal:sparse` with `ζ = 2^{-ℓ₀}`
   (the Lean lemma `resilient_of_rounding`, whose `τ` is the tex `ζ`).
-* `records_sound` (lines 206–209): Lemma 10.8 for every `η`-corruption of the records, with
+* `records_sound`: Lemma 10.6 for every `η`-corruption of the records, with
   `C_rob' = 1 + √(25 + 20 C_res)`.
 -/
 
@@ -37,7 +37,7 @@ def recReal (ℓ₀ : ℕ) (Rb : ℚ) (x : Vec d) : Vec d :=
 theorem recReal_apply (ℓ₀ : ℕ) (Rb : ℚ) (x : Vec d) (j : Fin d) :
     recReal ℓ₀ Rb x j = (roundRec ℓ₀ Rb x j : ℝ) / 2 ^ ℓ₀ := rfl
 
-/-- `‖π(x) - x‖_∞ ≤ 2^{-ℓ₀}` for `‖x‖_∞ ≤ R̄` (`numerical_implementation.tex` line 69). -/
+/-- `‖π(x) - x‖_∞ ≤ 2^{-ℓ₀}` for `‖x‖_∞ ≤ R̄` (Appendix A.6). -/
 theorem recReal_close {ℓ₀ : ℕ} {Rb : ℚ} {x : Vec d} (h : ∀ j, |x j| ≤ (Rb : ℝ)) (j : Fin d) :
     |recReal ℓ₀ Rb x j - x j| ≤ (1 / 2 : ℝ) ^ ℓ₀ := by
   have hr : roundRec ℓ₀ Rb x j = ⌊x j * 2 ^ ℓ₀⌋ := by
@@ -56,7 +56,7 @@ theorem recReal_close {ℓ₀ : ℕ} {Rb : ℚ} {x : Vec d} (h : ∀ j, |x j| �
   rw [hq, abs_le]
   constructor <;> linarith
 
-/-- `2^{-ℓ₀} ≤ η/(20k)` for `ℓ₀ = meshOf k η` (`def:sparse-record-map`, line 56). -/
+/-- `2^{-ℓ₀} ≤ η/(20k)` for `ℓ₀ = meshOf k η` (`def:formal-sparse-record-map`). -/
 theorem mesh_le {k : ℕ} (hk : 1 ≤ k) {η : ℚ} (hη : 0 < η) :
     (1 / 2 : ℝ) ^ meshOf k η ≤ η / (20 * k) := by
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk
@@ -75,14 +75,14 @@ theorem mesh_le {k : ℕ} (hk : 1 ≤ k) {η : ℚ} (hη : 0 < η) :
   unfold meshOf
   exact key _ (by push_cast; ring)
 
-/-- `ψ(η) ≥ η` for `η ≤ 1/8`, since `log(1/η) ≥ 1` (line 70). -/
+/-- `ψ(η) ≥ η` for `η ≤ 1/8`, since `log(1/η) ≥ 1`. -/
 theorem le_psi {x : ℝ} (hx0 : 0 < x) (hx : x ≤ 1 / 8) : x ≤ psi x := by
   unfold psi
   have h1 := one_le_log_inv hx0 hx
   have h2 : 1 ≤ Real.sqrt (Real.log (1 / x)) := Real.one_le_sqrt.2 h1
   nlinarith
 
-/-- (eqn:sparse-mesh): `2^{-ℓ₀} ≤ ψ(η)/(20k)`. -/
+/-- (def:formal-sparse-record-map): `2^{-ℓ₀} ≤ ψ(η)/(20k)`. -/
 theorem mesh_le_psi {k : ℕ} (hk : 1 ≤ k) {η : ℚ} (hη : 0 < η) (hη8 : (η : ℝ) ≤ 1 / 8) :
     (1 / 2 : ℝ) ^ meshOf k η ≤ psi η / (20 * k) := by
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk
@@ -97,7 +97,7 @@ theorem neighbor_records (ℓ₀ : ℕ) (Rb : ℚ) {X X' : Fin n → Vec d} (h :
   obtain ⟨j, hj⟩ := h
   exact ⟨j, fun i hi => by simp only [hj i hi]⟩
 
-/-- **Privacy on records** (`numerical_implementation.tex` lines 188–190): an algorithm that is
+/-- **Privacy on records** (Appendix A.6): an algorithm that is
 differentially private on all data sets of integer records is differentially private on real
 data sets when run on their records. -/
 theorem dp_records {R : Type*} {M : Data n d → PMF R} {ε : ℝ}
@@ -112,7 +112,7 @@ theorem IsCorruption.mono {η η' : ℝ} {Xs X : Fin n → Vec d} (h : IsCorrupt
     (hη : η ≤ η') : IsCorruption η' Xs X :=
   le_trans h (mul_le_mul_of_nonneg_right hη (Nat.cast_nonneg n))
 
-/-- **Corruptions** (lines 192–195): the records of an `η`-corruption are an `η`-corruption of the
+/-- **Corruptions**: the records of an `η`-corruption are an `η`-corruption of the
 records. -/
 theorem corruption_records (ℓ₀ : ℕ) (Rb : ℚ) {η : ℝ} {Xs X : Fin n → Vec d}
     (h : IsCorruption η Xs X) :
@@ -123,11 +123,11 @@ theorem corruption_records (ℓ₀ : ℕ) (Rb : ℚ) {η : ℝ} {Xs X : Fin n �
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢
     exact fun hX => hi (by rw [hX])
 
-/-! ### Resilience and Lemma 10.8 for records -/
+/-! ### Resilience and Lemma 10.6 for records -/
 
-/-- **Resilience of the records** (lines 197–206): if `X⋆` is `(η/4)`-resilient and
+/-- **Resilience of the records**: if `X⋆` is `(η/4)`-resilient and
 `‖X⋆ᵢ‖_∞ ≤ R̄`, the records `π(X⋆ᵢ)` with `ℓ₀ = meshOf k η` are `η`-resilient with the constant
-`2 C_res + 1` (`lem:sparse-rounding` with `ζ = 2^{-ℓ₀}`). -/
+`2 C_res + 1` (`app:formal:sparse` with `ζ = 2^{-ℓ₀}`). -/
 theorem resilient_records {k : ℕ} (hk : 1 ≤ k) (hkd : k ≤ d) {η : ℚ} (hη : 0 < η)
     (hη8 : (η : ℝ) ≤ 1 / 8) {Cres : ℝ} {μs : Vec d} {Xs : Fin n → Vec d} (Rb : ℚ)
     (hres : Resilient k ((η : ℝ) / 4) Cres μs Xs) (hbd : ∀ i j, |Xs i j| ≤ (Rb : ℝ)) :
@@ -135,13 +135,13 @@ theorem resilient_records {k : ℕ} (hk : 1 ≤ k) (hkd : k ≤ d) {η : ℚ} (h
   resilient_of_rounding hk hkd (by exact_mod_cast hη) hη8 hres (by positivity)
     (mesh_le_psi hk hη hη8) fun i a => recReal_close (hbd i) a
 
-/-- `1 + √(15 + 10 (2 C_res + 1)) = 1 + √(25 + 20 C_res)` (the constant `C_rob'`, line 208). -/
+/-- `1 + √(15 + 10 (2 C_res + 1)) = 1 + √(25 + 20 C_res)` (the constant `C_rob'`). -/
 theorem crob_records (Cres : ℝ) :
     1 + Real.sqrt (15 + 10 * (2 * Cres + 1)) = 1 + Real.sqrt (25 + 20 * Cres) := by
   ring_nf
 
-/-- **Lemma 10.8 for records** (lines 206–209): for `(η/4)`-resilient samples with
-`‖X⋆ᵢ‖_∞ ≤ R̄`, both parts of Lemma 10.8 hold for every `η`-corruption of the records, with
+/-- **Lemma 10.6 for records**: for `(η/4)`-resilient samples with
+`‖X⋆ᵢ‖_∞ ≤ R̄`, both parts of Lemma 10.6 hold for every `η`-corruption of the records, with
 `C_rob' = 1 + √(25 + 20 C_res)`. -/
 theorem records_sound {k m : ℕ} (hk : 1 ≤ k) (hkd : k ≤ d) {η : ℚ} (hη : 0 < η)
     (hη8 : (η : ℝ) ≤ 1 / 8) {R Cres : ℝ} (hC : 0 ≤ Cres) (A : Vec d →ₗ[ℝ] Vec m) {μs : Vec d}

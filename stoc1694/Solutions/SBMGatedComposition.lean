@@ -2,11 +2,11 @@ import Solutions.SBMFinitePrivacy
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 
 /-!
-# The gated PMF composition in submitted Algorithm A.21
+# The gated PMF composition in Algorithm A21
 
-Source: *Pure privacy for structured problems in polynomial time*, submitted
-paper 1694, Algorithm A.21 and the privacy proof of Proposition A.22,
-printed p. 220 (PDF p. 221).
+See *Pure privacy for structured problems in polynomial time*,
+Algorithm A21 and the privacy proof of Proposition A22,
+in the implementation of Theorem 7.1 (Appendix A.3).
 
 The algorithm below is an actual PMF bind: release the scalar pair, evaluate its
 public gate, and either return the common fallback or draw a fresh public map,
@@ -84,7 +84,7 @@ noncomputable def branchLaw {D R A Y Ω : Type*}
     (d : D) (r : R) : PMF Ω :=
   if accept r then acceptedLaw publicMap sketch decode d r else PMF.pure fallback
 
-/-- Algorithm A.21's probability-law structure. The scalar release is sampled
+/-- Algorithm A21's probability-law structure. The scalar release is sampled
 first; its realized value fixes the branch and any subsequent public parameters. -/
 noncomputable def algorithmLaw {D R A Y Ω : Type*}
     (scalars : D → PMF R) (accept : R → Bool) (fallback : Ω) (publicMap : PMF A)
@@ -149,7 +149,7 @@ theorem private_mono {D Ω : Type*} [Fintype Ω]
   · exact atom_nonneg (p d') o
   · exact le_refl 0
 
-/-- The rational arithmetic in Algorithm A.21; no square-root computation is used. -/
+/-- The rational arithmetic in Algorithm A21; no square-root computation is used. -/
 def estimatedDegree (n : ℕ) (releasedEdges : ℚ) : ℚ :=
   min (n : ℚ) (max 1 (2 * releasedEdges / ((n : ℚ) - 1)))
 
@@ -160,14 +160,14 @@ def a21Accept (n : ℕ) (C₀ α₀ ε₀ : ℚ) (released : ℚ × ℚ) : Bool 
   decide (0 ≤ gateScore n C₀ α₀ ε₀ released.2 ∧
     estimatedDegree n released.1 ≤ (gateScore n C₀ α₀ ε₀ released.2) ^ 2)
 
-/-- The rejected branch is exactly the rational predicate displayed in A.21. -/
+/-- The rejected branch is exactly the rational predicate displayed in A21. -/
 theorem a21_reject_iff (n : ℕ) (C₀ α₀ ε₀ : ℚ) (released : ℚ × ℚ) :
     a21Accept n C₀ α₀ ε₀ released = false ↔
       gateScore n C₀ α₀ ε₀ released.2 < 0 ∨
         (gateScore n C₀ α₀ ε₀ released.2) ^ 2 < estimatedDegree n released.1 := by
   simp only [a21Accept, decide_eq_false_iff_not, not_and_or, not_le]
 
-/-- The exact privacy allocation in Proposition A.22, printed p. 220. -/
+/-- The exact privacy allocation in Proposition A22. -/
 theorem paper_privacy_budget (ε ε₀ ω : ℝ) (hε : 0 < ε)
     (hω : ω ≤ ε₀ / 32) (hε₀ : ε₀ ≤ ε / 2) :
     ε₀ + 6 * ω ≤ 19 * ε₀ / 16 ∧
@@ -176,8 +176,8 @@ theorem paper_privacy_budget (ε ε₀ ω : ℝ) (hε : 0 < ε)
   · linarith
   constructor <;> linarith
 
-/-- Algorithm A.21's gate and privacy budget, with the two finite-stage DP
-guarantees of A.19 and A.16 explicit. `scalarValues` interprets the finite scalar
+/-- Algorithm A21's gate and privacy budget, with the two finite-stage DP
+guarantees of A19 and A16 explicit. `scalarValues` interprets the finite scalar
 release alphabet as its pair of rational statistics. -/
 theorem a21_private {D R A Y Ω : Type*}
     [Fintype R] [Fintype A] [Fintype Y] [Fintype Ω]

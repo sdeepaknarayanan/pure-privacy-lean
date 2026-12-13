@@ -9,7 +9,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 The rank and dimension-free trace statements combine with PSD domination to
 bound the ordered spectrum and the nuclear tail of the certificate moment
-matrix. These are the matrix steps behind the variance estimate in A.65.
+matrix. These are the matrix steps behind the variance estimate in A65.
 -/
 
 @[expose] public section
@@ -80,7 +80,7 @@ private theorem eigenvalue_le_one {T : Matrix (Fin n) (Fin n) ℝ}
     (fun x => by rw [zero_mul]; exact hT.2 x) (quad_bound_of_order h) i).2
 
 /-- Low/high spectral decomposition of the concrete matrix `A T Aᵀ`.
-This combines `lem:rank` and `lem:dimfreetrace` with arbitrary trace
+This combines `RepairedSpectral` and `PSDRepair` with arbitrary trace
 and covariance caps. -/
 theorem lowHighSplit (A : Matrix (Fin d) (Fin n) ℝ) {T : Matrix (Fin n) (Fin n) ℝ}
     (hT : IsPSD T) (hUpper : IsPSD (1 - T)) {b c τ : ℝ}

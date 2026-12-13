@@ -11,7 +11,7 @@ open MeasureTheory Metric
 open scoped ENNReal
 open PolyComputable PolyRational
 
-/-- Formula for the ball normalization of the even-dimensional lift in Lemma A.28. -/
+/-- Formula for the ball normalization of the even-dimensional lift in Lemma A28. -/
 theorem log_volume_closedBall_even (k : ℕ) (hk : 0 < k) :
     Real.log (volume (closedBall (0 : Cited.E (2 * k)) 1)).toReal =
       k * Real.log Real.pi - Real.log ((k.factorial : ℕ) : ℝ) := by

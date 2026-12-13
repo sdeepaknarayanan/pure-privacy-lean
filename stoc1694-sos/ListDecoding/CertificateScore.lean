@@ -6,7 +6,7 @@ public import ListDecoding.ScoreSearch
 /-!
 # Certificate feasibility and shifted sensitivity
 
-The score uses the relaxed local conditions of A.52. The auxiliary rows and sketch
+The score uses the relaxed local conditions of A52. The auxiliary rows and sketch
 polynomials have their own variables, so deleting an edited selection variable
 changes neither family.
 -/
@@ -173,7 +173,7 @@ theorem certificateScore_le_level {n d q : ℕ} {ι : Type}
     (fun T => ∃ L, ScoreCertificate S data level T θ L)).1
   linarith
 
-/-- Shifted sensitivity of the A.52 certificate score, with the public cap applied. -/
+/-- Shifted sensitivity of the A52 certificate score, with the public cap applied. -/
 theorem certificateScore_shift_of_agreeExcept {n d q : ℕ} {ι : Type} [DecidableEq ι]
     (S : CertificateSystem n d q ι) (hν : 0 ≤ S.ν) {X₁ X₂ : QData n d}
     (j : Fin n) (hX : ∀ i ≠ j, X₁ i = X₂ i) {inverseTemperature : ℝ} (hTemperature : 0 < inverseTemperature) (θ : Vec q)

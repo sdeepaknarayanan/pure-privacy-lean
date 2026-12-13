@@ -2,12 +2,12 @@ import SparseMean.Deficit.ProgA
 import SparseMean.Robust.Chain
 
 /-!
-# The M3 tools for approximate satisfaction (`DEFICIT.md` §5.3)
+# Soundness tools for approximate satisfaction (`DEFICIT.md` §5.3)
 
-M3 (`SparseMean.Robust.Tools`, `SparseMean.Robust.Chain`) proves the steps of Lemma 10.8 for a
+The exact proof (`SparseMean.Robust.Tools`, `SparseMean.Robust.Chain`) proves the steps of Lemma 10.6 for a
 degree-`8` pseudoexpectation `Ẽ` that satisfies `𝒫_{X,T}` exactly. Here `Ẽ` satisfies
 `progSystemA eqs X T` only up to `a ≥ 0` in sos-lean's sense (`PseudoExpectation.ApproxSatisfies`).
-Each M3 lemma that uses the constraints gets a counterpart with the prefix `pEA_` whose conclusion
+Each exact lemma that uses the constraints gets a counterpart with the prefix `pEA_` whose conclusion
 holds up to an additive error `a * K`, with `K` an explicit nonnegative expression in coefficient
 norms (`coeffNorm`) of the polynomials involved. Equalities `Ẽ[r h] = 0` become
 `|Ẽ[r h]| ≤ a * K`. The Boolean facts are used through the inequalities `wᵢ ≥ 0`, `1 - wᵢ ≥ 0` of
@@ -15,7 +15,7 @@ norms (`coeffNorm`) of the polynomials involved. Equalities `Ẽ[r h] = 0` becom
 
 Throughout, `κ_T := coeffNorm (cardPolyR T)` (at most `n + |T - n|`, `coeffNorm_cardPolyR_le`).
 
-| M3 | here | error `a * K` |
+| Exact | here | error `a * K` |
 | --- | --- | --- |
 | `pE_W` | `pEA_W` | `a ‖r‖ ‖wᵢ² - wᵢ‖` |
 | `pE_WY` | `pEA_WY` | `a ‖r‖ ‖wᵢ(Y_{i,b} - X_{i,b})‖` |
@@ -34,7 +34,7 @@ Throughout, `κ_T := coeffNorm (cardPolyR T)` (at most `n + |T - n|`, `coeffNorm
 | `pE_null_sum` | `pEA_null_sum` | `a ‖r‖ ∑ᵢ∑_b |u_b| (1 + |X_{i,b}|)` |
 | `pE_weighted` | `pEA_weighted` | `2a ∑ᵢ∑ⱼ ‖(fᵢ - fⱼ)²‖ + 2a (κ_T + 2n) ∑ᵢ ‖fᵢ²‖`, and `2a ∑ᵢ ‖fᵢ²‖` |
 
-Lemmas of M3 that do not use the constraints (`DegLE`, `pE_sq_nonneg`, `bP_sq_sub`,
+Lemmas of the exact proof that do not use the constraints (`DegLE`, `pE_sq_nonneg`, `bP_sq_sub`,
 `exists_top_finset`, the `wStar` facts, `mP_eq_avg`, `avg_xL_sq`) are reused. `slack_eq` and the
 Cauchy–Schwarz identity inside `pE_cauchySchwarz` are restated (`slackA_eq` for a real `T`,
 `cs_identity` as a standalone identity). In `pEA_selector` the integer `q` only needs
@@ -470,7 +470,7 @@ theorem pEA_null_sum (hE : E.ApproxSatisfies (progSystemA eqs X T) a) (ha : 0 �
     (Finset.sum_le_sum fun i _ => pEA_null hE ha hr u μs i)
 
 /-- The slack times one weighted square: with `q = T + ∑ⱼ (1 - w⋆ⱼ)`,
-`Ẽ[(q - ∑ⱼ bⱼ) bᵢ p²] ≥ -2 a ‖p²‖ (κ_T + 2n)` for `deg p ≤ 3`. In M3 this is the step
+`Ẽ[(q - ∑ⱼ bⱼ) bᵢ p²] ≥ -2 a ‖p²‖ (κ_T + 2n)` for `deg p ≤ 3`. In the exact proof this is the step
 `Ẽ[(q - ∑ⱼ bⱼ)(bᵢ p)²] ≥ 0` together with `bᵢ² = bᵢ`. -/
 theorem pEA_slack_mul_b (hE : E.ApproxSatisfies (progSystemA eqs X T) a) (ha : 0 ≤ a)
     {p : MvPolynomial (PVar n d ι) ℝ} (hp : DegLE 3 p) (i : Fin n) :
@@ -561,7 +561,7 @@ theorem pEA_weighted (hE : E.ApproxSatisfies (progSystemA eqs X T) a) (ha : 0 �
   linarith
 
 /-- **Lemma 10.23** (`pE_selector`) for approximate satisfaction. With `cᵢ ≥ 0`, an integer
-`q ≥ T + ∑ᵢ (1 - w⋆ᵢ)` with `q < n` (for an integer `T` one may take equality, as in M3), and
+`q ≥ T + ∑ᵢ (1 - w⋆ᵢ)` with `q < n` (for an integer `T` one may take equality, as in the exact proof), and
 `∑_{i ∈ B} cᵢ ≤ κ` for every `|B| ≤ q`: `Ẽ[∑ᵢ cᵢ bᵢ] ≤ κ + a (∑ᵢ cᵢ)(κ_T + 4n + 1)`. -/
 theorem pEA_selector (hE : E.ApproxSatisfies (progSystemA eqs X T) a) (ha : 0 ≤ a)
     (c : Fin n → ℝ) (hc : ∀ i, 0 ≤ c i) (κ : ℝ) (q : ℕ)
@@ -603,7 +603,7 @@ theorem pEA_selector (hE : E.ApproxSatisfies (progSystemA eqs X T) a) (ha : 0 �
   have hκB : ∑ i ∈ B, c i ≤ κ := hκ B hBc.le
   have hBS : ∑ i ∈ B, c i ≤ S :=
     Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun i _ _ => hc i
-  -- the identity (10.20)
+  -- the identity (10.13)
   have hlin : E (∑ i, C (c i) * bP (wStar X Xs) i) = ∑ i, c i * E (bP (wStar X Xs) i) := by
     rw [map_sum]
     exact Finset.sum_congr rfl fun i _ => PseudoExpectation.map_C_mul _ _ _

@@ -5,7 +5,7 @@ public import ListDecoding.LevelMixtureRuntime
 public import ListDecoding.ScoreWeightRuntime
 public import ListDecoding.OracleClockRuntime
 
-/-! Bit-machine readers for the actual A.69 level schedule and its rounded queries. -/
+/-! Bit-machine readers for the actual A69 level schedule and its rounded queries. -/
 
 @[expose] public section
 

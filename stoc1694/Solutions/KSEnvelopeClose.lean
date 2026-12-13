@@ -5,14 +5,14 @@ import Solutions.KSLocalization
 set_option autoImplicit false
 
 /-!
-# Closing the envelope (A.54) and the privacy P7 of the comparison family
+# Closing the envelope (E54) and the privacy P7 of the comparison family
 
-Source: STOC 2027 submission 1694, Appendix A.4.5, the reduced component (A.36) and Lemma A.29
-with (A.42) (printed p.239), and Appendix A.4.7 (printed p.247): the paragraph "The ball and chart
-guarantees of Lemma A.26 allow the proof of Lemma 8.15 to apply to the rational balls ...
-`ε_P ≤ ε_i + 4ξ ≤ ε̄/8 ≤ ε_a`" (privacy P7 of `P̄_G`) and the envelope (A.54)
-`P̄_G ≤ K_n V_n`, `K_n = 4e^{b_σ n + 2ξ}`, from Lemma 8.15 (printed p.77), Lemmas 8.16, 8.17,
-8.21 and (A.53).
+See Appendix A.4, the reduced component (E36) and Lemma A29
+with (E42), and Appendix A.4: the paragraph "The ball and chart
+guarantees of Lemma A26 allow the proof of Lemma 8.10 to apply to the rational balls ...
+`ε_P ≤ ε_i + 4ξ ≤ ε̄/8 ≤ ε_a`" (privacy P7 of `P̄_G`) and the envelope (E54)
+`P̄_G ≤ K_n V_n`, `K_n = 4e^{b_σ n + 2ξ}`, from Lemma 8.10, Lemmas 8.11, 8.12,
+8.17 and (E53).
 
 ## 1. The identity `p^sym = KSCompare.symDensity`
 
@@ -20,36 +20,36 @@ For the latent base measure `ν` (Lebesgue measure on the public cube `𝒵`), t
 `s = nβF`, `κ = n/σ²`, the rational ball `B̂ = B(c, ρ) ⊆ 𝒵` and the chart `u`:
 
 * `component_true_eq`: `KSCompare.component ν κ s B̂ u true = J⁺` (the Bochner integral
-  `KSLogConcave.J` of Lemma 8.14 equals the lower integral of `KSCompare`), and
+  `KSLogConcave.J` of Lemma 8.9 equals the lower integral of `KSCompare`), and
   `component_false_eq`: `J⁻(y) = J⁺(-y)`.
 * `densityNormalizer_component_eq`: the normalizer of `(J⁺)^α + (J⁻)^α` on `ℬ_R` is
   `2 ∫_{ℬ_R} (J⁺)^α`. Only almost-everywhere measurability on `ℬ_R` is used (continuity of `J⁺`
-  on `B(0, R+1)` from the Lipschitz bound of Lemma 8.14), together with the reflection
+  on `B(0, R+1)` from the Lipschitz bound of Lemma 8.9), together with the reflection
   `y ↦ -y`, a measurable embedding preserving `vol|ℬ_R`.
 * `symDensity_eq_target`: on `ℬ_R`, `KSCompare.symDensity = (p⁺(y) + p⁺(-y))/2`, the
   symmetrization of the target `KSField.target` of the cached walk.
-* `pbarSym_symDensity`, `hpbar_A42`: (A.42) in the form `p̄_{G,T} ≤ e^{ξ/8} p^sym_{G,T}` (and the
+* `pbarSym_symDensity`, `hpbar_A42`: (E42) in the form `p̄_{G,T} ≤ e^{ξ/8} p^sym_{G,T}` (and the
   lower bound), which is the hypothesis `hpbar` of `KSCompare.comparison_density_envelope`.
 
-## 2. The Gaussian reference (A.53)
+## 2. The Gaussian reference (E53)
 
 * `gaussCond_eq_withDensity`: `N(0, vI)[· | ℬ_R]` has density
   `normalizedValue (vol|ℬ_R) (referenceDensity α κ)` when `ακ = 1/v`;
   `gaussRef_round_eq`: the rounded conditioned Gaussian `V_{0,n}` is the `hV0` of
   `KSCompare.comparison_envelope`.
 
-## 3. (A.54) and P7
+## 3. (E54) and P7
 
-* `ComponentData.Localized`: the conclusions of Lemma A.26 (ball inside the public cube, latent
+* `ComponentData.Localized`: the conclusions of Lemma A26 (ball inside the public cube, latent
   Gibbs tail `≤ e^{-9n}` outside the rational ball) and the continuity of the latent score;
   `ComponentData.localized_of_lemmaA26` derives it from the form of `KSLocal.lemmaA26_params`
   when the component score is `KS1694Latent.latentScore`.
-* `EnvParams`: the public-parameter facts of (A.19)–(A.22), (A.53) and A.4.7 used here;
+* `EnvParams`: the public-parameter facts of (E19)–(E22), (E53) and A.4 used here;
   `EnvParams.of_publicParams` derives them from `KSParams.KSPublicParams` for `n ≥ n₀`.
 * `henv_A54`: `P̄_G(x) ≤ K_n V_n(x)` on certified graphs (`KSCompare.comparison_envelope` with
   `hP := KSField.Pbar_eq_density`, the identity of §1 and the reference of §2).
 * `hPbar_P7`: `P̄` is `ε_a`-private on adjacent certified graphs (`KSCompare.lemma8_15_normalized`
-  per RIP sketch on the rational balls, (A.42) at `e^{±ξ/8}`, averaging over the
+  per RIP sketch on the rational balls, (E42) at `e^{±ξ/8}`, averaging over the
   graph-independent RIP law of the sketches).
 * `a37Law_private_closed`: pure `ε`-privacy of `a37Law` with `hTVin`, `henv`, `hPbar` discharged;
   `a37Law_private_closed_dyadic` also discharges `hA35` (dyadic instance) and `hV`, `hW` (exact
@@ -57,17 +57,17 @@ For the latent base measure `ν` (Lebesgue measure on the public cube `𝒵`), t
 
 ## Deviations from the paper
 
-* With the cached-field tolerance of `KSField` the comparison (A.42) holds at `e^{±ξ/8}`, so the
+* With the cached-field tolerance of `KSField` the comparison (E42) holds at `e^{±ξ/8}`, so the
   comparison densities add `2 · ξ/8 = ξ/4` (not `2ξ`) to the privacy loss:
   `ε_P ≤ ε_i + 2ξ + ξ/4 ≤ ε_i + 4ξ ≤ ε_a`. The envelope is proved with the paper's `K_n` (the
   `e^{ξ/8}` comparison is weakened to `e^{ξ}`).
-* (A.54) uses exactly the second condition of (A.22) (`α log(1 + θ_n) ≤ ξ`, with
-  `2^{1-α} ≤ 2`), as printed in A.4.7; Lemma 8.15 uses the first and third conditions and the
-  first test `2R/σ² ≤ 9/2` of (A.20).
+* (E54) uses exactly the second condition of (E22) (`α log(1 + θ_n) ≤ ξ`, with
+  `2^{1-α} ≤ 2`), as printed in A.4; Lemma 8.10 uses the first and third conditions and the
+  first test `2R/σ² ≤ 9/2` of (E20).
 * The latent data of a graph and a sketch enter through the abstract `ComponentData` of
-  `KSField` plus `Localized`, the gapped-chart condition of Lemma 8.13 for an operator family
+  `KSField` plus `Localized`, the gapped-chart condition of Lemma 8.8 for an operator family
   `Op T` (in the paper `KSEigen.adjointFamily` of the sketch, gap `99/100`) and the score
-  sensitivity (8.25); they are hypotheses here, as `ComponentData.Valid` is in `KSField`.
+  sensitivity after (8.17); they are hypotheses here, as `ComponentData.Valid` is in `KSField`.
 -/
 
 open MeasureTheory ProbabilityTheory Metric
@@ -86,7 +86,7 @@ section Identity
 
 variable {m n : ℕ}
 
-/-- The Lemma 8.14 integrand in the latent form of `KSCompare.component`. -/
+/-- The Lemma 8.9 integrand in the latent form of `KSCompare.component`. -/
 private lemma integrand_eq (β σ : ℝ) (F : E m → ℝ) (u : E m → E n) (z : E m) (y : E n) :
     ENNReal.ofReal (Real.exp ((n : ℝ) * β * F z)) *
         ENNReal.ofReal (gaussianKernel ((n : ℝ) / σ ^ 2) y (bsign true • u z)) =
@@ -99,7 +99,7 @@ private lemma integrand_eq (β σ : ℝ) (F : E m → ℝ) (u : E m → E n) (z 
 
 /-- **`J⁺ = component … true`**: for a base measure `ν` agreeing with Lebesgue measure on the
 rational ball `B̂`, the `KSCompare` component with score `nβF` and `κ = n/σ²` is the component
-`J⁺/C_σ = KSLogConcave.J` of Lemma 8.14 and (A.36). -/
+`J⁺/C_σ = KSLogConcave.J` of Lemma 8.9 and (E36). -/
 theorem component_true_eq {D : ComponentData m n} {β σ R : ℝ} (hD : D.Valid β σ R)
     {ν : Measure (E m)}
     (hν : ν.restrict (closedBall D.c D.ρ) = volume.restrict (closedBall D.c D.ρ)) (y : E n) :
@@ -137,11 +137,11 @@ theorem component_false_eq {Z F : Type*} [MeasurableSpace Z] [NormedAddCommGroup
 
 variable {D : ComponentData m n} {β σ R : ℝ}
 
-/-- The component `J⁺` is positive (Lemma 8.14). -/
+/-- The component `J⁺` is positive (Lemma 8.9). -/
 private lemma J_pos' (hD : D.Valid β σ R) (y : E n) : 0 < D.J β σ y :=
   KSLogConcave.J_pos hD.ρ_pos hD.ball_sub hD.contDiff hD.contF β σ n y
 
-/-- `J⁺` is continuous on `B(0, R + 1)` (Lipschitz bound of `log J⁺` after Lemma 8.14). -/
+/-- `J⁺` is continuous on `B(0, R + 1)` (Lipschitz bound of `log J⁺` after Lemma 8.9). -/
 private lemma continuousOn_J (hD : D.Valid β σ R) (hσ : 0 < σ) (hR : 0 ≤ R) :
     ContinuousOn (D.J β σ) (closedBall (0 : E n) (R + 1)) := by
   have hlip := KSLogConcave.lemma8_14_logLipschitz hD.ρ_pos hD.ball_sub hD.contDiff hD.unit
@@ -309,7 +309,7 @@ private lemma aemeasurable_normalizedValue (hD : D.Valid β σ R) (hσ : 0 < σ)
 
 end Identity
 
-/-! ### (A.42) against `symDensity`: the hypothesis `hpbar` -/
+/-! ### (E42) against `symDensity`: the hypothesis `hpbar` -/
 
 section Hpbar
 
@@ -318,7 +318,7 @@ open PurePrivacy1694.KSA37
 variable {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
   (I : A37Inputs n Sk Tp)
 
-/-- **(A.42) against `KSCompare.symDensity`**: for a certified graph and an RIP sketch with valid
+/-- **(E42) against `KSCompare.symDensity`**: for a certified graph and an RIP sketch with valid
 data, `e^{-ξ/8} p^sym ≤ p̄_{G,T} ≤ e^{ξ/8} p^sym` on `ℬ_R`. -/
 theorem pbarSym_symDensity (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ}
     (D : KSMain.Graph n → Sk → ComponentData m n) (rip : Sk → Prop)
@@ -360,7 +360,7 @@ theorem hpbar_A42 (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ
 
 end Hpbar
 
-/-! ## 2. The Gaussian reference (A.53) -/
+/-! ## 2. The Gaussian reference (E53) -/
 
 section Gaussian
 
@@ -460,8 +460,8 @@ private lemma normalizedValue_const_mul {X : Type*} [MeasurableSpace X] (μ : Me
   calc c⁻¹ * (∫⁻ x, f x ∂μ)⁻¹ * (c * f y) = (c⁻¹ * c) * ((∫⁻ x, f x ∂μ)⁻¹ * f y) := by ring
     _ = (∫⁻ x, f x ∂μ)⁻¹ * f y := by rw [ENNReal.inv_mul_cancel hc0 hct, one_mul]
 
-/-- **The conditioned Gaussian of (A.53)**: if `ακ = 1/v`, then `N(0, vI)[· | ℬ_R]` has density
-`normalizedValue (vol|ℬ_R) (referenceDensity α κ)`, the normalized `p_ref` of (8.52). -/
+/-- **The conditioned Gaussian of (E53)**: if `ακ = 1/v`, then `N(0, vI)[· | ℬ_R]` has density
+`normalizedValue (vol|ℬ_R) (referenceDensity α κ)`, the normalized `p_ref` of (8.45). -/
 theorem gaussCond_eq_withDensity {v α κ R : ℝ} (hv : 0 < v) (hα : 0 ≤ α) (hακ : α * κ = 1 / v) :
     (KSRefSim.gaussLaw n v)[|closedBall (0 : E n) R] =
       (volume.restrict (closedBall (0 : E n) R)).withDensity
@@ -493,7 +493,7 @@ theorem gaussCond_eq_withDensity {v α κ R : ℝ} (hv : 0 < v) (hα : 0 ≤ α)
   rfl
 
 /-- **`hV0` of `KSCompare.comparison_envelope`**: the rounded conditioned Gaussian `V_{0,n}` of
-(A.53) has the atoms `∫_{ℬ_R} p_ref(y) ρ(y)(x) dy`, with `p_ref` normalized on `ℬ_R`. -/
+(E53) has the atoms `∫_{ℬ_R} p_ref(y) ρ(y)(x) dy`, with `p_ref` normalized on `ℬ_R`. -/
 theorem gaussRef_round_eq {v α κ R Mr : ℝ} (hv : 0 < v) (hα : 0 ≤ α) (hακ : α * κ = 1 / v)
     (x : Fin n → Bool) :
     (((KSRefSim.gaussLaw n v)[|closedBall (0 : E n) R]).bind (KSWalkSim.roundKernel Mr)) {x} =
@@ -527,7 +527,7 @@ namespace ComponentData
 /-- **The localization conclusions for one graph and one sketch**: the latent score `F` is
 continuous (`KSLocal.latentScore_continuous`), the rational ball `B̂ = B(c, ρ)` lies in the public
 cube `𝒵`, and the latent Gibbs law `∝ exp(nβF)` on `𝒵` gives mass at most `e^{-9n}` to `𝒵 \ B̂`
-(the fifth and sixth conclusions of Lemma A.26, `KSLocal.lemmaA26_params`, with
+(the fifth and sixth conclusions of Lemma A26, `KSLocal.lemmaA26_params`, with
 `𝒵 = publicCube m`, `B̂ = B(z̄, r/2)`). -/
 structure Localized (D : ComponentData m n) (Z0 : Set (E m)) (β : ℝ) : Prop where
   contF : Continuous D.F
@@ -542,10 +542,10 @@ structure Localized (D : ComponentData m n) (Z0 : Set (E m)) (β : ℝ) : Prop w
 end ComponentData
 
 open PurePrivacy1694.KSA37 in
-/-- **Public-parameter facts for (A.54) and P7**: (A.19) `α > 0`; (A.20) `b_σ = αR/σ²`,
-`2R/σ² ≤ 9/2`, `R² ≥ 16(1 + σ²/α)`; (A.21) `M > 0`; (A.53) `v = σ²/(αn)`, `K_ref = 12n`; the
-three conditions of (A.22) at this size `n` (`n ≥ n₀`); and the budget
-`2αβΔ + 4ξ ≤ ε̄/8 ≤ ε_a` of A.4.7. They are the fields `α_pos`, `M_pos`, `bσ_eq`, `scale_one`,
+/-- **Public-parameter facts for (E54) and P7**: (E19) `α > 0`; (E20) `b_σ = αR/σ²`,
+`2R/σ² ≤ 9/2`, `R² ≥ 16(1 + σ²/α)`; (E21) `M > 0`; (E53) `v = σ²/(αn)`, `K_ref = 12n`; the
+three conditions of (E22) at this size `n` (`n ≥ n₀`); and the budget
+`2αβΔ + 4ξ ≤ ε̄/8 ≤ ε_a` of A.4. They are the fields `α_pos`, `M_pos`, `bσ_eq`, `scale_one`,
 `R_sq`, `cutoff_size`, `cutoff_loc`, `cutoff_tail`, `comparison_budget`, `budget_le_εa` of
 `KSParams.KSPublicParams`, and the reference choice of `KSRefSim.lemmaA34_paper`. -/
 structure EnvParams {Sk Tp : Type} (I : A37Inputs n Sk Tp) (β σ : ℝ) : Prop where
@@ -562,8 +562,8 @@ structure EnvParams {Sk Tp : Type} (I : A37Inputs n Sk Tp) (β σ : ℝ) : Prop 
   budget : 2 * I.α * β * I.Δ + 4 * I.ξ ≤ I.εa
 
 open KS1694Latent in
-/-- **`Localized` from Lemma A.26**: if the score of the component is the latent score `F_G` of
-(8.24) and the rational ball meets the conclusions `B̂ ⊆ 𝒵` and `μ_G(𝒵 \ B̂) ≤ e^{-9n}` of
+/-- **`Localized` from Lemma A26**: if the score of the component is the latent score `F_G` of
+(8.17) and the rational ball meets the conclusions `B̂ ⊆ 𝒵` and `μ_G(𝒵 \ B̂) ≤ e^{-9n}` of
 `KSLocal.lemmaA26_params`, the localization hypotheses hold with `𝒵 = publicCube m`. -/
 theorem ComponentData.localized_of_lemmaA26 {D : ComponentData m n}
     (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] E m) (Γ η a w β : ℝ)
@@ -578,7 +578,7 @@ theorem ComponentData.localized_of_lemmaA26 {D : ComponentData m n}
   exact ⟨KSLocal.latentScore_continuous A Γ η a w Q, hsub, fun _ _ => htail⟩
 
 open PurePrivacy1694.KSA37 in
-/-- **`EnvParams` from the public parameters**: for `n ≥ n₀` and an input of Algorithm A.37 whose
+/-- **`EnvParams` from the public parameters**: for `n ≥ n₀` and an input of Algorithm A37 whose
 constants are those of `KSParams.KSPublicParams` (with `v = σ²/(αn)`, `K_ref = 12n`), the facts
 of `EnvParams` are fields of the public parameters. -/
 theorem EnvParams.of_publicParams {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
@@ -632,7 +632,7 @@ private lemma gibbs_compl_eq {Z0 B : Set (E m)} (hZ0 : MeasurableSet Z0) (hB : M
     tauto
   rw [hset]
 
-/-- Lemma A.26's tail in the form `gibbsLaw(B̂ᶜ) ≤ e^{-9n}` used by `KSCompare`. -/
+/-- Lemma A26's tail in the form `gibbsLaw(B̂ᶜ) ≤ e^{-9n}` used by `KSCompare`. -/
 private lemma tail_real {D : ComponentData m n} {Z0 : Set (E m)} {β : ℝ} (hL : D.Localized Z0 β)
     (hZ0 : MeasurableSet Z0)
     (h0 : densityNormalizer (volume.restrict Z0)
@@ -669,7 +669,7 @@ private lemma ripLaw_ae {Sk : Type} [Fintype Sk] [Nonempty Sk] [MeasurableSpace 
     obtain ⟨T, hT⟩ := hex
     exact h ⟨T, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hT⟩⟩
 
-/-- The (A.50) RIP bound `P(rip) ≥ 1 - e^{-12n}` with `n ≥ 1` gives an RIP sketch. -/
+/-- The (E50) RIP bound `P(rip) ≥ 1 - e^{-12n}` with `n ≥ 1` gives an RIP sketch. -/
 private lemma exists_rip_of_prob {Sk : Type} [Fintype Sk] [Nonempty Sk] {rip : Sk → Prop}
     (hn : 1 ≤ n)
     (hrip : 1 - Real.exp (-12 * n) ≤ KSMain.eventProb (KSA37.sketchLaw Sk) {T | rip T}) :
@@ -718,7 +718,7 @@ private lemma lintegral_poweredComponentLaw {X : Type*} [MeasurableSpace X] (μ 
 
 end Params
 
-/-! ## 4. (A.54): the envelope `P̄_G ≤ K_n V_n` -/
+/-! ## 4. (E54): the envelope `P̄_G ≤ K_n V_n` -/
 
 section Envelope
 
@@ -727,9 +727,9 @@ open PurePrivacy1694.KSA37 SBM1694FiniteWalk PurePrivacy1694.KS.FiniteRepair
 variable {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
   (I : A37Inputs n Sk Tp)
 
-/-- **(A.54)**: on every certified graph, `P̄_G(x) ≤ K_n V_n(x)` with `K_n = 4e^{b_σ n + 2ξ}` and
-`V_n` the rounded reference of (A.53), by `KSCompare.comparison_envelope` (Lemmas 8.16, 8.17,
-8.21) with `hpbar_A42`, `KSField.Pbar_eq_density`, `gaussRef_round_eq` and
+/-- **(E54)**: on every certified graph, `P̄_G(x) ≤ K_n V_n(x)` with `K_n = 4e^{b_σ n + 2ξ}` and
+`V_n` the rounded reference of (E53), by `KSCompare.comparison_envelope` (Lemmas 8.11, 8.12,
+8.17) with `hpbar_A42`, `KSField.Pbar_eq_density`, `gaussRef_round_eq` and
 `KSRefSim.refReject_paper`. -/
 theorem henv_A54 (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ}
     (D : KSMain.Graph n → Sk → ComponentData m n) (rip : Sk → Prop)
@@ -828,7 +828,7 @@ theorem henv_A54 (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ}
           rw [show 2 * I.ξ = I.ξ + I.ξ by ring, Real.exp_add]; ring
   have hbσ : I.α * ((n : ℝ) / σ ^ 2) * I.R = I.bσ * n := by
     rw [hE.bσ_eq]; field_simp
-  -- the reference law (A.53)
+  -- the reference law (E53)
   have hv : 0 < I.v := by rw [hE.v_eq]; positivity
   have hακ : I.α * ((n : ℝ) / σ ^ 2) = 1 / I.v := by rw [hE.v_eq]; field_simp
   have hrE := KSRefSim.refReject_paper hn hα hR hE.radius
@@ -858,7 +858,7 @@ theorem henv_A54 (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ}
     intro x
     rw [hV0_def, Measure.toPMF_apply]
     exact gaussRef_round_eq hv hα.le hακ x
-  -- the representation of `P̄_G` and (A.42)
+  -- the representation of `P̄_G` and (E42)
   have hPrep : ∀ x, Pbar I (logJOf β σ Cσ D) ζ rip G x = ∫⁻ t, ∫⁻ y,
       ENNReal.ofReal (pbarSym I (logJOf β σ Cσ D) ζ G (sel t) y) * roundPMF I.Mr y x
         ∂(volume.restrict (closedBall (0 : E n) I.R)) ∂(ripLaw rip).toMeasure := by
@@ -916,8 +916,8 @@ open PurePrivacy1694.KSA37
 variable {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
   (I : A37Inputs n Sk Tp)
 
-/-- The per-sketch step of P7: Lemma 8.15 for one RIP sketch (setwise, for the symmetrized
-powered laws of two adjacent certified graphs), sandwiched by (A.42) at `e^{±ξ/8}`, gives the
+/-- The per-sketch step of P7: Lemma 8.10 for one RIP sketch (setwise, for the symmetrized
+powered laws of two adjacent certified graphs), sandwiched by (E42) at `e^{±ξ/8}`, gives the
 rounded comparison densities the factor `e^{ξ/8 + ε + ξ/8}`. -/
 private lemma rounded_compare (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ}
     (D : KSMain.Graph n → Sk → ComponentData m n) (rip : Sk → Prop)
@@ -1033,8 +1033,8 @@ private lemma rounded_compare (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ �
           ← Real.exp_add, ← Real.exp_add]
 
 /-- **P7: privacy of the comparison family**: `P̄` is `ε_a`-private on adjacent certified graphs,
-by Lemma 8.15 (`KSCompare.lemma8_15_normalized`) on the rational balls of each RIP sketch,
-(A.42) at `e^{±ξ/8}`, averaging over the graph-independent RIP law, and
+by Lemma 8.10 (`KSCompare.lemma8_15_normalized`) on the rational balls of each RIP sketch,
+(E42) at `e^{±ξ/8}`, averaging over the graph-independent RIP law, and
 `ε_i + 2ξ + ξ/4 ≤ ε_i + 4ξ ≤ ε_a`. -/
 theorem hPbar_P7 (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ}
     (D : KSMain.Graph n → Sk → ComponentData m n) (rip : Sk → Prop)
@@ -1157,7 +1157,7 @@ theorem hPbar_P7 (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ}
 
 end Privacy
 
-/-! ## 6. Privacy of Algorithm A.37 with (A.50), (A.54) and P7 discharged -/
+/-! ## 6. Privacy of Algorithm A37 with (E50), (E54) and P7 discharged -/
 
 section Closure
 
@@ -1167,8 +1167,8 @@ open PurePrivacy1694.KSA37 SBM1694FiniteWalk PurePrivacy1694KSCertifiedDepth
 variable {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
   {I : A37Inputs n Sk Tp}
 
-/-- **Privacy of Algorithm A.37 with `hTVin`, `henv`, `hPbar` discharged**:
-`KSField.a37Law_private_of_cachedField` with (A.54) from `henv_A54` and P7 from `hPbar_P7`. -/
+/-- **Privacy of Algorithm A37 with `hTVin`, `henv`, `hPbar` discharged**:
+`KSField.a37Law_private_of_cachedField` with (E54) from `henv_A54` and P7 from `hPbar_P7`. -/
 theorem a37Law_private_closed {C : ℝ} (hC0 : 0 < C) (hC : WalkConstant C)
     (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ}
     (D : KSMain.Graph n → Sk → ComponentData m n) (rip : Sk → Prop)
@@ -1205,8 +1205,8 @@ theorem a37Law_private_closed {C : ℝ} (hC0 : 0 < C) (hC : WalkConstant C)
     hεa0 hεa hb1 hq0 hweight hε
 
 open KS1694ActualUsefulGraph PurePrivacy1694KSScoreSensitivity in
-/-- **Privacy of the dyadic Algorithm A.37**: `a37Law_private_closed` for `KSA37.dyadicFinite I`
-(Lemma A.35 by `KSA37.dyadicFinite_A35`) and the exact optima of (A.23) for a certificate matrix
+/-- **Privacy of the dyadic Algorithm A37**: `a37Law_private_closed` for `KSA37.dyadicFinite I`
+(Lemma A35 by `KSA37.dyadicFinite_A35`) and the exact optima of (E23) for a certificate matrix
 `Q` of edge sensitivity `L` (`hV`, `hW` by `KSA37.a37_hV_hW`). -/
 theorem a37Law_private_closed_dyadic {C : ℝ} (hC0 : 0 < C) (hC : WalkConstant C)
     (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ}

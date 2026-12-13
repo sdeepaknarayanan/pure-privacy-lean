@@ -4,7 +4,7 @@ public import ListDecoding.DecoderMomentTransfer
 public import ListDecoding.LocalizingMatrix
 public import ListDecoding.PSDRepair
 
-/-! Local certificate residuals in the second moment arguments of Lemma A.62. -/
+/-! Local certificate residuals in the second moment arguments of Lemma A62. -/
 
 @[expose] public section
 
@@ -281,7 +281,7 @@ theorem covarianceTest_le_of_gram {L : MvPolynomial σ ℝ →ₗ[ℝ] ℝ}
   rw [map_sub, map_sub, hConstant] at hEq
   linarith only [(abs_le.mp hEq).1, hSquare]
 
-/-- Item four of Lemma A.62, with all local residuals displayed. The
+/-- Item four of Lemma A62, with all local residuals displayed. The
 covariance test can be obtained from `covarianceTest_le_of_gram`. -/
 theorem weightMoment_pairVariance_le (L : MvPolynomial σ ℝ →ₗ[ℝ] ℝ)
     (w : Fin n → σ) (z : Fin n → MvPolynomial σ ℝ) (y : MvPolynomial σ ℝ)

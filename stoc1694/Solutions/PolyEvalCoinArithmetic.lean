@@ -3,7 +3,7 @@ import Solutions.KSAlgorithmLaw
 
 set_option autoImplicit false
 
-/-! Arithmetic and absolute-error bounds for the A.30 coin parameters. -/
+/-! Arithmetic and absolute-error bounds for the A30 coin parameters. -/
 
 namespace PurePrivacy1694.PolyEval
 
@@ -21,7 +21,7 @@ theorem probability_div_error {a d A D : ℝ} (hd : 0 < d) (hD : D ≠ 0)
   rw [sub_zero, zero_sub, abs_neg, abs_mul, abs_of_nonneg hprob.1]
   exact add_le_add (le_refl _) (mul_le_of_le_one_left (abs_nonneg _) hprob.2)
 
-/-- Evaluate equation (A.46) using a rational approximation to `√n`. -/
+/-- Evaluate equation (E46) using a rational approximation to `√n`. -/
 def roundingCenter (x : ℚ × ℚ × ℚ) : ℚ :=
   (1 + max (-1) (min 1 (x.1 * x.2.1 / x.2.2))) / 2
 

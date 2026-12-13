@@ -570,7 +570,7 @@ section WalkArithmetic
 
 open PolyComputable
 
-/-- The exact arithmetic primitives used by the bit implementation of A.37. -/
+/-- The exact arithmetic primitives used by the bit implementation of A37. -/
 structure RatArithContract : Prop where
   add : PolyComputable (ratCodec.prod ratCodec) ratCodec (fun x => x.1 + x.2)
   sub : PolyComputable (ratCodec.prod ratCodec) ratCodec (fun x => x.1 - x.2)
@@ -579,7 +579,7 @@ structure RatArithContract : Prop where
   le : PolyComputable (ratCodec.prod ratCodec) Codec.bool (fun x => decide (x.1 ≤ x.2))
   natDiv : PolyComputable (Codec.nat.prod Codec.nat) Codec.nat (fun x => x.1 / x.2)
 
-/-- Package A supplies the arithmetic primitives in the canonical encoding. -/
+/-- The rational arithmetic library supplies the arithmetic primitives in the canonical encoding. -/
 theorem ratArithContract : RatArithContract :=
   ⟨PolyRational.poly_rat_add, PolyRational.poly_rat_sub, PolyRational.poly_rat_mul,
     PolyRational.poly_rat_div, PolyRational.poly_rat_le, PolyComputable.nat_div⟩

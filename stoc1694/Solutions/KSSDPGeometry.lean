@@ -5,7 +5,7 @@ import Mathlib.Analysis.InnerProductSpace.Trace
 /-!
 # Penalized SDP geometry for the KS certificate
 
-Submitted paper 1694, printed pp. 63–64, equation (8.5). This file works with
+Section 8.1, equation (8.5). This file works with
 actual real matrices, the exact diagonal penalty, and actual optimization over
 PSD trace-one matrices. No first-order optimality conclusion is an assumption.
 -/

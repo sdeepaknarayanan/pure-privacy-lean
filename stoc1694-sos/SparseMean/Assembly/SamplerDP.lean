@@ -2,7 +2,7 @@ import MaxCut.Compose
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-!
-# Privacy of the sampler stage (`ASSEMBLY_PLAN.md`, item A4)
+# Privacy of the sampler stage
 
 The sampler's law, as `HKMNPure` gives it (`HKMNScore.Concl`), is supported on a finite set of
 good points, and each good point has probability within `e^{±c}` of `e^{-εσ(θ)}/Z`. If the score

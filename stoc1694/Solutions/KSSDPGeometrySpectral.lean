@@ -73,7 +73,7 @@ theorem psd_unit_quadratic_le_trace (X : Matrix ι ι ℝ) (hX : X.PosSemidef)
       (hX.isHermitian.eigenvectorBasis.orthonormal.1 i) hv) (hX.eigenvalues_nonneg i)
 
 /-- A PSD trace-one matrix saturating one unit quadratic form is exactly the
-rank-one projector. This proves the uniqueness step used on printed p.64. -/
+rank-one projector. This proves the uniqueness step used. -/
 theorem psd_trace_one_saturation (X : Matrix ι ι ℝ) (hX : X.PosSemidef)
     (htrace : X.trace = 1) (v : EuclideanSpace ℝ ι) (hv : ‖v‖ = 1)
     (hquad : ⟪v, X.toEuclideanLin v⟫ = 1) : X = projector v := by

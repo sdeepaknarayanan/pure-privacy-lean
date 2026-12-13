@@ -1,7 +1,7 @@
 import Solutions.KSPoweredPrivacy
 
 /-!
-# Gaussian reference comparison in Lemma 8.21
+# Gaussian reference comparison in Lemma 8.17
 
 The symmetric Gaussian kernel is integrated against an actual latent probability
 measure and then powered and normalized on a fixed output domain. Unit centers
@@ -154,7 +154,7 @@ theorem gaussianMixture_bounds (ν : Measure Z) [IsProbabilityMeasure ν]
 /-- Powered reference density; a harmless global factor keeps the envelope sharp. -/
 def referenceDensity (α κ : ℝ) (y : E) : ℝ≥0∞ := ENNReal.ofReal (pairBaseline κ y) ^ α
 
-/-- The centered Gaussian density in equation (8.52). -/
+/-- The centered Gaussian density in equation (8.45). -/
 def centeredDensity (α κ : ℝ) (y : E) : ℝ≥0∞ :=
   ENNReal.ofReal (Real.exp (-α * κ * ‖y‖ ^ 2 / 2))
 
@@ -207,7 +207,7 @@ def gaussianReferenceLaw (μ : Measure E) (α κ : ℝ)
   normalizedDensity μ (referenceDensity α κ) h0 htop
 
 omit [InnerProductSpace ℝ E] in
-/-- This is exactly the normalized centered Gaussian density (8.52). -/
+/-- This is exactly the normalized centered Gaussian density (8.45). -/
 theorem gaussianReferenceLaw_eq_centered (μ : Measure E) (α κ : ℝ)
     (h0 : densityNormalizer μ (referenceDensity α κ) ≠ 0)
     (htop : densityNormalizer μ (referenceDensity α κ) ≠ ∞)
@@ -254,7 +254,7 @@ def poweredGaussianLaw (μ : Measure E) (ν : Measure Z) [IsProbabilityMeasure �
     (poweredMixture_normalizer μ ν α κ R u hunit hα hκ hball h0 htop).1
     (poweredMixture_normalizer μ ν α κ R u hunit hα hκ hball h0 htop).2
 
-/-- Lemma 8.21's sharp envelope on every measurable event. The normalization
+/-- Lemma 8.17's sharp envelope on every measurable event. The normalization
 cost is one factor, because the pre-normalization tilt lies in [1, exp(ακR)]. -/
 theorem poweredGaussianLaw_envelope (μ : Measure E) (ν : Measure Z) [IsProbabilityMeasure ν]
     (α κ R : ℝ) (u : Z → E) (hunit : ∀ᵐ z ∂ν, ‖u z‖ = 1)
@@ -298,7 +298,7 @@ section DirectMixturePrivacy
 variable {Z Ω : Type*} [MeasurableSpace Z] [MeasurableSpace Ω]
 
 /-- Integrate a common nonnegative output kernel using unnormalized latent Gibbs
-weights. In Lemma 8.21 the kernel is the sum of the two unit-center Gaussians. -/
+weights. In Lemma 8.17 the kernel is the sum of the two unit-center Gaussians. -/
 def weightedMixture (ν : Measure Z) (score : Z → ℝ) (K : Z → Ω → ℝ≥0∞) (y : Ω) : ℝ≥0∞ :=
   ∫⁻ z, ENNReal.ofReal (Real.exp (score z)) * K z y ∂ν
 
@@ -340,7 +340,7 @@ def poweredWeightedLaw (μ : Measure Ω) (ν : Measure Z) (α : ℝ) (score : Z 
     (htop : densityNormalizer μ (poweredWeightedDensity ν α score K) ≠ ∞) : ProbabilityMeasure Ω :=
   normalizedDensity μ (poweredWeightedDensity ν α score K) h0 htop
 
-/-- The privacy part of Lemma 8.21. With score nβF, c=βΔ, the exact
+/-- The privacy part of Lemma 8.17. With score nβF, c=βΔ, the exact
 privacy loss is 2αβΔ on both the full output space and any fixed public ball. -/
 theorem poweredWeightedLaw_private {D : Type*} (adj : D → D → Prop)
     (μ : Measure Ω) (ν : Measure Z) (α c : ℝ) (hα : 0 ≤ α)
@@ -481,7 +481,7 @@ section GaussianPrivacy
 variable {D Z E : Type*} [MeasurableSpace Z] [MeasurableSpace E]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The full ball-restricted Gaussian comparison law in Lemma 8.21 is 2αc-private.
+/-- The full ball-restricted Gaussian comparison law in Lemma 8.17 is 2αc-private.
 The only output-normalizer hypotheses concern the public reference. Latent score
 sensitivity, decoder measurability and its unit norm are explicit source premises. -/
 theorem poweredGaussianLaw_private (adj : D → D → Prop)

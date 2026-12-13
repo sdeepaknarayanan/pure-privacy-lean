@@ -1,7 +1,7 @@
 import SparseMean.TM.ProblemsCert
 
 /-!
-# The solver's inputs for the sparse algorithm, and the pad (`TM_PLAN.md`, §2)
+# The solver's inputs for the sparse algorithm, and the pad
 
 The three generators of solver inputs, as functions of tuples:
 

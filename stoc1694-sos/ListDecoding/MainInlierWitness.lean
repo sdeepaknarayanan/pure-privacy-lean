@@ -70,7 +70,7 @@ theorem mainPointEvaluation_moment_normSq {q : ℕ} (p : CertificateProgramParam
   rw [mainPointEvaluation_apply, rename_monomial, hm]
   rfl
 
-/-- An exact inlier assignment is an A.52 score witness at every lower level
+/-- An exact inlier assignment is an A52 score witness at every lower level
 and each threshold at least one sixteenth of the number of selected records. -/
 theorem mainScoreCertificate_of_point {q : ℕ} (p : CertificateProgramParams)
     (Z : Fin q → ℕ → ℕ → ℚ) (data : QData p.layout.records p.layout.dimension)

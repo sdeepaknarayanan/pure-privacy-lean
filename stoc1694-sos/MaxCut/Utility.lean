@@ -10,7 +10,7 @@ public import MaxCut.StageTails
 * `dec_stage`: the decoded table is valid in degree `D` and its sketch is within
   `ξ = √γ₂ + √k δ₂` of the best sketch distance (sos-lean's solver, `decode_correct`);
 * `decoded_good`: if the sign map has the RIP at rank `4s'` and the walk ended within `loss` of the
-  best score, the decoded table has objective at least `OPT` minus the errors of Proposition 9.17.
+  best score, the decoded table has objective at least `OPT` minus the errors of Proposition 9.14.
 -/
 
 set_option autoImplicit false
@@ -82,7 +82,7 @@ theorem dec_stage {solve : Input → Output} (hsolve : SolverCorrect solve) {P :
 /-- The walk's score loss at failure probability `e^{-t}`. -/
 noncomputable def Par.loss (P : Par) (t : ℝ) : ℝ := 2 * ((P.k : ℝ) * Real.log 2 + t + 1) / P.lam
 
-/-- **The decoded table in the good case** (Proposition 9.17). -/
+/-- **The decoded table in the good case** (Proposition 9.14). -/
 theorem decoded_good {solve : Input → Output} (hsolve : SolverCorrect solve) {P : Par}
     (hW : WalkOK P n) (hd : DecOK P n) (hR3 : (n : ℝ) ^ 3 ≤ P.R) (G : SimpleGraph (Fin n))
     (z : Fin n → Fin n) (ξ : Fin P.k → Fin n → Fin n → Bool) {s' : ℕ} (hs' : 1 ≤ s')
@@ -122,7 +122,7 @@ theorem le_of_sq_le_sq' {a b : ℝ} (hb : 0 ≤ b) (h : a ^ 2 ≤ b ^ 2) : a ≤
 theorem sqrt_le_of_le_sq {x y : ℝ} (hy : 0 ≤ y) (h : x ≤ y ^ 2) : Real.sqrt x ≤ y := by
   rw [Real.sqrt_le_left hy]; exact h
 
-/-- **The error budget**: all errors of Proposition 9.17 and of one attempt add up to at most
+/-- **The error budget**: all errors of Proposition 9.14 and of one attempt add up to at most
 `η m / 2`. -/
 theorem error_budget {m W a r τ η loss δw Lp ξ s' ℓ ε N2 : ℝ} (hm : 1 ≤ m) (hη : 0 < η)
     (hr : 0 < r) (hW0 : 0 ≤ W) (hW : W ≤ 3 * m) (ha0 : 0 ≤ a) (ha : a ≤ η ^ 2 * m / 3600)

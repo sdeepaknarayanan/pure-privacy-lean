@@ -2,7 +2,7 @@ import Solutions.PolyEvalLogPi
 
 set_option autoImplicit false
 
-/-! The Gaussian log normalizer in the paper's A.28 estimate. -/
+/-! The Gaussian log normalizer in the paper's A28 estimate. -/
 
 namespace PurePrivacy1694.PolyEval
 

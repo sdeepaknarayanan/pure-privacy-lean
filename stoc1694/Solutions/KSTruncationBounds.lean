@@ -10,13 +10,13 @@ namespace PurePrivacy1694.KSCert
 variable {n : ℕ}
 
 /-!
-# Lemma 8.7: local bounds for the truncated adjacency matrix
+# Lemma 8.23: local bounds for the truncated adjacency matrix
 
-Source: STOC 2027 submission 1694, Lemma 8.7 (printed p.68).
+See Lemma 8.23.
 
 For the degree cutoff `B`, the matrices `Adj(G_B)` and `D°_G` have row and
 column sums at most `B` on every graph, and entrywise `ℓ¹` edge sensitivity at
-most `2 + 4 B` and `2 B`. The filtered Bethe-Hessian `H_G` of (8.14) inherits
+most `2 + 4 B` and `2 B`. The filtered Bethe-Hessian `H_G` of (8.57) inherits
 such bounds from the closure rules of `Solutions/KSLocalBounds.lean`.
 
 Everything here is deterministic and holds for every `n`, including `n = 0`.
@@ -323,7 +323,7 @@ theorem truncAdjMatrix_sens (B : ℕ) {G G' : Graph n} (h : EdgeAdjacent G G') :
     have b1 := truncAdjMatrix_le_one B G' e.val.1 e.val.2
     constructor <;> linarith
 
-/-- Lemma 8.7 for `Adj(G_B)`. -/
+/-- Lemma 8.23 for `Adj(G_B)`. -/
 theorem truncAdjMatrix_localBounds (B : ℕ) :
     LocalBounds (fun G : Graph n => truncAdjMatrix B G) (B : ℝ) (2 + 4 * (B : ℝ)) where
   C_nonneg := Nat.cast_nonneg B
@@ -366,7 +366,7 @@ theorem retainedDegrees_row_le (B : ℕ) (G : Graph n) (i : Fin n) :
   · intro h
     exact absurd (Finset.mem_univ i) h
 
-/-- Lemma 8.7 for `D°_G`. -/
+/-- Lemma 8.23 for `D°_G`. -/
 theorem retainedDegrees_localBounds (B : ℕ) :
     LocalBounds (fun G : Graph n => retainedDegrees B G) (B : ℝ) (2 * (B : ℝ)) where
   C_nonneg := Nat.cast_nonneg B
@@ -421,7 +421,7 @@ theorem retainedDegrees_localBounds (B : ℕ) :
 
 /-! ## The filtered Bethe-Hessian -/
 
-/-- The filtered Bethe-Hessian (8.14) is symmetric. -/
+/-- The filtered Bethe-Hessian (8.57) is symmetric. -/
 theorem filteredBetheHessian_isSymm (B : ℕ) (t : ℝ) (G : Graph n) :
     (filteredBetheHessian B t G).IsSymm := by
   unfold filteredBetheHessian
@@ -429,7 +429,7 @@ theorem filteredBetheHessian_isSymm (B : ℕ) (t : ℝ) (G : Graph n) :
   have hR : (retainedDegrees B G).IsSymm := Matrix.isSymm_diagonal _
   exact ((hA.smul t).sub Matrix.isSymm_one).sub ((hR.sub Matrix.isSymm_one).smul (t ^ 2))
 
-/-- Lemma 8.7 for `H_G`, by the closure rules. -/
+/-- Lemma 8.23 for `H_G`, by the closure rules. -/
 theorem filteredBetheHessian_localBounds (B : ℕ) (t : ℝ) :
     LocalBounds (fun G : Graph n => filteredBetheHessian B t G)
       (|t| * B + 1 + t ^ 2 * (B + 1)) (|t| * (2 + 4 * B) + t ^ 2 * (2 * B)) := by

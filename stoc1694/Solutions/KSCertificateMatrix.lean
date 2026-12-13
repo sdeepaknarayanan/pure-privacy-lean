@@ -5,25 +5,25 @@ set_option autoImplicit false
 /-!
 # The certificate matrix `Q_G` and its bounds on every graph
 
-Source: STOC 2027 submission 1694, equation (8.18) on printed p.69, in the
-normalization-free rational form (A.15) on p.223:
+See equation (8.61), in the
+normalization-free rational form (E15):
 
   `U_G = I + H_G / K₀`,  `h_G = U_G^k 𝟙`,
   `Q_G = W_G H_G W_G − (W_G H_G h_G)(W_G H_G h_G)ᵀ / max{n K₀ / (2k), h_Gᵀ H_G h_G} − s₀ I`.
 
-This file defines `certQ` and proves the two bounds of (8.12) that hold on
+This file defines `certQ` and proves the two bounds of (8.2) that hold on
 EVERY graph: absolute row sums at most `K`, and entrywise `ℓ¹` distance at
 most `L` between edge-adjacent graphs. The constants do not depend on the
 number of vertices. They are derived from row, column and sensitivity bounds
 for the walk matrix `W_G` and the filtered Bethe-Hessian `H_G`, which are
-hypotheses here and are proved in other files (Lemma 8.7).
+hypotheses here and are proved in other files (Lemma 8.23).
 
 The paper's constants are `K = K_P + 2k C_F² / K₀ + s₀` and
 `L = L_P + 4k C_F L_F / K₀ + 4k² C_F² L_N / K₀²`. The same expressions appear
 below, with `C_F, L_F` the bounds for `F_G = W_G H_G U_G^k`, `K_P, L_P` those
 for `W_G H_G W_G`, and `L_N` the sensitivity of `(U_G^k)ᵀ H_G U_G^k`.
 
-Nothing here concerns the probabilistic half (8.13) of Proposition 8.5.
+Nothing here concerns the probabilistic half (8.3) of Proposition 8.2.
 -/
 
 open scoped BigOperators
@@ -214,11 +214,11 @@ noncomputable def certVec (B ℓ k : ℕ) (t K₀ : ℝ) (G : Graph n) : Fin n �
 noncomputable def certForm (B k : ℕ) (t K₀ : ℝ) (G : Graph n) : ℝ :=
   ∑ i, certPivot B k t K₀ G i * (filteredBetheHessian B t G).mulVec (certPivot B k t K₀ G) i
 
-/-- The floored denominator `max{n K₀ / (2k), h_Gᵀ H_G h_G}` of (A.15). -/
+/-- The floored denominator `max{n K₀ / (2k), h_Gᵀ H_G h_G}` of (E15). -/
 noncomputable def certDen (B k : ℕ) (t K₀ : ℝ) (G : Graph n) : ℝ :=
   max ((n : ℝ) * K₀ / (2 * k)) (certForm B k t K₀ G)
 
-/-- **The certificate matrix `Q_G`**, equation (A.15), equal to (8.18). -/
+/-- **The certificate matrix `Q_G`**, equation (E15), equal to (8.61). -/
 noncomputable def certQ (B ℓ k : ℕ) (t K₀ s₀ : ℝ) (G : Graph n) : Matrix (Fin n) (Fin n) ℝ :=
   walkMatrix B ℓ G * filteredBetheHessian B t G * walkMatrix B ℓ G
     - rankOneQuot (certVec B ℓ k t K₀ G) (certDen B k t K₀ G) - s₀ • 1
@@ -265,9 +265,9 @@ theorem certForm_eq (B k : ℕ) (t K₀ : ℝ) (G : Graph n) :
           (filteredBetheHessian B t G * certU B t K₀ G ^ k) i b :=
         Finset.sum_congr rfl fun a _ => Finset.sum_comm
 
-/-! ## The bounds (8.12) -/
+/-! ## The bounds (8.2) -/
 
-/-- **Equation (8.12).** Given row, column and sensitivity bounds for `W_G` and
+/-- **Equation (8.2).** Given row, column and sensitivity bounds for `W_G` and
 `H_G` that are uniform in the number of vertices, the certificate matrix `Q_G`
 has row and column sums at most `K` on every graph and changes by at most `L`
 in entrywise `ℓ¹` norm under one edge edit. The constants `K, L` are the same

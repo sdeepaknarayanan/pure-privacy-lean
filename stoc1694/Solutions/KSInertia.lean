@@ -5,8 +5,8 @@ set_option autoImplicit false
 /-!
 # Inertia facts for the positive index
 
-Source: STOC 2027 submission 1694, the eigenvalue-count step in the proof of
-Proposition 8.5 (printed p.70).
+See the eigenvalue-count step in the proof of
+Proposition 8.2.
 
 `PosIndexLE M p` (defined in `KSPosIndex`) says that every subspace on which
 `xᵀ M x` is positive definite has dimension at most `p`. This file proves the

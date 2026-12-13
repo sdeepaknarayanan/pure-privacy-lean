@@ -5,9 +5,9 @@ import Solutions.KSRIPOperator
 set_option autoImplicit false
 
 /-!
-# Lemma 8.13 ("Smooth eigenvector")
+# Lemma 8.8 ("Smooth eigenvector")
 
-This file assembles Lemma 8.13 of submission 1694 (printed p.74) from the near-rank-one
+This file assembles Lemma 8.8 of the paper from the near-rank-one
 spectral bounds in `Solutions.KSNearRankOne`, the calculus theorem
 `smooth_oriented_topEigenvector` in `Solutions.KSSmoothEigen`, and the deterministic
 rank-two RIP bounds in `Solutions.KSRIPOperator`.
@@ -19,13 +19,13 @@ exceeds `0.99` there and the oriented unit top eigenvector `u(z)` is a `C²` fun
 On the closed ball `B_G` of radius `r` the sharper distance `δ + √(1 + δ) r ≤ (2 + 1/1000) r`
 gives `‖u(z) - w‖ < 3r`. The derivative bounds `‖Du(z)[v]‖ ≤ 2‖v‖` and
 `‖D(Du(·)[v])(z)[v]‖ ≤ 6 (1 + δ) ‖v‖²` follow from `‖A* v‖ ≤ √(1 + δ) ‖v‖`.
-The signal bound (8.28) follows from `‖u(z) - w‖ < 3r`.
+The signal bound (8.21) follows from `‖u(z) - w‖ < 3r`.
 
 ## Main statements
 
 * `adjointFamily`: the continuous linear family `z ↦ A* z` of self-adjoint operators.
-* `lemma8_13`: Lemma 8.13.
-* `lemma8_13_signal`: Lemma 8.13 together with the signal bound (8.28).
+* `lemma8_13`: Lemma 8.8.
+* `lemma8_13_signal`: Lemma 8.8 together with the signal bound (8.21).
 -/
 
 open scoped RealInnerProductSpace
@@ -176,7 +176,7 @@ private lemma signal_of_dist (w v x : EuclideanSpace ℝ (Fin n)) (hv : ‖v‖ 
 
 end Helpers
 
-/-- **Lemma 8.13** (printed p.74): for `δ ≤ r ≤ 1/2000`, the oriented unit top eigenvector of
+/-- **Lemma 8.8**: for `δ ≤ r ≤ 1/2000`, the oriented unit top eigenvector of
 `A* z` is a `C²` function on the ball of radius `2r` about `z_G = A(w wᵀ)`, and on the closed ball
 `B_G` of radius `r` it is within `3r` of `w`, has eigengap at least `0.99`, and satisfies
 `‖Du(z)[v]‖ ≤ 2‖v‖` and `‖D²u(z)[v, v]‖ ≤ 6 (1 + δ) ‖v‖²`. -/
@@ -302,7 +302,7 @@ theorem lemma8_13 {n m : ℕ}
           rw [div_le_iff₀ (by norm_num)]
           nlinarith [mul_le_mul_of_nonneg_right hs17.le hX0]
 
-/-- **Lemma 8.13 with the signal bound (8.28)**: the eigenvector `u` of Lemma 8.13 also satisfies
+/-- **Lemma 8.8 with the signal bound (8.21)**: the eigenvector `u` of Lemma 8.8 also satisfies
 `⟪u(z), s v*⟫ ≥ a - 3r` on `B_G` for every unit `v*` with `|⟪w, v*⟫| ≥ a`, where `s ∈ {1, -1}`
 is a sign of `⟪w, v*⟫`. -/
 theorem lemma8_13_signal {n m : ℕ}

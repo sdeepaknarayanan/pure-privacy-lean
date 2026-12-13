@@ -3,11 +3,11 @@ import Mathlib.Tactic
 import Solutions.SBMRounding
 
 /-!
-# Exact leading-eigenvector alignment for submission 1694
+# Exact leading-eigenvector alignment
 
 This file verifies the exact PSD spectral step and, using SBMRounding, the full
-conclusion of Lemma 7.10 (printed pp. 49–50). The spectral step is also used by
-the numerical rounding analysis in Corollary A.20 (printed p. 219).
+conclusion of Lemma 7.10. The spectral step is also used by
+the numerical rounding analysis in Corollary A20.
 It does not claim an executable eigensolver or a bit-complexity bound.
 -/
 
@@ -215,7 +215,7 @@ theorem leading_eigenvector_alignment_sqrt {ι : Type*} [Fintype ι] [DecidableE
   exact (le_div_iff₀ hn).mpr
     (leading_eigenvector_alignment_unnormalized X hX u z n μ h hn htrace hz hu heig hmax hh hhigh)
 
-/-- Lemma 7.10 of the submitted paper: the coordinate signs of every unit
+/-- Lemma 7.10 of the paper: the coordinate signs of every unit
 leading eigenvector have labeling error at most `h`.  The imported rounding
 operation fixes `sign(0) = 1`, and its error is minimized over the two global
 orientations of the planted binary labels. -/

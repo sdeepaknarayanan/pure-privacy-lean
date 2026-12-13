@@ -337,7 +337,7 @@ private theorem decoder_block_retained_norm_using_ball (p : BlockSolverParams)
   have hc : ‖decoderBlockCandidate a L i‖ ≤ 2 * B := hnorm
   exact (norm_sub_le _ _).trans (by linarith only [hc, hμ.trans hRB])
 
-/-- A.80's third estimate from the block solver's actual ball and equality rows.
+/-- A80's third estimate from the block solver's actual ball and equality rows.
 Membership of a retained index only requires its weight exceed the source cutoff. -/
 theorem decoder_block_third_estimate_from_ball (p : BlockSolverParams) (observations : ℕ → ℕ → ℚ)
     (μ : Vec p.layout.dimension) (I J : Finset (Fin p.layout.records)) (k : ℕ)

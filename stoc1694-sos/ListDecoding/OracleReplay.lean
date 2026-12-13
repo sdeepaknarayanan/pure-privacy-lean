@@ -11,7 +11,7 @@ public import CslibFrontier.Computability.Machines.Turing.MultiTape.Encodings.Na
 
 The client supplies both a deterministic word handler and the finite tape. A sampler
 timeout uses local lattice zero before the caller translates back to the sketch space.
-This preserves the pointwise law promised by A.9 on a translated body.
+This preserves the pointwise law promised by A9 on a translated body.
 -/
 
 @[expose] public section
@@ -45,7 +45,7 @@ theorem runHKMN_law {k : ℕ} {State : Type}
 
 open Turing.MultiTapeTM
 
-/-- The integer lattice word specified in A.9. -/
+/-- The integer lattice word specified in A9. -/
 def hkmnLatticeWord {d : ℕ} (z : Fin d → ℤ) : List Bool :=
   Encoding.encList Encoding.encInt (List.ofFn z)
 
@@ -72,7 +72,7 @@ theorem translateHKMNWord_lattice {d : ℕ} (mesh : ℚ) (c : QPoint d) (z : Fin
     exact decodeIntBin_encIntBin (z i)
   simp [translateHKMNWord, hdecode]
 
-/-- Run one translated A.9 call from its finite tape. -/
+/-- Run one translated A9 call from its finite tape. -/
 def sampleHKMNTranslated {k : ℕ} {State : Type} (M : Turing.MultiTapePTM k Bool State Unit)
     (p : Cited.HKMNGridParams) (reply : List Bool → Bool) (c : QPoint p.dimension)
     (coins : List Bool) : Option (QPoint p.dimension) :=
@@ -87,7 +87,7 @@ theorem sampleHKMNTranslated_law {k : ℕ} {State : Type}
   rw [← runHKMN_law M reply, PMF.map_comp]
   rfl
 
-/-- The translation is injective on lattice words, so the A.9 mass of each accepted point
+/-- The translation is injective on lattice words, so the A9 mass of each accepted point
 is exactly the mass of the translated output point. -/
 theorem translateHKMNWord_apply {d : ℕ} {mesh : ℚ} (hm : mesh ≠ 0) (c : QPoint d)
     (law : PMF (List Bool))
@@ -112,7 +112,7 @@ theorem translateHKMNWord_apply {d : ℕ} {mesh : ℚ} (hm : mesh ≠ 0) (c : QP
     · simp [(law.apply_eq_zero_iff w).2 hws]
 
 
-/-- The pointwise A.9 bounds pass to the translated lattice, including the local origin. -/
+/-- The pointwise A9 bounds pass to the translated lattice, including the local origin. -/
 theorem sampleHKMNTranslated_pointwise {k : ℕ} {State : Type}
     (M : Turing.MultiTapePTM k Bool State Unit) (p : Cited.HKMNGridParams)
     (hp : p.Valid) (reply : List Bool → Bool) (c : QPoint p.dimension) (clock : ℕ)
@@ -149,7 +149,7 @@ def decodeHKMNRat (word : List Bool) : Option ℚ :=
     rw [he, dropFrame_frame_append]; exact ofBits_encNat q.den
   simp [hnum, hden, Rat.num_div_den]
 
-/-- A bounded A.10 call. On timeout its canonical count is zero. -/
+/-- A bounded A10 call. On timeout its canonical count is zero. -/
 def countHKMN {k : ℕ} {State : Type} (M : Turing.MultiTapePTM k Bool State Unit)
     (p : Cited.HKMNGridParams) (reply : List Bool → Bool) (ζ β₀ : ℚ)
     (coins : List Bool) : Option ℚ :=
@@ -175,7 +175,7 @@ theorem countHKMN_failure_le {k : ℕ} {State : Type}
   exact hw ⟨q, decodeHKMNRat_encRat q, hq⟩
 
 
-/-- The A.69 caller rejects a counting timeout, leaving its global fallback branch intact. -/
+/-- The A69 caller rejects a counting timeout, leaving its global fallback branch intact. -/
 def checkedCountHKMN {k : ℕ} {State : Type} (M : Turing.MultiTapePTM k Bool State Unit)
     (p : Cited.HKMNGridParams) (reply : List Bool → Bool) (ζ β₀ : ℚ)
     (coins : List Bool) : Option ℚ :=

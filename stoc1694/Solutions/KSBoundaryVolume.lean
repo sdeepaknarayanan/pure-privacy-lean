@@ -3,11 +3,11 @@ import Solutions.KSFiniteSources
 set_option autoImplicit false
 
 /-!
-# Boundary-volume bound (Lemma A.32)
+# Boundary-volume bound (Lemma A32)
 
-Submitted paper #1694, "Pure privacy for structured problems in polynomial time",
-Lemma A.32 (Boundary-volume bound), printed p.243 (proof pp.243–244), with the constants of
-Equation (A.45).
+Appendix A.4, finite implementation of weak recovery,
+Lemma A32 (Boundary-volume bound), with the constants of
+Equation (E45).
 
 ## Setting
 
@@ -17,8 +17,8 @@ coordinate can change only across the decision hyperplanes `{x : x_i = (k + 1/2)
 (`decisionHyperplane`). Put `r₀ = min{R, ℓ}`, `R̄ = R + ℓ + 1`,
 `H_n = 2n(2R̄/h + 3)(2R̄)^{n−1}` (`boundarySlabFactor`) and
 `𝓑_n = H_n (n/(2r₀))^n + 2n(R+1)^{n−1}/r₀^n` (`boundaryFactor`).
-The rounding scale `M` of the label kernel does not enter Lemma A.32; the paper handles the label
-coins in Lemma A.33 through the Lipschitz bound on `clip`, not through a boundary event.
+The rounding scale `M` of the label kernel does not enter Lemma A32; the paper handles the label
+coins in Lemma A33 through the Lipschitz bound on `clip`, not through a boundary event.
 
 ## Main results
 
@@ -61,18 +61,18 @@ namespace PurePrivacy1694.KSFinite
 open MeasureTheory Metric Set
 open scoped ENNReal
 
-/-! ### The constants of Equation (A.45) -/
+/-! ### The constants of Equation (E45) -/
 
 section Factor
 
 variable {K : Type*} [Field K] [LinearOrder K]
 
-/-- The slab factor `H_n = 2n(2R̄/h + 3)(2R̄)^{n−1}` with `R̄ = R + ℓ + 1` of Equation (A.45). -/
+/-- The slab factor `H_n = 2n(2R̄/h + 3)(2R̄)^{n−1}` with `R̄ = R + ℓ + 1` of Equation (E45). -/
 def boundarySlabFactor (n : ℕ) (R ℓ h : K) : K :=
   2 * n * (2 * (R + ℓ + 1) / h + 3) * (2 * (R + ℓ + 1)) ^ (n - 1)
 
 /-- The boundary factor `𝓑_n = H_n (n/(2r₀))^n + 2n(R+1)^{n−1}/r₀^n` with `r₀ = min{R, ℓ}` of
-Equation (A.45). -/
+Equation (E45). -/
 def boundaryFactor (n : ℕ) (R ℓ h : K) : K :=
   boundarySlabFactor n R ℓ h * ((n : K) / (2 * min R ℓ)) ^ n +
     2 * n * (R + 1) ^ (n - 1) / min R ℓ ^ n
@@ -93,7 +93,7 @@ nearest multiple of `h`. -/
 def decisionHyperplane (n : ℕ) (h : ℝ) (i : Fin n) (k : ℤ) : Set (EuclideanSpace ℝ (Fin n)) :=
   {x | x i = ((k : ℝ) + 1 / 2) * h}
 
-/-- The event of Lemma A.32: the point lies within distance `E` of a decision hyperplane of `κ` or
+/-- The event of Lemma A32: the point lies within distance `E` of a decision hyperplane of `κ` or
 of the sphere `∂B^n_2(R)`. -/
 def boundaryEvent (n : ℕ) (R h E : ℝ) : Set (EuclideanSpace ℝ (Fin n)) :=
   {x | (∃ i k, infDist x (decisionHyperplane n h i k) ≤ E) ∨ infDist x (sphere 0 R) ≤ E}
@@ -518,9 +518,9 @@ private lemma bv_density_bound (n : ℕ) (hn : 1 ≤ n) {R ℓ h E r : ℝ} (hR 
         have hle2 : r₀ ^ n ≤ r ^ n := pow_le_pow_left₀ hr0.le hr _
         gcongr
 
-/-! ### Lemma A.32 -/
+/-! ### Lemma A32 -/
 
-/-- **Lemma A.32**, initial point: a uniform point of `B^n_2(R)` lies within distance `E` of a
+/-- **Lemma A32**, initial point: a uniform point of `B^n_2(R)` lies within distance `E` of a
 decision hyperplane of `κ` or of `∂B^n_2(R)` with probability at most `E 𝓑_n`. -/
 theorem boundaryVolume_uniform (n : ℕ) (hn : 1 ≤ n) {R ℓ h E : ℝ} (hR : 0 < R) (hℓ : 0 < ℓ)
     (hh : 0 < h) (hE : 0 < E) (hEm : E ≤ min 1 (R / 2)) :
@@ -533,7 +533,7 @@ theorem boundaryVolume_uniform (n : ℕ) (hn : 1 ≤ n) {R ℓ h E : ℝ} (hR : 
     ((measure_mono ?_).trans (bv_volume_bad_le n hn hR hℓ hh hE hE1 hER))
   exact inter_subset_inter_right _ (closedBall_subset_closedBall (by linarith))
 
-/-- **Lemma A.32**, fresh proposal: for every centre `y ∈ B^n_2(R)`, the proposal `y + U` with
+/-- **Lemma A32**, fresh proposal: for every centre `y ∈ B^n_2(R)`, the proposal `y + U` with
 `U ∼ Unif(B^n_2(ℓ))` lies within distance `E` of a decision hyperplane of `κ` or of `∂B^n_2(R)`
 with probability at most `E 𝓑_n`. -/
 theorem boundaryVolume_proposal (n : ℕ) (hn : 1 ≤ n) {R ℓ h E : ℝ} (hR : 0 < R) (hℓ : 0 < ℓ)
@@ -560,7 +560,7 @@ theorem boundaryVolume_proposal (n : ℕ) (hn : 1 ≤ n) {R ℓ h E : ℝ} (hR :
     _ = volume (boundaryEvent n R h E ∩ closedBall 0 (R + ℓ)) := measure_preimage_add _ _ _
     _ ≤ _ := bv_volume_bad_le n hn hR hℓ hh hE hE1 hER
 
-/-- **Lemma A.32**, conditional form: if the centre is a measurable function of a history drawn
+/-- **Lemma A32**, conditional form: if the centre is a measurable function of a history drawn
 independently of `U ∼ Unif(B^n_2(ℓ))`, the proposal is near a boundary with probability at most
 `E 𝓑_n`. -/
 theorem boundaryVolume_proposal_history (n : ℕ) (hn : 1 ≤ n) {R ℓ h E : ℝ} (hR : 0 < R)

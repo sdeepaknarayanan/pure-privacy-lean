@@ -189,7 +189,7 @@ theorem mainRuntime_of_padded_precise {C_RIP c_RIP C : ℚ} {A : Program}
     · simp [chooseMainBlock, hg]
 
 /-- The statistical guarantee and finite-bit implementation of the precise stage imply both
-rational main theorems with their frozen thresholds and error constants. -/
+rational main theorems with their thresholds and error constants. -/
 theorem mainTheorems_of_padded_precise {C_RIP c_RIP C : ℚ} {A : Program}
     (hCRIP : 0 < C_RIP) (hcRIP : 0 < c_RIP) (hC : 0 < C)
     (hStat : PreciseGuarantee C_RIP c_RIP C A)

@@ -1,15 +1,15 @@
 import Solutions.PrivacyExtension
 
 /-!
-# Fractional powering and normalization in Lemma 8.15
+# Fractional powering and normalization in Lemma 8.10
 
 The output laws are normalized `withDensity` probability measures on an arbitrary
 base measure (in the application, volume restricted to the public output ball).
 Component comparisons are raised to the real power, a sign permutation is removed
 by summation, and normalization incurs exactly the second comparison factor.
 
-The file also proves the unit-center Gaussian kernel comparison (8.40) and the
-algebraic restoration of discarded common-domain tails (8.42). It does not prove
+The file also proves the unit-center Gaussian kernel comparison (8.33) and the
+algebraic restoration of discarded common-domain tails (8.35). It does not prove
 the latent tail bounds, smooth decoder/RIP geometry, or the sampler density envelope.
 Positivity and finiteness of the powered normalizers remain explicit hypotheses.
 -/
@@ -30,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 /-- Gaussian kernel without its common normalizing constant, which cancels in ratios. -/
 def gaussianKernel (κ : ℝ) (y u : E) : ℝ := Real.exp (-κ * ‖y - u‖ ^ 2 / 2)
 
-/-- Equation (8.40), with `κ = n/σ²`: unit center norms cancel exactly. -/
+/-- Equation (8.33), with `κ = n/σ²`: unit center norms cancel exactly. -/
 theorem gaussianKernel_unit_ratio (κ R : ℝ) (y u v : E)
     (hκ : 0 ≤ κ) (hy : ‖y‖ ≤ R) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) :
     gaussianKernel κ y u ≤ Real.exp (2 * κ * R) * gaussianKernel κ y v := by
@@ -52,7 +52,7 @@ theorem gaussianKernel_unit_ratio (κ R : ℝ) (y u v : E)
 
 end GaussianKernel
 
-/-- Restoring nonnegative discarded parts gives the common-domain comparison (8.42). -/
+/-- Restoring nonnegative discarded parts gives the common-domain comparison (8.35). -/
 theorem restore_common_domain (I J I' J' c t : ℝ)
     (ht : 0 ≤ t)
     (hJ : J ≤ (1 + t) * I) (hJ' : I' ≤ J') (hcommon : I ≤ Real.exp c * I') :
@@ -146,7 +146,7 @@ def gibbsLaw (μ : Measure Ω) (score : Ω → ℝ)
     ProbabilityMeasure Ω :=
   normalizedDensity μ (fun x => ENNReal.ofReal (Real.exp (score x))) h0 htop
 
-/-- Score sensitivity implies the latent `2c` privacy used before (8.39).
+/-- Score sensitivity implies the latent `2c` privacy used before (8.32).
 This is a theorem about the constructed Gibbs probability measures. -/
 theorem gibbsLaw_private_of_score_sensitivity {D : Type*} (adj : D → D → Prop)
     (μ : Measure Ω) (score : D → Ω → ℝ) (c : ℝ)
@@ -209,7 +209,7 @@ def poweredDensity (α : ℝ) (J : Bool → Ω → ℝ) (x : Ω) : ℝ≥0∞ :=
   ENNReal.ofReal (poweredSignSum α J x)
 
 /-- With reflected components on a reflection-invariant output measure, the sum's
-normalizer is exactly `2 Z⁺`, identifying the law with equation (8.37). -/
+normalizer is exactly `2 Z⁺`, identifying the law with equation (8.30). -/
 theorem poweredDensity_normalizer_eq_two (μ : Measure Ω) (α : ℝ)
     (J : Bool → Ω → ℝ) (r : Ω → Ω) (hJ : ∀ b x, 0 ≤ J b x)
     (hr : MeasurePreserving r μ μ)
@@ -231,7 +231,7 @@ def poweredComponentLaw (μ : Measure Ω) (α : ℝ) (J : Bool → Ω → ℝ)
     (htop : densityNormalizer μ (poweredDensity α J) ≠ ∞) : ProbabilityMeasure Ω :=
   normalizedDensity μ (poweredDensity α J) h0 htop
 
-/-- The distributional normalization step of Lemma 8.15, from (8.42).
+/-- The distributional normalization step of Lemma 8.10, from (8.35).
 `μ` may be volume restricted to the common public output ball. -/
 theorem poweredComponentLaw_event_private (μ : Measure Ω) (α c t : ℝ)
     (J K : Bool → Ω → ℝ) (e : Bool ≃ Bool) (hα : 0 ≤ α) (ht : 0 ≤ t)

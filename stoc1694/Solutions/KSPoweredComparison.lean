@@ -1,6 +1,6 @@
 import Solutions.KSGaussianEnvelope
 
-/-! Lemma 8.17: the normalized sum of component powers and power of their sum.
+/-! Lemma 8.12: the normalized sum of component powers and power of their sum.
 The input normalizer is required only for the power of the sum; the other is derived.
 These are actual probability measures, and the sharp factor is `2^(1-α)`. -/
 
@@ -88,7 +88,7 @@ def symmetrizedLaw (μ : Measure Ω) (α : ℝ) (a b : Ω → ℝ)
     (sumPowered_normalizer μ α a b ha hb hα hα1 h0 htop).1
     (sumPowered_normalizer μ α a b ha hb hα hα1 h0 htop).2
 
-/-- Equation (8.46) for every measurable event, including α=0 and α=1. -/
+/-- Equation (8.39) for every measurable event, including α=0 and α=1. -/
 theorem powered_laws_comparison (μ : Measure Ω) (α : ℝ) (a b : Ω → ℝ)
     (ha : ∀ᵐ x ∂μ, 0 ≤ a x) (hb : ∀ᵐ x ∂μ, 0 ≤ b x) (hα : 0 ≤ α) (hα1 : α ≤ 1)
     (h0 : densityNormalizer μ (poweredSumDensity α a b) ≠ 0)
@@ -140,7 +140,7 @@ theorem symmetrizedLaw_eq_poweredComponentLaw (μ : Measure Ω) (α : ℝ) (J : 
       poweredComponentLaw μ α J hP0 hPtop := by
   simp only [symmetrizedLaw, poweredComponentLaw, sumPoweredDensity_eq_poweredDensity]
 
-/-- The literal two-sided form of equation (8.46), for the constructed probability laws. -/
+/-- The literal two-sided form of equation (8.39), for the constructed probability laws. -/
 theorem lemma8_17 (μ : Measure Ω) (α : ℝ) (a b : Ω → ℝ)
     (ha : ∀ᵐ x ∂μ, 0 ≤ a x) (hb : ∀ᵐ x ∂μ, 0 ≤ b x) (hα : 0 ≤ α) (hα1 : α ≤ 1)
     (h0 : densityNormalizer μ (poweredSumDensity α a b) ≠ 0)
@@ -188,7 +188,7 @@ theorem normalizedValue_le (μ : Measure Ω) (f g : Ω → ℝ≥0∞) (C D : �
     _ ≤ (D * (densityNormalizer μ g)⁻¹) * (C * g x) := mul_le_mul' hback hfg
     _ = _ := by ring
 
-/-- Equation (8.46) pointwise, with the normalizers of the constructed laws.
+/-- Equation (8.39) pointwise, with the normalizers of the constructed laws.
 Only nonnegativity at the selected point and almost everywhere is needed. -/
 theorem lemma8_17_density (μ : Measure Ω) (α : ℝ) (a b : Ω → ℝ)
     (ha : ∀ᵐ y ∂μ, 0 ≤ a y) (hb : ∀ᵐ y ∂μ, 0 ≤ b y) (hα : 0 ≤ α) (hα1 : α ≤ 1)

@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-The final exponential-error accounting in (A.62), submitted printed p.251.
+The final exponential-error accounting in (E62), the utility estimate for Theorem 1.1.
 This proves the uniform-in-n analytic conclusion once the six probabilistic
 error estimates are established. It does not assume that those estimates have
 already been proved for the SBM or assert a running-time theorem.
@@ -54,7 +54,7 @@ theorem dyadic_decay_eq_exp (k n : ℕ) :
     ring
   rw [heq, Real.exp_neg, Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
 
-/-- The six explicit terms of equation (A.62). -/
+/-- The six explicit terms of equation (E62). -/
 noncomputable def a62Bound (Cg cg Cu cu Cε ξ s h Δ : ℝ) (q₀ n : ℕ) : ℝ :=
   Cg * Real.exp (-cg * n) +
   2 * Real.exp (2 * ξ) * Cu * Real.exp (-cu * n) +
@@ -62,7 +62,7 @@ noncomputable def a62Bound (Cg cg Cu cu Cε ξ s h Δ : ℝ) (q₀ n : ℕ) : �
   5 * Real.exp (2 * ξ) * Real.exp (-(3 * s * h / (32 * Δ)) * n) +
   (2 ^ (30 * n) : ℝ)⁻¹ + 2 * q₀ * (2 ^ (29 * n) : ℝ)⁻¹
 
-/-- A.62 implies Theorem 8.1's exponential confidence form, with no hidden
+/-- A62 implies Theorem 1.1's exponential confidence form, with no hidden
 dependence on the planted vector. The six probability estimates themselves
 remain separate mathematical obligations. -/
 theorem a62_eventually_exponential (Cg cg Cu cu Cε ξ s h Δ : ℝ) (q₀ : ℕ)

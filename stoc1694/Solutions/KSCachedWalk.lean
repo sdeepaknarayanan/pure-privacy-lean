@@ -3,16 +3,16 @@ import Solutions.BallWalkMixing
 set_option autoImplicit false
 
 /-!
-# The cached comparison sampler (Lemma A.29, abstract form)
+# The cached comparison sampler (Lemma A29, abstract form)
 
-Source: STOC 2027 submission 1694, Appendix A.4.5, Lemma A.29 "The cached comparison
-sampler" (printed p.239), with the cached field (A.39)–(A.40) and the walk length (A.41)
-just before it (printed pp.238–239).
+See Appendix A.4, Lemma A29 "The cached comparison
+sampler", with the cached field (E39)–(E40) and the walk length (E41)
+just before it.
 
 The paper runs the lazy Metropolis ball walk with a RANDOM weight `w_ω`, a cached field of
 integral estimates drawn once and then reused. On the accurate-field event `𝓔` the weight
 is within `e^{±ξ}` of a fixed log-concave target, up to a constant. This file proves the
-measure-theoretic content of Lemma A.29 for an abstract field.
+measure-theoretic content of Lemma A29 for an abstract field.
 
 Setting (`CachedSetting`): `d ≥ 1`, `R > 0`, `L ≥ 0`, `0 ≤ ξ ≤ 1`, `θ ≥ 0`; a log-concave
 density `f` positive exactly on `B(0, R)` with `log f` `L`-Lipschitz there; a measure space
@@ -35,9 +35,9 @@ on `B(0, R)`.
   imply the TV bound with one absolute constant `C`, for every countable field space.
 * Symmetrization: `symmetrize_law` identifies `symmetrize μ` with the law of `S · Y` for
   an independent uniform sign `S`; `cachedLaw_tv_symmetrize`, `symmetrize_map_neg` and
-  `avgLaw_symmetrize_compare` are the symmetrized statements of (A.42).
+  `avgLaw_symmetrize_compare` are the symmetrized statements of (E42).
 * Parameters: `radius_A29_le` (the radius `min {1/(2(1+L)), R/(10n)}` is admissible) and
-  `walkLength_A41` (the length (A.41) suffices with `C_mix = C`, for `δ = 2^{-20n}/4`).
+  `walkLength_A41` (the length (E41) suffices with `C_mix = C`, for `δ = 2^{-20n}/4`).
 
 Measurability of `ω ↦ stepLaw (P ω) unif m` is a hypothesis of `cachedLaw_tv`. It holds
 automatically when `Ω` is countable with measurable singletons, the case of the paper (a
@@ -46,7 +46,7 @@ finite grid of rational estimates), and `cachedWalk_lemmaA29` is stated in that 
 The comparison hypothesis is imposed at every point of `ℝᵈ`, so `w ω` vanishes off
 `B(0, R)` for `ω ∈ Acc`. The paper's weight `exp (α L_ω (κ y))` is positive everywhere; it
 must be replaced by its product with the indicator of `B(0, R)`, which changes neither the
-walk from points of the ball nor the density `p⁺_ω` of (A.40).
+walk from points of the ball nor the density `p⁺_ω` of (E40).
 -/
 
 open MeasureTheory ProbabilityTheory Metric
@@ -94,7 +94,7 @@ theorem exists_walkConstant (hLV : LV07Isoperimetry) (hMix : LV07Mixing) :
     ∃ C : ℝ, 0 < C ∧ WalkConstant C :=
   ballWalkMixing hLV hMix
 
-/-- The hypotheses of Lemma A.29 on the target `f`, the random weight `w` and the
+/-- The hypotheses of Lemma A29 on the target `f`, the random weight `w` and the
 accurate-field event `Acc`. -/
 structure CachedSetting {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω) (d : ℕ)
     (R L ξ θ : ℝ) (f : E d → ℝ) (w : Ω → E d → ℝ) (Acc : Set Ω) : Prop where
@@ -463,7 +463,7 @@ private lemma cond_mix {C : ℝ} (hC : WalkConstant C) {Ω : Type*} [MeasurableS
     (fun A hA => ballLaw_warm h.R_pos h.L_nonneg h.logConcave h.integrable hwm h.support
       h.lipschitz hc hcw hA) m hm S hS
 
-/-- **Lemma A.29, total variation (abstract).** For a walk-length constant `C` and
+/-- **Lemma A29, total variation (abstract).** For a walk-length constant `C` and
 `m ≥ C (R² d / ℓ²) log (2 e^{2ξ + 2LR} / δ)`, the field-averaged output law of the cached walk
 is within `θ + δ` of `p̄` on every measurable set. -/
 theorem cachedLaw_tv {C : ℝ} (hC : WalkConstant C) {Ω : Type*} [MeasurableSpace Ω]
@@ -558,7 +558,7 @@ theorem cachedLaw_tv {C : ℝ} (hC : WalkConstant C) {Ω : Type*} [MeasurableSpa
   rw [hQS, hpS]
   exact abs_toReal_sub_le hQt hpt (by linarith [h.θ_nonneg]) h1 h2
 
-/-- **Lemma A.29, abstract form.** Assuming [LV07, Theorem 2.5] and [LV07, Lemma 9.1], one
+/-- **Lemma A29, abstract form.** Assuming [LV07, Theorem 2.5] and [LV07, Lemma 9.1], one
 absolute constant `C` works for every countable field space: after
 `m ≥ C (R² d / ℓ²) log (2 e^{2ξ + 2LR} / δ)` steps the field-averaged output law is within
 `θ + δ` of `p̄` on every measurable set. -/
@@ -578,9 +578,9 @@ theorem cachedWalk_lemmaA29 (hLV : LV07Isoperimetry) (hMix : LV07Mixing) :
   intro Ω _ _ _ ν _ d R L ξ θ δ ℓ f w Acc P m h hℓ hℓw hPm hP hδ hδ1 hm S hS
   exact cachedLaw_tv hC h hℓ hℓw P hPm hP (measurable_of_countable _) hδ hδ1 hm hS
 
-/-! ## The parameters of Lemma A.29 -/
+/-! ## The parameters of Lemma A29 -/
 
-/-- The proposal radius of Lemma A.29, `min {1/(2(1+L)), R/(10 n)}`, is at most
+/-- The proposal radius of Lemma A29, `min {1/(2(1+L)), R/(10 n)}`, is at most
 `walkRadius n L R`. -/
 theorem radius_A29_le {n : ℕ} (hn : 1 ≤ n) {L R : ℝ} (hR : 0 < R) :
     min (1 / (2 * (1 + L))) (R / (10 * n)) ≤ walkRadius n L R := by
@@ -592,9 +592,9 @@ theorem radius_A29_le {n : ℕ} (hn : 1 ≤ n) {L R : ℝ} (hR : 0 < R) :
   rw [div_le_div_iff₀ (by linarith) (by positivity)]
   nlinarith
 
-/-- **The walk length (A.41).** For `δ = 2^{-20n}/4` and `0 ≤ ξ ≤ 1`, the paper's length
+/-- **The walk length (E41).** For `δ = 2^{-20n}/4` and `0 ≤ ξ ≤ 1`, the paper's length
 `C (1 + R n / ℓ)² (2 R L + 100 n + 10)` dominates the length required by `cachedLaw_tv`, so
-`C_mix = C` suffices in (A.41). -/
+`C_mix = C` suffices in (E41). -/
 theorem walkLength_A41 {C R L ξ ℓ : ℝ} {n : ℕ} (hC : 0 < C) (hn : 1 ≤ n) (hR : 0 < R)
     (hL : 0 ≤ L) (hξ0 : 0 ≤ ξ) (hξ1 : ξ ≤ 1) (hℓ : 0 < ℓ) :
     C * (R ^ 2 * n / ℓ ^ 2) *

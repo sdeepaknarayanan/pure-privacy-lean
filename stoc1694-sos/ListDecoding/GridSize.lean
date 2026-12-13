@@ -85,7 +85,7 @@ def rationalLatticeEmbedding (p : Cited.HKMNGridParams) (hm : p.mesh ≠ 0) :
     have h := translatedLattice_injective hm (0 : QPoint p.dimension)
     simpa using h
 
-/-- The exact global grid in A.69, including the public sampling-ball restriction. -/
+/-- The exact global grid in A69, including the public sampling-ball restriction. -/
 noncomputable def levelMixtureGrid (p : Cited.HKMNGridParams) (hp : p.Valid) (radius : ℚ) :
     Finset (QPoint p.dimension) :=
   (ballLattice_finite (show (0 : ℝ) < p.mesh by exact_mod_cast hkmnMesh_pos p hp)
@@ -126,7 +126,7 @@ theorem mem_levelMixtureGrid_iff (p : Cited.HKMNGridParams) (hp : p.Valid) (r : 
     · simpa only [hz] using hnorm
     · exact funext hz
 
-/-- The grid actually tested by the program has the A.69 cardinality bound. -/
+/-- The grid actually tested by the program has the A69 cardinality bound. -/
 theorem levelMixtureGrid_card_le (p : Cited.HKMNGridParams) (hp : p.Valid) (radius : ℚ)
     (hsmall : p.mesh ≤ radius) :
     ((levelMixtureGrid p hp radius).card : ℝ) ≤ (3 * (radius : ℝ) / p.mesh) ^ p.dimension := by
@@ -166,7 +166,7 @@ theorem scoreSamplerGrid_mesh_le (p : ScoreSamplerParameters) (hp : p.grid.Valid
     (hρ : 1 ≤ p.radius) : p.grid.mesh ≤ p.radius :=
   (gridMesh_le_one p.grid hp).trans hρ
 
-/-- A.69's concrete dyadic bad-event budget is small enough to absorb any point of the ideal law. -/
+/-- A69's concrete dyadic bad-event budget is small enough to absorb any point of the ideal law. -/
 theorem scoreSampler_failureBudget_le_atom (p : ScoreSamplerParameters) (hp : p.grid.Valid)
     (hε : 0 < p.epsilon) (hρ : 1 ≤ p.radius)
     {point : QPoint p.grid.dimension}

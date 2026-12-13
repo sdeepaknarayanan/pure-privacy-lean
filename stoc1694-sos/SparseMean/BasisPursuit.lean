@@ -3,13 +3,13 @@ import SparseMean.Shelling
 /-!
 # The `ℓ₁` cone, the sketch bound, and stable recovery by basis pursuit
 
-* `cone_bound`: display (10.8) in the proof of Lemma 10.9 (`lem:sparse-sketch`).
-* `sketch_bound`: the deterministic content of Lemma 10.9.
-* `bp_stable`: Fact 6.25 (`fact:sparse-bp`), second (robust) form, with `C_BP = 6`.
-* `bp_minimizer_bound`: Fact 6.25, first form.
+* `cone_bound`: the cone inequality in the proof of Lemma 10.7 (`lem:sparse-sketch`).
+* `sketch_bound`: the deterministic content of Lemma 10.7.
+* `bp_stable`: Fact 6.27 (`fact:sparse-bp`), second (robust) form, with `C_BP = 6`.
+* `bp_minimizer_bound`: Fact 6.27, first form.
 * `exists_bpMin`: the program of step 5 has a minimizer whenever it is feasible.
 
-The paper cites Fact 6.25 to Candès (2008); the robust form is not stated there, so both forms
+The paper cites Fact 6.27 to Candès (2008); the robust form is not stated there, so both forms
 are proved here by the standard cone-and-shelling argument.
 -/
 
@@ -28,7 +28,7 @@ theorem restrictTo_compl_eq_zero {S : Finset (Fin d)} {μ : Vec d} (hμ : supp �
   · simp [h]
   · simp [Finset.mem_compl, h, (supp_subset_iff.1 hμ) i h]
 
-/-- Display (10.8): if `supp μ ⊆ S` and `‖z‖₁ ≤ ‖μ‖₁ + Δ`, then `h = z - μ` satisfies
+/-- Cone inequality: if `supp μ ⊆ S` and `‖z‖₁ ≤ ‖μ‖₁ + Δ`, then `h = z - μ` satisfies
 `‖h_{S^c}‖₁ ≤ ‖h_S‖₁ + Δ`. -/
 theorem cone_bound {S : Finset (Fin d)} {μ z : Vec d} (hμ : supp μ ⊆ S) {Δ : ℝ}
     (hz : l1Norm z ≤ l1Norm μ + Δ) :
@@ -52,7 +52,7 @@ theorem l1_restrict_le_sparseNorm {k : ℕ} {S : Finset (Fin d)} (hS : S.card �
   exact mul_le_mul (Real.sqrt_le_sqrt (by exact_mod_cast hS))
     (norm_restrictTo_le_sparseNorm hS h) (norm_nonneg _) (Real.sqrt_nonneg _)
 
-/-- The deterministic content of **Lemma 10.5** (`lem:sparse-sketch`): if `‖A(x)‖₂ ≤ 2‖x‖₂` on
+/-- The deterministic content of **Lemma 10.3** (`lem:sparse-sketch`): if `‖A(x)‖₂ ≤ 2‖x‖₂` on
 `k`-sparse `x`, `μ⋆` is `k`-sparse and `‖z‖₁ ≤ ‖μ⋆‖₁ + Δ`, then
 `‖A(z) - A(μ⋆)‖₂ ≤ 6 ‖z - μ⋆‖_{2,k} + 2Δ/√k`. -/
 theorem sketch_bound {k : ℕ} (hk : 0 < k) (A : Vec d →ₗ[ℝ] Vec m)
@@ -140,7 +140,7 @@ theorem restricted_orthogonality {s : ℕ} {δ : ℝ} {A : Vec d →ₗ[ℝ] Vec
 
 /-! ### Stable recovery -/
 
-/-- **Fact 6.25** (`fact:sparse-bp`), second form, with `C_BP = 6`. Let `A` satisfy RIP at
+/-- **Fact 6.27** (`fact:sparse-bp`), second form, with `C_BP = 6`. Let `A` satisfy RIP at
 sparsity `2k` with constant `1/10`, let `μ` be `k`-sparse and `‖A(μ) - θ‖₂ ≤ E`. If
 `‖A(z) - θ‖₂ ≤ E + ξ` and `‖z‖₁ ≤ ‖μ‖₁ + ξ`, then `‖z - μ‖₂ ≤ 6 (E + 2ξ)`. -/
 theorem bp_stable {k : ℕ} (hk : 0 < k) {A : Vec d →ₗ[ℝ] Vec m} (hA : IsRIP (2 * k) (1 / 10) A)
@@ -252,7 +252,7 @@ theorem bp_stable {k : ℕ} (hk : 0 < k) {A : Vec d →ₗ[ℝ] Vec m} (hA : IsR
   have : ‖h‖ ≤ ‖u‖ + ‖w‖ := by rw [hdecomp]; exact norm_add_le _ _
   linarith
 
-/-- **Fact 6.25** (`fact:sparse-bp`), first form: every minimizer of the basis-pursuit program
+/-- **Fact 6.27** (`fact:sparse-bp`), first form: every minimizer of the basis-pursuit program
 is within `6E` of `μ`. -/
 theorem bp_minimizer_bound {k : ℕ} (hk : 0 < k) {A : Vec d →ₗ[ℝ] Vec m}
     (hA : IsRIP (2 * k) (1 / 10) A) {μ : Vec d} (hμ : IsSparse k μ) {θ : Vec m} {E : ℝ}

@@ -3,7 +3,7 @@ import Solutions.KSSDP
 /-!
 # Actual restricted SDP gaps on the KS matrix-certificate event
 
-Submitted paper 1694, printed pp.64 and 72. The PSD contraction and quadratic
+Sections 8.1 and 8.2. The PSD contraction and quadratic
 Cauchy–Schwarz estimates are proved for actual matrices, and the source's
 `A ≥ ην/2`, `J ≥ ηρ²/32` conclusions follow from the proved (8.5) theorem.
 -/

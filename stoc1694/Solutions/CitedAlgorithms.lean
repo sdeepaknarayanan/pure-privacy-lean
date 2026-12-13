@@ -5,7 +5,7 @@ set_option autoImplicit false
 /-!
 # Cited algorithms, stated as hypotheses in the bit-time model
 
-Theorem 8.1 of STOC 2027 submission 1694 uses two published algorithms over
+Theorem 1.1 uses two published algorithms over
 convex bodies given by oracles. This file states each one as a `Prop` in the
 model of `Solutions/PolyBit.lean`. NOTHING HERE IS PROVED OR ASSUMED: a theorem
 that needs one of them takes the corresponding `Prop` as an explicit hypothesis.
@@ -15,15 +15,15 @@ that needs one of them takes the corresponding `Prop` as an explicit hypothesis.
   1993, Corollary (4.2.7): "There exists an oracle-polynomial time algorithm
   that solves the weak optimization problem for every circumscribed convex body
   (K; n, R) given by a weak separation oracle." The problems are (2.1.10) WOPT
-  and (2.1.13) WSEP; circumscribed bodies are (2.1.16). Used in Lemmas A.13,
-  A.24 and A.27 of the submission.
+  and (2.1.13) WSEP; circumscribed bodies are (2.1.16). Used in Lemmas A13,
+  A24 and A27 in the implementation of Theorem 1.1.
 * `LVVolume`: L. Lovász and S. Vempala, *Simulated annealing in convex bodies
   and an O*(n⁴) volume algorithm*, J. Comput. System Sci. 72 (2006), Theorem 1.1
   with the paragraph that follows it: the volume of a convex body `K` given by a
   (weak) membership oracle and `R` with `B ⊆ K ⊆ R B` can be approximated to
   relative error `ε` with probability `1 - δ` using `O*(n⁴)` oracle calls and
   `O*(n⁶)` arithmetic operations on numbers with polylogarithmically many
-  digits. Used in Lemma A.28 of the submission.
+  digits. Used in Lemma A28 in the implementation of Theorem 1.1.
 
 ## How the oracle statements are rendered
 
@@ -54,7 +54,7 @@ These points are our reading, not text of [LV06]:
 * the accuracy `ε = 1/k` is given in unary, because the cost grows like `1/ε²`,
   while the confidence `δ` is given in binary, because the cost grows like
   `log (1/δ)`.
-The paper (Lemma A.28) additionally stops each run after a public multiple of its
+The paper (Lemma A28) additionally stops each run after a public multiple of its
 work bound; with a worst-case bound that cutoff is never reached.
 
 Vectors are `Fin n → ℝ` with the Euclidean norm written out explicitly; the

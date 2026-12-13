@@ -7,7 +7,7 @@ public import ListDecoding.FiniteParameters
 # The finite aggregation count budget
 
 The logarithm of the rescaled DensestBall input is bounded by a constant times
-the logarithm in the frozen lower bound on the number of blocks.
+the logarithm in the lower bound on the number of blocks.
 -/
 
 @[expose] public section

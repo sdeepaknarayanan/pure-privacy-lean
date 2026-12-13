@@ -5,7 +5,7 @@ public import MaxCut.PE
 public import MaxCut.CutValue
 
 /-!
-# Lemma 9.12: the penalized score
+# Lemma 9.10: the penalized score
 
 For a relaxation degree `D`, weights `b`, a sketch `Z` and a penalty `Lp > 0`,
 
@@ -28,7 +28,7 @@ bounded above by `m`, since `0 ≤ q_G(X) ≤ m` on the elliptope. We record:
   `q_G(X(L)) ≥ F*_G - U - δ` and `‖sketch(S X(L) S) - v‖² ≤ (U + δ)/Lp`.
 
 The paper takes maxima over the compact set `𝒫_t`; suprema with `δ`-witnesses avoid compactness,
-and the decoded-value bound (Lemma 9.14) only needs these witnesses.
+and the decoded-value bound (Lemma 9.12) only needs these witnesses.
 -/
 
 @[expose] public section

@@ -3,11 +3,11 @@ import Solutions.KSA35
 set_option autoImplicit false
 
 /-!
-# Algorithm A.37 as a function of one finite tape (layer [F])
+# Algorithm A37 as a function of one finite tape (layer [F])
 
-Source: STOC 2027 submission 1694, Appendix A.4.9, Algorithm A.37 (Finite-bit private weak
-recovery above KS), printed p.250; the lazy cache in the proof of Lemma A.33 (printed p.244); the
-exact repair coin (A.60)–(A.61) before Lemma A.36 (printed p.249).
+See Appendix A.4, Algorithm A37 (Finite-bit private weak
+recovery above KS); the lazy cache in the proof of Lemma A33; the
+exact repair coin (E60)–(E61) before Lemma A36.
 
 The algorithm is an ordinary Lean function `A37Finite.a37Run` of ONE tape of
 `A37Finite.bitsA37 mS mT` fair bits, and `A37Finite.a37Run_law` proves that its law under the
@@ -30,14 +30,14 @@ of `KSAlgorithmLaw`, `KSA35`, `KSA37Utility` are stated.
    bits; uniform laws on products and powers (`prod_uniform_toMeasure`, `pi_uniform_toMeasure`),
    `fairBit_eq`, `tapeLaw_eq`, `ballTapeLaw_eq`; kernels of discrete laws
    (`toMeasure_bind_kernel`, `iterLaw_toMeasure`).
-4. **The walk leaf.** `A37Finite.walkProg`: A.31 start tape, `N` steps (`stepProg`: lazy bit,
-   A.31 proposal tape, `8 kW`-bit acceptance integer, exact support test, two cache values through
+4. **The walk leaf.** `A37Finite.walkProg`: A31 start tape, `N` steps (`stepProg`: lazy bit,
+   A31 proposal tape, `8 kW`-bit acceptance integer, exact support test, two cache values through
    `A37Inputs.cacheVal`), rounding coins. `finWalkLaw_eq` (the measure-level `finWalkLaw` as a
    discrete law, from `KSWalkSim.finiteBallStep_tape` and `KSWalkSim.coinLaw_dyadic`),
    `lawWith_walkProg` (preassigned tapes), `walk_run_law` (lazy cache on one tape `= cacheLaw`).
 5. **The reference leaf.** `A37Finite.refProg`, `finRefLabelLaw_eq` (from
    `KSRefSim.finiteRefLabel_eq_tape`).
-6. **Algorithm A.37.** `finalProg` (step 1: small sizes and the `29n`-bit `KS.repairCoin`),
+6. **Algorithm A37.** `finalProg` (step 1: small sizes and the `29n`-bit `KS.repairCoin`),
    `pfinProg` (steps 2–3: exact zero test `certifiedTest` of the rational depth, dyadic coin
    `v̂`), `refBranchProg` (step 3: dyadic coin `ρ̂`, reference sampler or uniform signs),
    `certProg` (step 4: dyadic coin `λ̂`), `posProg` (step 5: sketch, cached walk), `a37Prog`
@@ -47,7 +47,7 @@ of `KSAlgorithmLaw`, `KSA35`, `KSA37Utility` are stated.
 ## Conventions and deviations
 
 * The sketch type and the cache-tape type are read through equivalences
-  `eS : Sk ≃ (Fin mS → Bool)` (the sign map (A.17) is such a type) and
+  `eS : Sk ≃ (Fin mS → Bool)` (the sign map (E17) is such a type) and
   `eT : Tp ≃ (Fin mT → Bool)`.
 * The walk is read from a segment of `walkBits mT` bits of the one tape, at a fixed offset; inside
   it the blocks are read in order and a cache tape is read only at the first query of its key. The
@@ -60,7 +60,7 @@ of `KSAlgorithmLaw`, `KSA35`, `KSA37Utility` are stated.
 * The dyadic numerators of the acceptance and rounding coins are read off the evaluated values,
   `⌊p · 2^{8k}⌋` (`accNum`, `roundNumW`, `roundNumRef`); `DyadicData` makes them exact. The
   branch coins use the numerators `numV`, `numL`, `numR` of `A37Finite`.
-* The function is noncomputable: it evaluates the A.31 evaluators and the support tests
+* The function is noncomputable: it evaluates the A31 evaluators and the support tests
   `y ∈ B(0,R)` on reals (`KSRefSim.mem_closedBall_iff_sq` is the `‖y‖² ≤ R²` form), with
   classical decidability. Computing them in rational arithmetic is layer [C].
 -/
@@ -546,25 +546,25 @@ theorem iterPMF_bind {X Z : Type*} (κ : Z → PMF Z) (p : PMF X) (g : X → PMF
 
 end MeasureBridge
 
-/-! ## The tapes of Algorithm A.37 -/
+/-! ## The tapes of Algorithm A37 -/
 
 section TapeTypes
 
-/-- The A.31 Gaussian tape at precision `q`: one pair of `8q`-bit integers per Box–Muller pair. -/
+/-- The A31 Gaussian tape at precision `q`: one pair of `8q`-bit integers per Box–Muller pair. -/
 abbrev GaussTape (n q : ℕ) : Type :=
   Fin (KSFinite.numPairs n) → Fin (KSFinite.gridSize q) × Fin (KSFinite.gridSize q)
 
-/-- The A.31 uniform-ball tape at precision `q`: the Gaussian tape and one more `8q`-bit
+/-- The A31 uniform-ball tape at precision `q`: the Gaussian tape and one more `8q`-bit
 integer. -/
 abbrev BallTape (n q : ℕ) : Type := GaussTape n q × Fin (KSFinite.gridSize q)
 
-/-- The tape of one walk step: lazy bit, A.31 proposal tape, `8c`-bit acceptance integer. -/
+/-- The tape of one walk step: lazy bit, A31 proposal tape, `8c`-bit acceptance integer. -/
 abbrev StepTape (n q c : ℕ) : Type := Bool × BallTape n q × Fin (KSFinite.gridSize c)
 
 /-- The tape of `n` rounding coins: one `8c`-bit integer per coordinate. -/
 abbrev CoinTape (n c : ℕ) : Type := Fin n → Fin (KSFinite.gridSize c)
 
-/-- The tape of the reference sampler: one A.31 Gaussian tape per proposal. -/
+/-- The tape of the reference sampler: one A31 Gaussian tape per proposal. -/
 abbrev RefTape (n q K : ℕ) : Type := Fin K → GaussTape n q
 
 /-- Bits of a Gaussian tape. -/
@@ -620,13 +620,13 @@ theorem coinCodec_bits (n c : ℕ) : (coinCodec n c).bits = coinBits n c := rfl
 theorem refCodec_bits (n q K : ℕ) : (refCodec n q K).bits = refBits n q K := by
   simp only [refCodec, BitCodec.pi, refBits, gaussCodec_bits]
 
-/-- The A.31 tape law is uniform on Gaussian tapes. -/
+/-- The A31 tape law is uniform on Gaussian tapes. -/
 theorem tapeLaw_eq (n q : ℕ) :
     KSFinite.tapeLaw q n = (PMF.uniformOfFintype (GaussTape n q)).toMeasure := by
   unfold KSFinite.tapeLaw KSFinite.unifFin
   rw [prod_uniform_toMeasure, pi_uniform_toMeasure]
 
-/-- The A.31 ball-tape law is uniform on ball tapes. -/
+/-- The A31 ball-tape law is uniform on ball tapes. -/
 theorem ballTapeLaw_eq (n q : ℕ) :
     KSFinite.ballTapeLaw q n = (PMF.uniformOfFintype (BallTape n q)).toMeasure := by
   unfold KSFinite.ballTapeLaw
@@ -679,7 +679,7 @@ namespace A37Inputs
 
 variable {n : ℕ} {Sk Tp : Type} (I : A37Inputs n Sk Tp)
 
-/-- **One cache value** `α L_ω(g)` (A.40): the query of the tape of key `g` when `g` lies in the
+/-- **One cache value** `α L_ω(g)` (E40): the query of the tape of key `g` when `g` lies in the
 key cube, the public default tape otherwise; the continuation receives the scaled estimate. -/
 def cacheVal [Nonempty Tp] {α : Type} (G : KSMain.Graph n) (T : Sk) (g : Fin n → ℤ)
     (c : ℝ → WalkProg n Tp α) : WalkProg n Tp α :=
@@ -726,10 +726,10 @@ section Walk
 /-- The numerator `a` of the acceptance coin `a/2^{8 kW}` (exact when the coin is dyadic). -/
 def accNum (L L' : ℝ) : ℕ := ⌊F.accEval L L' * (KSFinite.gridSize F.kW : ℝ)⌋₊
 
-/-- The numerators of the walk's rounding coins (A.46). -/
+/-- The numerators of the walk's rounding coins (E46). -/
 def roundNumW (y : Cited.E n) (i : Fin n) : ℕ := ⌊F.rProbW y i * (KSFinite.gridSize F.kW : ℝ)⌋₊
 
-/-- The numerators of the reference's rounding coins (A.46). -/
+/-- The numerators of the reference's rounding coins (E46). -/
 def roundNumRef (y : Cited.E n) (i : Fin n) : ℕ :=
   ⌊F.rProbRef y i * (KSFinite.gridSize F.kRef : ℝ)⌋₊
 
@@ -747,11 +747,11 @@ theorem coinProb_eq (hD : F.DyadicData) (a : (Fin n → ℤ) → ℝ) :
   funext g g'
   exact F.accEval_eq hD (a g) (a g')
 
-/-- The start point of the walk computed from its A.31 tape (radius `R`). -/
+/-- The start point of the walk computed from its A31 tape (radius `R`). -/
 def startOf (t : BallTape n F.qR) : Cited.E n :=
   KSFinite.finiteBall n I.R (F.approx₀ t.1) (F.ahat₀ t.2) (F.Dn₀ (F.approx₀ t.1))
 
-/-- The proposal increment computed from its A.31 tape (radius `ℓ`). -/
+/-- The proposal increment computed from its A31 tape (radius `ℓ`). -/
 def propOf (t : BallTape n F.qℓ) : Cited.E n :=
   KSFinite.finiteBall n I.ℓ (F.approx t.1) (F.ahat t.2) (F.Dn (F.approx t.1))
 
@@ -764,7 +764,7 @@ def stepPMF (a : (Fin n → ℤ) → ℝ) (y : Cited.E n) : PMF (Cited.E n) :=
 def roundPMFW (y : Cited.E n) : PMF (Fin n → Bool) :=
   (PMF.uniformOfFintype (CoinTape n F.kW)).map fun ks i => decide ((ks i : ℕ) < F.roundNumW y i)
 
-/-- With dyadic data, the finite step kernel of Lemma A.33 is the discrete step law. -/
+/-- With dyadic data, the finite step kernel of Lemma A33 is the discrete step law. -/
 theorem finKernel_eq (hD : F.DyadicData) (a : (Fin n → ℤ) → ℝ) (y : Cited.E n) :
     F.finKernel a y = (F.stepPMF a y).toMeasure := by
   rw [F.finKernel_apply, F.coinProb_eq hD a]
@@ -817,10 +817,10 @@ def walkBits (mT : ℕ) : ℕ :=
 variable [Nonempty Tp]
 
 open Classical in
-/-- **One finite walk step** (Lemma A.33 with the lazy cache) from `y`: read the lazy bit, the
-A.31 proposal tape and the `8 kW`-bit acceptance integer; stay on the lazy bit; otherwise test
+/-- **One finite walk step** (Lemma A33 with the lazy cache) from `y`: read the lazy bit, the
+A31 proposal tape and the `8 kW`-bit acceptance integer; stay on the lazy bit; otherwise test
 `ŷ' = y + Û ∈ B(0,R)` exactly, read the two cache values `α L(κ y)`, `α L(κ ŷ')` and accept
-when the integer is below the dyadic numerator of the A.30 acceptance coin. -/
+when the integer is below the dyadic numerator of the A30 acceptance coin. -/
 def stepProg (G : KSMain.Graph n) (T : Sk) (y : Cited.E n) {α : Type}
     (k : Cited.E n → WalkProg n Tp α) : WalkProg n Tp α :=
   CacheProg.readU (stepCodec n F.qℓ F.kW) fun s =>
@@ -837,11 +837,11 @@ def stepsProg (G : KSMain.Graph n) (T : Sk) {α : Type} :
   | 0, y, k => k y
   | m + 1, y, k => stepsProg G T m y fun y' => F.stepProg G T y' k
 
-/-- The walk's rounding coins (A.46) at `y`: one `8 kW`-bit integer per coordinate. -/
+/-- The walk's rounding coins (E46) at `y`: one `8 kW`-bit integer per coordinate. -/
 def roundProgW (y : Cited.E n) : WalkProg n Tp (Fin n → Bool) :=
   CacheProg.readU (coinCodec n F.kW) fun ks => .ret fun i => decide ((ks i : ℕ) < F.roundNumW y i)
 
-/-- **The finite cached walk of Algorithm A.37** for graph `G` and sketch `T`: A.31 start point
+/-- **The finite cached walk of Algorithm A37** for graph `G` and sketch `T`: A31 start point
 of radius `R`, `N` finite steps with the lazy cache, rounding coins. -/
 def walkProg (G : KSMain.Graph n) (T : Sk) : WalkProg n Tp (Fin n → Bool) :=
   CacheProg.readU (ballCodec n F.qR) fun t₀ => F.stepsProg G T I.N (F.startOf t₀) F.roundProgW
@@ -954,7 +954,7 @@ theorem queriesIn_stepsProg (G : KSMain.Graph n) (T : Sk) {α : Type} :
   | 0, y, _, h => h y
   | m + 1, y, _, h => queriesIn_stepsProg G T m y fun y' => F.queriesIn_stepProg G T y' h
 
-/-- The walk program queries only keys of the key cube (the public cutoff of A.4.5). -/
+/-- The walk program queries only keys of the key cube (the public cutoff of A.4). -/
 theorem queriesIn_walkProg (G : KSMain.Graph n) (T : Sk) :
     (F.walkProg G T).QueriesIn ↑I.keyBox :=
   CacheProg.queriesIn_readU _ fun _ => F.queriesIn_stepsProg G T I.N _ fun _ =>
@@ -982,7 +982,7 @@ end Walk
 
 end A37Finite
 
-/-! ## The branch programs and Algorithm A.37 -/
+/-! ## The branch programs and Algorithm A37 -/
 
 section Branches
 
@@ -1016,7 +1016,7 @@ theorem law_readUC (n : ℕ) : (readUC n).law = KS.uniformCanonical n :=
 theorem fits_readUC (n : ℕ) : (readUC n).Fits (n - 1) :=
   BitProg.fits_read_ret (k := n - 1) id
 
-/-- **Step 1 of Algorithm A.37**: the small-size branch and the exact repair coin (A.60) on
+/-- **Step 1 of Algorithm A37**: the small-size branch and the exact repair coin (E60) on
 `29n` bits (`KS.repairCoin`), with uniform canonical labels on its uniform branch. -/
 def finalProg (n cutoff q0 : ℕ) (P : BitProg (KS.CanonicalLabel n)) :
     BitProg (KS.CanonicalLabel n) :=
@@ -1048,13 +1048,13 @@ variable {n : ℕ} {Sk Tp : Type} {I : A37Inputs n Sk Tp} (F : A37Finite I)
 
 section Reference
 
-/-- The finite reference output (Lemma A.34) on its tapes: the first of the `K_ref` proposals
+/-- The finite reference output (Lemma A34) on its tapes: the first of the `K_ref` proposals
 `ŝ Ĝ_j` in `B(0,R)` (exact test, else `0`), rounded by the dyadic coins. -/
 def refOut (p : RefTape n F.qG I.Kref × CoinTape n F.kRef) : Fin n → Bool :=
   fun i => decide ((p.2 i : ℕ) <
     F.roundNumRef (KSRefSim.firstIn I.R I.Kref fun j => F.shat • F.approxG (p.1 j)) i)
 
-/-- **The finite Gaussian-reference sampler** of Algorithm A.37 (Lemma A.34): `K_ref` A.31
+/-- **The finite Gaussian-reference sampler** of Algorithm A37 (Lemma A34): `K_ref` A31
 tapes, then `n` rounding integers. -/
 def refProg : BitProg (Fin n → Bool) :=
   BitProg.readU (refCodec n F.qG I.Kref) fun ts =>
@@ -1097,7 +1097,7 @@ theorem fits_refProg : F.refProg.Fits (refBits n F.qG I.Kref + coinBits n F.kRef
   rw [← refCodec_bits, ← coinCodec_bits, ← add_zero (coinCodec n F.kRef).bits]
   exact BitProg.fits_readU _ fun _ => BitProg.fits_readU _ fun _ => trivial
 
-/-- **Step 3 of Algorithm A.37, reference branch**: the dyadic coin `ρ̂` of (A.55) chooses the
+/-- **Step 3 of Algorithm A37, reference branch**: the dyadic coin `ρ̂` of (E55) chooses the
 finite reference sampler or `n` uniform signs; then canonicalize. -/
 def refBranchProg : BitProg (KS.CanonicalLabel n) :=
   coinProg F.bR F.numR fun u =>
@@ -1127,7 +1127,7 @@ theorem fits_refBranchProg :
 
 end Reference
 
-/-- **The number of fair bits of Algorithm A.37**: `31n` (the `29n`-bit repair coin, `n − 1`
+/-- **The number of fair bits of Algorithm A37**: `31n` (the `29n`-bit repair coin, `n − 1`
 bits of uniform canonical labels, `n` uniform signs), the three branch coins, the sketch (`mS`),
 the walk (`walkBits mT`: start tape, `N` steps of `stepBits` bits and two cache tapes of `mT`
 bits, rounding coins), and the reference (`K_ref` Gaussian tapes and `n` rounding integers). -/
@@ -1147,20 +1147,20 @@ section Certified
 
 variable [Nonempty Tp] {mS mT : ℕ} (eS : Sk ≃ (Fin mS → Bool)) (eT : Tp ≃ (Fin mT → Bool))
 
-/-- **Step 5 of Algorithm A.37**: draw the sketch `T` (uniform, from `mS` bits through `eS`),
+/-- **Step 5 of Algorithm A37**: draw the sketch `T` (uniform, from `mS` bits through `eS`),
 then run the finite cached walk on the next `walkBits mT` bits, with the lazy cache (one block
 of `mT` bits per new key, decoded through `eT`). -/
 def posProg (G : KSMain.Graph n) : BitProg (Fin n → Bool) :=
   BitProg.readU ⟨mS, eS⟩ fun T =>
     BitProg.read (F.walkBits mT) fun blk => .ret ((F.walkProg G T).run mT eT.symm (List.ofFn blk))
 
-/-- **Steps 4–6 of Algorithm A.37**: the dyadic inner repair coin `λ̂` (A.51) with uniform
+/-- **Steps 4–6 of Algorithm A37**: the dyadic inner repair coin `λ̂` (E51) with uniform
 canonical labels on its uniform branch, otherwise the walk and one canonicalization. -/
 def certProg (G : KSMain.Graph n) : BitProg (KS.CanonicalLabel n) :=
   coinProg F.bL F.numL fun u =>
     if u then readUC n else (F.posProg eS eT G).map (KS.canonicalize n)
 
-/-- **Steps 2–6 of Algorithm A.37**: the exact rational zero test of the depth `d̃(G)`; on
+/-- **Steps 2–6 of Algorithm A37**: the exact rational zero test of the depth `d̃(G)`; on
 `d̃(G) > 0` the dyadic extension coin `v̂(d̃(G))` chooses the certified branch, otherwise (and
 always when `d̃(G) = 0`) the reference branch. -/
 def pfinProg (G : KSMain.Graph n) : BitProg (KS.CanonicalLabel n) :=
@@ -1168,12 +1168,12 @@ def pfinProg (G : KSMain.Graph n) : BitProg (KS.CanonicalLabel n) :=
     coinProg F.bV (F.numV (I.depthQ G)) fun c => if c then F.certProg eS eT G else F.refBranchProg
   else F.refBranchProg
 
-/-- **Algorithm A.37 as a program reading one tape**: steps 1–6, released through
+/-- **Algorithm A37 as a program reading one tape**: steps 1–6, released through
 `canonicalToLabel` (first label `+1`). -/
 def a37Prog (cutoff q0 : ℕ) (G : KSMain.Graph n) : BitProg (KSMain.Label n) :=
   (finalProg n cutoff q0 (F.pfinProg eS eT G)).map (KSGlue.canonicalToLabel n)
 
-/-- **Algorithm A.37 as a function of one tape of `bitsA37` fair bits.** -/
+/-- **Algorithm A37 as a function of one tape of `bitsA37` fair bits.** -/
 def a37Run (cutoff q0 : ℕ) (G : KSMain.Graph n) (tape : Fin (F.bitsA37 mS mT) → Bool) :
     KSMain.Label n :=
   (F.a37Prog eS eT cutoff q0 G).run (List.ofFn tape)
@@ -1203,7 +1203,7 @@ theorem fits_pfinProg (G : KSMain.Graph n) :
     · exact (F.fits_certProg eS eT G).mono (by omega)
   · exact F.fits_refBranchProg.mono (by omega)
 
-/-- **Every path of Algorithm A.37 reads at most `bitsA37 mS mT` bits.** -/
+/-- **Every path of Algorithm A37 reads at most `bitsA37 mS mT` bits.** -/
 theorem fits_a37Prog (cutoff q0 : ℕ) (G : KSMain.Graph n) :
     (F.a37Prog eS eT cutoff q0 G).Fits (F.bitsA37 mS mT) := by
   refine BitProg.Fits.map _ ?_
@@ -1254,13 +1254,13 @@ theorem law_pfinProg (hD : F.DyadicData) (G : KSMain.Graph n) :
       exact F.law_certProg eS eT hD G
   · exact F.law_refBranchProg hD
 
-/-- **The program of Algorithm A.37 has the law `a37Law`.** -/
+/-- **The program of Algorithm A37 has the law `a37Law`.** -/
 theorem law_a37Prog (hD : F.DyadicData) (cutoff q0 : ℕ) (G : KSMain.Graph n) :
     (F.a37Prog eS eT cutoff q0 G).law = F.a37Law cutoff q0 G := by
   rw [a37Prog, BitProg.law_map, law_finalProg, F.law_pfinProg eS eT hD G]
   rfl
 
-/-- **Law identity of Algorithm A.37** (layer [F]): on every graph, running `a37Run` on a uniform
+/-- **Law identity of Algorithm A37** (layer [F]): on every graph, running `a37Run` on a uniform
 tape of `bitsA37 mS mT` fair bits has exactly the law `a37Law` of `KSAlgorithmLaw`, about which
 all privacy and utility statements are made. -/
 theorem a37Run_law (hD : F.DyadicData) (cutoff q0 : ℕ) (G : KSMain.Graph n) :
@@ -1274,7 +1274,7 @@ end Certified
 end A37Finite
 
 /-- **Law identity for the dyadic instance** `dyadicFinite I` of `KSA35` (which satisfies
-`FiniteSpec` and Lemma A.35): `a37Run` on a uniform tape has the law `a37Law`. -/
+`FiniteSpec` and Lemma A35): `a37Run` on a uniform tape has the law `a37Law`. -/
 theorem a37Run_law_dyadicFinite {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonempty Sk] [Fintype Tp]
     [Nonempty Tp] (I : A37Inputs n Sk Tp) {mS mT : ℕ} (eS : Sk ≃ (Fin mS → Bool))
     (eT : Tp ≃ (Fin mT → Bool)) (cutoff q0 : ℕ) (G : KSMain.Graph n) :

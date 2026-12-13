@@ -2,7 +2,7 @@ import Solutions.KSRunWalk
 
 set_option autoImplicit false
 
-/-! Public parameters and branch composition for the bit implementation of Algorithm A.37. -/
+/-! Public parameters and branch composition for the bit implementation of Algorithm A37. -/
 
 namespace PurePrivacy1694.KST81
 
@@ -447,7 +447,7 @@ theorem pc_runDepthPositive :
   · simp [h, not_lt.mpr h]
   · simp [h, lt_of_not_ge h]
 
-/-- Recover depth from the raw output of the abstract A.24 component. -/
+/-- Recover depth from the raw output of the abstract A24 component. -/
 theorem poly_runDepth (pub : A37Public d γ ε) (a24 : A24Outputs) (ha : a24.Computable) :
     ∃ f : List Bool → List Bool, PolyBit f ∧ ∀ n (G : KSMain.Graph n),
       f (KSMain.encodeGraph G) =
@@ -1254,7 +1254,7 @@ theorem exists_pc_runReference {ev : (n : ℕ) → RatEvaluators n} (R : ℚ)
 end ReferenceAtSize
 
 
-/-- The exact polynomial-bit implementation of Algorithm A.37. -/
+/-- The exact polynomial-bit implementation of Algorithm A37. -/
 theorem contractRun {d γ ε : ℝ} : ∀ pub : A37Public d γ ε, ContractRun pub := by
   intro pub
   apply contractRun_of_leaves pub

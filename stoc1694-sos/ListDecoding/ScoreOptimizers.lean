@@ -22,14 +22,14 @@ def evalAffineScalar {n : ℕ} (f : AffineScalar n) (x : Fin n → ℚ) : ℚ :=
 def scoreBisectionSteps (cap accuracy : ℚ) : ℕ :=
   MaxCut.clogQ (cap / accuracy) + 1
 
-/-- A.57 test and bisection with fixed accuracy. -/
+/-- A57 test and bisection with fixed accuracy. -/
 def estimateCertificateDeficit {q : ℕ} (solve : SoS.Solver.Input → SoS.Solver.Output)
     (p : CertificateProgramParams) (X : ℕ → ℕ → ℚ) (Z : Fin q → ℕ → ℕ → ℚ)
     (level cap accuracy : ℚ) (θ : QPoint q) : ℚ :=
   let test := fun T => (solveCertificateAt solve p X Z level T (accuracy / 4) (some θ)).isSome
   searchDeficit test cap (scoreBisectionSteps cap (accuracy / 2))
 
-/-- A.59 uses the sketch of a feasible moment vector, or the capped branch's origin. -/
+/-- A59 uses the sketch of a feasible moment vector, or the capped branch's origin. -/
 def certificateLowBall {q : ℕ} (solve : SoS.Solver.Input → SoS.Solver.Output)
     (p : CertificateProgramParams) (X : ℕ → ℕ → ℚ) (Z : Fin q → ℕ → ℕ → ℚ)
     (level cap accuracy : ℚ) : ℚ × QPoint q :=

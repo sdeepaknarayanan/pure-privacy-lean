@@ -1,7 +1,7 @@
 import Solutions.KSA27Lift
 import Mathlib.Tactic
 
-/-! Feasibility repair and objective comparison for the rational weak optima in A.18. -/
+/-! Feasibility repair and objective comparison for the rational weak optima in A18. -/
 
 namespace PurePrivacy1694.SBMPartial
 

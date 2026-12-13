@@ -3,7 +3,7 @@ import Solutions.KSCertificate
 
 set_option autoImplicit false
 
-/-! Uniform magnitude bounds for the concrete certificate used by the A.28 oracle. -/
+/-! Uniform magnitude bounds for the concrete certificate used by the A28 oracle. -/
 
 namespace PurePrivacy1694.KST81.A28
 

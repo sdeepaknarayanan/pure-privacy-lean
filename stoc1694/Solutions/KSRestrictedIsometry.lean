@@ -8,7 +8,7 @@ set_option autoImplicit false
 /-!
 # Deterministic consequences of rank-two restricted isometry
 
-The polarization and PSD extension used on submitted printed pp.65 and 73.
+The polarization and PSD extension used in Sections 8.1 and 8.2.
 The random-sign-map RIP probability is a separate theorem: this file proves
 the deterministic consequences of the stated rank-two RIP, without assuming
 the resulting operator-error bound.

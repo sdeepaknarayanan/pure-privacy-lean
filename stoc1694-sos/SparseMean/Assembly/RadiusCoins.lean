@@ -7,7 +7,7 @@ import MaxCut.Compose
 
 `RadiusLaw.lean` defines the implemented radius law `implProb` as an exact real mixture
 (`implProb_eq_mixture`): level `l` with probability `∝ ĉ_l |I_l|`, then a uniform index of
-`I_l`. This file samples it from fair coins, following `sections/sampling/main.tex` (line 50):
+`I_l`. This file samples it from fair coins, following the threshold sampling rule:
 categorical sampling with relative tolerance, then `b` bits `J` and the index `⌊M J / 2^b⌋`.
 
 ## The machine (`radiusDraw`)

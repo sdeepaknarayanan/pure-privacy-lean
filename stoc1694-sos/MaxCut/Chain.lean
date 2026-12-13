@@ -7,7 +7,7 @@ public import Solutions.SBMPartialHatScore
 @[expose] public section
 
 /-!
-# Proposition 9.17: from a good sketch point to a good decoded functional
+# Proposition 9.14: from a good sketch point to a good decoded functional
 
 Deterministic part of the utility argument. Suppose every valid functional has its sketch in the
 scoring box, the sampled point `v` has score within `loss` of the supremum of the score over the
@@ -41,7 +41,7 @@ theorem scoreStar_le_sSup_box (G : SimpleGraph (Fin n)) (b : Fin n → ℝ)
     simpa [scoreTerm, u] using this
   exact h1.trans (le_csSup hbdd ⟨u, hall L hL, rfl⟩)
 
-/-- **Proposition 9.17, deterministic core.** -/
+/-- **Proposition 9.14, deterministic core.** -/
 theorem decoded_objective_ge (G : SimpleGraph (Fin n)) (b : Fin n → ℝ) (hb : ∀ i, 0 ≤ b i)
     {Z : Fin k → Matrix (Fin n) (Fin n) ℝ} {s : ℕ} (hs : 1 ≤ s) (hRIP : RIP Z (4 * s) (1 / 10))
     {Lp : ℝ} (hLp : 0 < Lp) {D : ℕ} (hD : 2 ≤ D) {R : ℝ}

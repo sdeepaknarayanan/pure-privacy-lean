@@ -2,7 +2,7 @@ import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Tactic
 import Solutions.CitedAlgorithms
 
-/-! The exact rational arrow matrix for the scaled residual constraint of A.18. -/
+/-! The exact rational arrow matrix for the scaled residual constraint of A18. -/
 
 namespace PurePrivacy1694.SBMPartial
 

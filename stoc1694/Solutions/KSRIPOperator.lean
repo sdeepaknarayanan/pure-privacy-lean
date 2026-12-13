@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 /-!
 The actual symmetric adjoint and its operator bounds from rank-two RIP.
-This is the deterministic p.65 bridge to `KSDecoder`, not the random RIP event.
+This is the deterministic bridge to `KSDecoder`, not the random RIP event.
 -/
 
 open scoped BigOperators RealInnerProductSpace Matrix
@@ -87,7 +87,7 @@ theorem symmetricAdjoint_quadratic
   rw [hswap]
   ring
 
-/-- The first p.65 operator inequality, including high-rank PSD inputs. -/
+/-- The first operator inequality, including high-rank PSD inputs. -/
 theorem psd_adjoint_error (A : EuclideanSpace ℝ (ι × ι) →L[ℝ] F)
     (δ : ℝ) (hδ : 0 ≤ δ) (hRIP : RankTwoRIP A.toLinearMap δ)
     (X : Matrix ι ι ℝ) (hX : X.PosSemidef) (htrace : X.trace = 1) :
@@ -131,7 +131,7 @@ theorem psd_sketch_norm (A : EuclideanSpace ℝ (ι × ι) →L[ℝ] F)
         (hX.eigenvalues_nonneg i)
     _ = _ := by rw [← Finset.sum_mul, hsum, one_mul]
 
-/-- The second p.65 operator inequality for arbitrary sketch-space vectors. -/
+/-- The second operator inequality for arbitrary sketch-space vectors. -/
 theorem adjoint_operator_norm (A : EuclideanSpace ℝ (ι × ι) →L[ℝ] F)
     (δ : ℝ) (hδ : 0 ≤ δ) (hRIP : RankTwoRIP A.toLinearMap δ) (q : F) :
     ‖(symmetricAdjoint A q).toEuclideanLin.toContinuousLinearMap‖ ≤

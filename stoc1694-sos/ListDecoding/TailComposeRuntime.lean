@@ -6,7 +6,7 @@ public import ListDecoding.BlockReadoutRuntime
 public import ListDecoding.AggregationRoundsRuntime
 public import MaxCut.TM.Prim
 
-/-! The block indexing, public tape splitting and final column lift of A.80. -/
+/-! The block indexing, public tape splitting and final column lift of A80. -/
 
 @[expose] public section
 

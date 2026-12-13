@@ -1,10 +1,10 @@
 import Mathlib
 
 /-!
-# Sharp Bernstein exponential bound for submitted Lemma 8.4
+# Sharp Bernstein exponential bound for Lemma 8.4
 
-Source: “Pure privacy for structured problems in polynomial time”, submitted
-STOC 2027 paper 1694, printed page 66 (PDF page 67).  This file proves the
+See the bounded-differences estimate in Section 8.
+This file proves the
 one-coordinate exponential estimate used by the sparse bounded-differences
 argument.  It does not assume a concentration theorem.
 -/

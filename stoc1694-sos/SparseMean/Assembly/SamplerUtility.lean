@@ -4,7 +4,7 @@ import SparseMean.Bit.GridTail
 import SparseMean.Bit.Cited
 
 /-!
-# Utility of the sampler and decoding stages (`ASSEMBLY_PLAN.md`, utility chain steps 7–8)
+# Utility of the sampler and decoding stages
 
 For ONE fixed public input: deficit parameters `P` (sketch `P.A`, radius `P.L = L̂`, proximity
 radius `P.r`), equations `eqs`, data `X`, and the deficit score `σ θ = deficit P eqs X θ` on
@@ -20,7 +20,7 @@ in `DeficitFacts` (Volume.lean's `hsound`, `hl1`, RIP of order `2k`, `P.L ≤ �
      `t' ∈ (η'n, n]`;
    * `8 (m log(ρ/r) + log 4 + log(1/(β·3η)))/(εη') ≤ n` for `η' ∈ (η₁, 1]`.
 
-   `sampler_tail_M1` is the form with `G(η') = 9η'/η`, `ρ = 3R`, `r = δ₀` (M1's `hEM1`, `hEM2`
+   `sampler_tail_M1` is the form with `G(η') = 9η'/η`, `ρ = 3R`, `r = δ₀` (the ideal law's `hEM1`, `hEM2`
    with `log 4` added). `witness_of_profile` discharges the witness from `profile ≤ 5ηn/2`.
 2. **Accuracy of `θ`** (`norm_sub_le_of_deficit`): `σ(θ) ≤ t < t'` gives
    `‖θ - A μ⋆‖ ≤ R_{t'}`; with `r = δ₀`, `Δ = 4√k δ₀` this is `9δ₀ + ν_ρ t' + 6B(t') + 2ξ/√k`
@@ -308,7 +308,7 @@ theorem samplerEnv_of_concl {Pp Rec : Type} (I : HKMNScore Pp Rec)
       (HKMNScore.lawOf Smp coins (p, Y)) :=
   ⟨hlaw.1, fun θ h1 h2 => (hlaw.2 θ h1 h2).2⟩
 
-/-- **Step 1, the sampler tail** (Fact 10.17 for the deficit on the grid): a law `p` with
+/-- **Step 1, the sampler tail** (Fact 10.15 for the deficit on the grid): a law `p` with
 `SamplerEnv` (factor `e^c`) has `p{θ | σ(θ) > 6ηn} ≤ e^c β`, under the witness `hwit` (with
 `B(A Ẽ₀[μ̃], r) ⊆ Θ`), the grid condition `2 m³ γ ≤ r_in ≤ r` and the two-range volume
 condition `hEM1`, `hEM2`. -/
@@ -385,7 +385,7 @@ theorem sampler_tail (H : DeficitFacts P eqs X k μs Δ ξ ηc ρmax B) {ρ ε �
   rw [← h3] at h4
   exact h1.trans (h2.trans (ENNReal.ofReal_le_ofReal h4))
 
-/-- **Step 1 in M1's form** (`hEM1`, `hEM2` of `SparseMean.utility_fixed`, with `log 4` added):
+/-- **Step 1 in the ideal law's form** (`hEM1`, `hEM2` of `SparseMean.utility_fixed`, with `log 4` added):
 `r = δ₀`, `Θ = B(0, 3R)`, and the upper radius `R_{t'} ≤ (9η'/η) δ₀` on the first range. -/
 theorem sampler_tail_M1 (H : DeficitFacts P eqs X k μs Δ ξ ηc ρmax B) {R δ₀ ε η β : ℝ}
     (hε : 0 < ε) (hη : 0 < η) (hη3 : 3 * η < 1) (hβ : 0 < β) (hβ1 : β < 1) (hr : P.r = δ₀)

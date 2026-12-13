@@ -38,7 +38,7 @@ structure SharedRationalMainSpec (C : ℚ) (A : Program) : Prop where
 
 def SharedRationalMain : Prop := ∃ (C : ℚ) (A : Program), SharedRationalMainSpec C A
 
-/-- The same precise program is used for Theorem 11.58 and in both branches of the main program. -/
+/-- The same precise program is used for Theorem 11.47 and in both branches of the main program. -/
 theorem preciseAndSharedMain_of_paddedCompiler
     (hBackend : ∃ B : PreciseBackend, B.Guarantees ∧ B.PaddedCompiler) :
     Theorem11_58 ∧ SharedRationalMain := by
@@ -85,7 +85,7 @@ theorem headlines_of_sharedRationalMain
   exact ⟨h.mainTheorem .additive, h.mainTheorem .strong, hA, hB, corollaryC_of_A hA,
     corollaryD_of_A hA hDHPT⟩
 
-/-- The padded native compiler discharges the runtime in all seven frozen statements. -/
+/-- The padded native compiler discharges the runtime in all seven statements. -/
 theorem headlines_of_paddedCompiler
     (hBackend : ∃ B : PreciseBackend, B.Guarantees ∧ B.PaddedCompiler)
     (hHL : Cited.HopkinsLiEmpiricalMoments) (hDKP : Cited.DiakonikolasKanePensiaStability)

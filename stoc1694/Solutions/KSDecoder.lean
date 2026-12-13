@@ -7,7 +7,7 @@ set_option autoImplicit false
 /-!
 # Robust spectral decoding for weak SBM recovery
 
-This is the Rayleigh-quotient comparison on printed p.65 of submission 1694.
+This is the Rayleigh-quotient comparison of the paper.
 It proves that the actual leading eigenvector of the decoded sketch retains
 planted correlation when the decoded operator is close to the signal projector.
 The RIP/sketch argument establishing this operator error is a separate input;
@@ -117,7 +117,7 @@ theorem leading_rayleigh_dominates {ι : Type*} [Fintype ι] [DecidableEq ι]
       Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hmax i) (sq_nonneg _)
     _ = μ := by rw [← Finset.mul_sum, hsum, mul_one]
 
-/-- Submitted p.65: the leading eigenvector of the decoded sketch retains correlation.
+/-- Section 8.1: the leading eigenvector of the decoded sketch retains correlation.
 The operator-norm error is the precise bound established there from RIP and residuals. -/
 theorem ks_decoder_correlation {ι : Type*} [Fintype ι] [DecidableEq ι]
     (B : Matrix ι ι ℝ) (hB : B.IsHermitian) (u w v : EuclideanSpace ℝ ι) (μ ρ : ℝ)

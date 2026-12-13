@@ -3,8 +3,8 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-Finite-event privacy accounting from Lemma A.16 of submitted STOC paper #1694,
-PDF pp.213–214 (printed pp.212–213).
+Finite-event privacy accounting for the grid sampler (A16).
+See the implementation of Theorem 7.1 in Appendix A.3.
 
 The reference atom law, its sampler approximation, and its public atom floor are
 explicit inputs. No sampling guarantee is assumed beyond the stated error bound.
@@ -128,7 +128,7 @@ theorem exp_envelope_of_abs_error
   exact ⟨(mul_le_mul_of_nonneg_right hexp.1 hp).trans hrel.1,
     hrel.2.trans (mul_le_mul_of_nonneg_right hexp.2 hp)⟩
 
-/-- In particular, the exact logarithmic tolerance in Lemma A.16 is valid. -/
+/-- In particular, the exact logarithmic tolerance in Lemma A16 is valid. -/
 theorem paper_exp_envelope_of_abs_error
     (p q p₀ δ a : ℝ) (hp₀ : 0 ≤ p₀) (hfloor : p₀ ≤ p)
     (ha : 0 ≤ a) (ha_small : a ≤ 1 / 1000)
@@ -143,7 +143,7 @@ theorem atom_error_of_event_error {Ω : Type*} [Fintype Ω]
     |q v - p v| ≤ δ := by
   simpa only [eventMass_singleton] using herr {v}
 
-/-- The privacy conclusion of Lemma A.16 from a public floor and atom errors. -/
+/-- The privacy conclusion of Lemma A16 from a public floor and atom errors. -/
 theorem finite_pureDP_of_uniform_atom_error {D Ω : Type*} [Fintype Ω]
     (adj : D → D → Prop) (p q : D → Ω → ℝ) (ε a p₀ δ : ℝ)
     (hpriv : ∀ d d', adj d d' → ∀ v, p d v ≤ Real.exp ε * p d' v)

@@ -2,18 +2,18 @@ import Solutions.KSOuterPrivacy
 import Solutions.KSDyadicCoins
 
 /-!
-# Mixture couplings for Lemma A.35 (uniform approximation on canonical labels)
+# Mixture couplings for Lemma A35 (uniform approximation on canonical labels)
 
-Submitted paper #1694, "Pure privacy for structured problems in polynomial time",
-Lemma A.35 (Uniform approximation on canonical labels), printed p.248 (PDF p.249), and
-the mixtures (A.51), (A.55), (A.57), the canonicalization (A.58) and the tolerance (A.59)
+Appendix A.4, finite implementation of weak recovery,
+Lemma A35 (Uniform approximation on canonical labels), and
+the mixtures (E51), (E55), (E57), the canonicalization (E58) and the tolerance (E59)
 `τ_n^fin = 2^{-30n}`.
 
 This file contains only generic statements about laws; it defines no algorithm.
 
 * `EventClose μ ν ε` says that `|μ S - ν S| ≤ ε` for every measurable event `S`.
   On a countable space with measurable singletons every set is measurable
-  (`eventClose_iff_forall`), so the event bounds of Lemmas A.33 and A.34 give it
+  (`eventClose_iff_forall`), so the event bounds of Lemmas A33 and A34 give it
   directly (`eventClose_of_forall`).
 * Closure properties: symmetry, triangle inequality, push-forward (`EventClose.map`),
   a common kernel on a finite space (`EventClose.bind_common`), and averaging over any
@@ -23,10 +23,10 @@ This file contains only generic statements about laws; it defines no algorithm.
   `totalVariation_canonicalLaw_le`), and back (`abs_eventMass_sub_le_totalVariation`):
   on a finite type the half-`ℓ¹` distance is the largest event difference.
 * Mixtures with approximate coins (`eventClose_mix`), with one branch shared exactly,
-  and the three-level mixture of (A.51), (A.55), (A.57) (`eventClose_nested`), including
+  and the three-level mixture of (E51), (E55), (E57) (`eventClose_nested`), including
   the depth-zero case where both laws take the reference branch with probability one.
 * Dyadic coin precision: `30n + 4` bits per coin keep three coins within `τ_n^fin / 4`.
-* The abstract form of Lemma A.35 (`lemmaA35_abstract`, `lemmaA35_of_label_bounds`,
+* The abstract form of Lemma A35 (`lemmaA35_abstract`, `lemmaA35_of_label_bounds`,
   `lemmaA35_depth_zero`, `lemmaA35_reference`, `lemmaA35_family`, `lemmaA35_dyadic`): leaf errors `τ/4` for the
   walk and the reference, and coin errors `τ/4` in total, give
   `totalVariation (canonicalLaw n Pf'') (canonicalLaw n P'') ≤ τ` with `τ = 2^{-30n}`.
@@ -58,7 +58,7 @@ differ by at most `ε`. -/
 def EventClose (μ ν : Measure α) (ε : ℝ) : Prop :=
   ∀ S : Set α, MeasurableSet S → |(μ S).toReal - (ν S).toReal| ≤ ε
 
-/-- An event bound on all sets, as in Lemmas A.33 and A.34, gives event closeness. -/
+/-- An event bound on all sets, as in Lemmas A33 and A34, gives event closeness. -/
 theorem eventClose_of_forall {μ ν : Measure α} {ε : ℝ}
     (h : ∀ S : Set α, |(μ S).toReal - (ν S).toReal| ≤ ε) : EventClose μ ν ε :=
   fun S _ => h S
@@ -324,7 +324,7 @@ theorem totalVariation_toPMF_le {α : Type*} [Fintype α] [MeasurableSpace α]
   exact h A (Set.to_countable A).measurableSet
 
 /-- Event closeness after canonicalization bounds the total variation of the canonical
-label laws `canonicalLaw n` of (A.58). -/
+label laws `canonicalLaw n` of (E58). -/
 theorem totalVariation_canonicalLaw_le (n : ℕ) (μ ν : Measure (Fin n → Bool))
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {ε : ℝ}
     (h : EventClose (μ.map (KS.canonicalize n)) (ν.map (KS.canonicalize n)) ε) :
@@ -445,7 +445,7 @@ theorem eventClose_mix_coin {μ₁ μ₂ : Measure α} [IsProbabilityMeasure μ�
     ENNReal.ofReal (1 - 0) • μ + ENNReal.ofReal 0 • ν = μ := by
   simp
 
-/-- The reference mixture `U₂ = ρ V + (1-ρ) U₁` of (A.55), with `ρ = A₂/R₂`, against its
+/-- The reference mixture `U₂ = ρ V + (1-ρ) U₁` of (E55), with `ρ = A₂/R₂`, against its
 finite counterpart with the same exact uniform part `U₁`. -/
 theorem eventClose_reference {U₁ V Vf : Measure α} [IsProbabilityMeasure U₁]
     [IsProbabilityMeasure V] [IsProbabilityMeasure Vf] {ρ ρf εV : ℝ}
@@ -455,7 +455,7 @@ theorem eventClose_reference {U₁ V Vf : Measure α} [IsProbabilityMeasure U₁
   rw [add_comm (ENNReal.ofReal ρ • V), add_comm (ENNReal.ofReal ρf • Vf)]
   exact eventClose_mix_shared_left hρ hρf hV
 
-/-- The three-level mixture of (A.51), (A.55), (A.57): `P'' = (1-v) U₂ + v P'`,
+/-- The three-level mixture of (E51), (E55), (E57): `P'' = (1-v) U₂ + v P'`,
 `P' = (1-lam) P + lam U₁`, `U₂ = ρ V + (1-ρ) U₁`, against the same expression with coins
 `vf, lamf, ρf` and leaves `Pf, Vf`, costs at most
 `|v-vf| + |lam-lamf| + |ρ-ρf| + max εP εV`. -/
@@ -537,7 +537,7 @@ end Mixtures
 
 section Precision
 
-/-- Lemma A.30 rounding (reused): every `p ∈ [0,1]` has a dyadic approximation
+/-- Lemma A30 rounding (reused): every `p ∈ [0,1]` has a dyadic approximation
 `a / 2^(k+2) ∈ [0,1]` within `2^{-k}`, and the corresponding finite coin is exactly the
 ideal coin of that dyadic probability. -/
 theorem exists_dyadic_coin {p : ℝ} (hp : p ∈ Set.Icc (0 : ℝ) 1) (k : ℕ) :
@@ -567,7 +567,7 @@ theorem three_coins_le_quarter (n k : ℕ) (hk : 30 * n + 4 ≤ k) :
   rw [h4] at h3
   linarith
 
-/-- The coin budget of Lemma A.35: three coins, each within `2^{-k}` with
+/-- The coin budget of Lemma A35: three coins, each within `2^{-k}` with
 `k ≥ 30n + 4`, have total error at most `τ_n^fin / 4`. -/
 theorem coin_budget (n k : ℕ) (hk : 30 * n + 4 ≤ k) {v vf lam lamf ρ ρf : ℝ}
     (hv : |v - vf| ≤ (2 : ℝ) ^ (-(k : ℤ))) (hlam : |lam - lamf| ≤ (2 : ℝ) ^ (-(k : ℤ)))
@@ -588,14 +588,14 @@ theorem exists_coin_precision {τ : ℝ} (hτ : 0 < τ) :
 /-- The paper's budget: walk `τ/4`, reference `τ/4` and coins `τ/4` add up to at most `τ`. -/
 theorem paper_budget {τ : ℝ} (hτ : 0 ≤ τ) : τ / 4 + τ / 4 + τ / 4 ≤ τ := by linarith
 
-/-- The tolerance `τ_n^fin = 2^{-30n}` of (A.59) is positive. -/
+/-- The tolerance `τ_n^fin = 2^{-30n}` of (E59) is positive. -/
 theorem simulationTolerance_pos (n : ℕ) : 0 < KS.simulationTolerance n := by
   unfold KS.simulationTolerance
   positivity
 
 end Precision
 
-/-! ### Canonical labels and the abstract Lemma A.35 -/
+/-! ### Canonical labels and the abstract Lemma A35 -/
 
 section LemmaA35
 
@@ -610,7 +610,7 @@ private theorem map_nested (n : ℕ) (U₁ V P : Measure (Fin n → Bool)) (v la
   have hc : Measurable (KS.canonicalize n) := measurable_of_countable _
   simp only [Measure.map_add _ _ hc, Measure.map_smul]
 
-/-- Abstract canonical form of Lemma A.35 with general tolerances: the canonical label laws
+/-- Abstract canonical form of Lemma A35 with general tolerances: the canonical label laws
 of the comparison mixture `P''` and of its finite counterpart `Pf''` are within
 `|v-vf| + |lam-lamf| + |ρ-ρf| + max εP εV` in total variation. -/
 theorem totalVariation_canonical_nested_le (n : ℕ)
@@ -642,10 +642,10 @@ theorem totalVariation_canonical_nested_le (n : ℕ)
   exact (eventClose_nested (U₁ := U₁.map (KS.canonicalize n)) hv hvf hlam hlamf hρ hρf
     hwalk href).symm
 
-/-- **Lemma A.35 (abstract).** If the walk leaves and the reference leaves are within
+/-- **Lemma A35 (abstract).** If the walk leaves and the reference leaves are within
 `τ/4` on canonical events and the three coins have total error at most `τ/4`, where
 `τ = τ_n^fin = 2^{-30n}`, then the canonical label laws of the finite mixture `Pf''` and
-the comparison mixture `P''` of (A.57)–(A.58) are within `τ` in total variation. -/
+the comparison mixture `P''` of (E57)–(E58) are within `τ` in total variation. -/
 theorem lemmaA35_abstract (n : ℕ)
     {U₁ V Vf P Pf P'' Pf'' : Measure (Fin n → Bool)} [IsProbabilityMeasure U₁]
     [IsProbabilityMeasure V] [IsProbabilityMeasure Vf] [IsProbabilityMeasure P]
@@ -672,8 +672,8 @@ theorem lemmaA35_abstract (n : ℕ)
   have := simulationTolerance_pos n
   linarith
 
-/-- **Lemma A.35 (abstract), label form.** The same conclusion from event bounds on the
-raw label space, the form produced by Lemmas A.33 and A.34; canonicalization cannot
+/-- **Lemma A35 (abstract), label form.** The same conclusion from event bounds on the
+raw label space, the form produced by Lemmas A33 and A34; canonicalization cannot
 increase them. -/
 theorem lemmaA35_of_label_bounds (n : ℕ)
     {U₁ V Vf P Pf P'' Pf'' : Measure (Fin n → Bool)} [IsProbabilityMeasure U₁]
@@ -700,7 +700,7 @@ theorem lemmaA35_of_label_bounds (n : ℕ)
     ((eventClose_of_forall hwalk).map (measurable_of_countable _))
     ((eventClose_of_forall href).map (measurable_of_countable _)) hcoins
 
-/-- **Lemma A.35 (abstract), depth zero.** When `d̃(G) = 0` (in particular off the
+/-- **Lemma A35 (abstract), depth zero.** When `d̃(G) = 0` (in particular off the
 certified class) both mixtures take the reference branch with probability exactly one,
 and the reference leaf within `τ/4` and the coin `ρf` within `τ/4` give total variation
 at most `τ`; no hypothesis on the walk leaves is needed. -/
@@ -732,7 +732,7 @@ theorem lemmaA35_depth_zero (n : ℕ)
   have := simulationTolerance_pos n
   linarith
 
-/-- **Lemma A.35 (abstract), reference branch.** Off the certified class the comparison
+/-- **Lemma A35 (abstract), reference branch.** Off the certified class the comparison
 law is the reference `U₂` itself and the finite law is its finite counterpart; the
 reference leaf within `τ/4` and the coin `ρf` within `τ/4` give total variation at most
 `τ`. -/
@@ -750,7 +750,7 @@ theorem lemmaA35_reference (n : ℕ) {U₁ V Vf P'' Pf'' : Measure (Fin n → Bo
   lemmaA35_depth_zero n 0 0 (lam := 0) (lamf := 0) rfl rfl hρ hρf
     (by rw [mix_weight_zero]; exact hP'') (by rw [mix_weight_zero]; exact hPf'') href hcoin
 
-/-- **Lemma A.35 (abstract), every input.** For a family indexed by graphs: on graphs
+/-- **Lemma A35 (abstract), every input.** For a family indexed by graphs: on graphs
 where the depth coin may be nonzero (`branch`) the walk leaves are probability laws within
 `τ/4`, on the others both outer coins are exactly zero and the walk leaves are arbitrary;
 with the reference leaf within `τ/4` and coin errors at most `τ/4` in total, the canonical
@@ -791,7 +791,7 @@ theorem lemmaA35_family {D : Type*} (n : ℕ) (branch : D → Prop)
     exact lemmaA35_depth_zero n (P d) (Pf d) (hzero d hb).1 (hzero d hb).2 hρ hρf
       (hP'' d) (hPf'' d) href (by linarith)
 
-/-- **Lemma A.35 (abstract), dyadic coins.** The same conclusion when the three coins are
+/-- **Lemma A35 (abstract), dyadic coins.** The same conclusion when the three coins are
 replaced by approximations within `2^{-k}` each, with `k ≥ 30n + 4`. -/
 theorem lemmaA35_dyadic (n k : ℕ) (hk : 30 * n + 4 ≤ k)
     {U₁ V Vf P Pf P'' Pf'' : Measure (Fin n → Bool)} [IsProbabilityMeasure U₁]
@@ -832,7 +832,7 @@ theorem mixtureMeasure_eq_ofReal {Ω : Type*} [MeasurableSpace Ω]
       ENNReal.ofReal (1 - w) • (U : Measure Ω) + ENNReal.ofReal w • (P : Measure Ω) :=
   rfl
 
-/-- On the certified class the extension (5.1), used by `numericalExtension` in (A.57), is
+/-- On the certified class the extension (5.1), used by `numericalExtension` in (E57), is
 the `ENNReal.ofReal`-weighted mixture of the reference and the certified law. -/
 theorem extension_coe_of_cert {D Ω : Type*} [MeasurableSpace Ω] (cert : D → Prop)
     (U : ProbabilityMeasure Ω) (P : {d : D // cert d} → ProbabilityMeasure Ω)
@@ -871,7 +871,7 @@ theorem map_canonicalize_flip (n : ℕ) (μ : Measure (Fin n → Bool)) :
   exact canonicalize_not n x
 
 /-- Symmetrizing a label law by a global sign flip does not change its canonical law,
-as in the reflection identity (8.35). -/
+as in the reflection identity (8.28). -/
 theorem map_canonicalize_symmetrize (n : ℕ) (μ : Measure (Fin n → Bool)) :
     ((2 : ℝ≥0∞)⁻¹ • (μ + μ.map (fun x i => !x i))).map (KS.canonicalize n) =
       μ.map (KS.canonicalize n) := by

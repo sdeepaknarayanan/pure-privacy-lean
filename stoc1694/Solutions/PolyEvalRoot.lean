@@ -160,11 +160,11 @@ theorem unit_rootInterval_spec (d bits : ℕ) (hd : 1 ≤ d) {x : ℚ}
 def radialInput (q : ℕ) (c : ℕ) : ℚ :=
   ((c : ℚ) + 1) / (KSFinite.gridSize q : ℚ)
 
-/-- Lower endpoint of the rational radial enclosure at the precision in Lemma A.31. -/
+/-- Lower endpoint of the rational radial enclosure at the precision in Lemma A31. -/
 def ahatRat (d q c : ℕ) : ℚ :=
   (rootInterval d (3 * q) (radialInput q c) 1).1
 
-/-- Radial evaluator for the types of Lemma A.31 and `A37Finite.FiniteSpec`. -/
+/-- Radial evaluator for the types of Lemma A31 and `A37Finite.FiniteSpec`. -/
 def ahat (d q : ℕ) (c : Fin (KSFinite.gridSize q)) : ℝ :=
   (ahatRat d q c : ℝ)
 

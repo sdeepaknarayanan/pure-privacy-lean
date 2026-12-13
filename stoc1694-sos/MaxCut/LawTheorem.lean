@@ -5,7 +5,7 @@ public import MaxCut.UtilParams
 @[expose] public section
 
 /-!
-# Milestone 1: the law-level theorem
+# Theorem 9.1 at the level of probability laws
 
 `law_theorem`: from the two cited hypotheses (the weighted Poincaré inequality and the random-sign
 RIP statement), there is an absolute `C > 0` such that for every solver function meeting sos-lean's
@@ -105,7 +105,7 @@ theorem lawItems_of_constOK (hPoincare : WeightedPoincare) {solve : Input → Ou
           rw [← ENNReal.ofReal_one, ← ENNReal.ofReal_sub _ (by norm_num)]; norm_num
       _ ≤ _ := tsub_le_tsub_left hle 1
 
-/-- **Milestone 1: the law-level theorem.** -/
+/-- **Theorem 9.1 at the level of probability laws.** -/
 theorem law_theorem (hPoincare : WeightedPoincare) (hRIP : RandomSignRIP) :
     ∃ C : ℝ, 0 < C ∧ ∀ solve : Input → Output, SolverCorrect solve →
       ∀ (d₀ η τ ε : ℝ) (r : ℕ), 0 < d₀ → 0 < η → η < 1 / 10 → 0 < τ → τ ≤ η / 16 → 2 ≤ r →

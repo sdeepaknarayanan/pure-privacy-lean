@@ -2,7 +2,7 @@ module
 
 public import ListDecoding.ScoreDensity
 
-/-! Pointwise comparison of the executable A.69 sampler with its finite ideal law. -/
+/-! Pointwise comparison of the executable A69 sampler with its finite ideal law. -/
 
 @[expose] public section
 
@@ -60,7 +60,7 @@ def scoreTapeWeight {kc : ℕ} {C : Type}
   (levelMixtureWeight count p.grid (p.zeta / 2) (p.failureBudget / (2 * p.maxCalls))
     (s.component idx) (scoreOffsetTape clock counts (scoreCountSlot idx))).getD 0
 
-/-- The A.9 pointwise guarantee in the notation of the exact replay. -/
+/-- The A9 pointwise guarantee in the notation of the exact replay. -/
 def ScoreSamplingCorrect {ks : ℕ} {S : Type} (sample : Turing.MultiTapePTM ks Bool S Unit)
     (p : ScoreSamplerParameters) (Cs cs : ℕ) : Prop :=
   ∀ (K₁ K₂ : Set (Vec p.grid.dimension)) (O : Set (List Bool)),
@@ -73,7 +73,7 @@ def ScoreSamplingCorrect {ks : ℕ} {S : Type} (sample : Turing.MultiTapePTM ks 
     ∀ z ∈ G, ENNReal.ofReal ((1 - (p.grid.meshAccuracy : ℝ)) / (G.ncard : ℝ)) ≤ law (hkmnLatticeWord z) ∧
       law (hkmnLatticeWord z) ≤ ENNReal.ofReal ((1 + (p.grid.meshAccuracy : ℝ)) / (G.ncard : ℝ))
 
-/-- The A.10 relative count guarantee in the notation of the exact replay. -/
+/-- The A10 relative count guarantee in the notation of the exact replay. -/
 def ScoreCountingCorrect {kc : ℕ} {C : Type} (count : Turing.MultiTapePTM kc Bool C Unit)
     (p : ScoreSamplerParameters) (Cc cc : ℕ) : Prop :=
   let ζ := p.zeta / 2
@@ -113,7 +113,7 @@ theorem scoreGrid_inBall (p : ScoreSamplerParameters) (hp : p.grid.Valid) (hρ�
   change (∑ i : Fin p.grid.dimension, (z i : ℝ) ^ 2) ≤ (p.radius : ℝ) ^ 2
   exact_mod_cast h.1
 
-/-- Conditional A.69 comparison on one fixed good offset and count block. -/
+/-- Conditional A69 comparison on one fixed good offset and count block. -/
 theorem scoreSampler_conditional_bounds {ks kc : ℕ} {S C : Type}
     (sample : Turing.MultiTapePTM ks Bool S Unit) (count : Turing.MultiTapePTM kc Bool C Unit)
     (p : ScoreSamplerParameters) (hp : p.grid.Valid)

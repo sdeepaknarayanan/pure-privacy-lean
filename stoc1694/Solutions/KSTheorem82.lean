@@ -1,9 +1,9 @@
 import Solutions.KSTheorem81Seven
 
 /-!
-# Theorem 8.2 as a corollary of Theorem 8.1
+# Theorem 8.1 as a corollary of Theorem 1.1
 
-`WeakRecoveryConstantPrivacy d γ` is the claim of Theorem 8.2 (private weak recovery above
+`WeakRecoveryConstantPrivacy d γ` is the claim of Theorem 8.1 (private weak recovery above
 the Kesten–Stigum threshold with constant privacy) in the bit-time model of
 `Solutions/PolyBit.lean`. There are a privacy level `ε₀ > 0`, an algorithm, an integer
 `n₀ ≥ d(1+γ)` and constants `w ∈ (0,1)`, `κ, c > 0` such that the algorithm outputs `n`
@@ -11,7 +11,7 @@ labels on every `n`-vertex graph, is pure `ε₀`-edge-private on all graphs of 
 and on `G ~ SBM(d, γ, x)` with `x` balanced and `n ≥ n₀` even has absolute overlap at
 least `w`, except with probability at most `c e^{-κ n}`.
 
-The paper proves Theorem 8.2 with its own algorithm (Section 8.1). Here the statement is
+The paper proves Theorem 8.1 with its own algorithm (Section 8.1). Here the statement is
 derived from `theorem8_1_seven` at `ε = 1`, with `ε₀ = 1`, `w = min c₀ (1/2)`, `κ = c₁` and
 `c = 1`. The seven cited hypotheses are those of `theorem8_1_seven`.
 -/
@@ -22,7 +22,7 @@ namespace PurePrivacy1694
 
 namespace KSMain
 
-/-- The claim of Theorem 8.2 in the bit-time model. -/
+/-- The claim of Theorem 8.1 in the bit-time model. -/
 def WeakRecoveryConstantPrivacy (d γ : ℝ) : Prop :=
   ∃ (ε₀ : ℝ) (A : RandAlg) (n₀ : ℕ) (w κ c : ℝ),
     0 < ε₀ ∧ d * (1 + γ) ≤ n₀ ∧ 0 < w ∧ w < 1 ∧ 0 < κ ∧ 0 < c ∧
@@ -44,7 +44,7 @@ private theorem eventProb_mono' {Ω : Type*} (p : PMF Ω) {E F : Set Ω}
       ((MeasureTheory.measure_mono (Set.subset_univ F)).trans h1.le)
   exact ENNReal.toReal_mono hF (MeasureTheory.measure_mono h)
 
-/-- Theorem 8.1 at any fixed privacy level gives the claim of Theorem 8.2. -/
+/-- Theorem 1.1 at any fixed privacy level gives the claim of Theorem 8.1. -/
 theorem weakRecoveryConstantPrivacy_of_aboveKS {d γ ε : ℝ} (hε : 0 < ε)
     (h : WeakRecoveryAboveKS d γ ε) : WeakRecoveryConstantPrivacy d γ := by
   obtain ⟨A, c₀, c₁, n₀, hc₀, hc₁, hn₀, hlen, hdp, hrec⟩ := h
@@ -58,8 +58,8 @@ theorem weakRecoveryConstantPrivacy_of_aboveKS {d γ ε : ℝ} (hε : 0 < ε)
 
 end KSMain
 
-/-- Theorem 8.2 (private weak recovery above the Kesten–Stigum threshold with constant
-privacy), derived from Theorem 8.1 at `ε = 1` under the same seven cited results. -/
+/-- Theorem 8.1 (private weak recovery above the Kesten–Stigum threshold with constant
+privacy), derived from Theorem 1.1 at `ε = 1` under the same seven cited results. -/
 theorem theorem8_2 {d γ : ℝ} (hγ0 : 0 < γ) (hγ1 : γ < 1)
     (hKS : 1 < d * γ ^ 2)
     (hW : KSMain.WalkWitness d γ) (hI : KSMain.BetheHessianInertia d γ)

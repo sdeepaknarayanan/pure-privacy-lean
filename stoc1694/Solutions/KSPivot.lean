@@ -7,7 +7,7 @@ open scoped BigOperators
 namespace PurePrivacy1694.KSCert
 
 /-!
-# Lemma 8.9: the positive polynomial pivot
+# Lemma 8.25: the positive polynomial pivot
 
 For a symmetric matrix `H` with nonnegative off-diagonal entries and absolute
 row sums at most `K₀`, put `U = 1 + (1 / K₀) • H`. The matrix `U` is symmetric,
@@ -274,7 +274,7 @@ private theorem pow_mulVec_sq_le {U : Matrix (Fin n) (Fin n) ℝ} (hU : ∀ i j,
 
 end Moments
 
-/-- Lemma 8.9 (positive polynomial pivot), without the `√n` normalization. -/
+/-- Lemma 8.25 (positive polynomial pivot), without the `√n` normalization. -/
 theorem positive_polynomial_pivot (K₀ Rw ηw : ℝ) (hK₀ : 0 < K₀) (hRw : 0 < Rw) (hηw : 0 < ηw) :
     ∃ k : ℕ, 1 ≤ k ∧ ∀ (n : ℕ) (H : Matrix (Fin n) (Fin n) ℝ) (r : Fin n → ℝ),
       H.IsSymm → (∀ i j, i ≠ j → 0 ≤ H i j) → (∀ i, ∑ j, |H i j| ≤ K₀) →

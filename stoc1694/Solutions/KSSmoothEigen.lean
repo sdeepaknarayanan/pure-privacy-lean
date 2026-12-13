@@ -4,9 +4,9 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
-# Smooth oriented top eigenvector (Lemma 8.13, calculus half)
+# Smooth oriented top eigenvector (Lemma 8.8, calculus half)
 
-This file proves the calculus half of Lemma 8.13 ("Smooth eigenvector", printed p.74).
+This file proves the calculus half of Lemma 8.8 ("Smooth eigenvector").
 Let `T` be a linear family of self-adjoint operators on `ℝⁿ` indexed by `z ∈ ℝᵐ`, and let `U`
 be an open set on which `T z` has a unit eigenvector `x`, not orthogonal to a fixed vector `w`,
 whose eigenvalue `μ` exceeds the quadratic form of `T z` on `x^⊥` by a gap `g > 0`.

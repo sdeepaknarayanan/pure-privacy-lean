@@ -2,10 +2,10 @@ import SparseMean.BasisPursuit
 import SparseMean.Psi
 
 /-!
-# The radius profile and Lemma 10.9
+# The radius profile and Lemma 10.7
 
-* `sketch_lemma`: Lemma 10.9 (`lem:sparse-sketch`) for the family `F`.
-* `profile_*`: Definition 10.10 (`def:sparse-profile`) and Lemma 10.11 (`lem:sparse-profile`).
+* `sketch_lemma`: Lemma 10.7 (`lem:sparse-sketch`) for the family `F`.
+* `profile_*`: Definition 10.8 (`def:sparse-profile`) and Lemma 10.9 (`lem:sparse-profile`).
 -/
 
 open scoped BigOperators
@@ -33,7 +33,7 @@ theorem l1Norm_le_sqrt_mul_norm {k : ℕ} {μ : Vec d} (hμ : IsSparse k μ) :
       fun _ _ _ => sq_nonneg _
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 this
 
-/-- `‖μ⋆‖₁ ≤ ‖x‖₁ + √k ‖x - μ⋆‖_{2,k}` for `k`-sparse `μ⋆` (proof of Lemma 10.13, upper bound
+/-- `‖μ⋆‖₁ ≤ ‖x‖₁ + √k ‖x - μ⋆‖_{2,k}` for `k`-sparse `μ⋆` (proof of Lemma 10.11, upper bound
 on `L⋆`). -/
 theorem l1_le_of_sparseNorm {k : ℕ} {μ : Vec d} (hμ : IsSparse k μ) (x : Vec d) :
     l1Norm μ ≤ l1Norm x + Real.sqrt k * sparseNorm k (x - μ) := by
@@ -46,7 +46,7 @@ theorem l1_le_of_sparseNorm {k : ℕ} {μ : Vec d} (hμ : IsSparse k μ) (x : Ve
   have h3 := l1_restrict_le_sparseNorm (k := k) hμ (x - μ)
   linarith
 
-/-- **Lemma 10.5** (`lem:sparse-sketch`). Assume the conclusions of Lemma 10.8 for `X`, that
+/-- **Lemma 10.3** (`lem:sparse-sketch`). Assume the conclusions of Lemma 10.6 for `X`, that
 `‖A(x)‖₂ ≤ 2‖x‖₂` for `k`-sparse `x`, `ρ = η + T/n ≤ 1/8` and `L ≤ L⋆ + Δ`. Then every
 `μ̃ ∈ M_T(X) ∩ 𝓑₁(L)` has `‖A(μ̃) - A(μ⋆)‖₂ ≤ 6 C_rob ψ(ρ) + 2Δ/√k`. -/
 theorem sketch_lemma {k : ℕ} (hk : 0 < k) {R η Crob : ℝ} {A : Vec d →ₗ[ℝ] Vec m}
@@ -92,7 +92,7 @@ theorem profile_antitone {k : ℕ} {R η : ℝ} {A : Vec d →ₗ[ℝ] Vec m} (X
   obtain ⟨hle, x, hx1, hx2⟩ := profile_spec X hη hη8 hR hL
   exact profile_le_of_mem hle ⟨hx1, le_trans hx2 hLL⟩
 
-/-- **Lemma 10.11** (`lem:sparse-profile`), part 1: `f_{X'}(L) ≤ f_X(L) + 1` for neighbors. -/
+/-- **Lemma 10.9** (`lem:sparse-profile`), part 1: `f_{X'}(L) ≤ f_X(L) + 1` for neighbors. -/
 theorem profile_neighbor_le {k : ℕ} {R η : ℝ} {A : Vec d →ₗ[ℝ] Vec m} {X X' : Fin n → Vec d}
     (hXX : Neighbor X X') (hη : 0 < η) (hη8 : η ≤ 1 / 8) (hR : 0 ≤ R) {L : ℝ} (hL : 0 ≤ L) :
     profile F k R η A X' L ≤ profile F k R η A X L + 1 := by
@@ -102,7 +102,7 @@ theorem profile_neighbor_le {k : ℕ} {R η : ℝ} {A : Vec d →ₗ[ℝ] Vec m}
   · have := profile_le_n X' hη hη8 hR hL (F := F) (A := A) (k := k)
     omega
 
-/-- **Lemma 10.11**, part 1: `|f_X(L) - f_{X'}(L)| ≤ 1`. -/
+/-- **Lemma 10.9**, part 1: `|f_X(L) - f_{X'}(L)| ≤ 1`. -/
 theorem profile_abs_sub_le {k : ℕ} {R η : ℝ} {A : Vec d →ₗ[ℝ] Vec m} {X X' : Fin n → Vec d}
     (hXX : Neighbor X X') (hη : 0 < η) (hη8 : η ≤ 1 / 8) (hR : 0 ≤ R) {L : ℝ} (hL : 0 ≤ L) :
     |(profile F k R η A X L : ℝ) - profile F k R η A X' L| ≤ 1 := by
@@ -115,7 +115,7 @@ theorem profile_abs_sub_le {k : ℕ} {R η : ℝ} {A : Vec d →ₗ[ℝ] Vec m} 
   · have : (profile F k R η A X L : ℝ) ≤ profile F k R η A X' L + 1 := by exact_mod_cast h2
     linarith
 
-/-- **Lemma 10.11**, part 2: under the conclusions of Lemma 10.8, `f_X(L) ≤ η n` for `L ≥ L⋆`. -/
+/-- **Lemma 10.9**, part 2: under the conclusions of Lemma 10.6, `f_X(L) ≤ η n` for `L ≥ L⋆`. -/
 theorem profile_le_eta {k : ℕ} {R η Crob : ℝ} {A : Vec d →ₗ[ℝ] Vec m} {μs : Vec d}
     {X : Fin n → Vec d} (hsound : SoundConclusions F k R η Crob A μs X) (hη : 0 < η)
     (hη1 : η ≤ 1) {L : ℝ} (hL : l1Norm μs ≤ L) :

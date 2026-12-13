@@ -6,8 +6,8 @@ set_option autoImplicit false
 /-!
 # Mixing of the lazy Metropolis ball walk
 
-Source: STOC 2027 submission 1694, Appendix A.4.2, paragraph "Mixing for a fixed
-approximate density" (printed p.224), used again in Lemma A.29 (p.239).
+See Appendix A.4, paragraph "Mixing for a fixed
+approximate density", used again in Lemma A29.
 
 This file proves the target `BallWalkMixing` of `Solutions/KSBallWalk.lean` from the two
 cited results `LV07Isoperimetry` and `LV07Mixing`. The argument is the
@@ -1016,7 +1016,7 @@ theorem ballMix_walk_conductance (hLV : LV07Isoperimetry) (hd : 1 ≤ d) {R L ξ
 
 /-! ## Mixing -/
 
-/-- **Mixing of the lazy Metropolis ball walk** (Appendix A.4.2, p.224): the target
+/-- **Mixing of the lazy Metropolis ball walk** (Appendix A.4): the target
 `BallWalkMixing` holds, with the constant `C = 2 / c₄²`. -/
 theorem ballWalkMixing : BallWalkMixing := by
   unfold BallWalkMixing

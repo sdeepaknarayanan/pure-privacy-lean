@@ -1,6 +1,6 @@
 import Solutions.SBMPartialSDPChart
 
-/-! An exact separation oracle for the two normalized A.18 bodies. -/
+/-! An exact separation oracle for the two normalized A18 bodies. -/
 
 namespace PurePrivacy1694.SBMPartial.A18
 

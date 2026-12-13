@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 /-!
 # The sample-size arithmetic of the assembly
 
-The frozen statement `SparseMean.Bit.Theorem10_1` assumes one size condition,
+The statement `SparseMean.Bit.Theorem10_1` assumes one size condition,
 `C · sampleBound d k ε β α R ≤ n`. This file turns it into every size condition that the assembly
 uses, with `C = CfinalOf …` an explicit real built from the cited constants.
 
@@ -232,7 +232,7 @@ structure SizeHyp (d k : ℕ) (ε β α R c : ℝ) : Prop where
   hc : c ≤ 1 / 4
   hR : 2 ≤ R
 
-/-- The hypotheses of the frozen `Theorem10_1` (rational parameters), with `c ≤ 1/4`, give
+/-- The hypotheses of the `Theorem10_1` (rational parameters), with `c ≤ 1/4`, give
 `SizeHyp` at the casts. -/
 theorem sizeHyp_of_rat {d k : ℕ} {R ε α β : ℚ} {c : ℝ} (hk : 1 ≤ k) (hkd : k ≤ d) (hd : 2 ≤ d)
     (hε0 : 0 < ε) (hε1 : ε ≤ 1) (hβ0 : 0 < β) (hβ1 : β < 1 / 10) (hα0 : 0 < α)

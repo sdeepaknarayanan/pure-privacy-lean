@@ -6,12 +6,12 @@ import Mathlib.MeasureTheory.Integral.Pi
 /-!
 # Independent clipped rounding and its Hoeffding guarantee
 
-Submitted paper 1694, Lemma 8.3, printed pp. 65–66 (PDF pp. 66–67).
+Lemma 8.3.
 The product Bernoulli measure below is the actual rounding law, not an assumed
 concentration oracle. Its coordinate independence and boundedness yield the tail
 through Mathlib's Hoeffding lemma and independent-sum concentration theorem.
 The generic bias-law interface also applies to the coordinate rounding used in
-the proof of Proposition A.23, printed p. 250. Dyadic finite-bit approximation
+the proof of Proposition A23. Dyadic finite-bit approximation
 and the rest of the weak-recovery algorithm are outside this file's scope.
 -/
 

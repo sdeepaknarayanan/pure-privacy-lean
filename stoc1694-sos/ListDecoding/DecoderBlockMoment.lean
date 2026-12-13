@@ -315,7 +315,7 @@ def decoderBlockRetainedBias (d k : ℕ) (Bv : ℝ) : ℝ :=
     (d : ℝ) ^ 2 * ((d : ℝ) + 1) ^ s * (max 2 (d : ℝ) * Bv) ^ (2 * s) +
     2 * (d : ℝ) ^ s * Bv ^ (2 * s)
 
-/-- The third A.80 decoder estimate, with an explicit combined numerical error.
+/-- The third A80 decoder estimate, with an explicit combined numerical error.
 The local row error is the square of the public retention precision. -/
 theorem decoder_block_third_estimate (a : Layout) (observations : ℕ → ℕ → ℚ)
     (μ : Vec a.dimension) (I J : Finset (Fin a.records)) (k D : ℕ) (bound gramScale : ℚ)

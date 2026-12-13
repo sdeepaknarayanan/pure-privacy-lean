@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 /-!
 Lemma 5.1 of "Pure privacy for structured problems in polynomial time",
-STOC 2027 submission #1694, submitted PDF pp.29–30 (printed pp.28–29).
+Section 5 and Appendix A.2.
 The certified family is indexed only by certified datasets. The construction
 returns genuine probability measures on an arbitrary measurable output space.
 No running-time claim is included: Lemma 5.1 is a distributional theorem.
@@ -98,7 +98,7 @@ theorem extension_totalVariation_le (cert : D → Prop) (U : ProbabilityMeasure 
     PurePrivacy1694Utility.one_sub_mixingWeight hR
   exact hm.trans_eq hw
 
-/-- Full distributional conclusion of submitted Lemma 5.1, including its
+/-- Full distributional conclusion of Lemma 5.1, including its
 explicit total-variation estimate and logarithmic depth threshold. -/
 theorem lemma_5_1 (cert : D → Prop) (adj : D → D → Prop) (_hsymm : Symmetric adj)
     (U : ProbabilityMeasure Ω) (P : {d : D // cert d} → ProbabilityMeasure Ω)

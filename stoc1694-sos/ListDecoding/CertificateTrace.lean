@@ -2,7 +2,7 @@ module
 
 public import ListDecoding.DecoderMomentTransfer
 
-/-! Evaluation of the cancellation and root proofs for the A.64 trace bound. -/
+/-! Evaluation of the cancellation and root proofs for the A64 trace bound. -/
 
 @[expose] public section
 
@@ -177,7 +177,7 @@ theorem trace_le_of_power {L : MvPolynomial σ ℝ →ₗ[ℝ] ℝ}
     (L q - K) * (((k : ℝ) + 1) * K ^ k) ≤ E + excess by linarith only [hEval, hPower'])
   linarith only [h]
 
-/-- The A.64 trace conclusion from the evaluated moment relation at the
+/-- The A64 trace conclusion from the evaluated moment relation at the
 residual direction. Both losses are linear in the local residuals. -/
 theorem trace_le_of_momentRelation {L : MvPolynomial σ ℝ →ₗ[ℝ] ℝ}
     {δ B K E : ℝ} (hδ : 0 ≤ δ) (hK : 0 < K) (hOne : L 1 = 1)

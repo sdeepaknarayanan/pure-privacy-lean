@@ -3,7 +3,7 @@ module
 public import ListDecoding.ScoreOffsetLaw
 public import CslibFrontier.Probability.PMF.EventBind
 
-/-! The joint good-shell and accurate-count event of A.69, on its actual finite tape. -/
+/-! The joint good-shell and accurate-count event of A69, on its actual finite tape. -/
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ import Solutions.SBMPartialSDPQuoted
 import Solutions.KSA24QueryCost
 import Solutions.KSA27VectorCost
 
-/-! Bit-cost arithmetic for packing a named A.18 optimization and repair query. -/
+/-! Bit-cost arithmetic for packing a named A18 optimization and repair query. -/
 
 namespace PurePrivacy1694.SBMPartial.A18
 

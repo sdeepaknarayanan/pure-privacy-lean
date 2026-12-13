@@ -1,7 +1,7 @@
 import Solutions.SBMTransition
 
 /-!
-# Accuracy of the executed rounded-table transition (Lemma A.16)
+# Accuracy of the executed rounded-table transition (Lemma A16)
 
 This file identifies the actual integer-ticket sampler's real probability masses
 with the downward-rounded row and its remainder.  Consequently the real half-L1

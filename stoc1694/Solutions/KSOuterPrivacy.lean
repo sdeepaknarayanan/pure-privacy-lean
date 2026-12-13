@@ -4,7 +4,7 @@ import Solutions.KSCanonicalRounding
 set_option autoImplicit false
 
 /-!
-The outer privacy chain of A.57--A.61: certified component -> numerical-depth
+The outer privacy chain of A57--A61: certified component -> numerical-depth
 extension -> canonical labels -> finite simulation -> exact dyadic repair.
 The theorem derives comparison-law privacy; it does not take it as an extra
 assumption. Certified-component privacy/domination, optimum certificates and
@@ -31,7 +31,7 @@ theorem canonicalLaw_private {D : Type*} (adj : D → D → Prop) (n : ℕ)
   rw [canonicalLaw_eventMass, canonicalLaw_eventMass]
   exact hM d d' hadj ((canonicalize n) ⁻¹' A) (Set.to_countable _).measurableSet
 
-/-- The comparison canonical-label law (A.58) with the actual computed depth. -/
+/-- The comparison canonical-label law (E58) with the actual computed depth. -/
 noncomputable def canonicalExtension {D : Type*}
     (n : ℕ) (Δ h : ℚ) (lowerV lowerW : D → ℚ)
     (U : ProbabilityMeasure (Fin n → Bool))

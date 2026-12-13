@@ -14,7 +14,7 @@ namespace SparseMean.TM
 
 abbrev SampleArg := SP Cst × List (List ℚ)
 
-/-- The resource bound of the approved HKMN sampler and coin-count machines. -/
+/-- The resource bound of the HKMN sampler and coin-count machines. -/
 noncomputable def samplerBudget (K F : ℕ) (x : SampleArg) : ℕ :=
   K * ((encSIn encSP encRec x).length + (deficitScore Cst.dp).size x.1 +
     ⌈(1 / (deficitScore Cst.dp).eps x.1 : ℚ)⌉₊ + 1) ^ F

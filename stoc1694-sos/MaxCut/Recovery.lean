@@ -4,7 +4,7 @@ public import MaxCut.Sketch
 public import Mathlib.Data.Fin.Tuple.Sort
 
 /-!
-# Lemma 9.11: recovery up to the trace
+# Lemma 9.9: recovery up to the trace
 
 Let the sketch satisfy RIP at rank `4s` with constant `1/10`, and let `M, M'` be positive
 semidefinite with the same trace `W`. If `‖sketch M - v‖ ≤ ρ₀` and `‖sketch M' - v‖ ≤ ρ₀ + ξ`,
@@ -231,9 +231,9 @@ theorem sum_blockNuc (hm : 0 < m) :
 
 end Blocks
 
-/-! ### Lemma 9.11 -/
+/-! ### Lemma 9.9 -/
 
-/-- **Lemma 9.11** (recovery up to the trace). -/
+/-- **Lemma 9.9** (recovery up to the trace). -/
 theorem sketch_recovery {Z : Fin k → Matrix (Fin n) (Fin n) ℝ} {s : ℕ} (hs : 1 ≤ s)
     (hRIP : RIP Z (4 * s) (1 / 10)) {M M' : Matrix (Fin n) (Fin n) ℝ} (hM : IsPSD M)
     (hM' : IsPSD M') {W : ℝ} (htr : trace M = W) (htr' : trace M' = W)

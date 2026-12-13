@@ -7,7 +7,7 @@ import Solutions.KSLocalization
 
 set_option autoImplicit false
 
-/-! The exact rational anchor of Lemma A.26 in the polynomial bit model. -/
+/-! The exact rational anchor of Lemma A26 in the polynomial bit model. -/
 
 namespace PurePrivacy1694.KST81.A26
 
@@ -102,7 +102,7 @@ private theorem anchorExponent_bound (r : ℚ) (hr : 0 < r) (K n : ℕ)
   rw [KSLocal.anchorExponent, dif_pos hr]
   exact Nat.find_min' (KSLocal.exists_anchorExponent r hr n) hp
 
-/-- The least exponent in the frozen anchor definition is computable in unary. -/
+/-- The least exponent in the anchor definition is computable in unary. -/
 theorem pc_anchorExponent (r : ℚ) : PolyComputable unaryCodec unaryCodec (KSLocal.anchorExponent r) := by
   by_cases hr : 0 < r
   · obtain ⟨K, hK⟩ := KSLocal.exists_anchorExponent r hr 1
@@ -227,7 +227,7 @@ private theorem runtimeBisect_eq (s : ℚ) (j : ℕ) :
     all_goals field_simp
     all_goals ring
 
-/-- Exact bisection from Lemma A.26, including the strict comparison at the midpoint. -/
+/-- Exact bisection from Lemma A26, including the strict comparison at the midpoint. -/
 theorem pc_sqrtBisect :
     PolyComputable (ratCodec.prod unaryCodec) (ratCodec.prod ratCodec)
       (fun x => KSLocal.sqrtBisect x.1 x.2) := by
@@ -440,7 +440,7 @@ private theorem powerWord_ofFn (r : ℚ) {n : ℕ} (Xbar : Matrix (Fin n) (Fin n
   simp only [powerWord, PolyMatrix.powerInputCodec, Codec.prod_encode, runGridCodec_ofFn,
     gridCodec_encodeRect_eq_encQMat]
 
-/-- The normalized maximal column of the exact frozen matrix power is uniformly computable. -/
+/-- The normalized maximal column of the exact matrix power is uniformly computable. -/
 theorem poly_rationalAnchor (r : ℚ) :
     ∃ f : ℕ × List (List ℚ) → List ℚ, PolyComputable anchorCodec runVecCodec f ∧
       ∀ (n : ℕ) (Xbar : Matrix (Fin n) (Fin n) ℚ),

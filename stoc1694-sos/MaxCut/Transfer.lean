@@ -3,13 +3,13 @@ module
 public import MaxCut.GraphMatrix
 
 /-!
-# Lemmas 9.9 and 9.10: degree perturbation and weighted objective transfer
+# Lemmas 9.7 and 9.8: degree perturbation and weighted objective transfer
 
 Positive weights `b`, with `wᵢ = bᵢ²`, `S = diag(b)`, `W = ∑ᵢ wᵢ` and `a = ∑ᵢ |dᵢ - wᵢ|`.
 
-* `degree_perturbation` (Lemma 9.9, in the paired form the paper uses): for `Y ⪰ 0` with
+* `degree_perturbation` (Lemma 9.7, in the paired form the paper uses): for `Y ⪰ 0` with
   `Yᵢᵢ ≤ 1`, `|⟨N, D^{1/2} Y D^{1/2} - S Y S⟩| ≤ (√(2m) + √W) √a`.
-* `weighted_transfer` (Lemma 9.10): if `r_τ(G) ≤ r'`, then every `X, X'` in the elliptope satisfy
+* `weighted_transfer` (Lemma 9.8): if `r_τ(G) ≤ r'`, then every `X, X'` in the elliptope satisfy
   `|q_G(X') - q_G(X)| ≤ (√r'/4) ‖S(X' - X)S‖_F + τW/2 + (√(2m) + √W) √a / 2`.
 
 The paper bounds `⟨N, ·⟩` through nuclear norms and `‖N‖_op ≤ 1`. Here the same bounds come from
@@ -104,9 +104,9 @@ theorem frob_adjM_eq (X : Matrix (Fin n) (Fin n) ℝ) :
     frob (adjM G) X = frob (normAdj G) (sqrtDeg G * X * sqrtDeg G) := by
   rw [adjM_eq, sqrtDeg, frob_diagonal_conj]
 
-/-! ### Lemma 9.9 -/
+/-! ### Lemma 9.7 -/
 
-/-- **Lemma 9.9**, paired with any symmetric `M` with `|yᵀ M y| ≤ ‖y‖²` (the unit ball of the
+/-- **Lemma 9.7**, paired with any symmetric `M` with `|yᵀ M y| ≤ ‖y‖²` (the unit ball of the
 operator norm, so by duality this is the paper's nuclear-norm bound): for `Y = V Vᵀ` with
 `Yᵢᵢ ≤ 1` and nonnegative weights, `|⟨M, D^{1/2} Y D^{1/2} - S Y S⟩| ≤ (√(2m) + √W) √a`. -/
 theorem degree_perturbation_gen (hb : ∀ i, 0 ≤ b i) {M : Matrix (Fin n) (Fin n) ℝ}
@@ -166,14 +166,14 @@ theorem degree_perturbation_gen (hb : ∀ i, 0 ≤ b i) {M : Matrix (Fin n) (Fin
         gcongr
     _ = _ := by ring
 
-/-- **Lemma 9.9**, paired with `N`. -/
+/-- **Lemma 9.7**, paired with `N`. -/
 theorem degree_perturbation (hb : ∀ i, 0 ≤ b i) (V : Matrix (Fin n) (Fin n) ℝ)
     (hY : ∀ i, (V * Vᵀ) i i ≤ 1) :
     |frob (normAdj G) (sqrtDeg G * (V * Vᵀ) * sqrtDeg G - weightS b * (V * Vᵀ) * weightS b)| ≤
       (Real.sqrt (2 * numEdges G) + Real.sqrt (weightSum b)) * Real.sqrt (degreeError G b) :=
   degree_perturbation_gen G b hb (normAdj_isSymm G) (abs_quad_normAdj_le G) V hY
 
-/-! ### Lemma 9.10 -/
+/-! ### Lemma 9.8 -/
 
 /-- The part of `N` with eigenvalues of absolute value greater than `τ`. -/
 noncomputable def bigPart (τ : ℝ) : Matrix (Fin n) (Fin n) ℝ :=
@@ -218,7 +218,7 @@ theorem trace_conj_psd {X : Matrix (Fin n) (Fin n) ℝ} (hX : InElliptope X) :
   · rw [weightS, frob_diagonal_mul_self, ← hV, weightSum]
     exact Finset.sum_congr rfl fun i _ ↦ by rw [hX.2 i, mul_one]
 
-/-- **Lemma 9.10** (weighted objective transfer). -/
+/-- **Lemma 9.8** (weighted objective transfer). -/
 theorem weighted_transfer {τ : ℝ} (hτ : 0 ≤ τ) {r' : ℝ} (hr : (thresholdRank τ G : ℝ) ≤ r')
     (hb : ∀ i, 0 ≤ b i) {X X' : Matrix (Fin n) (Fin n) ℝ} (hX : InElliptope X)
     (hX' : InElliptope X') :

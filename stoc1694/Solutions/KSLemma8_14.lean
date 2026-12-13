@@ -4,13 +4,13 @@ import Solutions.KSLatentScore
 set_option autoImplicit false
 
 /-!
-# Lemma 8.14 ("Log-concavity of a localized component")
+# Lemma 8.9 ("Log-concavity of a localized component")
 
-This file proves Lemma 8.14 of submission 1694 (printed p.75) and the regularity bound stated
+This file proves Lemma 8.9 of the paper and the regularity bound stated
 after it, for general data. Let `u : ℝᵐ → ℝⁿ` be `C²` on an open set containing the closed ball
-`B = B(c, ρ)`, with `‖u‖ = 1` and `‖D(Du(·)[v])(z)[v]‖ ≤ K ‖v‖²` on `B` (the form of (8.27)), let
+`B = B(c, ρ)`, with `‖u‖ = 1` and `‖D(Du(·)[v])(z)[v]‖ ≤ K ‖v‖²` on `B` (the form of (8.20)), let
 `F + a ‖·‖²` be concave on `B`, and assume the scale condition `K (R + 2) / σ² ≤ 2 β a`
-(the form of (8.31)). Put `ψ(z, y) = β F(z) - ‖y - u(z)‖² / (2σ²)` and
+(the form of (8.24)). Put `ψ(z, y) = β F(z) - ‖y - u(z)‖² / (2σ²)` and
 `J(y) = ∫_B exp (κ ψ(z, y)) dz`; the paper's `J⁺` is `J` with `κ = n`, up to the constant
 `C_σ`, which plays no role.
 
@@ -151,15 +151,15 @@ private lemma smoothPart_concave {c : E m} {ρ : ℝ} {U : Set (E m)} (hU : IsOp
       (fun t ht => hneg t (hint ht))
   exact hmain
 
-/-- The joint log-density `ψ(z, y) = β F(z) - ‖y - u(z)‖² / (2σ²)` of Lemma 8.14. -/
+/-- The joint log-density `ψ(z, y) = β F(z) - ‖y - u(z)‖² / (2σ²)` of Lemma 8.9. -/
 noncomputable def psi (β σ : ℝ) (F : E m → ℝ) (u : E m → E n) (p : E m × E n) : ℝ :=
   β * F p.1 - ‖p.2 - u p.1‖ ^ 2 / (2 * σ ^ 2)
 
-/-- The localized component `J(y) = ∫_{B(c, ρ)} exp (κ ψ(z, y)) dz` of Lemma 8.14. -/
+/-- The localized component `J(y) = ∫_{B(c, ρ)} exp (κ ψ(z, y)) dz` of Lemma 8.9. -/
 noncomputable def J (β σ κ ρ : ℝ) (c : E m) (F : E m → ℝ) (u : E m → E n) (y : E n) : ℝ :=
   ∫ z in closedBall c ρ, Real.exp (κ * psi β σ F u (z, y))
 
-/-- **Lemma 8.14, joint concavity.** `ψ` is jointly concave on `B(c, ρ) × B(0, R + 1)`. -/
+/-- **Lemma 8.9, joint concavity.** `ψ` is jointly concave on `B(c, ρ) × B(0, R + 1)`. -/
 theorem lemma8_14_joint {c : E m} {ρ : ℝ} {U : Set (E m)} (hU : IsOpen U)
     (hcU : closedBall c ρ ⊆ U) {u : E m → E n} (hu : ContDiffOn ℝ 2 u U)
     (hu1 : ∀ z ∈ closedBall c ρ, ‖u z‖ = 1) {K : ℝ}
@@ -227,7 +227,7 @@ private lemma integrableOn_integrand {c : E m} {ρ : ℝ} {U : Set (E m)}
   (continuousOn_integrand hcU hu hF β σ κ y).integrableOn_compact (isCompact_closedBall c ρ)
 
 open scoped Classical in
-/-- **Lemma 8.14, log-concavity.** Given the Prékopa marginal theorem as a hypothesis, the
+/-- **Lemma 8.9, log-concavity.** Given the Prékopa marginal theorem as a hypothesis, the
 component `J`, extended by zero off `B(0, R + 1)`, is log-concave. -/
 theorem lemma8_14_marginal (hPre : PrekopaMarginal) {c : E m} {ρ : ℝ} {U : Set (E m)}
     (hU : IsOpen U) (hcU : closedBall c ρ ⊆ U) {u : E m → E n} (hu : ContDiffOn ℝ 2 u U)
@@ -294,7 +294,7 @@ theorem lemma8_14_marginal (hPre : PrekopaMarginal) {c : E m} {ρ : ℝ} {U : Se
   rw [heq]
   exact hmarg
 
-/-- **Lemma 8.14, positivity.** The component `J` is positive. -/
+/-- **Lemma 8.9, positivity.** The component `J` is positive. -/
 theorem J_pos {c : E m} {ρ : ℝ} (hρ : 0 < ρ) {U : Set (E m)} (hcU : closedBall c ρ ⊆ U)
     {u : E m → E n} (hu : ContDiffOn ℝ 2 u U) {F : E m → ℝ}
     (hF : ContinuousOn F (closedBall c ρ)) (β σ κ : ℝ) (y : E n) :
@@ -365,7 +365,7 @@ private lemma J_le_exp_mul {c : E m} {ρ : ℝ} {U : Set (E m)} (hcU : closedBal
   exact setIntegral_mono_on (integrableOn_integrand hcU hu hF β σ κ y)
     ((integrableOn_integrand hcU hu hF β σ κ y').const_mul _) measurableSet_closedBall hpt
 
-/-- **Lemma 8.14, regularity.** `log J` is `κ (R + 2) / σ²`-Lipschitz on `B(0, R + 1)`. -/
+/-- **Lemma 8.9, regularity.** `log J` is `κ (R + 2) / σ²`-Lipschitz on `B(0, R + 1)`. -/
 theorem lemma8_14_logLipschitz {c : E m} {ρ : ℝ} (hρ : 0 < ρ) {U : Set (E m)}
     (hcU : closedBall c ρ ⊆ U) {u : E m → E n} (hu : ContDiffOn ℝ 2 u U)
     (hu1 : ∀ z ∈ closedBall c ρ, ‖u z‖ = 1) {F : E m → ℝ}
@@ -397,7 +397,7 @@ theorem lemma8_14_logLipschitz {c : E m} {ρ : ℝ} (hρ : 0 < ρ) {U : Set (E m
   constructor <;> linarith
 
 open scoped Classical in
-/-- **Lemma 8.14 with its regularity bound**: joint concavity of `ψ`, log-concavity of the
+/-- **Lemma 8.9 with its regularity bound**: joint concavity of `ψ`, log-concavity of the
 zero-extended `J` (given `PrekopaMarginal`), positivity of `J`, and the Lipschitz bound for
 `log J` on `B(0, R + 1)`. -/
 theorem lemma8_14 (hPre : PrekopaMarginal) {c : E m} {ρ : ℝ} (hρ : 0 < ρ) {U : Set (E m)}

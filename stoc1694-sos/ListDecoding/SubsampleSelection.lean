@@ -411,7 +411,7 @@ theorem permutedTrimmedList_lowerTail (hMat : Cited.MatrixSamplingWithoutReplace
   rw [permutedTrimmedList_length_eq hB, permutedBlock, Finset.card_map, hc]
 
 /-- On each nonempty conditional permutation class the selected inliers satisfy all three
-conclusions of Lemma 11.52 except with the stated matrix tail probability. -/
+conclusions of the Appendix A.7 version of Lemma 11.41 except with the stated matrix tail probability. -/
 theorem permutedTrimmedSubset_conditional_certificates (hMat : Cited.MatrixSamplingWithoutReplacement)
     {N d k s c : ℕ} (hd : 0 < d) (hk : 0 < k) (hs : 0 < s)
     {B : List (Fin N)} (hUnique : B.Nodup) (hsc : s ≤ c)

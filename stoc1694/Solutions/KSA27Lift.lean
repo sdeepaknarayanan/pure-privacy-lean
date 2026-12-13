@@ -2,7 +2,7 @@ import Solutions.KSA24Oracle
 
 set_option autoImplicit false
 
-/-! Geometry of adding the residual epigraph coordinate to the A.24 body. -/
+/-! Geometry of adding the residual epigraph coordinate to the A24 body. -/
 
 namespace PurePrivacy1694.KST81.A27
 

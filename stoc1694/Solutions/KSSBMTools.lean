@@ -6,7 +6,7 @@ set_option autoImplicit false
 /-!
 # The stochastic block model on `Graph n`: probabilities and concentration
 
-Source: STOC 2027 submission 1694, Lemma 8.4 (printed p.66).
+See Lemma 8.4.
 
 `Solutions/KSMainStatement.lean` states the stochastic block model on
 `Graph n = Edge n → Bool`. The concentration bound of

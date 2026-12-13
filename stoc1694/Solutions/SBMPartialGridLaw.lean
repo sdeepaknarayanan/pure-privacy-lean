@@ -22,7 +22,7 @@ theorem point_mem_scoringBox {k M : ℕ} (hM : 0 < M) {R : ℝ} (hR : 0 < R)
   exact ⟨by linarith [mul_nonneg (show (0 : ℝ) ≤ (v i).val by positivity) hℓ],
     by linarith [mul_le_mul_of_nonneg_right hv hℓ]⟩
 
-/-- The law conclusions of A.16 for certified row lower endpoints, with the
+/-- The law conclusions of A16 for certified row lower endpoints, with the
 privacy interface used by the gate and the paper's original score-loss tail. -/
 theorem finiteGrid_law {D : Type*} {k M : ℕ} (hk : 0 < k) (hM : 0 < M)
     (hPoincare : SBMPartial.Cited.WeightedPoincare)

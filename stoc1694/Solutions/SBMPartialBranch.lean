@@ -10,7 +10,7 @@ set_option autoImplicit false
 The gate and degree estimate are the rational computations already defined
 in `SBM.Gated`. The square root below is used solely in the analysis.
 This file verifies `sha:lem:test-degree`, `sha:lem:test-outcomes`, and their
-numerical score-loss substitutions in `sha:prop:finite-current`.
+numerical score-loss substitutions in `app:formal:partial`.
 -/
 
 open MeasureTheory
@@ -305,7 +305,7 @@ theorem accepting_quadraticDeficit (hn : 3 ≤ n) {d γ : ℝ} (hd : 0 < d)
     _ = 6 * (u + 4 * noiseSup d γ x G) / populationOpt d γ x + 6 / n := by ring
     _ ≤ _ := by linarith only [hu, hsmall]
 
-/-- The rational A.20 rounding consumes only the decoded matrix and the public
+/-- The rational A20 rounding consumes only the decoded matrix and the public
 error parameter. The accepted deficit gives error at most twice that parameter. -/
 theorem accepted_rounding_error (hn : 2 ≤ n) {α₀ : ℚ}
     (hα₀ : 0 < α₀) (hαquarter : α₀ < 1 / 4) (x : Label n)

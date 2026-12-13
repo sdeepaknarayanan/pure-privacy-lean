@@ -7,7 +7,7 @@ public import ListDecoding.SubsampleCertificates
 # The recordwise replacement of far points
 
 Evaluating the degree-t certificate in the direction of one of its own records
-gives the dimension-free bound used by Appendix A.6.1.
+gives the dimension-free bound used by Appendix A.7.
 -/
 
 @[expose] public section

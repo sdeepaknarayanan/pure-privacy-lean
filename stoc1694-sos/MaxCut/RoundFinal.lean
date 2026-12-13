@@ -6,7 +6,7 @@ public import MaxCut.Enclosure
 @[expose] public section
 
 /-!
-# One executed rounding attempt against Lemma 9.16
+# One executed rounding attempt against Lemma 9.13
 
 `attempt_deficit_le`: for a table `T₀` valid in degree `6 + 2ℓ`, `ℓ = 2^t`, rational nonnegative
 weights `b` with `W = ∑ bᵢ² > 0`, and the seed probabilities `bᵢ²/W`, the expected deficit
@@ -126,7 +126,7 @@ theorem attempt_deficit_le (hn : 0 < n) (q t : ℕ) (G : SimpleGraph (Fin n)) {b
   rw [← ENNReal.ofReal_sum_of_nonneg (fun h _ ↦ by
     have := (hE0 h h.isLt).trans (hdepth h h.isLt); positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
-  -- Lemma 9.16
+  -- Lemma 9.13
   have hround := rounding_bound (G := G) (b := br b) (ℓ := ℓ) hℓ hT₀ hbR hWR hτ hr0 hr
   have hsum : ∑ h : Fin ℓ, (ℓ : ℝ)⁻¹ * (B h + c) =
       (opt G : ℝ) + 2 * numEdges G * (2 ^ q : ℝ)⁻¹ + c -

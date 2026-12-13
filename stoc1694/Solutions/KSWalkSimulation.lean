@@ -9,18 +9,18 @@ open MeasureTheory ProbabilityTheory Metric
 open scoped ENNReal
 
 /-!
-# Finite simulation of the cached walk (Lemma A.33)
+# Finite simulation of the cached walk (Lemma A33)
 
-Submitted paper #1694, "Pure privacy for structured problems in polynomial time", Appendix A,
-Lemma A.33 (Finite simulation of the cached walk), printed p.244 (proof pp.244–245), with the
-rounding probabilities (A.46) and the bound (A.47); the boundary set-up is that of Lemma A.32 and
-(A.45), printed p.243.
+Appendix A.4, finite implementation of weak recovery,
+Lemma A33 (Finite simulation of the cached walk), with the
+rounding probabilities (E46) and the bound (E47); the boundary set-up is that of Lemma A32 and
+(E45).
 
 ## Notation
 
 * `R` is the support radius, `ℓ` the proposal radius, `h` the mesh of the cache key
   `κ(y) = (round (yᵢ/h))ᵢ` (`cacheKey`), `N` the number of lazy steps and `ϑ` the per-call
-  tolerance; `E = (N+1)ϑ`. The rounding scale `M` of (A.46) is called `Mr`, to keep it apart from
+  tolerance; `E = (N+1)ϑ`. The rounding scale `M` of (E46) is called `Mr`, to keep it apart from
   the support radius `R`: `pᵢ(y) = (1 + clip(√n yᵢ / Mr))/2` (`roundProb`).
 * The cached field is an ARBITRARY function `a : (Fin n → ℤ) → ℝ`. The walk weight is
   `fieldWeight a h R = 1_{B(0,R)} · exp(a ∘ κ)`. No boundedness, accuracy, log-concavity or RIP
@@ -35,11 +35,11 @@ rounding probabilities (A.46) and the bound (A.47); the boundary set-up is that 
 
 ## Hypotheses of the core theorem
 
-They are exactly the conclusions of Lemmas A.30–A.32 (`lemmaA33` discharges A.31 and A.32):
-* A.31: `μ₀.map U₀ = ballUniform n R`, `μ₀ {ϑ < ‖Û₀ − U₀‖} ≤ ϑ`; `μ.map U = ballUniform n ℓ`,
+They are exactly the conclusions of Lemmas A30–A32 (`lemmaA33` discharges A31 and A32):
+* A31: `μ₀.map U₀ = ballUniform n R`, `μ₀ {ϑ < ‖Û₀ − U₀‖} ≤ ϑ`; `μ.map U = ballUniform n ℓ`,
   `μ {ϑ < ‖Û − U‖} ≤ ϑ`;
-* A.30: `|min{1, exp(a g' − a g)} − coinProb g g'| ≤ 2ϑ`, `|pᵢ(y) − rProb y i| ≤ ϑ`;
-* A.32 at radius `E`: off `Bd`, points within `E` have the same key and support decision; the
+* A30: `|min{1, exp(a g' − a g)} − coinProb g g'| ≤ 2ϑ`, `|pᵢ(y) − rProb y i| ≤ ϑ`;
+* A32 at radius `E`: off `Bd`, points within `E` have the same key and support decision; the
   start and every proposal from a point of `B(0,R)` hit `Bd` with probability `≤ E𝓑`.
 Besides these, only measurability of the source maps and of `Bd` is assumed.
 
@@ -50,11 +50,11 @@ Besides these, only measurability of the source maps and of `Bd` is assumed.
   bound), `bind_fst_le`, `bind_snd_le`.
 * Rounding coupling: `coinLaw_le`, `sum_roundProb_sub_le`, `coinLaw_round_le`
   (`n E/(2Mr) + nϑ`).
-* `lemmaA33_core`: the bound (A.47), `ϑ((N+1)²𝓑 + 3N + 1 + n + n(N+1)/(2Mr))`, on every label set.
+* `lemmaA33_core`: the bound (E47), `ϑ((N+1)²𝓑 + 3N + 1 + n + n(N+1)/(2Mr))`, on every label set.
 * `lemmaA33_average`: the same bound after averaging over any law of fields.
 * Finite bits: `finiteStep_map_eq_tape`, `finiteBallStep_tape` (the finite step is a function of a
-  fair bit, the A.31 tape and a uniform `8c`-bit integer) and `coinLaw_dyadic`.
-* `lemmaA33`: the instantiation with the sources of Lemma A.31 and the bound of Lemma A.32.
+  fair bit, the A31 tape and a uniform `8c`-bit integer) and `coinLaw_dyadic`.
+* `lemmaA33`: the instantiation with the sources of Lemma A31 and the bound of Lemma A32.
 
 ## Not covered
 
@@ -274,7 +274,7 @@ theorem unitUniform_mismatch_le (p q : ℝ) :
 
 end Coins
 
-/-! ## Independent label coins and the rounding kernel (A.46) -/
+/-! ## Independent label coins and the rounding kernel (E46) -/
 
 section Rounding
 
@@ -352,7 +352,7 @@ theorem coinLaw_le (p q : Fin n → ℝ) (A : Set (Fin n → Bool)) :
         exact (measure_iUnion_fintype_le _ _).trans (Finset.sum_le_sum fun i _ => hD i)
     _ = _ := by rw [ENNReal.ofReal_sum_of_nonneg (fun i _ => abs_nonneg _)]
 
-/-- The rounding probabilities (A.46), `pᵢ(y) = (1 + clip(√n yᵢ / Mr))/2`; here `Mr` is the
+/-- The rounding probabilities (E46), `pᵢ(y) = (1 + clip(√n yᵢ / Mr))/2`; here `Mr` is the
 rounding scale `M` of the paper (not the support radius `R`). -/
 def roundProb (Mr : ℝ) (y : E n) (i : Fin n) : ℝ :=
   (1 + KS1694Rounding.clip (Real.sqrt n * y i / Mr)) / 2
@@ -460,7 +460,7 @@ theorem coinLaw_round_le {Mr ϑ Erad : ℝ} (hMr : 0 < Mr) (pr : Fin n → ℝ) 
           simp_rw [abs_sub_comm]
       _ ≤ _ := hsum
 
-/-- The paper's rounding kernel (8.34) with the probabilities (A.46) is
+/-- The paper's rounding kernel (8.27) with the probabilities (E46) is
 `KS1694Rounding.sourceLaw (1/(2Mr))`; `true` is the label `+1`. -/
 theorem coinLaw_roundProb_eq_sourceLaw {Mr : ℝ} (hMr : 0 < Mr) (y : E n) :
     coinLaw (roundProb Mr y) = KS1694Rounding.sourceLaw (1 / (2 * Mr)) y := by
@@ -516,7 +516,7 @@ theorem coinLaw_roundProb_eq_sourceLaw {Mr : ℝ} (hMr : 0 < Mr) (y : E n) :
     rw [unitInterval.coe_toNNReal, Real.coe_toNNReal _ (by unfold roundProb at hp; linarith [hp.1])]
     try rfl
 
-/-- The ideal rounding kernel `y ↦ ⊗ᵢ Bernoulli(pᵢ(y))` of (A.46). -/
+/-- The ideal rounding kernel `y ↦ ⊗ᵢ Bernoulli(pᵢ(y))` of (E46). -/
 def roundKernel (Mr : ℝ) : Kernel (E n) (Fin n → Bool) :=
   mapKernel (coinSrc n) (fun y v => coinLabels (roundProb Mr y) v)
     (measurable_coinLabels (f := fun p : E n × (Fin n → ℝ) => roundProb Mr p.1)
@@ -529,7 +529,7 @@ theorem roundKernel_apply (Mr : ℝ) (y : E n) : roundKernel Mr y = coinLaw (rou
 instance roundKernel_isMarkov (Mr : ℝ) : IsMarkovKernel (roundKernel (n := n) Mr) :=
   mapKernel_isMarkov _ _ _
 
-/-- The ideal rounding kernel is the paper's kernel (8.34), `KS1694Rounding.sourceLaw (1/(2Mr))`. -/
+/-- The ideal rounding kernel is the paper's kernel (8.27), `KS1694Rounding.sourceLaw (1/(2Mr))`. -/
 theorem roundKernel_eq_sourceLaw {Mr : ℝ} (hMr : 0 < Mr) (y : E n) :
     roundKernel Mr y = KS1694Rounding.sourceLaw (1 / (2 * Mr)) y :=
   coinLaw_roundProb_eq_sourceLaw hMr y
@@ -1120,7 +1120,7 @@ private lemma pairStep_bad_le {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω
 
 end PathCoupling
 
-/-! ## Lemma A.33 -/
+/-! ## Lemma A33 -/
 
 section Main
 
@@ -1180,33 +1180,33 @@ private lemma total_eq {N : ℕ} {ϑ 𝓑 Mr : ℝ} (n : ℕ) (hϑ : 0 ≤ ϑ) (
   field_simp
   ring
 
-/-- **Lemma A.33 (finite simulation of the cached walk), core coupling bound.**
+/-- **Lemma A33 (finite simulation of the cached walk), core coupling bound.**
 For every cached field `a` (arbitrary; no accuracy, boundedness, log-concavity or RIP
 assumption), let the ideal walk start from `Unif(B(0,R))`, take `N` lazy Metropolis steps
-`stepMeasure (fieldWeight a h R) R ℓ` and round with (A.46) at rounding scale `Mr` (the paper's
+`stepMeasure (fieldWeight a h R) R ℓ` and round with (E46) at rounding scale `Mr` (the paper's
 `M`; `R` is the support radius). Let the finite walk start from `Û₀`, propose `y + Û`, decide
 support exactly, accept with probability `coinProb (κ y) (κ ŷ')`, and round with coins
-`rProb ŷ`. Assume the conclusions of Lemma A.31 for both sources (`U₀ ∼ Unif(B(0,R))`,
-`U ∼ Unif(B(0,ℓ))`, displacement `> ϑ` with probability `≤ ϑ`), of Lemma A.30 for the coins
-(errors `2ϑ` and `ϑ`), and of Lemma A.32 for a boundary set `Bd` at radius `E = (N+1)ϑ` with
-constant `𝓑`. Then the two label laws differ on every label set by at most (A.47),
+`rProb ŷ`. Assume the conclusions of Lemma A31 for both sources (`U₀ ∼ Unif(B(0,R))`,
+`U ∼ Unif(B(0,ℓ))`, displacement `> ϑ` with probability `≤ ϑ`), of Lemma A30 for the coins
+(errors `2ϑ` and `ϑ`), and of Lemma A32 for a boundary set `Bd` at radius `E = (N+1)ϑ` with
+constant `𝓑`. Then the two label laws differ on every label set by at most (E47),
 `ϑ((N+1)²𝓑 + 3N + 1 + n + n(N+1)/(2Mr))`. -/
 theorem lemmaA33_core {Ω₀ Ω : Type*} [MeasurableSpace Ω₀] [MeasurableSpace Ω]
     {R ℓ h Mr ϑ 𝓑 : ℝ} {N : ℕ} (hMr : 0 < Mr) (hϑ : 0 ≤ ϑ) (h𝓑 : 0 ≤ 𝓑)
     (a : (Fin n → ℤ) → ℝ)
-    -- Lemma A.31 for the initial point
+    -- Lemma A31 for the initial point
     (μ₀ : Measure Ω₀) [IsProbabilityMeasure μ₀] {U₀ Uh₀ : Ω₀ → E n}
     (hU₀ : Measurable U₀) (hUh₀ : Measurable Uh₀) (hU₀law : μ₀.map U₀ = ballUniform n R)
     (hU₀err : μ₀ {ω | ϑ < ‖Uh₀ ω - U₀ ω‖} ≤ ENNReal.ofReal ϑ)
-    -- Lemma A.31 for the proposals
+    -- Lemma A31 for the proposals
     (μ : Measure Ω) [IsProbabilityMeasure μ] {U Uh : Ω → E n}
     (hU : Measurable U) (hUh : Measurable Uh) (hUlaw : μ.map U = ballUniform n ℓ)
     (hUerr : μ {ω | ϑ < ‖Uh ω - U ω‖} ≤ ENNReal.ofReal ϑ)
-    -- Lemma A.30 for the acceptance and rounding coins
+    -- Lemma A30 for the acceptance and rounding coins
     (coinProb : (Fin n → ℤ) → (Fin n → ℤ) → ℝ)
     (hcoin : ∀ g g', |min 1 (Real.exp (a g' - a g)) - coinProb g g'| ≤ 2 * ϑ)
     (rProb : E n → Fin n → ℝ) (hrProb : ∀ y i, |roundProb Mr y i - rProb y i| ≤ ϑ)
-    -- Lemma A.32 for the boundary set at radius `E = (N+1)ϑ`
+    -- Lemma A32 for the boundary set at radius `E = (N+1)ϑ`
     (Bd : Set (E n)) (hBd : MeasurableSet Bd)
     (hBd_stable : ∀ y, y ∉ Bd → ∀ y', ‖y' - y‖ ≤ (N + 1) * ϑ →
       cacheKey h y' = cacheKey h y ∧ (y' ∈ closedBall (0 : E n) R ↔ y ∈ closedBall 0 R))
@@ -1332,7 +1332,7 @@ private lemma le_add_of_abs_le {a b : ℝ≥0∞} (ha : a ≠ ⊤) (hb : b ≠ �
     _ = b + ENNReal.ofReal t := by
         rw [ENNReal.ofReal_add ENNReal.toReal_nonneg ht, ENNReal.ofReal_toReal hb]
 
-/-- **Lemma A.33, averaged over the field.** The bound (A.47) also holds after averaging both
+/-- **Lemma A33, averaged over the field.** The bound (E47) also holds after averaging both
 label probabilities over any probability law `ν` of fields `a φ` (with field-dependent coin
 evaluators), drawn independently of the sources of the walk. No measurability in `φ` is assumed:
 the averages are lower Lebesgue integrals, which are the probabilities of `S` under the
@@ -1570,7 +1570,7 @@ theorem coinLaw_dyadic (c : ℕ) (m : Fin n → ℕ) :
 
 end Tape
 
-/-! ## Instantiation with Lemmas A.31 and A.32 -/
+/-! ## Instantiation with Lemmas A31 and A32 -/
 
 section Instance
 
@@ -1618,12 +1618,12 @@ private lemma measurable_ballTapeOf' (q d : ℕ) : Measurable (ballTapeOf q d) :
         ((measurable_roundV' q).comp (measurable_snd.comp (measurable_pi_apply j))))
   exact ht.prodMap (measurable_roundU' q)
 
-/-- The ideal uniform-ball source of Lemma A.31: `U = r W^{1/n} G/‖G‖₂` from the continuous
+/-- The ideal uniform-ball source of Lemma A31: `U = r W^{1/n} G/‖G‖₂` from the continuous
 inputs. -/
 def idealBallSource (r : ℝ) (p : (Fin (numPairs n) → ℝ × ℝ) × ℝ) : E n :=
   ballPoint n r (boxMullerVec n p.1) p.2
 
-/-- The finite uniform-ball source of Lemma A.31 at precision `q`: `Û = r â Ĝ/D`, read from the
+/-- The finite uniform-ball source of Lemma A31 at precision `q`: `Û = r â Ĝ/D`, read from the
 finite tape `ballTapeOf q n p`. -/
 def finiteBallSource (r : ℝ) (q : ℕ)
     (approx : (Fin (numPairs n) → Fin (gridSize q) × Fin (gridSize q)) → E n)
@@ -1647,7 +1647,7 @@ private lemma measurable_finiteBallSource (r : ℝ) (q : ℕ)
   rw [finiteBallSource_eq]
   exact (measurable_of_countable _).comp (measurable_ballTapeOf' q n)
 
-/-- With the A.31 ball source, the finite walk step reads a fair bit, the A.31 tape
+/-- With the A31 ball source, the finite walk step reads a fair bit, the A31 tape
 (`ballTapeLaw`, independent uniform `8q`-bit integers) and a uniform `8c`-bit coin integer. -/
 theorem finiteBallStep_tape (r : ℝ) (q : ℕ)
     (approx : (Fin (numPairs n) → Fin (gridSize q) × Fin (gridSize q)) → E n)
@@ -1661,7 +1661,7 @@ theorem finiteBallStep_tape (r : ℝ) (q : ℕ)
   rw [finiteBallSource_eq, finiteStep_map_eq_tape (ballInputLaw n) (measurable_ballTapeOf' q n),
     ballTapeOf_law]
 
-/-- Mathlib's `round (t/h)` is a nearest-multiple rounding rule in the sense of Lemma A.32. -/
+/-- Mathlib's `round (t/h)` is a nearest-multiple rounding rule in the sense of Lemma A32. -/
 theorem isNearestRounding_round {h : ℝ} (hh : 0 < h) :
     IsNearestRounding h (fun t => round (t / h)) := by
   intro t
@@ -1672,17 +1672,17 @@ theorem isNearestRounding_round {h : ℝ} (hh : 0 < h) :
   calc |t / h - round (t / h)| * h ≤ 1 / 2 * h := by gcongr
     _ = h / 2 := by ring
 
-/-- **Lemma A.33 (finite simulation of the cached walk), with the sources of Lemma A.31 and the
-boundary bound of Lemma A.32.** Let `ϑ = 2^{-k}` with `(N+1)ϑ ≤ min{1, R/2}`. For every cached
-field `a`, start and propose with the A.31 uniform-ball sources (precisions
-`ballPrecision n k R` and `ballPrecision n k ℓ`, any evaluators within the A.31 tolerances),
+/-- **Lemma A33 (finite simulation of the cached walk), with the sources of Lemma A31 and the
+boundary bound of Lemma A32.** Let `ϑ = 2^{-k}` with `(N+1)ϑ ≤ min{1, R/2}`. For every cached
+field `a`, start and propose with the A31 uniform-ball sources (precisions
+`ballPrecision n k R` and `ballPrecision n k ℓ`, any evaluators within the A31 tolerances),
 accept with any coin probabilities within `2ϑ` of `min{1, exp(a(κ y') − a(κ y))}` and round with
-any probabilities within `ϑ` of (A.46). Then on every label set the finite and the ideal
-rounded-label laws differ by at most (A.47) with `𝓑_n = boundaryFactor n R ℓ h` of (A.45). -/
+any probabilities within `ϑ` of (E46). Then on every label set the finite and the ideal
+rounded-label laws differ by at most (E47) with `𝓑_n = boundaryFactor n R ℓ h` of (E45). -/
 theorem lemmaA33 (hn : 1 ≤ n) {R ℓ h Mr : ℝ} (hR : 0 < R) (hℓ : 0 < ℓ) (hh : 0 < h)
     (hMr : 0 < Mr) (k N : ℕ) (hrad : (N + 1) * (1 / (2 : ℝ) ^ k) ≤ min 1 (R / 2))
     (a : (Fin n → ℤ) → ℝ)
-    -- Lemma A.31 evaluators of the initial point (radius `R`)
+    -- Lemma A31 evaluators of the initial point (radius `R`)
     (approx₀ : (Fin (numPairs n) → Fin (gridSize (ballPrecision n k R)) ×
       Fin (gridSize (ballPrecision n k R))) → E n)
     (happrox₀ : ∀ t i, |approx₀ t i - finiteBoxMuller (ballPrecision n k R) n t i| ≤
@@ -1693,7 +1693,7 @@ theorem lemmaA33 (hn : 1 ≤ n) {R ℓ h Mr : ℝ} (hR : 0 < R) (hℓ : 0 < ℓ)
         1 / (2 : ℝ) ^ (3 * ballPrecision n k R))
     (Dn₀ : E n → ℝ)
     (hDn₀ : ∀ x, ‖x‖ ≤ Dn₀ x ∧ Dn₀ x ≤ ‖x‖ + 1 / (2 : ℝ) ^ (3 * ballPrecision n k R))
-    -- Lemma A.31 evaluators of the proposals (radius `ℓ`)
+    -- Lemma A31 evaluators of the proposals (radius `ℓ`)
     (approx : (Fin (numPairs n) → Fin (gridSize (ballPrecision n k ℓ)) ×
       Fin (gridSize (ballPrecision n k ℓ))) → E n)
     (happrox : ∀ t i, |approx t i - finiteBoxMuller (ballPrecision n k ℓ) n t i| ≤
@@ -1704,7 +1704,7 @@ theorem lemmaA33 (hn : 1 ≤ n) {R ℓ h Mr : ℝ} (hR : 0 < R) (hℓ : 0 < ℓ)
         1 / (2 : ℝ) ^ (3 * ballPrecision n k ℓ))
     (Dn : E n → ℝ)
     (hDn : ∀ x, ‖x‖ ≤ Dn x ∧ Dn x ≤ ‖x‖ + 1 / (2 : ℝ) ^ (3 * ballPrecision n k ℓ))
-    -- Lemma A.30 coin evaluators
+    -- Lemma A30 coin evaluators
     (coinProb : (Fin n → ℤ) → (Fin n → ℤ) → ℝ)
     (hcoin : ∀ g g', |min 1 (Real.exp (a g' - a g)) - coinProb g g'| ≤ 2 * (1 / (2 : ℝ) ^ k))
     (rProb : E n → Fin n → ℝ) (hrProb : ∀ y i, |roundProb Mr y i - rProb y i| ≤ 1 / (2 : ℝ) ^ k)

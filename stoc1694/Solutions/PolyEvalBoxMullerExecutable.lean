@@ -5,7 +5,7 @@ import Solutions.PolyEvalTrig
 
 set_option autoImplicit false
 
-/-! Polynomial bit-time Box–Muller coordinates and their exact A.31 contract. -/
+/-! Polynomial bit-time Box–Muller coordinates and their exact A31 contract. -/
 
 namespace PurePrivacy1694.PolyEval
 
@@ -87,7 +87,7 @@ private theorem bmTrigRat_error (q : ℕ) (odd : Bool) (b : Fin (KSFinite.gridSi
   apply bmTrig_error q b odd p _ hpi
   simpa only [bmTrigRat, g, p, a, Rat.cast_mul, Rat.cast_ofNat, dyadicVRat_cast, trigValue] using e
 
-/-- The unrounded rational evaluator leaves half the A.31 error budget for rounding. -/
+/-- The unrounded rational evaluator leaves half the A31 error budget for rounding. -/
 theorem finiteBMApprox_half_spec (q d : ℕ) :
     ∀ t i, |finiteBMApprox q d t i - KSFinite.finiteBoxMuller q d t i| ≤
       1 / (2 : ℝ) ^ (3 * q + 1) :=

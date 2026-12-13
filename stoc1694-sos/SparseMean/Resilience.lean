@@ -1,9 +1,9 @@
 import SparseMean.SoS.Defs
 
 /-!
-# Resilient samples (Definition 10.20) and Lemma 10.21 as a hypothesis
+# Resilient samples (Definition 10.19) and Lemma 10.21 as a hypothesis
 
-* `Resilient k η C_res μ⋆ X⋆`: Definition 10.20 (`def:sparse-regular`), with the constant `C_res`
+* `Resilient k η C_res μ⋆ X⋆`: Definition 10.19 (`def:sparse-regular`), with the constant `C_res`
   as a parameter and condition 4 the certificate (10.4) (`CertBounded`).
 * `GaussianResilient`: Lemma 10.21 (`lem:sparse-regular`), stated literally; an explicit
   hypothesis (not proved in Lean).
@@ -16,7 +16,7 @@ noncomputable section
 
 namespace SparseMean
 
-/-- **Definition 10.20** (`def:sparse-regular`, resilient samples) with constant `C_res`:
+/-- **Definition 10.19** (`def:sparse-regular`, resilient samples) with constant `C_res`:
 1. `‖(1/n) ∑ᵢ X⋆ᵢ - μ⋆‖_{2,k} ≤ ψ(η)`;
 2. `(1/n) ∑ᵢ ⟨X⋆ᵢ - μ⋆, u⟩² ≥ 1 - η log(1/η)` for every `k`-sparse unit `u`;
 3. `(1/n) ∑_{i ∈ B} ⟨X⋆ᵢ - μ⋆, u⟩² ≤ C_res ρ log(1/ρ)` for every `ρ ∈ [η, 1/8]`, every `k`-sparse

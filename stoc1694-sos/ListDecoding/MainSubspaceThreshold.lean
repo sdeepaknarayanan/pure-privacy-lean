@@ -6,7 +6,7 @@ public import ListDecoding.MainThresholdAnalysis
 
 namespace ListDecoding
 
-/-- The exact A.73 tolerance is at least one sixth of the effective inlier fraction. -/
+/-- The exact A73 tolerance is at least one sixth of the effective inlier fraction. -/
 theorem sketchTolerance_ge_fraction {p : Parameters} (ht : 2 ≤ p.t)
     (ha : (0 : ℝ) < p.α) (ha1 : (p.α : ℝ) ≤ 1) (hR : (1 : ℝ) ≤ p.R) :
     (p.α : ℝ) / 6 ≤ sketchTolerance p := by
@@ -154,7 +154,7 @@ private theorem sketchDimension_le_scale {p : Parameters} {n d : ℕ} (hv : p.Va
         _ = _ := by ring
 
 
-/-- The explicit A.73 threshold on any retained fraction at least half the original fraction. -/
+/-- The explicit A73 threshold on any retained fraction at least half the original fraction. -/
 theorem subspaceThreshold_le_mainScale {p : Parameters} {n d : ℕ} (hv : p.Valid n d 2)
     {α' : ℚ} (ha' : (p.α : ℝ) / 2 ≤ α') (ha'1 : (α' : ℝ) ≤ 1)
     {C c : ℝ} (hC : 0 ≤ C) (hc : 0 < c) :

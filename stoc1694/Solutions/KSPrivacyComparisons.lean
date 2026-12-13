@@ -5,30 +5,30 @@ import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 
 /-!
-# Powered-law comparisons and domination (WP-F of the Theorem 8.1 formalization)
+# Powered-law comparisons and domination
 
-Submission 1694, Section 8.2 and Appendix A.4.7 (TeX at commit `eb5d2df`); page numbers are
-printed page numbers of the submitted PDF.
+See Section 8.2 and Appendix A.4. The local tags for the comparison
+and repair steps are indexed in THEOREM_8_1_MAP.md.
 
-* **Lemma 8.15** (printed p.77), privacy of the symmetrized powered law `p^sym`:
+* **Lemma 8.10**, privacy of the symmetrized powered law `p^sym`:
   `lemma8_15_abstract` (any convex measurable localization balls, for instance the rational balls
-  of Lemma A.26, and any `t` dominating the tail factor (8.41)), `lemma8_15` (the paper's
+  of Lemma A26, and any `t` dominating the tail factor (8.34)), `lemma8_15` (the paper's
   `t_n = 2e^{2c}e^{-9n/2}`), `lemma8_15_normalized` (output normalizers derived, not assumed).
-  The connectedness step is `chart_sign_alignment`, the aligned comparison (8.42) is
+  The connectedness step is `chart_sign_alignment`, the aligned comparison (8.35) is
   `aligned_component_comparison`.
-* **Lemma 8.16** (printed p.78), localization of the powered comparison law:
+* **Lemma 8.11**, localization of the powered comparison law:
   `lemma8_16_abstract`, `lemma8_16` (`θ_n = 2e^{-9n/2}`).
-* **Lemma 8.21** (printed p.82), pointwise Gaussian envelope of `p_G^{B_R}`: `lemma8_21_density`.
-* The comparison law (8.45) needs a top eigenvector with a fixed tie rule on every map outcome:
+* **Lemma 8.17**, pointwise Gaussian envelope of `p_G^{B_R}`: `lemma8_21_density`.
+* The comparison law (8.38) needs a top eigenvector with a fixed tie rule on every map outcome:
   `topEigvec` (normalized projection onto the top eigenspace of the first standard basis vector
   not orthogonal to it), `topEigvec_spec`, `measurable_topEigenvector`,
   `measurable_topEigvec_sketch` (every sketch, including RIP failures), and
   `fullLaw_eq_poweredGaussianLaw` (the law is that of a Gibbs latent draw, its signed decoding
   and Gaussian noise).
-* **(A.54)** (printed p.247), `P̄_G ≤ K_n V_n`, `K_n = 4e^{b_σ n + 2ξ}`:
+* **(E54)**, `P̄_G ≤ K_n V_n`, `K_n = 4e^{b_σ n + 2ξ}`:
   `comparison_density_envelope` (one RIP sketch, density level) and `comparison_envelope`
   (averaged over RIP sketches and rounded), with `reference_cutoff` (`V_{0,n} ≤ 2V_n`).
-* **(A.55)–(A.56)** (printed pp.247–248), `P'_G ≤ R_{2,n} U_{2,n}` with
+* **(E55)–(E56)**, `P'_G ≤ R_{2,n} U_{2,n}` with
   `1 ≤ R_{2,n} ≤ 5e^{b_σ n + 2ξ}`: `outer_domination`, `outer_domination_event`,
   `outer_domination_measure`, `outer_domination_labels`.
 
@@ -39,10 +39,10 @@ powering and normalization. A component index `b : Bool` stands for the orientat
 `bsign b = ±1`. Output laws are normalized densities with respect to a finite output measure
 `μ` carried by the ball of radius `R` (in the application, Lebesgue measure on `B_R`).
 
-Inputs taken as hypotheses: the Gibbs tail outside the localization balls (Lemmas 8.12/A.26),
-the gapped top-eigenvector property and continuity of the charts (Lemmas 8.13/A.26; see
-`gapped_of_lemma8_13`), the cached-density comparison (A.42) of Lemma A.29, the representation of
-the rounded comparison and reference laws, and the total-variation bound (A.50).
+Inputs taken as hypotheses: the Gibbs tail outside the localization balls (Lemmas 8.7/A26),
+the gapped top-eigenvector property and continuity of the charts (Lemmas 8.8/A26; see
+`gapped_of_lemma8_13`), the cached-density comparison (E42) of Lemma A29, the representation of
+the rounded comparison and reference laws, and the total-variation bound (E50).
 -/
 
 set_option autoImplicit false
@@ -61,7 +61,7 @@ section Eigen
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- `u` is a unit eigenvector of `T` whose eigenvalue exceeds the quadratic form of `T` on the
-orthogonal complement of `u` by at least `g` (the form produced by Lemma 8.13, `g = 99/100`). -/
+orthogonal complement of `u` by at least `g` (the form produced by Lemma 8.8, `g = 99/100`). -/
 def IsGappedTopEigvec (T : E →L[ℝ] E) (g : ℝ) (u : E) : Prop :=
   ‖u‖ = 1 ∧ ∃ μ : ℝ, T u = μ • u ∧ ∀ x, ⟪x, u⟫ = 0 → ⟪x, T x⟫ ≤ (μ - g) * ‖x‖ ^ 2
 
@@ -539,7 +539,7 @@ def gibbsWeight (s : Z → ℝ) (z : Z) : ℝ≥0∞ := ENNReal.ofReal (Real.exp
 /-- The unnormalized latent mass `∫_S e^{s}` of a set `S`. -/
 def latentMass (ν : Measure Z) (s : Z → ℝ) (S : Set Z) : ℝ≥0∞ := ∫⁻ z in S, gibbsWeight s z ∂ν
 
-/-- The component density `J^b(y) = ∫_B e^{s(z)} φ_σ(y - b u(z)) dz` (8.33)/(8.36), without the
+/-- The component density `J^b(y) = ∫_B e^{s(z)} φ_σ(y - b u(z)) dz` (8.26)/(8.29), without the
 Gaussian normalizing constant (which cancels after powering and normalization), in `ℝ≥0∞`. -/
 def componentMass (ν : Measure Z) (κ : ℝ) (s : Z → ℝ) (B : Set Z) (u : Z → E) (b : Bool)
     (y : E) : ℝ≥0∞ :=
@@ -708,7 +708,7 @@ private lemma ofReal_mul_le_ofReal_mul {p q : ℝ} {a b : ℝ≥0∞} (hp : 0 �
     ← ENNReal.ofReal_mul hp, ← ENNReal.ofReal_mul hq]
   exact ENNReal.ofReal_le_ofReal h
 
-/-- The tail step of the proof of Lemma 8.15 ((8.39)–(8.41)): for adjacent latent laws, the
+/-- The tail step of the proof of Lemma 8.10 ((8.32)–(8.34)): for adjacent latent laws, the
 component restricted to the common domain `A = B₁ ∩ B₂` loses at most a factor `1 + t`. -/
 theorem componentMass_le_common (ν : Measure Z) (s₁ s₂ : Z → ℝ) (B₁ B₂ : Set Z)
     (hB₁ : MeasurableSet B₁) (hB₂ : MeasurableSet B₂)
@@ -943,7 +943,7 @@ theorem component_normalizer (ν : Measure Z) (s : Z → ℝ)
 end Components
 
 
-/-! ## Lemma 8.15 -/
+/-! ## Lemma 8.10 -/
 
 section Lemma815
 
@@ -953,7 +953,7 @@ variable {Z E : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [MeasurableSpa
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [MeasurableSpace Z] in
-/-- The connectedness step of Lemma 8.15: on a convex common domain, two continuous unit charts
+/-- The connectedness step of Lemma 8.10: on a convex common domain, two continuous unit charts
 spanning the simple top eigenspaces of a symmetric family agree up to one global sign `s₀`,
 which is a fixed permutation `e` of the two component orientations. -/
 theorem chart_sign_alignment (T : Z → E →L[ℝ] E)
@@ -999,7 +999,7 @@ private lemma toReal_le_of_le_ofReal_mul {a b : ℝ≥0∞} {p : ℝ} (hp : 0 �
   rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal hp] at this
 
 omit [NormedAddCommGroup Z] [NormedSpace ℝ Z] in
-/-- The aligned comparison (8.42) between adjacent certified datasets, on the output ball. -/
+/-- The aligned comparison (8.35) between adjacent certified datasets, on the output ball. -/
 theorem aligned_component_comparison (ν : Measure Z) (s₁ s₂ : Z → ℝ) (B₁ B₂ : Set Z)
     (hB₁ : MeasurableSet B₁) (hB₂ : MeasurableSet B₂)
     (h01 : densityNormalizer ν (fun z => ENNReal.ofReal (Real.exp (s₁ z))) ≠ 0)
@@ -1029,10 +1029,10 @@ theorem aligned_component_comparison (ν : Measure Z) (s₁ s₂ : Z → ℝ) (B
     _ = ENNReal.ofReal (Real.exp c * (1 + t)) * componentMass ν κ s₂ B₂ u₂ b₂ y := by
         rw [ENNReal.ofReal_mul (Real.exp_pos c).le]; ring
 
-/-- **Lemma 8.15 (abstract form)**: for latent Gibbs weights `e^{score d}` with score
+/-- **Lemma 8.10 (abstract form)**: for latent Gibbs weights `e^{score d}` with score
 sensitivity `c`, convex measurable localization balls with Gibbs tail mass at most `η`, continuous
 unit charts that are gapped top eigenvectors of a common symmetric family, and any `t`
-dominating the tail factor (8.41), the symmetrized powered laws `p^sym` on the output ball are
+dominating the tail factor (8.34), the symmetrized powered laws `p^sym` on the output ball are
 `2αc + 2α log(1+t)`-private. -/
 theorem lemma8_15_abstract {D : Type*} (adj : D → D → Prop) (ν : Measure Z)
     (score : D → Z → ℝ)
@@ -1091,7 +1091,7 @@ theorem lemma8_15_abstract {D : Type*} (adj : D → D → Prop) (ν : Measure Z)
     (h0 d) (htop d) (h0 d') (htop d') hJK hKJ S hS
   rwa [show 2 * (α * (c + Real.log (1 + t))) = 2 * α * c + 2 * α * Real.log (1 + t) by ring] at h
 
-/-- **Lemma 8.15** with the paper's constants: if the Gibbs tail is at most `η ≤ e^{-9n}`,
+/-- **Lemma 8.10** with the paper's constants: if the Gibbs tail is at most `η ≤ e^{-9n}`,
 `(1 + e^{2c}) η ≤ 1/2` and `2κR ≤ 9n/2` (that is, `2R/σ² ≤ 9/2` with `κ = n/σ²`), the
 symmetrized family is `2αc + 2α log(1 + 2e^{2c}e^{-9n/2})`-private. -/
 theorem lemma8_15 {D : Type*} (adj : D → D → Prop) (ν : Measure Z) (score : D → Z → ℝ)
@@ -1143,14 +1143,14 @@ open PurePrivacy1694.KS.Powered
 variable {Z E : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [MeasurableSpace Z]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The size condition `(1 + e^{2c}) η ≤ 1/2` of Lemma 8.15 forces `η < 1`. -/
+/-- The size condition `(1 + e^{2c}) η ≤ 1/2` of Lemma 8.10 forces `η < 1`. -/
 theorem size_eta_lt_one {c η : ℝ} (h : (1 + Real.exp (2 * c)) * η ≤ 1 / 2) : η < 1 := by
   by_contra hη
   push Not at hη
   have := Real.exp_pos (2 * c)
   nlinarith
 
-/-- **Lemma 8.15**, with the output normalizers derived rather than assumed: on a finite nonzero
+/-- **Lemma 8.10**, with the output normalizers derived rather than assumed: on a finite nonzero
 output measure carried by the ball of radius `R`, the symmetrized family is
 `2αc + 2α log(1 + 2e^{2c}e^{-9n/2})`-private. -/
 theorem lemma8_15_normalized {D : Type*} (adj : D → D → Prop) (ν : Measure Z)
@@ -1182,7 +1182,7 @@ theorem lemma8_15_normalized {D : Type*} (adj : D → D → Prop) (ν : Measure 
 
 end Lemma815Normalized
 
-/-! ## Lemma 8.16, the pointwise envelope of Lemma 8.21, and (A.54) -/
+/-! ## Lemma 8.11, the pointwise envelope of Lemma 8.17, and (E54) -/
 
 section Lemma816
 
@@ -1192,28 +1192,28 @@ open PurePrivacy1694.KS.Powered PurePrivacy1694.KS.GaussianEnvelope
 variable {Z E : Type*} [MeasurableSpace Z] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [MeasurableSpace E]
 
-/-- The Gaussian pair kernel `φ_σ(y - φ(z)) + φ_σ(y + φ(z))` of (8.45), constant omitted. -/
+/-- The Gaussian pair kernel `φ_σ(y - φ(z)) + φ_σ(y + φ(z))` of (8.38), constant omitted. -/
 def pairKernel (κ : ℝ) (φ : Z → E) (z : Z) (y : E) : ℝ≥0∞ :=
   ENNReal.ofReal (gaussianKernel κ y (φ z) + gaussianKernel κ y (-φ z))
 
-/-- The density of `p_G^{B_R}`: the comparison law (8.45) powered (unnormalized form `q_G^α`
+/-- The density of `p_G^{B_R}`: the comparison law (8.38) powered (unnormalized form `q_G^α`
 with `q_G = weightedMixture ν s (pairKernel κ φ)`), restricted to the output domain `μ` and
 renormalized. -/
 def fullDensity (μ : Measure E) (ν : Measure Z) (α κ : ℝ) (s : Z → ℝ) (φ : Z → E) (y : E) : ℝ :=
   (normalizedValue μ (poweredWeightedDensity ν α s (pairKernel κ φ)) y).toReal
 
-/-- The density of the localized law `p^loc ∝ (J⁺ + J⁻)^α` of (8.44). -/
+/-- The density of the localized law `p^loc ∝ (J⁺ + J⁻)^α` of (8.37). -/
 def locDensity (μ : Measure E) (ν : Measure Z) (α κ : ℝ) (s : Z → ℝ) (B : Set Z) (u : Z → E)
     (y : E) : ℝ :=
   (normalizedValue μ (poweredSumDensity α (component ν κ s B u true)
     (component ν κ s B u false)) y).toReal
 
-/-- The density of the symmetrized law `p^sym ∝ (J⁺)^α + (J⁻)^α` of (8.37). -/
+/-- The density of the symmetrized law `p^sym ∝ (J⁺)^α + (J⁻)^α` of (8.30). -/
 def symDensity (μ : Measure E) (ν : Measure Z) (α κ : ℝ) (s : Z → ℝ) (B : Set Z) (u : Z → E)
     (y : E) : ℝ :=
   (normalizedValue μ (poweredDensity α (component ν κ s B u)) y).toReal
 
-/-- The density of the public Gaussian reference `p_ref` of (8.52). -/
+/-- The density of the public Gaussian reference `p_ref` of (8.45). -/
 def refDensity (μ : Measure E) (α κ : ℝ) (y : E) : ℝ :=
   (normalizedValue μ (referenceDensity α κ) y).toReal
 
@@ -1244,7 +1244,7 @@ private lemma pair_ratio {κ R : ℝ} (hκ : 0 ≤ κ) {y v w : E} (hy : ‖y‖
     (by rw [norm_neg, hw])
   linarith
 
-/-- The pointwise mass comparison in the proof of Lemma 8.16: on the output ball,
+/-- The pointwise mass comparison in the proof of Lemma 8.11: on the output ball,
 `J⁺ + J⁻ ≤ q ≤ (1 + θ)(J⁺ + J⁻)`. -/
 theorem localization_mass_bounds [BorelSpace E] (ν : Measure Z) (s : Z → ℝ) (hs : Measurable s)
     (hZ0 : densityNormalizer ν (fun z => ENNReal.ofReal (Real.exp (s z))) ≠ 0)
@@ -1334,7 +1334,7 @@ theorem localization_mass_bounds [BorelSpace E] (ν : Measure Z) (s : Z → ℝ)
         _ = θ * ((1 - η) * Zs.toReal) := by ring
         _ ≤ θ * (latentMass ν s B).toReal := mul_le_mul_of_nonneg_left hrB hθ0
 
-/-- **Lemma 8.16 (abstract form).** If the Gibbs tail outside the ball `B` is at most `η < 1`,
+/-- **Lemma 8.11 (abstract form).** If the Gibbs tail outside the ball `B` is at most `η < 1`,
 `η e^{2κR} ≤ θ(1 - η)`, the chart `u` is a.e.-measurable and unit on `B`, and the tie-broken unit
 eigenvector `φ` equals `±u` on `B`, then on the output ball the localized density `p^loc` and the
 density of `p_G^{B_R}` are within `(1 + θ)^{±α}`. -/
@@ -1414,7 +1414,7 @@ theorem lemma8_16_abstract [BorelSpace E] (ν : Measure Z) (s : Z → ℝ) (hs :
         mul_le_mul_of_nonneg_left hBr (inv_nonneg.mpr hpow.le)
     _ = locDensity μ ν α κ s B u y := by rw [← mul_assoc, inv_mul_cancel₀ hpow.ne', one_mul]
 
-/-- **Lemma 8.16** with the paper's constants: a Gibbs tail `η ≤ e^{-9n}`, `η ≤ 1/2` and
+/-- **Lemma 8.11** with the paper's constants: a Gibbs tail `η ≤ e^{-9n}`, `η ≤ 1/2` and
 `2κR ≤ 9n/2` give the comparison with `θ_n = 2e^{-9n/2}`. -/
 theorem lemma8_16 [BorelSpace E] (ν : Measure Z) (s : Z → ℝ) (hs : Measurable s)
     (hZ0 : densityNormalizer ν (fun z => ENNReal.ofReal (Real.exp (s z))) ≠ 0)
@@ -1476,7 +1476,7 @@ theorem reference_normalizer_ball (μ : Measure E) [IsFiniteMeasure μ] (hμ : �
     exact ENNReal.ofReal_le_ofReal
       (Real.rpow_le_rpow (by unfold pairBaseline; positivity) (hbase y' hy').2 hα)
 
-/-- **Lemma 8.21, pointwise envelope.** For unit decoded vectors, the density of `p_G^{B_R}` is
+/-- **Lemma 8.17, pointwise envelope.** For unit decoded vectors, the density of `p_G^{B_R}` is
 within `e^{±ακR}` of the Gaussian reference density on the output ball (`ακR = b_σ n`). -/
 theorem lemma8_21_density (ν : Measure Z) (s : Z → ℝ)
     (hZ0 : densityNormalizer ν (fun z => ENNReal.ofReal (Real.exp (s z))) ≠ 0)
@@ -1569,8 +1569,8 @@ theorem lemma8_21_density (ν : Measure Z) (s : Z → ℝ)
     _ = fullDensity μ ν α κ s φ y := by
         rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
 
-/-- **(A.54), density level**: for one RIP sketch, if `p̄ ≤ e^ξ p^sym` on the output ball
-((A.42)), then Lemmas 8.17, 8.16 and 8.21 and the margin `e^ξ 2^{1-α}(1+θ)^α ≤ 2e^{2ξ}` give
+/-- **(E54), density level**: for one RIP sketch, if `p̄ ≤ e^ξ p^sym` on the output ball
+((E42)), then Lemmas 8.12, 8.11 and 8.17 and the margin `e^ξ 2^{1-α}(1+θ)^α ≤ 2e^{2ξ}` give
 `p̄ ≤ 2e^{2ξ} e^{ακR} p_ref` there. -/
 theorem comparison_density_envelope [BorelSpace E] (ν : Measure Z) (s : Z → ℝ)
     (hs : Measurable s)
@@ -1622,7 +1622,7 @@ theorem comparison_density_envelope [BorelSpace E] (ν : Measure Z) (s : Z → �
 
 end Lemma816
 
-/-! ## Label laws: (A.54) after averaging and rounding, and (A.55)–(A.56) -/
+/-! ## Label laws: (E54) after averaging and rounding, and (E55)–(E56) -/
 
 section Labels
 
@@ -1649,7 +1649,7 @@ theorem rounded_mass_le {E Θ : Type*} [MeasurableSpace E] [MeasurableSpace Θ]
         exact mul_le_mul_left hy _
     _ = C * ∫⁻ y, pref y * ρ y x ∂μ := by rw [lintegral_const, measure_univ, mul_one]
 
-/-- (A.53): a reference with cutoff mass `r ≤ 1/2` satisfies `V_{0,n} ≤ 2 V_n`. -/
+/-- (E53): a reference with cutoff mass `r ≤ 1/2` satisfies `V_{0,n} ≤ 2 V_n`. -/
 theorem reference_cutoff (V0 U : PMF Ω) (r : ℝ) (hr0 : 0 ≤ r) (hr : r ≤ 1 / 2) (x : Ω) :
     mass V0 x ≤ 2 * mass (mixtureLaw r hr0 (by linarith) V0 U) x := by
   rw [mixtureLaw_mass]
@@ -1657,7 +1657,7 @@ theorem reference_cutoff (V0 U : PMF Ω) (r : ℝ) (hr0 : 0 ≤ r) (hr : r ≤ 1
   have := mass_nonneg U x
   nlinarith
 
-/-- **(A.54)**: if for every RIP sketch `t` (the sketch law `π` being the graph-independent law
+/-- **(E54)**: if for every RIP sketch `t` (the sketch law `π` being the graph-independent law
 conditioned on RIP) the comparison density `p̄_t` is within `e^ξ` of `p^sym_t` on the output ball,
 and `P̄`, `V₀` are the rounded laws of the averaged comparison densities and of `p_ref` under the
 kernel `ρ`, then `P̄ ≤ 4e^{b_σ n + 2ξ} V_n` with `V_n = (1 - r)V₀ + rU`, `r ≤ 1/2`. -/
@@ -1714,7 +1714,7 @@ theorem comparison_envelope {Z E Θ : Type*} [MeasurableSpace Z] [NormedAddCommG
 
 end Labels
 
-/-! ## (A.55)–(A.56): the outer reference -/
+/-! ## (E55)–(E56): the outer reference -/
 
 section Outer
 
@@ -1722,13 +1722,13 @@ open PurePrivacy1694.KS.FiniteRepair SBM1694FiniteWalk
 
 variable {Ω : Type*} [Fintype Ω]
 
-/-- `A_{2,n} = (1 - λ_n) K_n` of (A.55). -/
+/-- `A_{2,n} = (1 - λ_n) K_n` of (E55). -/
 def outerA (lam K : ℝ) : ℝ := (1 - lam) * K
 
-/-- `B_{2,n} = λ_n + (1 - λ_n) τ N` of (A.55), with `N = 2^n` the number of labels. -/
+/-- `B_{2,n} = λ_n + (1 - λ_n) τ N` of (E55), with `N = 2^n` the number of labels. -/
 def outerB (N lam τ : ℝ) : ℝ := lam + (1 - lam) * τ * N
 
-/-- `R_{2,n} = A_{2,n} + B_{2,n}` of (A.55). -/
+/-- `R_{2,n} = A_{2,n} + B_{2,n}` of (E55). -/
 def outerR (N lam τ K : ℝ) : ℝ := outerA lam K + outerB N lam τ
 
 /-- Clipping to `[0, 1]`; it is the identity on the outer mixing weight (`outerWeight_mem`). -/
@@ -1741,13 +1741,13 @@ theorem clipWeight_nonneg (w : ℝ) : 0 ≤ clipWeight w := le_max_left _ _
 theorem clipWeight_le_one (w : ℝ) : clipWeight w ≤ 1 :=
   max_le zero_le_one (min_le_left _ _)
 
-/-- `U_{2,n} = (A_{2,n} V_n + B_{2,n} U_{1,n}) / R_{2,n}` of (A.55), as a mixture with weight
+/-- `U_{2,n} = (A_{2,n} V_n + B_{2,n} U_{1,n}) / R_{2,n}` of (E55), as a mixture with weight
 `B_{2,n}/R_{2,n}` on the uniform law. -/
 def outerReference [Nonempty Ω] (V : PMF Ω) (N lam τ K : ℝ) : PMF Ω :=
   mixtureLaw (clipWeight (outerB N lam τ / outerR N lam τ K)) (clipWeight_nonneg _)
     (clipWeight_le_one _) V (PMF.uniformOfFintype Ω)
 
-/-- (A.56): `1 ≤ R_{2,n} ≤ K_n + τ N`. -/
+/-- (E56): `1 ≤ R_{2,n} ≤ K_n + τ N`. -/
 theorem outerR_bounds {N lam τ K : ℝ} (hK : 1 ≤ K) (hτ : 0 ≤ τ) (hN : 0 ≤ N)
     (hl0 : 0 ≤ lam) (hl1 : lam ≤ 1) :
     1 ≤ outerR N lam τ K ∧ outerR N lam τ K ≤ K + τ * N := by
@@ -1775,7 +1775,7 @@ theorem outerWeight_mem {N lam τ K : ℝ} (hK : 1 ≤ K) (hτ : 0 ≤ τ) (hN :
   · exact div_nonneg hB hRpos.le
   · rw [div_le_one hRpos]; unfold outerR; linarith
 
-/-- **(A.55)–(A.56), abstract form.** If `P̄ ≤ K V` atomwise with `K ≥ 1` and `‖P - P̄‖_TV ≤ τ`,
+/-- **(E55)–(E56), abstract form.** If `P̄ ≤ K V` atomwise with `K ≥ 1` and `‖P - P̄‖_TV ≤ τ`,
 then the repaired law `P' = (1 - λ)P + λU` satisfies `P' ≤ R₂ U₂` atomwise, where `U₂` is the
 outer reference and `1 ≤ R₂ ≤ K + τ N`, `N = |Ω|`. -/
 theorem outer_domination [Nonempty Ω] (P Pbar V : PMF Ω) {K τ lam : ℝ} (hK : 1 ≤ K)
@@ -1816,7 +1816,7 @@ theorem outer_domination [Nonempty Ω] (P Pbar V : PMF Ω) {K τ lam : ℝ} (hK 
     mul_le_mul_of_nonneg_left hPx (by linarith)
   nlinarith
 
-/-- The atomwise domination of (A.55) on every event. -/
+/-- The atomwise domination of (E55) on every event. -/
 theorem outer_domination_event [Nonempty Ω] (P Pbar V : PMF Ω) {K τ lam : ℝ} (hK : 1 ≤ K)
     (hτ : 0 ≤ τ) (hl0 : 0 ≤ lam) (hl1 : lam ≤ 1)
     (hcomp : ∀ x, mass Pbar x ≤ K * mass V x) (hTV : totalVariation P Pbar ≤ τ)
@@ -1834,7 +1834,7 @@ theorem outer_domination_event [Nonempty Ω] (P Pbar V : PMF Ω) {K τ lam : ℝ
   · exact h x
   · simp
 
-/-- The domination of (A.55) for the associated measures, on every event (the form taken by
+/-- The domination of (E55) for the associated measures, on every event (the form taken by
 `KS1694Extension.numerical_extension_private`). -/
 theorem outer_domination_measure [Nonempty Ω] [MeasurableSpace Ω] [MeasurableSingletonClass Ω]
     (P Pbar V : PMF Ω) {K τ lam : ℝ} (hK : 1 ≤ K) (hτ : 0 ≤ τ) (hl0 : 0 ≤ lam)
@@ -1860,7 +1860,7 @@ theorem outer_domination_measure [Nonempty Ω] [MeasurableSpace Ω] [MeasurableS
   · simp only [Set.indicator, hx, if_true]; exact h x
   · simp [Set.indicator, hx]
 
-/-- (A.56): `K_n + τ_n^{in} 2^n ≤ 5 e^{b_σ n + 2ξ}` for `K_n = 4e^{b_σ n + 2ξ}`,
+/-- (E56): `K_n + τ_n^{in} 2^n ≤ 5 e^{b_σ n + 2ξ}` for `K_n = 4e^{b_σ n + 2ξ}`,
 `τ_n^{in} = e^{-10n}`, `b_σ, ξ ≥ 0`. -/
 theorem outer_envelope_rate (n : ℕ) {bσ ξ : ℝ} (hb : 0 ≤ bσ) (hξ : 0 ≤ ξ) :
     4 * Real.exp (bσ * n + 2 * ξ) + Real.exp (-10 * n) * 2 ^ n ≤
@@ -1876,7 +1876,7 @@ theorem outer_envelope_rate (n : ℕ) {bσ ξ : ℝ} (hb : 0 ≤ bσ) (hξ : 0 �
   have h3 : 1 ≤ Real.exp (bσ * n + 2 * ξ) := Real.one_le_exp (by positivity)
   linarith
 
-/-- **(A.55)–(A.56)** with the paper's constants on the label space `{±1}^n`: from
+/-- **(E55)–(E56)** with the paper's constants on the label space `{±1}^n`: from
 `P̄ ≤ K_n V_n`, `K_n = 4e^{b_σ n + 2ξ}`, and `‖P - P̄‖_TV ≤ e^{-10n}`, the repaired law
 `P' = (1 - λ_n)P + λ_n U_{1,n}` satisfies `P' ≤ R₂ U₂` with `1 ≤ R₂ ≤ 5e^{b_σ n + 2ξ}`. -/
 theorem outer_domination_labels (n : ℕ) (P Pbar V : PMF (Fin n → Bool)) {bσ ξ lam : ℝ}
@@ -1912,7 +1912,7 @@ variable {Z E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 omit [FiniteDimensional ℝ E] [Nontrivial E] in
 /-- On a ball where the chart is a gapped top eigenvector, any top eigenvector (in particular the
-tie-broken one) is `±` the chart: the hypothesis `hφu` of Lemma 8.16. -/
+tie-broken one) is `±` the chart: the hypothesis `hφu` of Lemma 8.11. -/
 theorem topEigvec_eq_or_neg (T : E →L[ℝ] E) (hT : (T : E →ₗ[ℝ] E).IsSymmetric) {g : ℝ}
     (hg : 0 < g) {u v : E} (hu : IsGappedTopEigvec T g u) (hv : IsTopEigvec T v) :
     v = u ∨ v = -u :=
@@ -1922,9 +1922,9 @@ variable [MeasurableSpace Z] [MeasurableSpace E] [BorelSpace E]
 
 omit [FiniteDimensional ℝ E] [Nontrivial E] in
 /-- With the measurable tie-broken eigenvector, the pair kernel is measurable in the latent
-variable, so the comparison law (8.45) is the law of a latent Gibbs draw, its randomly signed
+variable, so the comparison law (8.38) is the law of a latent Gibbs draw, its randomly signed
 decoding and Gaussian noise: the powered law built from the normalized latent Gibbs law (the
-object of Lemma 8.21 in `KSGaussianEnvelope`) equals the law with density `fullDensity`. -/
+object of Lemma 8.17 in `KSGaussianEnvelope`) equals the law with density `fullDensity`. -/
 theorem fullLaw_eq_poweredGaussianLaw (ν : Measure Z) (s : Z → ℝ) (hs : Measurable s)
     (hZ0 : densityNormalizer ν (fun z => ENNReal.ofReal (Real.exp (s z))) ≠ 0)
     (hZtop : densityNormalizer ν (fun z => ENNReal.ofReal (Real.exp (s z))) ≠ ∞)
@@ -1958,7 +1958,7 @@ theorem topEigvec_comparison_ready [TopologicalSpace Z] [OpensMeasurableSpace Z]
 
 end TieRule
 
-/-! ## The sketch family of Lemma 8.13 -/
+/-! ## The sketch family of Lemma 8.8 -/
 
 section Sketch
 

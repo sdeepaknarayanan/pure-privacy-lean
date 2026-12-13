@@ -7,8 +7,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 /-!
 # Numerical decoding on the omitted subspace
 
-Algorithm A.48 uses the degree-four recovery program and exact rational plane
-rotations. For Lemma A.49 (`lem:approxdecoding`), an elementary dimension
+Algorithm A48 uses the degree-four recovery program and exact rational plane
+rotations. For Lemma A49 (`NumericalDecode`), an elementary dimension
 argument compares the largest discarded diagonal entry with the corresponding
 eigenvalue of the reference matrix.
 -/
@@ -175,7 +175,7 @@ private theorem rational_offDiagonal_frob {X : Matrix (Fin d) (Fin d) ℚ} {ε :
   have hXR : (offDiagonalEnergy X : ℝ) ≤ (ε : ℝ) ^ 2 := by exact_mod_cast hX
   exact (Real.sqrt_le_sqrt hXR).trans_eq (Real.sqrt_sq (by exact_mod_cast hε))
 
-/-- The finite subspace step of A.48 returns the rational projector represented by its
+/-- The finite subspace step of A48 returns the rational projector represented by its
 exact orthonormal columns. -/
 def spectralProjector (A : Matrix (Fin d) (Fin d) ℚ) (δ : ℚ) (r : ℕ) : Matrix (Fin d) (Fin d) ℚ :=
   let V := rationalSpectralColumns A (δ / (d : ℚ)) r
@@ -348,14 +348,14 @@ theorem spectralProjector_complement (hd : 0 < d) {r : ℕ} (hr : 0 < r)
   change v ⬝ᵥ (M *ᵥ v) ≤ hM.eigenvalues₀ j₀ + 2 * γ + (δ : ℝ)
   linarith only [hεsmall, hDz, hzClose, hwClose, hwM, hvDiag, hvClose, hvClose']
 
-/-- Apply the two finite steps of Algorithm A.48 at the precisions of Lemma A.49. -/
+/-- Apply the two finite steps of Algorithm A48 at the precisions of Lemma A49. -/
 def approximateDecodeWith (solve : SoS.Solver.Input → SoS.Solver.Output)
     (Z : Fin k → Matrix (Fin d) (Fin d) ℚ) (θ : Fin k → ℚ) (η B : ℚ) (r : ℕ) :
     Matrix (Fin d) (Fin d) ℚ :=
   (runRecoveryWith solve Z θ (3 * η / 2) B (η / 16)).elim 0
     (fun out => spectralProjector (readRecovery d out) (η / 16) r)
 
-/-- Lemma A.49 (`lem:approxdecoding`) for positive rank. The index `r` of
+/-- Lemma A49 (`NumericalDecode`) for positive rank. The index `r` of
 `eigenvalues₀` is the paper's `λ_{r+1}`. -/
 theorem approximateDecode_correct
     (solve : SoS.Solver.Input → SoS.Solver.Output)
@@ -410,7 +410,7 @@ theorem approximateDecode_correct
       hM hErr v hv hvNull
     exact ⟨hi, by simpa only [hδR] using h⟩
 
-/-- The corresponding column output of Algorithm A.48, used to express projected
+/-- The corresponding column output of Algorithm A48, used to express projected
 data in coordinates of the computed subspace. -/
 def approximateColumnsWith (solve : SoS.Solver.Input → SoS.Solver.Output)
     (Z : Fin k → Matrix (Fin d) (Fin d) ℚ) (θ : Fin k → ℚ) (η B : ℚ) (r : ℕ) :
@@ -438,7 +438,7 @@ theorem approximateColumns_orthonormal (solve : SoS.Solver.Input → SoS.Solver.
     exact rationalSpectralColumns_orthonormal hd _ (readRecovery_isSymm d out)
       (div_pos (div_pos hη (by decide)) (by exact_mod_cast hd)) r
 
-/-- One verified solver gives the A.49 guarantee uniformly in all decoder parameters. -/
+/-- One verified solver gives the A49 guarantee uniformly in all decoder parameters. -/
 theorem exists_approximateDecoder :
     ∃ (C : ℕ) (solve : SoS.Solver.Input → SoS.Solver.Output),
       Turing.MultiTapeTM.ComputableInTimeAndSpace solve SoS.Solver.encInput SoS.Solver.encOutput

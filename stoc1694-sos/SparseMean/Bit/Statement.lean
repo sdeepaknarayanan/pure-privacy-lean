@@ -5,11 +5,11 @@ import CslibFrontier.Privacy.DifferentialPrivacy.Basic
 import Cslib.Probability.PMF
 
 /-!
-# Theorem 10.1 in the bit model: statement (M4.0, for review)
+# Theorem 10.1 in the bit model: statement
 
 This file states Theorem 10.1 (`thm:sparse-main`, private sparse mean estimation) for one
 multitape Turing machine, in the style of `MaxCut/Statement.lean`. It reuses the definitions of
-`SparseMean/Statement.lean` (M1) for the Gaussian model, corruptions, `η = cα/√log(1/α)` and the
+`SparseMean/Statement.lean` for the Gaussian model, corruptions, `η = cα/√log(1/α)` and the
 sample-size bound, and adds the encodings, the record map `π` and the machine model.
 
 ## Conventions
@@ -17,7 +17,7 @@ sample-size bound, and adds the encodings, the record map `π` and the machine m
 * **Inputs.** An input is the public parameters `(k, d, R, ε, α, β)`, with `k, d` in binary and
   `R, ε, α, β` rational, then the number `ℓ₀` of binary digits after the point, then the records.
   A record is a list of integers `z`, standing for the coordinates `z 2^{-ℓ₀}`. Each coordinate is
-  written as in `def:sparse-record-map` (`numerical_implementation.tex` lines 67–68): its sign,
+  written as in `def:formal-sparse-record-map` (Appendix A.6): its sign,
   then the binary digits of its absolute value, with exactly `ℓ₀` digits after the binary point
   (`encCoord`). The number of records is the sample size `n`; it is not written separately. A
   data set `X : Fin n → Fin d → ℤ` is the input `records X`.
@@ -29,7 +29,7 @@ sample-size bound, and adds the encodings, the record map `π` and the machine m
   `coins |x|` fair coins.
 * **One machine.** `A`, `coins`, `K` and `D` are chosen once, after the absolute constants `C, c`
   and before all parameters. So the exponent `D` is absolute, and the parameters are read from the
-  input. The paper's bound `poly(n, d, ℓ)` (`numerical_implementation.tex` lines 4–5, 453–467)
+  input. The paper's bound `poly(n, d, ℓ)` (Appendix A.6)
   holds under the sample-size condition. Since `|x| ≥ n + d` for well-formed inputs with `n ≥ 1`,
   it is a bound `K (|x| + 1)^D`. On the other inputs the machine must still stop within the bound.
 * **Parameter tests** (a deviation from the paper's algorithm). The natural running time is also
@@ -38,11 +38,11 @@ sample-size bound, and adds the encodings, the record map `π` and the machine m
   `α² n ≥ 1` and `log₂(1/β) ≤ n`. The tests are implied by the sample-size condition
   `n ≥ C · sampleBound`. If one fails, the machine outputs a constant. The tests read only the
   parameters and `n`, which neighboring data sets share, so privacy is unaffected.
-* **The rational `η`** (`numerical_implementation.tex` lines 30–39). The algorithm replaces
+* **The rational `η`** (Appendix A.6). The algorithm replaces
   `η = cα/√log(1/α)` by a rational upper bound, and the analysis only uses that this rational
   lies between `η` and `2η`. Here it is a function `etaQ` of `α`, chosen with the algorithm and
   constrained to that range.
-* **Record map `π`** (`def:sparse-record-map`, lines 54–64). `ℓ₀` is the least nonnegative
+* **Record map `π`** (`def:formal-sparse-record-map`). `ℓ₀` is the least nonnegative
   integer with `2^{-ℓ₀} ≤ etaQ(α) / (20 k)` (`meshOf`), and `R̄` is a rational with
   `R + 2√d + √(2 log(8n/β)) ≤ R̄ ≤ R + 2√d + √(2 log(8n/β)) + 1` (`RbarOK`). Then `π(x) = 0` if
   some `|x_j| > R̄`; otherwise `π(x)_j` is the largest multiple of `2^{-ℓ₀}` that is at most `x_j`.
@@ -50,7 +50,7 @@ sample-size bound, and adds the encodings, the record map `π` and the machine m
   The algorithm does not receive `R̄`.
 * **Privacy domain.** Privacy is stated for every `ℓ₀` and every data set of `n` records of `d`
   integers, not only for those in the image of `π`. The image of `π` is contained in this
-  domain. This is the use of `fact:dp-closure` in lines 188–190.
+  domain. This is the use of `fact:dp-closure` for recordwise preprocessing.
 * **Utility.** As in `SparseMean.Theorem10_1_Law`, in sequential form: a set `Gdata` of Gaussian
   samples of probability at least `1 - β/2`, and for every `X⋆ ∈ Gdata`, every `η₀ ≤ η` and every
   `η₀`-corruption `X` of `X⋆` (chosen after seeing `X⋆`), the algorithm on the records `π(X)`
@@ -163,7 +163,7 @@ def lawOf (A : Inst × List Bool → List ℚ) (coins : ℕ → ℕ) (x : Inst) 
 /-! ### The record map `π` -/
 
 /-- `ℓ₀`: the least nonnegative integer with `2^{-ℓ₀} ≤ η / (20 k)`, that is, with
-`2^{ℓ₀} ≥ 20 k / η` (`def:sparse-record-map`, line 56). -/
+`2^{ℓ₀} ≥ 20 k / η` (`def:formal-sparse-record-map`). -/
 def meshOf (k : ℕ) (η : ℚ) : ℕ := Nat.clog 2 ⌈(20 * k / η : ℚ)⌉₊
 
 /-- `R̄` is admissible: `R + 2√d + √(2 log(8n/β)) ≤ R̄ ≤ R + 2√d + √(2 log(8n/β)) + 1`. -/
@@ -172,7 +172,7 @@ def RbarOK (R : ℝ) (n d : ℕ) (β : ℝ) (Rb : ℝ) : Prop :=
     Rb ≤ R + 2 * Real.sqrt d + Real.sqrt (2 * Real.log (8 * n / β)) + 1
 
 open Classical in
-/-- The record map `π = π_{ℓ₀, R̄}` (`def:sparse-record-map`), as the integers `2^{ℓ₀} π(x)_j`:
+/-- The record map `π = π_{ℓ₀, R̄}` (`def:formal-sparse-record-map`), as the integers `2^{ℓ₀} π(x)_j`:
 `π(x) = 0` if some `|x_j| > R̄`, and otherwise `π(x)_j` is the largest multiple of `2^{-ℓ₀}` that
 is at most `x_j`. -/
 def roundRec {d : ℕ} (ℓ₀ : ℕ) (Rb : ℚ) (x : Vec d) : Fin d → ℤ :=

@@ -69,7 +69,7 @@ theorem DnRat_spec {d : ℕ} (q : ℕ) (a : Fin d → ℚ) :
   refine ⟨h.2.2.1, ?_⟩
   linarith [h.2.1, h.2.2.2]
 
-/-- Extend the rational computation to the real function required by Lemma A.31.
+/-- Extend the rational computation to the real function required by Lemma A31.
 An input without rational coordinates takes the exact norm. -/
 noncomputable def Dn {d : ℕ} (q : ℕ) (x : EuclideanSpace ℝ (Fin d)) : ℝ := by
   classical
@@ -104,7 +104,7 @@ theorem Dn_spec {d : ℕ} (q : ℕ) :
   · rw [Dn, dif_neg h]
     exact ⟨le_rfl, le_add_of_nonneg_right (by positivity)⟩
 
-/-- Lower endpoint for the rational approximation of the A.34 scale. -/
+/-- Lower endpoint for the rational approximation of the A34 scale. -/
 def shatRat (bits : ℕ) (v : ℚ) : ℚ := (sqrtRat bits v).1
 
 private theorem shat_scaled_error (kRef e : ℕ) {v : ℚ} (hv : 0 ≤ v) {B : ℝ}

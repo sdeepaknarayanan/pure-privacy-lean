@@ -3,12 +3,12 @@ import SparseMean.Gibbs
 import Mathlib.Analysis.Convex.Measure
 
 /-!
-# The score (Lemma 10.15, `lem:sparse-score`) and volume growth (Lemma 10.18)
+# The score (Lemma 10.13, `lem:sparse-score`) and volume growth (Lemma 10.16)
 
 * `score_neighbor_le`, `score_abs_sub_le`: sensitivity `1`.
 * `score_sublevel_convex`, `score_sublevel_null`: convex, hence null-measurable, sublevel sets.
 * `score_ball`: the ball of minimal scores.
-* `volume_lemma`: Lemma 10.18 (`lem:sparse-volume`).
+* `volume_lemma`: Lemma 10.16 (`lem:sparse-volume`).
 -/
 
 open MeasureTheory
@@ -43,7 +43,7 @@ theorem score_spec {k : ℕ} {R η : ℝ} {A : Vec d →ₗ[ℝ] Vec m} {X : Fin
   · exact absurd (Set.mem_singleton_iff.1 h1) (ne_of_lt h)
   · exact h2
 
-/-- **Lemma 10.15**, sensitivity: `S_{X',L}(θ) ≤ S_{X,L}(θ) + 1` for neighbors. -/
+/-- **Lemma 10.13**, sensitivity: `S_{X',L}(θ) ≤ S_{X,L}(θ) + 1` for neighbors. -/
 theorem score_neighbor_le {k : ℕ} {R η : ℝ} {A : Vec d →ₗ[ℝ] Vec m} {X X' : Fin n → Vec d}
     (hXX : Neighbor X X') (L r : ℝ) (θ : Vec m) :
     score F k R η A X' L r θ ≤ score F k R η A X L r θ + 1 := by
@@ -53,7 +53,7 @@ theorem score_neighbor_le {k : ℕ} {R η : ℝ} {A : Vec d →ₗ[ℝ] Vec m} {
   · have := score_le_n (F := F) k R η A X' L r θ
     omega
 
-/-- **Lemma 10.15**, sensitivity `1`. -/
+/-- **Lemma 10.13**, sensitivity `1`. -/
 theorem score_abs_sub_le {k : ℕ} {R η : ℝ} {A : Vec d →ₗ[ℝ] Vec m} {X X' : Fin n → Vec d}
     (hXX : Neighbor X X') (L r : ℝ) (θ : Vec m) :
     |(score F k R η A X L r θ : ℝ) - score F k R η A X' L r θ| ≤ 1 := by
@@ -69,7 +69,7 @@ theorem l1Norm_convex_comb (x y : Vec d) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ 
   refine (l1Norm_add_le _ _).trans ?_
   rw [l1Norm_smul, l1Norm_smul, abs_of_nonneg ha, abs_of_nonneg hb]
 
-/-- **Lemma 10.15**, convex sublevel sets: `{θ : S_{X,L}(θ) ≤ t}` is convex for every real `t`. -/
+/-- **Lemma 10.13**, convex sublevel sets: `{θ : S_{X,L}(θ) ≤ t}` is convex for every real `t`. -/
 theorem score_sublevel_convex (k : ℕ) (R η : ℝ) (A : Vec d →ₗ[ℝ] Vec m) (X : Fin n → Vec d)
     (L r t : ℝ) : Convex ℝ {θ : Vec m | (score F k R η A X L r θ : ℝ) ≤ t} := by
   by_cases ht : (n : ℝ) ≤ t
@@ -121,7 +121,7 @@ theorem score_sublevel_null (k : ℕ) (R η : ℝ) (A : Vec d →ₗ[ℝ] Vec m)
   (score_sublevel_convex k R η A X L r t).nullMeasurableSet volume |>.mono_ac
     Measure.restrict_le_self.absolutelyContinuous
 
-/-- **Lemma 10.15**, the ball of minimal scores: if `x₀ ∈ M_T(X) ∩ 𝓑₁(L)` and `r ≤ R`, then
+/-- **Lemma 10.13**, the ball of minimal scores: if `x₀ ∈ M_T(X) ∩ 𝓑₁(L)` and `r ≤ R`, then
 `A(x₀) + r B_m ⊆ Θ = 3R B_m` and the score is at most `T` on this ball. -/
 theorem score_ball {k : ℕ} {R η : ℝ} {A : Vec d →ₗ[ℝ] Vec m} {X : Fin n → Vec d} {L r : ℝ}
     {T : ℕ} (hT : T ≤ n) {x0 : Vec d} (hx0 : x0 ∈ F.M k R η A X T ∩ l1Ball d L) (hrR : r ≤ R) :
@@ -154,7 +154,7 @@ def scoreVol (F : CertFamily) {n d m : ℕ} (k : ℕ) (R η Crob : ℝ) (A : Vec
   volume (Metric.closedBall (0 : Vec m) (3 * R) ∩
     {θ | (score F k R η A X L (delta0 Crob η) θ : ℝ) ≤ t * n})
 
-/-- `C_rob ψ(η + η') ≤ (η'/η) δ₀` for `3η ≤ η'` (proof of Lemma 10.18). -/
+/-- `C_rob ψ(η + η') ≤ (η'/η) δ₀` for `3η ≤ η'` (proof of Lemma 10.16). -/
 theorem psi_sum_le {Crob η η' : ℝ} (hC : 0 ≤ Crob) (hη : 0 < η) (hη64 : η ≤ 1 / 64)
     (h3 : 3 * η ≤ η') :
     Crob * psi (η + η') ≤ η' / η * delta0 Crob η := by
@@ -176,7 +176,7 @@ theorem psi_sum_le {Crob η η' : ℝ} (hC : 0 ≤ Crob) (hη : 0 < η) (hη64 :
           mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h2 hp) hC
       _ = η' / η * (Crob * psi (7 * η)) := by ring
 
-/-- **Lemma 10.18** (`lem:sparse-volume`, volume growth). Under the conclusions of Lemma 10.8,
+/-- **Lemma 10.16** (`lem:sparse-volume`, volume growth). Under the conclusions of Lemma 10.6,
 `‖A(x)‖₂ ≤ 2‖x‖₂` on `k`-sparse `x`, `f_X(L) ≤ (5/2) η n` and `L ≤ L⋆ + √k δ₀`:
 `V_{3η} ≥ vol(r B_m)`, `V_{η'} ≤ (9η'/η)^m vol(r B_m)` for `3η ≤ η' ≤ 1/8 - η`, and
 `V_{η'} ≤ (3R/δ₀)^m vol(r B_m)` for all `η'`. -/

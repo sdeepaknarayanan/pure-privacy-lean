@@ -2,7 +2,7 @@ import MaxCut.Compose
 import CslibFrontier.Privacy.DifferentialPrivacy.Basic
 
 /-!
-# Privacy of the algorithm's pipeline (`ASSEMBLY_PLAN.md`, item A4)
+# Privacy of the algorithm's pipeline
 
 The algorithm has four stages:
 * a data-free stage (the sketch), with law `P₀`;

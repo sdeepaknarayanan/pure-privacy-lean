@@ -9,9 +9,9 @@ set_option autoImplicit false
 
 /-!
 Executable categorical selection from a bounded fair-bit block.
-This is the cumulative-table step used in submitted Lemmas A.16 and A.19,
-"Pure privacy for structured problems in polynomial time", paper #1694,
-printed pp.213 and 218.
+This is the cumulative-table step used in Lemmas A16 and A19,
+"Pure privacy for structured problems in polynomial time",
+Appendix A.3.
 
 `selectTicket` scans integer masses. It never enumerates the ticket space.
 `expandedTickets` is used ONLY in the proof of its output law.

@@ -3,9 +3,9 @@ import SparseMean.SoS.Family
 /-!
 # The deficit for the sos-lean solver: definitions
 
-`SparseMean/Bit/DEFICIT.md` §0–§1, which replaces `def:sparse-cert`
-(`numerical_implementation.tex` lines 229–239). The program `𝒫^L_T` extends the program `𝒫_{X,T}`
-of M2 (`progSystem`) by:
+See `SparseMean/Bit/DEFICIT.md` §0–§1 and Appendix A.6 for the score used by
+the finite algorithm. The program `𝒫^L_T` extends the ideal program `𝒫_{X,T}`
+(`progSystem`) with the following variables and constraints:
 * the candidate indeterminates `μ̃, s, y, t ∈ ℝ^d` and `λ`;
 * the ball `B - ∑ v² ≥ 0` and the Boolean bounds `wᵢ ≥ 0`, `1 - wᵢ ≥ 0`;
 * the `ℓ₁`, norm and top-`k` constraints.

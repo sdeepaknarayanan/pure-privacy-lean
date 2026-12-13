@@ -5,7 +5,7 @@ import Solutions.SBMPartialSignRows
 import Solutions.SBMPartialSketchLaw
 import Solutions.KSRunAssembly
 
-/-! Construct the A.18 GLS questions directly from the sampler's bit inputs. -/
+/-! Construct the A18 GLS questions directly from the sampler's bit inputs. -/
 
 namespace PurePrivacy1694.SBMPartial.A18
 

@@ -2,7 +2,7 @@ import Solutions.KSA24MatCost
 
 set_option autoImplicit false
 
-/-! The lifted A.24 coefficient vector in row-major list coordinates. -/
+/-! The lifted A24 coefficient vector in row-major list coordinates. -/
 
 namespace PurePrivacy1694.KST81.A24
 
@@ -116,7 +116,7 @@ private theorem pc_coefEntry :
   have hy := cond ((pc_eq Codec.nat).comp (hi.pair hj)) hd (const 0)
   exact ratArithContract.sub.comp (hx.pair hy)
 
-/-- The row-major coefficient vector of the frozen lifted objective. -/
+/-- The row-major coefficient vector of the lifted objective. -/
 def runtimeCoef (m : ℕ) (W : List (List ℚ)) : List ℚ :=
   (List.range (dimA m)).map (coefEntry m W)
 

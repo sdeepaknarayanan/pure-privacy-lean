@@ -4,7 +4,7 @@ import Solutions.KSA28MemAccuracy
 
 set_option autoImplicit false
 
-/-! Correctness of one uniform rational weak-membership map for the A.28 lift. -/
+/-! Correctness of one uniform rational weak-membership map for the A28 lift. -/
 
 namespace PurePrivacy1694.KST81.A28
 

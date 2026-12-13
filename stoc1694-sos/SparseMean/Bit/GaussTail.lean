@@ -4,7 +4,7 @@ import SparseMean.Statement
 # Coordinate tails of the Gaussian samples
 
 These bounds give the event `‖X⋆ᵢ‖_∞ ≤ R̄` (for every sample `i`) used by the record map of
-`def:sparse-record-map` (`numerical_implementation.tex`, lines 54–64), for every admissible
+`def:formal-sparse-record-map` (Appendix A.6), for every admissible
 `R̄ ≥ R + 2√d + √(2 log(8n/β))`, outside a set of samples of probability at most `β/8`.
 
 * `gaussianReal_abs_sub_tail`: for `X ~ N(m, 1)` and `t ≥ 0`, `P(|X - m| ≥ t) ≤ 2 e^{-t²/2}`

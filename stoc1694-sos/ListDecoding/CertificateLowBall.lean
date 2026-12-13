@@ -3,7 +3,7 @@ module
 public import ListDecoding.ScoreSearchSound
 
 /-!
-# The finite low-scoring ball of A.59
+# The finite low-scoring ball of A59
 -/
 
 @[expose] public section

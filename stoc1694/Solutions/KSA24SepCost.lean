@@ -4,7 +4,7 @@ import Solutions.PolyElimination
 
 set_option autoImplicit false
 
-/-! Exact separation cost for the frozen lifted A.24 bodies. -/
+/-! Exact separation cost for the lifted A24 bodies. -/
 
 namespace PurePrivacy1694.KST81.A24
 
@@ -672,7 +672,7 @@ private theorem readSep_pointQuery (m : ℕ) (b : Bool) (y : Fin (dimA m) → �
       (m, b, List.ofFn y) := by
   simp [readSep, Cited.pointQuery, Cited.instanceCode, nameCode]
 
-/-- The exact frozen separation oracle is uniformly polynomial bit-time. -/
+/-- The exact separation oracle is uniformly polynomial bit-time. -/
 theorem poly_sepOracle {d γ ε : ℝ} : ∀ pub : A37Public d γ ε,
     ∃ s : List Bool → List Bool, PolyBit s ∧
       ∀ (m : ℕ) (b : Bool) (y : Fin (dimA m) → ℚ) (δ : ℚ),

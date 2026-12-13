@@ -3,7 +3,7 @@ import Solutions.SBMSamplerTransfer
 import Solutions.SBMGatedComposition
 
 /-!
-The exact final dyadic privacy repair in submitted (A.59)--(A.61), Lemma A.36.
+The exact final dyadic privacy repair in (E59)--(E61), Lemma A36.
 The simulator and comparison law are genuine PMFs. Their uniform TV approximation
 and comparison-law privacy are explicit inputs; the finite simulator itself is not
 constructed here. The repair coin is an executable threshold on exactly `29*n` bits.
@@ -213,7 +213,7 @@ theorem paper_repair_budget (n q0 : ℕ) (b : ℝ) (hb : 0 < b)
     _ ≤ _ := mul_le_mul_of_nonneg_left (uniformCanonical_mass_floor n x)
       (mul_nonneg (repairWeight_nonneg n q0) (by linarith))
 
-/-- Lemma A.36 on the large-size branch, for the actual dyadic repair PMF. -/
+/-- Lemma A36 on the large-size branch, for the actual dyadic repair PMF. -/
 theorem finite_uniform_repair_pureDP {D : Type*} (adj : D → D → Prop)
     (n q0 : ℕ) (P R : D → PMF (CanonicalLabel n)) (b ε : ℝ)
     (hb : 0 < b) (hb1 : b ≤ 1) (hq0 : 2 / b ≤ (q0 : ℝ))

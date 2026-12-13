@@ -5,8 +5,8 @@ set_option autoImplicit false
 /-!
 # Quadratic forms and the positive index of a symmetric matrix
 
-Interface for the eigenvalue-count step in the proof of Proposition 8.5 of
-STOC 2027 submission 1694 (printed p.70) and for Lemma 8.9 (p.69).
+Interface for the eigenvalue-count step in the proof of Proposition 8.2 of
+Section 8 and for Lemma 8.25.
 
 `PosIndexLE M p` says that every subspace on which the quadratic form of `M`
 is positive definite has dimension at most `p`. For a real symmetric matrix

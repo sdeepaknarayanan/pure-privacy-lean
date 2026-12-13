@@ -188,7 +188,7 @@ theorem momentBound_of_tensorConcentration {n d k : ℕ} {X : Data n d}
   simp only [map_add, add_mul]
   ring
 
-/-- Lemma 11.52's degree certificate at the original center after tensor concentration. -/
+/-- Lemma 11.41's degree certificate at the original center after tensor concentration. -/
 theorem subsample_momentBound {n d k : ℕ} {X : Data n d} {J G : Finset (Fin n)} {μ : Vec d}
     {M : ℝ} (hM : 0 ≤ M)
     (hJ : MomentBound X J μ (2 * k) ((100 / 99 : ℝ) * M ^ (2 * k)))
@@ -333,7 +333,7 @@ private theorem subsample_root_power (k : ℕ) (hk : 0 < k) :
   rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3), one_div,
     inv_mul_cancel₀ hN, Real.rpow_one]
 
-/-- Lemma 11.52's conclusions for a sampled set once the matrix concentration event holds. -/
+/-- Lemma 11.41's conclusions for a sampled set once the matrix concentration event holds. -/
 theorem subsample_certificates_of_tensorConcentration {n d k : ℕ} {X : Data n d}
     {J G : Finset (Fin n)} {μ : Vec d} {M : ℝ} (hG : G.Nonempty) (hk : 0 < k)
     (hM : 0 ≤ M)
@@ -492,7 +492,7 @@ def subsampleTrim {n d : ℕ} (k : ℕ) (X : Data n d) (I : Finset (Fin n))
     (μ : Vec d) (B : ℝ) : Finset (Fin n) :=
   I.filter fun i ↦ ‖X i - μ‖ ^ (2 * k) ≤ 100 * (d : ℝ) ^ k * B
 
-/-- Deterministic trimming in Lemma 11.52 retains at least 99 percent and a degree certificate
+/-- Deterministic trimming in Lemma 11.41 retains at least 99 percent and a degree certificate
 with exactly the required coefficient. -/
 theorem subsampleTrim_properties {n d k : ℕ} {X : Data n d} {I : Finset (Fin n)}
     {μ : Vec d} {B : ℝ} (hI : I.Nonempty) (hd : 0 < d) (hk : 0 < k) (hB : 0 < B)

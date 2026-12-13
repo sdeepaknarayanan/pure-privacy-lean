@@ -1,7 +1,7 @@
 import SparseMean.Statement
 
 /-!
-# The crossing mechanism (Lemma 10.12, `lem:sparse-crossing`)
+# The crossing mechanism (Lemma 10.10, `lem:sparse-crossing`)
 
 The finite exponential mechanism `expMass`, its likelihood-ratio bound (privacy), its tail
 bound (utility), and the properties of the crossing score `Γ`.
@@ -60,7 +60,7 @@ theorem expMass_le_exp_mul {s s' : Fin (J + 1) → ℝ} {lam : ℝ} (hlam : 0 �
         mul_le_mul_of_nonneg_left hden (by positivity)
     _ = _ := by rw [e]; ring
 
-/-- Tail of the exponential mechanism (proof of Lemma 10.12): if one of the scores vanishes, the indices of score above `τ = (log(J+1) + log(1/β))/λ` have total mass
+/-- Tail of the exponential mechanism (proof of Lemma 10.10): if one of the scores vanishes, the indices of score above `τ = (log(J+1) + log(1/β))/λ` have total mass
 at most `β`. -/
 theorem expMass_tail {s : Fin (J + 1) → ℝ} {lam : ℝ} (hlam : 0 < lam)
     {j0 : Fin (J + 1)} (hj0 : s j0 = 0) {β : ℝ} (hβ : 0 < β) :
@@ -99,7 +99,7 @@ theorem expMass_tail {s : Fin (J + 1) → ℝ} {lam : ℝ} (hlam : 0 < lam)
 theorem crossScore_nonneg (f : ℕ → ℝ) (b : ℝ) (j : ℕ) : 0 ≤ crossScore f b j := by
   unfold crossScore; split_ifs <;> exact le_max_right _ _
 
-/-- The crossing score has sensitivity `1` (proof of Lemma 10.12). -/
+/-- The crossing score has sensitivity `1` (proof of Lemma 10.10). -/
 theorem crossScore_lip {f f' : ℕ → ℝ} (h : ∀ i, |f i - f' i| ≤ 1) (b : ℝ) (j : ℕ) :
     |crossScore f b j - crossScore f' b j| ≤ 1 := by
   unfold crossScore
@@ -130,7 +130,7 @@ theorem crossScore_exists_zero {f : ℕ → ℝ} {b : ℝ} (hJ : f J ≤ b) :
     push Not at hprev
     exact max_eq_right (max_le (by linarith) (by linarith))
 
-/-- Reading off the conclusion of Lemma 10.12 from `Γ(j) ≤ τ`. -/
+/-- Reading off the conclusion of Lemma 10.10 from `Γ(j) ≤ τ`. -/
 theorem crossScore_le_imp {f : ℕ → ℝ} {b τ : ℝ} {j : ℕ} (h : crossScore f b j ≤ τ) :
     f j ≤ b + τ ∧ (1 ≤ j → b - τ ≤ f (j - 1)) := by
   unfold crossScore at h

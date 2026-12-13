@@ -3,7 +3,7 @@ module
 public import MaxCut.Rounding
 
 /-!
-# Lemma 9.16 (weighted propagation rounding): the expected cut
+# Lemma 9.13 (weighted propagation rounding): the expected cut
 
 For positive weights `bᵢ`, `wᵢ = bᵢ²`, `W = ∑ wᵢ` and seed probabilities `pwᵢ = wᵢ / W`, and for
 `L` valid in degree `6 + 2ℓ`:
@@ -164,7 +164,7 @@ theorem apply_cutPoly {L : Fnl n} (h1 : L 1 = 1) : L (cutPoly G) = objective G (
   rw [Finset.sum_div]
   exact Finset.sum_congr rfl fun k _ ↦ by ring
 
-/-- **Lemma 9.16**, averaged over the depth: for `L` valid in degree `6 + 2ℓ`, `ℓ ≥ 1`. -/
+/-- **Lemma 9.13**, averaged over the depth: for `L` valid in degree `6 + 2ℓ`, `ℓ ≥ 1`. -/
 theorem rounding_bound {ℓ : ℕ} (hℓ : 1 ≤ ℓ) {L : Fnl n} (hL : Valid L (6 + 2 * ℓ))
     (hb : ∀ i, 0 ≤ b i) (hW : 0 < weightSum b) {τ r : ℝ} (hτ : 0 ≤ τ) (hr0 : 0 ≤ r)
     (hr : (thresholdRank τ G : ℝ) ≤ r) :

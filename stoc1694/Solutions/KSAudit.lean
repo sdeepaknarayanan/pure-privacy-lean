@@ -14,8 +14,8 @@ import Solutions.KSOuterPrivacy
 import Solutions.KSFailureBound
 
 /-!
-Audit of the verified weak-SBM-recovery components in submission 1694.
-This is not a declaration that full Theorem 8.1 or its polynomial bit-time
+Audit of the verified weak-SBM-recovery components in Section 8 and Appendix A.4.
+This is not a declaration that full Theorem 1.1 or its polynomial bit-time
 guarantee has been proved. README.txt records the remaining statistical,
 powering, sampling, simulation and implementation obligations.
 -/
@@ -46,7 +46,7 @@ powering, sampling, simulation and implementation obligations.
 #print axioms KS1694Failure.a62_eventually_exponential
 
 
--- Theorem 8.1 development: proved mathematical dependencies, not an end-to-end claim.
+-- Theorem 1.1 development: proved mathematical dependencies, not an end-to-end claim.
 #print axioms KS1694Bernstein.exp_le_quadratic
 #print axioms KS1694SparseConcentration.lemma8_4
 #print axioms KS1694Graph.graphEquiv

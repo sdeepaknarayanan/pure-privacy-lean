@@ -2,7 +2,7 @@ import Solutions.SBMPartialSDPSeparation
 import Solutions.SBMPartialPSDCutCost
 import Solutions.KSA24SepCost
 
-/-! Bit cost of the exact separation oracle on the encoded A.18 query operands. -/
+/-! Bit cost of the exact separation oracle on the encoded A18 query operands. -/
 
 namespace PurePrivacy1694.SBMPartial.A18
 

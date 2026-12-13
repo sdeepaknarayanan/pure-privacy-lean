@@ -4,7 +4,7 @@ public import ListDecoding.RadialProjection
 public import ListDecoding.ScoreBisectionRuntime
 public import MaxCut.TM.Prim
 
-/-! Bit complexity of the exact rational radial projection in A.80. -/
+/-! Bit complexity of the exact rational radial projection in A80. -/
 
 @[expose] public section
 

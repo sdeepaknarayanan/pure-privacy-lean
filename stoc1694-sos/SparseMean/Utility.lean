@@ -2,13 +2,13 @@ import SparseMean.Privacy
 import SparseMean.Arith
 
 /-!
-# Utility of Algorithm 10.19 on the good events (proof of Theorem 10.1)
+# Utility of Algorithm 10.18 on the good events (proof of Theorem 10.1)
 
 * `accurate_of_good`: "Accuracy on the good events": on (E1)–(E4) step 5 is feasible and every
   minimizer is within `60 δ₀` of `μ⋆`.
 * `utility_fixed`: for a fixed sketch with (E1), fixed samples with (E2) and a fixed corruption,
-  (E3) and (E4) fail with probability at most `β/2` (Lemma 10.13 with `β/4`, Lemma 10.18 and
-  Fact 10.17 with `3η`, `ε/4`, `β/4`), under explicit sample-size conditions.
+  (E3) and (E4) fail with probability at most `β/2` (Lemma 10.11 with `β/4`, Lemma 10.16 and
+  Fact 10.15 with `3η`, `ε/4`, `β/4`), under explicit sample-size conditions.
 -/
 
 open MeasureTheory
@@ -84,7 +84,7 @@ theorem accurate_of_good {k : ℕ} (hk : 1 ≤ k) {R η Crob α : ℝ} {A : Vec 
 
 /-- (E3) and (E4) fail with probability at most `β/2`, for a fixed sketch satisfying (E1), fixed
 samples satisfying (E2) and a fixed `η`-corruption `X`, under the slack conditions of
-Lemma 10.13 and the conditions of Fact 10.17 in the form given by Lemma 10.18. -/
+Lemma 10.11 and the conditions of Fact 10.15 in the form given by Lemma 10.16. -/
 theorem utility_fixed {k : ℕ} (hk : 1 ≤ k) {R η ε β Crob α : ℝ} {A : Vec d →ₗ[ℝ] Vec m}
     {μs : Vec d} {X : Fin n → Vec d} (hn : 0 < n) (hR : 2 ≤ R) (hη : 0 < η)
     (hη64 : η ≤ 1 / 64) (hε : 0 < ε) (hβ : 0 < β) (hβ1 : β < 1) (hC : 0 < Crob)

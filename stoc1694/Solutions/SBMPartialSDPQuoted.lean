@@ -1,7 +1,7 @@
 import Solutions.SBMPartialSDPEvaluators
 import Solutions.SBMPartialSDPPostCost
 
-/-! Certified rational endpoints with actual PolyBit computation on quoted A.18 inputs. -/
+/-! Certified rational endpoints with actual PolyBit computation on quoted A18 inputs. -/
 
 namespace PurePrivacy1694.SBMPartial.A18
 

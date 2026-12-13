@@ -1,6 +1,6 @@
 # Lemma 4.1 statement
 
-The source is git revision `2e542b4e92c4c9fdcd2f1334ffddf88bb6ff5670`, `sections/privacy_amp/main.tex`, the lemma labeled `lem:privacy_amplification`, and the mechanism paragraph at the start of `sections/privacy_amp/proof.tex`.
+See Section 4 and Appendix A.2. The [statement](Solutions/Lemma41Statement.lean) and [proof](Solutions/Lemma41.lean) cover both forms of the lemma.
 
 ## Inputs and mechanism
 
@@ -13,14 +13,11 @@ The source is git revision `2e542b4e92c4c9fdcd2f1334ffddf88bb6ff5670`, `sections
 
 - An `ε₀`-pure-DP input family yields an `α ε₀`-pure-DP output family.
 - For every dataset and unit vector `v₀`, and each `a ∈ (0,1]`, utility assumes probability at least `1 − β` for `|⟪v,v₀⟫| ≥ a` under the original law. Under the transformed law the threshold is `c₀ a α min(log(1/β)/n,1)` and the success probability is at least `1 − exp(−n) − 4 exp(−c₁ a² α² n min(1,log(1/β)²/n²))`.
-- The positive-dimension assumption makes the older exponent in `eb5d2df`, `−c₁ a² α² min(n,log(1/β)²/n)`, equal to the expression above. The Lean statement uses the exact `n * min 1 …` expression from HEAD. The utility threshold and the exponential consequence carry the same mathematical content in both revisions.
+- Since $n>0$, the factor $n\min\{1,(\log(1/\beta)/n)^2\}$ is $\min\{n,\log^2(1/\beta)/n\}$.
 
 ## Zero-mass components in the proof
 
-HEAD comments out the submitted handling of conditional laws when one sign
-component or the bad event has probability zero. The existing Lemma 4.2
-proof works with restricted measures and positive normalizing constants
-where needed. The main lemma allows these zero-mass cases.
+Lemma 4.2 uses restricted measures and normalizes only when the mass is positive. A sign component or the bad event may therefore have probability zero.
 
 ## Exponential consequence
 

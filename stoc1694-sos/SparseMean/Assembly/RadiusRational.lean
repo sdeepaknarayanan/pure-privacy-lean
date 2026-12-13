@@ -7,11 +7,11 @@ import SparseMean.Bit.RadiusLaw
 
 The radius machine needs rational inputs. This file supplies them.
 
-1. **Rational grids.** `radius_select_abs` (`RadiusDeficit.lean`) uses M1's grids with step `√k`.
+1. **Rational grids.** `radius_select_abs` (`RadiusDeficit.lean`) uses the ideal law's grids with step `√k`.
    Here the grids have a general step `h ≥ 0` and a general fine ratio `δ > 0`
    (`coarseGridH h j = j h`, `fineGridH h δ Lc j = max 0 (Lc - h) + j h δ`), and
    `radius_select_step` is `radius_select_abs` with `√k` replaced by `h` and `δ₀` by `δ`.
-   `radius_select_rat` takes rational `h ∈ [√k, 2√k]` and `δ ∈ [δ₀, 2δ₀]`, keeps M1's hypotheses
+   `radius_select_rat` takes rational `h ∈ [√k, 2√k]` and `δ ∈ [δ₀, 2δ₀]`, keeps the ideal law's hypotheses
    (S) and the number of fine steps, and concludes `L̂ ≤ ‖μ⋆‖₁ + 4 √k δ₀`
    (`RadiusGoodF … (4 δ₀)`). The grid points are the rationals `coarseGridQ`, `fineGridQ`.
    `stepQ k = ⌊√k⌋ + 1` is a rational step in `[√k, 2√k]` for `k ≥ 1`.
@@ -216,7 +216,7 @@ theorem radius_select_step {n Jc Jf : ℕ} {f : ℝ → ℝ} {η a β h δ C0 : 
 
 open Classical in
 /-- **Radius selection on rational grids.** The step `h` and the fine ratio `δ` are rationals with
-`√k ≤ h ≤ 2√k` and `δ₀ ≤ δ ≤ 2δ₀`; the hypotheses are M1's: (W), (S) with `C₀ √k`, the coarse
+`√k ≤ h ≤ 2√k` and `δ₀ ≤ δ ≤ 2δ₀`; the hypotheses are the ideal law's: (W), (S) with `C₀ √k`, the coarse
 reach `‖μ⋆‖₁ ≤ J_c √k` and `J_f ≥ (1 + C₀)/δ₀ + 1`. The grid points are the rationals
 `fineGridQ h δ (coarseGridQ h j₁) j₂`, and the bad pairs, whose radius fails
 `f L̂ ≤ (5/2) η n` or `L̂ ≤ ‖μ⋆‖₁ + 4 √k δ₀`, have mass at most `β`. -/

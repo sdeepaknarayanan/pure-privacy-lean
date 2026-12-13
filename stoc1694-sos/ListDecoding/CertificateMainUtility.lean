@@ -4,7 +4,7 @@ public import ListDecoding.CertificateRawDecoder
 public import ListDecoding.CertificateVarianceRows
 public import ListDecoding.CertificateBiasMomentBudget
 
-/-! The A.64 utility estimate from the actual main score certificate rows. -/
+/-! The A64 utility estimate from the actual main score certificate rows. -/
 
 @[expose] public section
 
@@ -17,7 +17,7 @@ namespace ListDecoding.RawCertificate
 
 set_option maxHeartbeats 2000000 in
 /-- A raw main certificate with the source's overlap and sketch accuracy
-guarantees A.64 for the native numerical decoder. The public envelope covers
+guarantees A64 for the native numerical decoder. The public envelope covers
 the local Gram sizes and the full linear numerical defect. -/
 theorem certificateDecode_of_rawCertificate
     (a : Layout) (data : ℕ → ℕ → ℚ) (m cap gramScale κ η R : ℚ)

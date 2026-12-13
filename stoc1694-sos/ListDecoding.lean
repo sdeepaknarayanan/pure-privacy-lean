@@ -171,23 +171,23 @@ public import ListDecoding.Theorems
 /-!
 # Section 11 of Pure privacy for structured problems in polynomial time
 
-Theorem 11.58 (`thm:mainprecise`) uses the rational machine interface of
-Theorem A.80 (`thm:completeimplementation`) with the sample bound from A.73
-(`thm:efficientsubspace`). The common rational wrapper calls this machine for Theorems 11.6 and 11.7
-(`thm:mainadditive`, `thm:mainstrong`) and all four distributional corollaries.
+The finite-bit version of Theorem 11.47 (`theorem11_58`) uses (A.1) in Appendix A.7.
+For even `t ≥ 4` the formal block size uses `r^t` instead of the sharper `r^(t/2)`
+in Section 11.9.1. The same rational program underlies the Appendix A.7 versions
+of Theorems 11.6 and 11.7 and the four distributional corollaries.
 
 The explicit inputs are Candès–Plan's random sign restricted isometry (Theorem
 2.3), the matrix concentration bounds of Tropp (Theorems 1.3 and 1.4) with
 Gross–Nesme (Section D), and Ghazi–Kumar–Manurangsi's DensestBall guarantee
 (Theorem 62). Sampling and counting use Hopkins–Kamath–Majid–Narayanan
-(Definition 4.3 and Lemmas 4.4 and 4.5, manuscript Definition A.8 and Lemmas A.9
-and A.10). The finite-bit fair-coin versions of the three machine contracts are
+(Definition 4.3 and Lemmas 4.4 and 4.5, local steps A8, A9
+and A10). The finite-bit fair-coin versions of the three machine contracts are
 assumed. The distributional results additionally use Hopkins–Li (Lemma 4.1),
 Diakonikolas–Kane–Pensia (Definition 1.2 and Theorem 1.4, for bounded covariance)
 and Diakonikolas–Hopkins–Pensia–Tiegel (Theorem 1.6, for sub-Gaussian inliers).
 The SoS solver is the verified solver from the pinned dependency.
 
-The two searches of Algorithm 11.57 (`alg:complete`) use a rational affine
+The two searches of Algorithm 11.46 (`alg:complete`) use a rational affine
 matrix lift and verified degree-two solver calls. The block spread is
 searched by feasibility bisection. The spectral step uses signed degree-four
 Gram recovery and an exactly orthonormal rational Jacobi frame. Independent
@@ -196,13 +196,13 @@ tapes implement the score and per-block draws. Radial clipping uses
 conservative rational bisection.
 
 The score oracle estimates the deficit at a nearby dyadic query and tests
-geometric membership at the original rational point. The bounded A.9 sample
+geometric membership at the original rational point. The bounded A9 sample
 is translated by its call's center, including local zero on timeout.
-DensestBall sees a canonically encoded multiset under the approved contract.
+DensestBall sees a canonically encoded multiset under the contract.
 A fixed cap field is unnecessary in that interface. The length-dependent
 allocation dominates the exact coin prefix for every adaptive call. The
 main wrapper uses a rational sample gate and a binary logarithm bound for its
 block count. The distributional corollaries apply the proved public
 recordwise dyadic rounding map. `STATEMENT_NOTES.md` gives the source
-locations, finite arithmetic, and proof of the approved timeout deviation.
+locations, finite arithmetic, and proof of the timeout deviation.
 -/

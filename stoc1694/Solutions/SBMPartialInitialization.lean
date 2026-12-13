@@ -67,7 +67,7 @@ theorem edgeCount_range {n : ℕ} (G : Graph n) : edgeCount G ∈ Icc 0 (n.choos
       _ = pairMass n := by simp [pairMass]
       _ = _ := pairMass_eq_choose n
 
-/-- The exact scheduled A.19 release, on any statistic with the stated
+/-- The exact scheduled A19 release, on any statistic with the stated
 range, sensitivity, and certified approximation at the public precision. -/
 theorem scheduledRelease_spec {D : Type*} (n : ℕ) (hn : 2 ≤ n) (ε₀ : ℚ) (hε₀ : 0 < ε₀)
     (Δ : ℕ) (hΔ : 0 < Δ) (adj : D → D → Prop) (T : D → ℝ) (center : D → ℚ)

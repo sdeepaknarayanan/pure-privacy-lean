@@ -7,16 +7,16 @@ import Solutions.KSBalancing
 set_option autoImplicit false
 
 /-!
-# Lemma 8.8, first part: the walk witness under every balanced labelling
+# Lemma 8.24, first part: the walk witness under every balanced labelling
 
-Source: STOC 2027 submission 1694, Lemma 8.8 and (8.15), printed pp.68-69.
+See Lemma 8.24 and (8.58).
 
-Lemma 8.6 gives the walk witness `σᵀ W_G H_G W_G σ / n ≥ α_w` with probability
+Lemma 8.22 gives the walk witness `σᵀ W_G H_G W_G σ / n ≥ α_w` with probability
 tending to one under UNIFORMLY RANDOM labels. This file transfers it to every
 BALANCED labelling, with `α_w / 2` in place of `α_w`.
 
 The argument, for a matrix-valued map `F` of graphs with the row, column and
-edge-sensitivity bounds of Lemma 8.7 and with permutation equivariance:
+edge-sensitivity bounds of Lemma 8.23 and with permutation equivariance:
 
 1. Chebyshev and averaging give one labelling `σ₀` with imbalance at most
    `4 √n` at which the witness has probability at least `1 / 2`.
@@ -358,7 +358,7 @@ private theorem balanced_witness_aux {d γ : ℝ} (hd : 0 < d) (hγ : γ ∈ Set
   exact balanced_witness_fixed (by omega) heven hd hγ h2 (hF n) (hEq n) hαw h3.le
     (h4.trans_le (min_le_left _ _)) (h4.le.trans (min_le_right _ _)) h5.le x hx
 
-/-- Lemma 8.8, first part (8.15): a walk witness of size `α_w` under uniformly
+/-- Lemma 8.24, first part (8.58): a walk witness of size `α_w` under uniformly
 random labels gives a walk witness of size `α_w / 2` under every balanced
 labelling, with probability at least `1 - ε` for all large even `n`. -/
 theorem balanced_witness {d γ : ℝ} (hd : 0 < d) (hγ : γ ∈ Set.Icc (0 : ℝ) 1)

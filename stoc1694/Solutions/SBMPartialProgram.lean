@@ -44,7 +44,7 @@ theorem walkProgram_run {S : Type} {q : ℕ} (step : S → BitBlock q → S)
       KST81.takeBlock_takeList_self, run, ih]
 
 /-- Read the independent scalar releases, then conditionally read the sign map
-and a finite grid walk. This is the single tape control flow used by A.21. -/
+and a finite grid walk. This is the single tape control flow used by A21. -/
 def partialProgram {R₁ R₂ A Y Ω : Type} {q₁ q₂ : ℕ}
     (scalar₁ : BitBlock q₁ → R₁) (scalar₂ : BitBlock q₂ → R₂)
     (accept : R₁ × R₂ → Bool) (fallback : Ω) (signCodec : BitCodec A)

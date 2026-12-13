@@ -489,7 +489,7 @@ theorem blockIndicatorWitness_of_momentBound (p : BlockSolverParams) (observatio
       _ = _ := by ring
   · exact blockInlierPoint_fixed_polynomials p observations I μ Q hk ht heven hD hMean hμ hQ hQeq
 
-/-- Certified blocks return rational moments and satisfy all three A.80
+/-- Certified blocks return rational moments and satisfy all three A80
 estimates at the actual public retention threshold. -/
 theorem solveBlockMoments_certified_estimates {solve : SoS.Solver.Input → SoS.Solver.Output}
     (hsolve : ∀ P : Problem, P.Valid → ∀ η γ : ℚ, 0 < η → 0 < γ → Correct P η γ (solve (P, η, γ)))

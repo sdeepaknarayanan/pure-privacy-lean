@@ -2,7 +2,7 @@ import Solutions.SBMSpectral
 import Solutions.SBMPartialStatement
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 
-/-! The power-column approximation used in Corollary A.20. -/
+/-! The power-column approximation used in Corollary A20. -/
 
 namespace SBM1694Spectral
 
@@ -311,7 +311,7 @@ open PurePrivacy1694SBMRounding
 
 variable {n : ℕ}
 
-/-- Binary length implements the exact logarithmic exponent of Corollary A.20. -/
+/-- Binary length implements the exact logarithmic exponent of Corollary A20. -/
 def spectralExponent (n : ℕ) (α : ℚ) : ℕ :=
   (⌈4 * (n : ℚ) / α⌉₊ - 1).size
 
@@ -496,7 +496,7 @@ private theorem labelingError_eq_error (y z : KSMain.Label n) (hn : 0 < n) :
     field_simp
     linarith
 
-/-- Corollary A.20: the exact rational power-column algorithm achieves the
+/-- Corollary A20: the exact rational power-column algorithm achieves the
 claimed recovery error. No real square root is evaluated by the algorithm. -/
 theorem spectralRound_accuracy (hn : 2 ≤ n) (X : Matrix (Fin n) (Fin n) ℚ)
     (hX : (spectralRealMatrix X).PosSemidef) (htrace : X.trace = (n : ℚ))

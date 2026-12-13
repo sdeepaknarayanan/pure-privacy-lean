@@ -4,7 +4,7 @@ import Solutions.KSRunWalk
 
 set_option autoImplicit false
 
-/-! Rational clamping bounds for the log-integral in Lemma A.28. -/
+/-! Rational clamping bounds for the log-integral in Lemma A28. -/
 
 namespace PurePrivacy1694.KST81.A28
 
@@ -12,7 +12,7 @@ open KSA37 KSField KSLogInt MeasureTheory Metric PolyComputable
 
 variable {d γ ε : ℝ}
 
-/-- The Gaussian normalization in (A.36), written in a form with an exact logarithm. -/
+/-- The Gaussian normalization in (E36), written in a form with an exact logarithm. -/
 noncomputable def a28Cσ (pub : A37Public d γ ε) (n : ℕ) : ℝ :=
   Real.exp ((n : ℝ) / 2 * Real.log ((n : ℝ) / (2 * Real.pi * (pub.prm.σ : ℝ) ^ 2)))
 

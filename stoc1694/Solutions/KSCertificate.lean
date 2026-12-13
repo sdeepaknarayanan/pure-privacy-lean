@@ -6,10 +6,10 @@ import Solutions.KSActualUsefulGraph
 set_option autoImplicit false
 
 /-!
-# Proposition 8.5, the half that holds on every graph
+# Proposition 8.2, the half that holds on every graph
 
-Source: STOC 2027 submission 1694, Proposition 8.5 and equation (8.12),
-printed p.67, with the constants derived on p.70.
+See Proposition 8.2 and equation (8.2) for the certificate bounds.
+The proof below gives explicit constants.
 
 For every choice of the fixed parameters `B, ℓ, k, t, K₀ > 0, s₀`, the
 certificate matrix `Q_G` of `Solutions/KSCertificateMatrix.lean` is symmetric,
@@ -22,12 +22,12 @@ The last theorem restates these facts in the exact form of the hypotheses
 score-sensitivity results, which index graphs by `KS1694Graph.GraphBits`.
 
 The final theorem `KS1694ActualUsefulGraph.lemma8_11_sbm_certQ` applies the
-existing Lemma 8.11 to this concrete matrix. Its only remaining hypothesis
+existing Lemma 8.6 to this concrete matrix. Its only remaining hypothesis
 about the matrix is the certificate probability.
 
-NOT proved here: the probabilistic half (8.13) of Proposition 8.5, that is,
+NOT proved here: the probabilistic half (8.3) of Proposition 8.2, that is,
 `λ₂(Q_G) ≤ 0` and `(v*)ᵀ Q_G v* ≥ η` with probability `1 - o(1)`. That half
-rests on Lemma 8.6 and on Lemmas 8.8 and 8.9.
+rests on Lemma 8.22 and on Lemmas 8.24 and 8.25.
 -/
 
 open scoped BigOperators
@@ -37,7 +37,7 @@ namespace PurePrivacy1694.KSCert
 
 variable {n : ℕ}
 
-/-- **Equation (8.12).** Row, column and edge-sensitivity bounds for `Q_G`,
+/-- **Equation (8.2).** Row, column and edge-sensitivity bounds for `Q_G`,
 with constants that are the same for every number of vertices. -/
 theorem certQ_bounds (B ℓ k : ℕ) (t K₀ s₀ : ℝ) (hK₀ : 0 < K₀) (hk : 1 ≤ k) :
     ∃ K L : ℝ, ∀ n : ℕ, LocalBounds (fun G : Graph n => certQ B ℓ k t K₀ s₀ G) K L :=
@@ -84,7 +84,7 @@ theorem graphOfBits_eq_or_adjacent (i : Fin (n.choose 2)) (ω ω' : KS1694Graph.
         exact he (by rw [← hcontra]; simp)
       exact h _ hne
 
-/-- **Proposition 8.5, all-graph half, in the form used by the existing proofs.**
+/-- **Proposition 8.2, all-graph half, in the form used by the existing proofs.**
 There are `K, L > 0`, the same for every number of vertices, such that on the
 bit representation of graphs the certificate matrix is Hermitian, has absolute
 row sums at most `K`, and has entrywise `ℓ¹` sensitivity at most `L` when a
@@ -133,11 +133,11 @@ open MeasureTheory ProbabilityTheory
 open scoped BigOperators Matrix RealInnerProductSpace
 open PurePrivacy1694KSScoreSensitivity KS1694SDPGeometry KS1694SDPExistence
 
-/-- **Lemma 8.11 for the actual certificate matrix.** The hypotheses `hQ`,
-`hrow`, `hedge` of `lemma8_11_sbm` are discharged for `Q_G` of (A.15). What
-remains is the certificate probability: if the event of Proposition 8.5 has
+/-- **Lemma 8.6 for the actual certificate matrix.** The hypotheses `hQ`,
+`hrow`, `hedge` of `lemma8_11_sbm` are discharged for `Q_G` of (E15). What
+remains is the certificate probability: if the event of Proposition 8.2 has
 probability at least `1/2` under the SBM, then the useful-graph event of
-Lemma 8.11 fails with probability at most `2 exp (-rate · n)`. The constants
+Lemma 8.6 fails with probability at most `2 exp (-rate · n)`. The constants
 `K, L` depend only on the fixed parameters, not on `n`, and are returned
 together with the row and edge-sensitivity bounds they are, so that later
 steps (the depth sensitivity) can use the same `L`. -/

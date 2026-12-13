@@ -5,7 +5,7 @@ set_option autoImplicit false
 /-!
 # Polynomial bit-time as an inductively defined class of functions
 
-STOC 2027 submission 1694 states its running times as a polynomial number of
+The paper states its running times as a polynomial number of
 bit operations and fair random bits (Appendix A). This file fixes what
 "polynomial bit-time" means in every final statement of this project.
 
@@ -21,10 +21,10 @@ linear time, and an iteration of `p(|w|)` rounds on strings of length at most
 `q(|w|)` costs `p(|w|)` times a polynomial in `q(|w|)`. Conversely the class
 contains every polynomial-time function, by simulating the machine for
 `p(|w|)` steps. These two facts are the standard argument behind Cobham's
-characterization of polynomial time. THEY ARE NOT FORMALIZED HERE. Mathlib has
-`Turing.TM2ComputableInPolyTime`, but its closure under composition is still a
-`proof_wanted` at the pinned commit, so no statement of this project is phrased
-with Turing machines.
+characterization of polynomial time. Appendix A.8 proves this equivalence
+on paper, in both directions. The Lean statements use `PolyBit` for the
+deterministic computations and `RandAlg` for the computations supplied
+with a polynomial number of fair bits.
 
 Nothing in this file is specific to one theorem of the paper.
 -/

@@ -17,7 +17,7 @@ functional `L` satisfies, for every valid `L'`,
 
 `‖sketch(S X(L) S) - v‖ ≤ ‖sketch(S X(L') S) - v‖ + √γ + √k Δ`.
 
-This is the decoder tolerance `ξ = √γ + √k Δ` of Lemma 9.14.
+This is the decoder tolerance `ξ = √γ + √k Δ` of Lemma 9.12.
 -/
 
 @[expose] public section

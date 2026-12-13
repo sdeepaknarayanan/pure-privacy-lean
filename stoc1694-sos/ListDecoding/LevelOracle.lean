@@ -3,7 +3,7 @@ module
 public import ListDecoding.OracleReplay
 
 /-!
-# Word-level membership queries for A.69
+# Word-level membership queries for A69
 
 The sampler issues rational queries in local coordinates. The caller translates each
 valid word to the global lattice space, checks the public ball exactly, and evaluates
@@ -76,7 +76,7 @@ theorem levelOracle_spec {d : ℕ} {radius threshold : ℚ} (hr : 0 ≤ radius)
   · simp [h, ht.mp h]
   · simp [h, mt ht.mpr h]
 
-/-- A uniformly accurate deficit estimate satisfies Definition A.8 on the two
+/-- A uniformly accurate deficit estimate satisfies Definition A8 on the two
 offset sublevels. Both sets are in coordinates relative to the same center. -/
 theorem levelOracle_membership {d : ℕ} {radius threshold : ℚ} (hr : 0 ≤ radius)
     (center : QPoint d) (estimate : QPoint d → ℚ) (deficit : Vec d → ℝ) (δ : ℝ)

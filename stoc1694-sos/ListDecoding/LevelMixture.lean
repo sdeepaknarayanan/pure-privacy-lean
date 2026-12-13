@@ -8,7 +8,7 @@ public import CslibFrontier.Probability.PMF.EventBind
 public import CslibFrontier.Probability.PMF.TotalProbability
 
 /-!
-# Finite execution of the A.69 mixture
+# Finite execution of the A69 mixture
 
 The baseline and the level sets use the same public lattice mesh. Each level can
 translate its local membership oracle and output through its own lattice center.
@@ -87,7 +87,7 @@ private theorem splitCoins_law {A B : Type} (q clock : ℕ) (choose : List Bool 
   · have hz := ((MaxCut.coins q).apply_eq_zero_iff r).mpr hr
     simp [hz]
 
-/-- The tape-level executable mixture realizes the factorization used in A.69 conditional
+/-- The tape-level executable mixture realizes the factorization used in A69 conditional
 on the already computed offsets and counts. -/
 theorem chooseLevelMixture_law {k : ℕ} {State : Type} {m : ℕ}
     (sample : Turing.MultiTapePTM k Bool State Unit) (p : Cited.HKMNGridParams)
@@ -108,7 +108,7 @@ theorem chooseLevelMixture_law {k : ℕ} {State : Type} {m : ℕ}
 
 
 /-- Conditional on the assembled weights and oracle calls, the executable mixture preserves
-the pointwise exponential comparison of A.69. -/
+the pointwise exponential comparison of A69. -/
 theorem chooseLevelMixture_bounds {k : ℕ} {State : Type} {m : ℕ}
     (sample : Turing.MultiTapePTM k Bool State Unit) (p : Cited.HKMNGridParams)
     (component : Option (Fin m) → LevelMixtureComponent p.dimension)

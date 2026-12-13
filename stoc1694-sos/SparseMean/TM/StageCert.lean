@@ -2,7 +2,7 @@ import SparseMean.TM.StageNorm
 import SparseMean.TM.StageSearch
 
 /-!
-# Polynomial-time certificates for the stage functions (`TM_PLAN.md`, §4, §5)
+# Polynomial-time certificates for the stage functions
 
 This file collects the certificates of the components of `alg` (`AlgPrivacy.lean`) below the
 solver and the sampler. Normalization and the sketch are in `StageNorm.lean`, the searches and

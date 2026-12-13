@@ -6,10 +6,10 @@ public import ListDecoding.ScoreSchedule
 public import ListDecoding.FinitePrivacy
 
 /-!
-# Count accuracy at the scheduled A.69 failure budget
+# Count accuracy at the scheduled A69 failure budget
 
 For a fixed choice of valid shells the checked count replays fail only with the
-cited A.10 probabilities. Each allocated tape slice has the prescribed marginal,
+cited A10 probabilities. Each allocated tape slice has the prescribed marginal,
 so the simultaneous error consumes half of the public failure budget.
 -/
 
@@ -48,7 +48,7 @@ theorem scoreSampler_failureBudget_bounds (p : ScoreSamplerParameters) (hp : p.g
       (mul_le_mul_of_nonneg_left hpow (by positivity)) hdy (by positivity) (by positivity)
     _ = _ := by ring
 
-/-- The actual count error parameters satisfy the numerical A.10 promises. -/
+/-- The actual count error parameters satisfy the numerical A10 promises. -/
 theorem scoreSampler_countTolerances (p : ScoreSamplerParameters) (hp : p.grid.Valid)
     (hε : 0 < p.epsilon) (hε₁ : p.epsilon ≤ 1) (hρ : 1 ≤ p.radius) :
     0 < p.zeta / 2 ∧ p.zeta / 2 < 1 / 2 ∧
@@ -141,7 +141,7 @@ theorem scoreSampler_failureBudget_le_certificateAtom
     _ ≤ ((p.zeta : ℝ) / 2 * atom) / 2 := div_le_div_of_nonneg_right ht (by norm_num)
     _ = _ := by ring
 
-/-- The standard relative accuracy test for a decoded A.10 estimate. -/
+/-- The standard relative accuracy test for a decoded A10 estimate. -/
 def relativeCountGood (ζ : ℚ) (N : ℕ) (q : ℚ) : Prop :=
   (1 - (ζ : ℝ)) * (N : ℝ) ≤ (q : ℝ) ∧ (q : ℝ) ≤ (1 + (ζ : ℝ)) * (N : ℝ)
 
@@ -164,7 +164,7 @@ theorem acceptedCount_pos (p : Cited.HKMNGridParams) (hp : p.Valid)
   rw [hz]
   simp [Metric.mem_closedBall, (show (0 : ℝ) ≤ p.innerRadius by exact_mod_cast hp.2.1.le)]
 
-/-- A checked count on a valid shell has the original A.10 error bound, including timeouts. -/
+/-- A checked count on a valid shell has the original A10 error bound, including timeouts. -/
 theorem checkedCount_relative_failure_le {k : ℕ} {State : Type}
     (M : Turing.MultiTapePTM k Bool State Unit) (p : Cited.HKMNGridParams)
     (hp : p.Valid) (ζ β₀ : ℚ) (hζ : ζ < 1) (clock : ℕ) (reply : List Bool → Bool)

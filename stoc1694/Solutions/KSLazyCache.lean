@@ -3,15 +3,15 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Lazy generation of cached tapes (proof of Lemma A.33)
+# Lazy generation of cached tapes (proof of Lemma A33)
 
-Source: STOC 2027 submission 1694, Appendix A, proof of Lemma A.33 (printed p.244), and the
+See Appendix A, proof of Lemma A33, and the
 paragraph before the lemma on the same page.
 
 The paper attaches an independent random tape to every grid point of the cached field. There
-are exponentially many grid points, so the algorithm (A.37) cannot draw all tapes in advance.
+are exponentially many grid points, so the algorithm (E37) cannot draw all tapes in advance.
 It generates the tape of a key at the first query of that key, stores it, and answers every
-later query of the same key from the store. The proof of Lemma A.33 asserts that this "has the
+later query of the same key from the store. The proof of Lemma A33 asserts that this "has the
 same law as independent preassignment of all tapes, and it uses only polynomially many of
 them". The analysis is carried out under preassignment. This file proves the two claims for
 programs whose randomness has a probability mass function.
@@ -328,7 +328,7 @@ theorem eagerLawOn_eq_lazyLaw (μ : PMF T) (S : Finset K) (g : K → T) (p : Pro
     simp [memoLookup] at h
 
 /-- **Lazy generation has the law of independent preassignment of all tapes** (proof of
-Lemma A.33, p.244): for a finite key type, the eager law equals the lazy law. -/
+Lemma A33): for a finite key type, the eager law equals the lazy law. -/
 theorem eagerLaw_eq_lazyLaw [Fintype K] (μ : PMF T) (p : Prog K T α) :
     eagerLaw μ p = lazyLaw μ p :=
   eagerLawOn_eq_lazyLaw μ Finset.univ (fun _ => μ.support_nonempty.some) p
@@ -364,7 +364,7 @@ theorem length_le_of_mem_support_lazyRun (μ : PMF T) :
         rw [List.length_cons, Nat.cast_add, Nat.cast_one, add_assoc]
         exact add_le_add le_rfl (add_le_add le_rfl (le_iSup (fun t => queryDepth (c t)) t))
 
-/-- **Only polynomially many tapes** (proof of Lemma A.33, p.244): from the empty memo table,
+/-- **Only polynomially many tapes** (proof of Lemma A33): from the empty memo table,
 the final memo table has at most `queryDepth p` entries. -/
 theorem length_le_of_mem_support_lazyLaw (μ : PMF T) (p : Prog K T α)
     (z : α × List (K × T)) (hz : z ∈ (lazyRun μ p []).support) :

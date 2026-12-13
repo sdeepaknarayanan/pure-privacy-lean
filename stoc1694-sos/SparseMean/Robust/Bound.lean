@@ -1,9 +1,9 @@
 import SparseMean.Robust.Chain
 
 /-!
-# The bound in a fixed sparse direction (the proof of Lemma 10.8, part 2)
+# The bound in a fixed sparse direction (the proof of Lemma 10.6, part 2)
 
-`pE_main_ineq` is (10.21), `pE_direction_bound` the bound
+`pE_main_ineq` is (10.16), `pE_direction_bound` the bound
 `⟨Ẽ[μ] - μ⋆, u⟩² ≤ (15 + 10 C_res) ψ(ρ)²` after pseudoexpectation Cauchy–Schwarz.
 -/
 
@@ -95,7 +95,7 @@ variable {eqs : Set (MvPolynomial ((Fin n × Fin d) ⊕ ι) ℝ)} {X Xs : Fin n 
   {E : PseudoExpectation (PVar n d ι) 8} (hE : E.Satisfies (progSystem eqs X T))
 include hE
 
-/-- **(10.21)**: `(1 - 3ρ) Ẽ[⟨μ - μ⋆, u⟩²] ≤ 3ψ(η)² + 6ρ η log(1/η) + 6 C_res ρ² log(1/ρ)`. -/
+/-- **(10.16)**: `(1 - 3ρ) Ẽ[⟨μ - μ⋆, u⟩²] ≤ 3ψ(η)² + 6ρ η log(1/η) + 6 C_res ρ² log(1/ρ)`. -/
 theorem pE_main_ineq {k : ℕ} {η Cres : ℝ} {μs : Vec d} (hn : (n : ℝ) ≠ 0) (hn0 : (0 : ℝ) < n)
     (hη : 0 < η) (hρ8 : η + T / n ≤ 1 / 8) (hres : Resilient k η Cres μs Xs)
     (hX : IsCorruption η Xs X) (u : Vec d) (hu : ‖u‖ = 1) (hs : IsSparse k u)
@@ -206,7 +206,7 @@ theorem pE_main_ineq {k : ℕ} {η Cres : ℝ} {μs : Vec d} (hn : (n : ℝ) ≠
     linarith
   obtain ⟨hP1, hS0⟩ := hCS x fun i => degLE_xL u μs i
   obtain ⟨hP2', hS'0⟩ := hCS (fun i => C (c i)) fun i => DegLE.C _
-  -- Step D: the tails via Lemma 10.23 (10.20)
+  -- Step D: the tails via Lemma 10.23 (10.13)
   have hS' : E S' ≤ Cres * κl := by
     have hsel := pE_selector hE (fun i => c i ^ 2) (fun i => sq_nonneg _) (Cres * κl * n) q hqR
       hqn (fun B hBq => by
@@ -223,7 +223,7 @@ theorem pE_main_ineq {k : ℕ} {η Cres : ℝ} {μs : Vec d} (hn : (n : ℝ) ≠
     calc 1 / n * E (∑ i, C (c i ^ 2) * b i) ≤ 1 / n * (Cres * κl * n) :=
           mul_le_mul_of_nonneg_left hsel (by positivity)
       _ = Cres * κl := by field_simp
-  -- Step E: the replaced points (10.22)–(10.23)
+  -- Step E: the replaced points (10.14)–(10.15)
   have hS : E S ≤ E (m ^ 2) + 2 * ηl + Cres * κl := by
     have hid : ∑ i, b i * x i ^ 2 = ∑ i, x i ^ 2 - ∑ i, C (c i ^ 2) + ∑ i, b i * C (c i) ^ 2 -
         ∑ i, (x i + C (c i)) * (C (ws i) * (wP i * (x i - C (c i)))) := by

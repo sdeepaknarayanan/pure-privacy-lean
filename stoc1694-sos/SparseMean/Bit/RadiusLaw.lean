@@ -7,8 +7,8 @@ import CslibFrontier.Privacy.DifferentialPrivacy.Basic
 /-!
 # The level-set implementation of the radius exponential mechanism
 
-This file formalizes the paragraph of `sections/sparse_mean/numerical_implementation.tex`,
-lines 363–386 (the remark `rem:sparse-crossing-implementation` and the paragraph after it).
+This file formalizes the radius-selection law for the implementation
+of Appendix A.6. See also `Bit/DEFICIT.md`, §5.6.
 There, the exponential mechanism `P(j) ∝ e^{-a Γ(j)}` over a finite index set is implemented
 when the score `Γ` is only known approximately. The weight `e^{-a Γ(j)}` is written as a sum
 over levels, and every sublevel set `{j | Γ(j) ≤ s}` is replaced by an approximate set returned
@@ -111,7 +111,7 @@ section Setting
 
 variable {ι D : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The hypotheses of the paragraph (tex lines 377–384), with explicit parameters:
+/-- The hypotheses of the paragraph, with explicit parameters:
 `L` levels of width `1/8`, inverse temperature `a`, profile error `γ`, weight error `τ` and
 sensitivity `Δ`. -/
 structure LevelHyp (Adj : D → D → Prop) (L : ℕ) (a γ τ Δ : ℝ) (Γ : D → ι → ℝ)

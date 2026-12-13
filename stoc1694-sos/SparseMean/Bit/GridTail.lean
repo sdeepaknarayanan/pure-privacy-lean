@@ -2,7 +2,7 @@ import SparseMean.Gibbs
 import SparseMean.Bit.GridCount
 
 /-!
-# Fact 10.17 on the grid (`fact:sparse-em`, bit-level sampler)
+# Fact 10.15 on the grid (`fact:sparse-em`, bit-level sampler)
 
 The sampler of [HKMN23, Theorem 4.1] outputs points of `γ ℤ^D ∩ Θ` with probability within
 `e^{±c}` of `e^{-ε S(θ)} / Z`, where `Z` sums the weights over the grid points of `Θ`. This file
@@ -181,7 +181,7 @@ lemma normalizer_ge {α : Type*} (G : Finset α) (S : α → ℝ) {ε t : ℝ} (
         · exact Real.exp_le_exp.2 (by nlinarith)
         · exact (Real.exp_pos _).le
 
-/-- **Fact 10.17 for a finite set** with `C = 8`. Let `G` be finite, `S ≤ N` on `G`, and
+/-- **Fact 10.15 for a finite set** with `C = 8`. Let `G` be finite, `S ≤ N` on `G`, and
 `Nc(t) = #{θ ∈ G : S θ ≤ t}`. If `Nc(ηN) > 0` and
 `8 (log(Nc(η'N)/Nc(ηN)) + log(1/(βη)))/(εη') ≤ N` for all `η' ∈ [η, 1]`, then
 `∑_{θ ∈ G, S θ > 2ηN} e^{-εS θ} ≤ β ∑_{θ ∈ G} e^{-εS θ}`. -/
@@ -245,7 +245,7 @@ theorem tail_discrete {α : Type*} (G : Finset α) (S : α → ℝ) (N : ℝ) (h
       ≤ β * (Real.exp (-ε * (η * N)) * V (η * N)) := hbad.trans hsum
     _ ≤ β * ∑ θ ∈ G, Real.exp (-ε * S θ) := mul_le_mul_of_nonneg_left hZ hβ.le
 
-/-- **Fact 10.17 for a law on a finite set.** Under the hypotheses of `tail_discrete`, a law `p`
+/-- **Fact 10.15 for a law on a finite set.** Under the hypotheses of `tail_discrete`, a law `p`
 on `G` with `p θ ≤ e^c e^{-εS θ}/Z` (`Z = ∑_{θ ∈ G} e^{-εS θ}`) gives `{S > 2ηN}` mass at most
 `e^c β`. -/
 theorem law_tail_discrete {α : Type*} (G : Finset α) (S : α → ℝ) (N : ℝ) (hN : 0 ≤ N)
@@ -389,7 +389,7 @@ lemma count_condition (hD : 0 < D) (hγ : 0 < γ) (hγr : 2 * (D : ℝ) ^ 3 * γ
   refine le_trans ?_ (hn η' h1 h2)
   gcongr
 
-/-- **Fact 10.17 for the grid law** (`fact:sparse-em` for the sampler of [HKMN23, Theorem 4.1]).
+/-- **Fact 10.15 for the grid law** (`fact:sparse-em` for the sampler of [HKMN23, Theorem 4.1]).
 Let `Θ ⊆ ℝ^D` (`D ≥ 1`) be bounded, `S ≤ N` on `Θ`, and let the sublevel sets
 `K_t = Θ ∩ {S ≤ t}` be convex for `t ∈ [ηN, N]`, with `B(x₀, r) ⊆ K_{ηN}` and `2D³γ ≤ r`.
 Let `V(t) = vol(K_t)`. If for all `η' ∈ [η, 1]`

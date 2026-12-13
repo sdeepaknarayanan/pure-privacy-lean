@@ -7,7 +7,7 @@ import Mathlib.Algebra.QuadraticDiscriminant
 # Actual KS matrix-score sensitivity
 
 This file proves the global score-sensitivity calculation used in Section 8.2.1
-(printed p. 72) and Lemma A.25 (printed p. 231) of submitted paper 1694.
+ and Lemma A25.
 PSD Cauchy–Schwarz is proved for matrix entries, rather than assuming an entry
 bound. The score uses the exact common diagonal penalty. The graph-matrix
 construction's every-neighbor entrywise-L1 bound remains an explicit input;
@@ -55,7 +55,7 @@ theorem matrixPairing_eq_trace {ι : Type*} [Fintype ι]
   simp only [matrixPairing, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.transpose_apply]
   exact Finset.sum_comm
 
-/-- Entrywise L1 norm, as defined on printed p. 66. -/
+/-- Entrywise L1 norm, as defined. -/
 def entrywiseL1 {ι : Type*} [Fintype ι] (Q : Matrix ι ι ℝ) : ℝ :=
   ∑ i, ∑ j, |Q i j|
 
@@ -96,11 +96,11 @@ theorem penalizedScore_sensitivity {n : ℕ} (hn : 0 < n)
     _ ≤ L * (Γ / n) := mul_le_mul_of_nonneg_right hQ hc
     _ = Γ * L / n := by ring
 
-/-- The actual trace-one PSD feasible set in (8.4)/(A.23). -/
+/-- The actual trace-one PSD feasible set in (8.4)/(E23). -/
 def feasibleSet {n : ℕ} (Γ : ℝ) : Set (Matrix (Fin n) (Fin n) ℝ) :=
   {X | X.PosSemidef ∧ X.trace = 1 ∧ ∀ i, X i i ≤ Γ / n}
 
-/-- The second feasible set in (8.20)/(A.23), with its Loewner cap expressed
+/-- The second feasible set in (8.13)/(E23), with its Loewner cap expressed
 as positive semidefiniteness of `(1-ν) I-X`. Both sets are graph-independent. -/
 def cappedFeasibleSet {n : ℕ} (Γ ν : ℝ) : Set (Matrix (Fin n) (Fin n) ℝ) :=
   {X | X ∈ feasibleSet Γ ∧ ((1 - ν) • (1 : Matrix (Fin n) (Fin n) ℝ) - X).PosSemidef}
@@ -121,7 +121,7 @@ theorem optimum_sensitivity_on_subset {n : ℕ} (hn : 0 < n)
   have hfeas := hS hX
   exact penalizedScore_sensitivity hn Γ L η hΓ Q Q' X hfeas.1 hfeas.2.2 hQ
 
-/-- Both concrete optima in (A.23) have sensitivity `Δ/n`, with `Δ=ΓL`. -/
+/-- Both concrete optima in (E23) have sensitivity `Δ/n`, with `Δ=ΓL`. -/
 theorem both_optima_sensitivity {n : ℕ} (hn : 0 < n)
     (Γ L η ν : ℝ) (hΓ : 0 ≤ Γ)
     (Q Q' : Matrix (Fin n) (Fin n) ℝ) (hQ : entrywiseL1 (Q - Q') ≤ L)

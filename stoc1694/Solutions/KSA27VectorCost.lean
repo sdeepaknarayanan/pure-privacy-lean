@@ -3,7 +3,7 @@ import Solutions.KSA24MatCost
 
 set_option autoImplicit false
 
-/-! Polynomial-time vector operations used by the A.27 score and chart evaluators. -/
+/-! Polynomial-time vector operations used by the A27 score and chart evaluators. -/
 
 namespace PurePrivacy1694.KST81.A27
 

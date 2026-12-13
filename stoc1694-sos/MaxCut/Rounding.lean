@@ -3,7 +3,7 @@ module
 public import MaxCut.PE
 
 /-!
-# Lemma 9.16: weighted propagation rounding, in expectation
+# Lemma 9.13: weighted propagation rounding, in expectation
 
 Seeds are drawn with probabilities `pwⱼ ≥ 0`, `∑ⱼ pwⱼ = 1`. One step of the process draws a seed
 `j`, then a sign `c` with probability `π_c = L(p_c²)`, and conditions on `xⱼ = c`. The expectation

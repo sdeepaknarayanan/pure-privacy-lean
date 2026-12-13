@@ -2,16 +2,16 @@ import SparseMean.Robust.Tools
 import SparseMean.Psi
 
 /-!
-# The degree-6 inequality (10.21) in a fixed sparse direction
+# The degree-6 inequality (10.16) in a fixed sparse direction
 
 For a degree-`8` pseudoexpectation `Ẽ` satisfying `𝒫_{X,T}`, where `X` is an `η`-corruption of
 `η`-resilient points `X⋆` and `ρ = η + T/n ≤ 1/8`, and a `k`-sparse unit vector `u`:
 
 `(1 - 3ρ) Ẽ[⟨μ - μ⋆, u⟩²] ≤ 3ψ(η)² + 6ρ η log(1/η) + 6 C_res ρ² log(1/ρ)` (`pE_main_ineq`),
 
-following the proof of Lemma 10.8 in Section 10.7.2 step by step: the split (10.17), the three
-squares (10.18), Cauchy–Schwarz and Lemma 10.22 part 4 (10.19), the tails via Lemma 10.23 (10.20),
-and the replaced points via the certificate (10.22)–(10.23).
+following the proof of Lemma 10.6 in Section 10.7.2 step by step: the split (10.17), the three
+squares (10.18), Cauchy–Schwarz and Lemma 10.22 part 4 (10.19), the tails via Lemma 10.23 (10.13),
+and the replaced points via the certificate (10.14)–(10.15).
 -/
 
 open MvPolynomial SoS

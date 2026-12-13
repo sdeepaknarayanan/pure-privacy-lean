@@ -4,7 +4,7 @@ public import ListDecoding.RawScoreSystem
 public import ListDecoding.CertificateLocalRows
 public import ListDecoding.Recovery
 
-/-! Read an attained score certificate in the concrete raw indices used by A.64. -/
+/-! Read an attained score certificate in the concrete raw indices used by A64. -/
 
 @[expose] public section
 

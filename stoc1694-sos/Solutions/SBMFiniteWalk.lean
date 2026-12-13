@@ -9,13 +9,13 @@ public import Mathlib.Algebra.BigOperators.Fin
 @[expose] public section
 
 /-!
-# Fixed-length finite random walks for paper 1694, Lemma A.16
+# Fixed-length finite random walks for Lemma A16
 
 The executable part is a structurally recursive loop over blocks of `q` Boolean bits.
 Its output and full trajectory laws agree with sequential Markov-kernel execution.
 Its transition-work bound is relative to an explicit primitive execution relation;
 this file does not claim a Turing-machine or bit-complexity bound for an abstract callback.
-Instantiating A.16 still requires its actual rational transition implementation,
+Instantiating A16 still requires its actual rational transition implementation,
 its per-call execution-cost proof, and its mixing/transition-accuracy estimates.
 -/
 
@@ -91,7 +91,7 @@ noncomputable def tapeLaw (q : ℕ) : ℕ → PMF (List (BitBlock q))
 noncomputable def kernel {S : Type*} {q : ℕ} (step : S → BitBlock q → S) (s : S) : PMF S :=
   (blockLaw q).map (step s)
 
-/-- Adapter for a cumulative-integer transition sampler, as in Lemma A.16. -/
+/-- Adapter for a cumulative-integer transition sampler, as in Lemma A16. -/
 theorem kernel_from_uniform_integer {S : Type*} {q : ℕ}
     (next : S → Fin (2 ^ q) → S) (s : S) :
     kernel (fun x b => next x (blockEquivFin q b)) s =
@@ -283,7 +283,7 @@ theorem totalVariation_bind_le (p r : PMF S) (K L : S → PMF S) {η : ℝ}
   unfold totalVariation
   linarith
 
-/-- The telescoping estimate used by Lemma A.16: `T` transition errors of at most
+/-- The telescoping estimate used by Lemma A16: `T` transition errors of at most
 `η` accumulate to at most `T*η`, with no mixing assumption. -/
 theorem walkLaw_totalVariation_le (K L : S → PMF S) {η : ℝ}
     (hrow : ∀ s, totalVariation (K s) (L s) ≤ η) (T : ℕ) (s : S) :
@@ -308,7 +308,7 @@ theorem run_totalVariation_le {q : ℕ} (step : S → BitBlock q → S)
   exact (totalVariation_triangle _ (walkLaw K T s) π).trans
     (add_le_add (walkLaw_totalVariation_le _ _ hrow T s) hmix)
 
-/-- A.16's numerical budget and ideal mixing budget each consume at most half of `δ`. -/
+/-- A16's numerical budget and ideal mixing budget each consume at most half of `δ`. -/
 theorem run_totalVariation_le_of_half_budgets {q : ℕ}
     (step : S → BitBlock q → S) (K : S → PMF S) (π : PMF S) {η δ : ℝ}
     (hrow : ∀ s, totalVariation (kernel step s) (K s) ≤ η)

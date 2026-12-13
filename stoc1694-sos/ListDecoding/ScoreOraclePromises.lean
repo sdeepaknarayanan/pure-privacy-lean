@@ -5,7 +5,7 @@ public import ListDecoding.OffsetShell
 public import CslibFrontier.Computability.Machines.Turing.MultiTape.Encodings.Nat.OfBits
 
 /-!
-# The convex-body promises for A.69
+# The convex-body promises for A69
 
 The good-offset condition is tested in global coordinates. The actual oracle
 uses coordinates relative to a lattice-rounded lowball center. Translation

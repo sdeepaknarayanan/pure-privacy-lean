@@ -3,7 +3,7 @@ import Solutions.SBMPartialNoise
 import Solutions.KSA27Lift
 import Mathlib.Algebra.Order.Chebyshev
 
-/-! An explicit interior ball for the normalized A.18 SDP bodies. -/
+/-! An explicit interior ball for the normalized A18 SDP bodies. -/
 
 namespace PurePrivacy1694.SBMPartial.A18
 

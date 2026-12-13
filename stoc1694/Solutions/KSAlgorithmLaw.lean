@@ -8,45 +8,45 @@ import Solutions.KSMixtureCoupling
 set_option autoImplicit false
 
 /-!
-# Algorithm A.37 at the law level (work package WP-J, skeleton)
+# Algorithm A37 at the law level
 
-Source: STOC 2027 submission 1694, Appendix A.4.7–A.4.9: the repair within the numerical
-certified class (A.50)–(A.52), the reference and extension (A.53)–(A.58) (printed pp.246–248),
-Lemma A.35 and (A.59), the exact dyadic mixture (A.60)–(A.61), Lemma A.36 (printed pp.248–249),
-and Algorithm A.37 (printed p.250).
+See Appendix A.4: the repair within the numerical
+certified class (E50)–(E52), the reference and extension (E53)–(E58),
+Lemma A35 and (E59), the exact dyadic mixture (E60)–(E61), Lemma A36,
+and Algorithm A37.
 
 ## Contents
 
 1. **Interfaces.** `A37Inputs n Sk Tp` collects, for one size `n`, the outputs of the paper's
-   routines that the laws below use: the certified lower optima `lowerV, lowerW` of Lemma A.24,
-   a finite sketch type `Sk` (the sign map (A.17), uniform law), a finite cache-tape type `Tp`
-   (uniform law), the cache field `field G T g t` (the Lemma A.28 estimate `L_ω(g)` at grid key
-   `g` with tape `t`, built on Lemmas A.26/A.27 for `G` and `T`), and the public walk, reference
+   routines that the laws below use: the certified lower optima `lowerV, lowerW` of Lemma A24,
+   a finite sketch type `Sk` (the sign map (E17), uniform law), a finite cache-tape type `Tp`
+   (uniform law), the cache field `field G T g t` (the Lemma A28 estimate `L_ω(g)` at grid key
+   `g` with tape `t`, built on Lemmas A26/A27 for `G` and `T`), and the public walk, reference
    and privacy parameters. The interface carries no accuracy property. The specifications of
-   Lemma A.24 (`A24Spec`) and Lemma A.28 (`A28Spec`) are separate propositions.
+   Lemma A24 (`A24Spec`) and Lemma A28 (`A28Spec`) are separate propositions.
    `A37Finite I` collects the finite evaluators, precisions and dyadic coins of the finite
    simulation; their accuracy is the separate proposition `A37Finite.FiniteSpec`.
-2. **The comparison law `P⁰_G` of (A.58)**, built by the paper's chain: the positive-component
+2. **The comparison law `P⁰_G` of (E58)**, built by the paper's chain: the positive-component
    label law of the cached comparison walk averaged over cache tapes and sketches (`posLaw`), its
-   label-level symmetrization `P_G` (`compLaw`), the inner repair `P'_G` (A.51) (`repairedLaw`),
-   the rounded reference `V_n` (A.53) (`refLabelLaw`), the outer reference `U_{2,n}` (A.55)
-   (`outerRefLaw`), the extension `P''_G` (A.57) (`extLaw`) and `P⁰_G = c_# P''_G` (`P0`).
+   label-level symmetrization `P_G` (`compLaw`), the inner repair `P'_G` (E51) (`repairedLaw`),
+   the rounded reference `V_n` (E53) (`refLabelLaw`), the outer reference `U_{2,n}` (E55)
+   (`outerRefLaw`), the extension `P''_G` (E57) (`extLaw`) and `P⁰_G = c_# P''_G` (`P0`).
    The reflection identity `canonicalLaw_symLabels` shows that canonicalization forgets the
    symmetrization, and `extLaw_eq_Pmix`, `P0_eq_Pmix` put `P''` in the nested mixture form of
    `KSMix.lemmaA35_family`.
 3. **The finite law `P^fin_G`** (`A37Finite.Pfin`) with the same branch structure: exact zero
    test of the rational depth, dyadic branch coins from fair bits, the finite cached walk
-   (`finiteStep` with the A.31 sources and the A.30 coins) and the finite reference sampler
+   (`finiteStep` with the A31 sources and the A30 coins) and the finite reference sampler
    (`finiteRefLaw`), and one canonicalization; `Pfin_eq_PfinMix` puts it in the same nested
-   form. `A37Finite.a37Law` is the output law of Algorithm A.37 on `KSMain.Label n`.
-4. **Lemma A.35** as the proposition `A35Holds` (not proved here), and its reduction
-   `A35Holds_of_leaves` to the leaf bounds of Lemmas A.33/A.34 and the coin errors.
+   form. `A37Finite.a37Law` is the output law of Algorithm A37 on `KSMain.Label n`.
+4. **Lemma A35** as the proposition `A35Holds` (not proved here), and its reduction
+   `A35Holds_of_leaves` to the leaf bounds of Lemmas A33/A34 and the coin errors.
 5. **Privacy wiring.** `a37Law_private` and `a37Law_private_of_comparison`: pure `ε`-edge
    privacy of `a37Law` in the sense of `KSMain.PureDP`, by `KS.outer_algorithm_private`.
 
 The symmetrization of `P_G` is done on labels (as in the paper's sentence "Let `P_G` be the
 symmetrization of this label law"), not on points. Relating it to the point-level
-`KSCached.symmetrize` used by Lemma A.29 needs `roundKernel Mr (-y) = (roundKernel Mr y).map flip`,
+`KSCached.symmetrize` used by Lemma A29 needs `roundKernel Mr (-y) = (roundKernel Mr y).map flip`,
 which is not proved here.
 
 All laws are genuine `PMF`s or probability measures; no sampler is replaced by an assumption.
@@ -63,7 +63,7 @@ open PurePrivacy1694KSCertifiedDepth KS1694Extension
 
 noncomputable section
 
-/-! ## Label symmetrization and the reflection identity (8.35) -/
+/-! ## Label symmetrization and the reflection identity (8.28) -/
 
 section Reflection
 
@@ -83,7 +83,7 @@ instance symLabels_isProbability (μ : Measure (Fin n → Bool)) [IsProbabilityM
     measure_univ, smul_eq_mul, one_add_one_eq_two,
     ENNReal.inv_mul_cancel two_ne_zero ENNReal.ofNat_ne_top]
 
-/-- **Reflection identity** ((8.35), used after (A.58)): canonicalization forgets the
+/-- **Reflection identity** ((8.28), used after (E58)): canonicalization forgets the
 symmetrization, `c_# (sym μ) = c_# μ`. Hence the canonical law can be generated from the
 oriented positive component alone, canonicalizing once, with no global-sign coin. -/
 theorem canonicalLaw_symLabels (μ : Measure (Fin n → Bool)) [IsProbabilityMeasure μ] :
@@ -179,7 +179,7 @@ theorem toMeasure_bind_bool {α : Type*} [MeasurableSpace α] [MeasurableSinglet
     Fintype.sum_bool, Measure.add_apply, Measure.smul_apply, Measure.smul_apply, smul_eq_mul,
     smul_eq_mul, PMF.toMeasure_apply_eq_toOuterMeasure, PMF.toMeasure_apply_eq_toOuterMeasure]
 
-/-- The real-weight mixture of Lemma 8.20 (`KS.FiniteRepair.mixtureLaw`), as a measure. -/
+/-- The real-weight mixture of Lemma 8.15 (`KS.FiniteRepair.mixtureLaw`), as a measure. -/
 theorem toMeasure_mixtureLaw {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω]
     [MeasurableSingletonClass Ω] (w : ℝ) (hw : 0 ≤ w) (hw1 : w ≤ 1) (P U : PMF Ω) :
     (KS.FiniteRepair.mixtureLaw w hw hw1 P U).toMeasure =
@@ -211,7 +211,7 @@ end PMFMeasure
 def dyadicProb (b num : ℕ) : ℝ := ((min num (2 ^ b) : ℕ) : ℝ) / (2 : ℝ) ^ b
 
 /-- A dyadic coin from `b` fair bits: `true` exactly when a uniform integer in `[0, 2^b)` is
-below `num` (the coins of Lemma A.30 and of the branch decisions in Lemma A.35). -/
+below `num` (the coins of Lemma A30 and of the branch decisions in Lemma A35). -/
 def dyadicCoin (b num : ℕ) : PMF Bool :=
   (PMF.uniformOfFintype (Fin (2 ^ b))).map fun r => decide (r.val < num)
 
@@ -264,7 +264,7 @@ private lemma bind_isProbability {X Y : Type*} [MeasurableSpace X] [MeasurableSp
   rw [Measure.bind_apply MeasurableSet.univ κ.measurable.aemeasurable]
   simp [measure_univ]
 
-/-- The nested mixture of (A.51), (A.55), (A.57) of probability laws is a probability law. -/
+/-- The nested mixture of (E51), (E55), (E57) of probability laws is a probability law. -/
 private lemma isProbability_nested {α : Type*} [MeasurableSpace α] (U₁ V P : Measure α)
     [IsProbabilityMeasure U₁] [IsProbabilityMeasure V] [IsProbabilityMeasure P] {v lam ρ : ℝ}
     (hv : v ∈ Set.Icc (0 : ℝ) 1) (hlam : lam ∈ Set.Icc (0 : ℝ) 1)
@@ -302,7 +302,7 @@ private lemma measurable_ballTapeOf (q d : ℕ) : Measurable (KSFinite.ballTapeO
         ((measurable_roundV q).comp (measurable_snd.comp (measurable_pi_apply j))))
   exact ht.prodMap (measurable_roundU q)
 
-/-- The finite uniform-ball source of Lemma A.31 is measurable (it reads a countable tape). -/
+/-- The finite uniform-ball source of Lemma A31 is measurable (it reads a countable tape). -/
 private lemma measurable_finiteBallSource (r : ℝ) (q : ℕ)
     (approx : (Fin (KSFinite.numPairs n) → Fin (KSFinite.gridSize q) ×
       Fin (KSFinite.gridSize q)) → Cited.E n)
@@ -314,7 +314,7 @@ private lemma measurable_finiteBallSource (r : ℝ) (q : ℕ)
   rw [this]
   exact (measurable_of_countable _).comp (measurable_ballTapeOf q n)
 
-/-- The finite reference sampler of Lemma A.34 is a probability law. -/
+/-- The finite reference sampler of Lemma A34 is a probability law. -/
 instance finiteRefLaw_isProbability (q : ℕ)
     (approx : (Fin (KSFinite.numPairs n) → Fin (KSFinite.gridSize q) ×
       Fin (KSFinite.gridSize q)) → Cited.E n) (shat R : ℝ) (K : ℕ) :
@@ -326,61 +326,61 @@ end Helpers
 
 /-! ## 1. Interfaces -/
 
-/-- The law of the sketch `T` of (A.17): uniform on the finite sketch type (all `m n²` signs are
+/-- The law of the sketch `T` of (E17): uniform on the finite sketch type (all `m n²` signs are
 independent fair bits). -/
 def sketchLaw (Sk : Type) [Fintype Sk] [Nonempty Sk] : PMF Sk := PMF.uniformOfFintype Sk
 
-/-- **The inputs of Algorithm A.37 at one size `n`.** Graph-dependent outputs of the paper's
+/-- **The inputs of Algorithm A37 at one size `n`.** Graph-dependent outputs of the paper's
 routines, kept abstract where the routines are oracles, together with the public parameters.
-`Sk` is the finite sketch type (the sign map (A.17)) and `Tp` the finite type of one cache tape.
+`Sk` is the finite sketch type (the sign map (E17)) and `Tp` the finite type of one cache tape.
 No accuracy property is part of this structure; see `A24Spec` and `A28Spec`. -/
 structure A37Inputs (n : ℕ) (Sk Tp : Type) where
-  /-- (A.16): the score sensitivity `Δ = ΓL`. -/
+  /-- (E16): the score sensitivity `Δ = ΓL`. -/
   Δ : ℚ
-  /-- (A.16): the score threshold `h = ην/16` (not the mesh `h_y`). -/
+  /-- (E16): the score threshold `h = ην/16` (not the mesh `h_y`). -/
   h : ℚ
   /-- `Δ > 0`. -/
   Δ_pos : 0 < Δ
-  /-- Lemma A.24: the certified rational lower optimum `ℓ_V(G)`. -/
+  /-- Lemma A24: the certified rational lower optimum `ℓ_V(G)`. -/
   lowerV : KSMain.Graph n → ℚ
-  /-- Lemma A.24: the certified rational lower optimum `ℓ_W(G)`. -/
+  /-- Lemma A24: the certified rational lower optimum `ℓ_W(G)`. -/
   lowerW : KSMain.Graph n → ℚ
-  /-- (A.39)–(A.40): the estimate `L_ω(g)` returned at grid key `g` (the grid point `h_y g`) with
-  cache tape `t`, for graph `G` and sketch `T`: the Lemma A.28 oracle composed with Lemmas
-  A.26/A.27. It is total: failed sketches and inaccurate runs return the bounded defaults. -/
+  /-- (E39)–(E40): the estimate `L_ω(g)` returned at grid key `g` (the grid point `h_y g`) with
+  cache tape `t`, for graph `G` and sketch `T`: the Lemma A28 oracle composed with Lemmas
+  A26/A27. It is total: failed sketches and inaccurate runs return the bounded defaults. -/
   field : KSMain.Graph n → Sk → (Fin n → ℤ) → Tp → ℝ
-  /-- Grid keys `g` with `|g_i| ≤ Kgrid` carry independent tapes (A.4.5: `Kgrid = ⌈(R+1)/h_y⌉`,
+  /-- Grid keys `g` with `|g_i| ≤ Kgrid` carry independent tapes (A.4: `Kgrid = ⌈(R+1)/h_y⌉`,
   so that the cube contains the `N_grid` points of `B(0, R+1)`). -/
   Kgrid : ℕ
-  /-- (A.19): the flattening power `α`; the walk weight is `w_ω(y) = exp(α L_ω(κ y))` (A.40). -/
+  /-- (E19): the flattening power `α`; the walk weight is `w_ω(y) = exp(α L_ω(κ y))` (E40). -/
   α : ℝ
-  /-- (A.20): the output radius `R` (support `ℬ_R` of the walk). -/
+  /-- (E20): the output radius `R` (support `ℬ_R` of the walk). -/
   R : ℝ
-  /-- A.4.5: the proposal radius `ℓ = min{1/(2(1+L_y)), R/(10n)}`. -/
+  /-- A.4: the proposal radius `ℓ = min{1/(2(1+L_y)), R/(10n)}`. -/
   ℓ : ℝ
-  /-- (A.39): the mesh `h_y` of the cache key `κ`. -/
+  /-- (E39): the mesh `h_y` of the cache key `κ`. -/
   hy : ℝ
-  /-- (A.21): the rounding scale `M` of the label kernel (A.46). -/
+  /-- (E21): the rounding scale `M` of the label kernel (E46). -/
   Mr : ℝ
-  /-- (A.41): the walk length `N`. -/
+  /-- (E41): the walk length `N`. -/
   N : ℕ
   /-- `R > 0`. -/
   R_pos : 0 < R
   /-- `ℓ > 0`. -/
   ℓ_pos : 0 < ℓ
-  /-- (A.53): the reference variance `v = σ²/(αn)`. -/
+  /-- (E53): the reference variance `v = σ²/(αn)`. -/
   v : ℝ
-  /-- (A.53): the number `K_ref = 12n` of reference proposals. -/
+  /-- (E53): the number `K_ref = 12n` of reference proposals. -/
   Kref : ℕ
-  /-- (A.19): the comparison budget `ε_a`. -/
+  /-- (E19): the comparison budget `ε_a`. -/
   εa : ℝ
-  /-- (A.19): the repaired budget `ε_p`. -/
+  /-- (E19): the repaired budget `ε_p`. -/
   εp : ℝ
-  /-- (A.19): the extension rate `s`. -/
+  /-- (E19): the extension rate `s`. -/
   s : ℝ
-  /-- (A.19): the sampler tolerance `ξ`. -/
+  /-- (E19): the sampler tolerance `ξ`. -/
   ξ : ℝ
-  /-- (A.20): the envelope rate `b_σ`. -/
+  /-- (E20): the envelope rate `b_σ`. -/
   bσ : ℝ
   /-- `ε_p > 0`. -/
   εp_pos : 0 < εp
@@ -399,8 +399,8 @@ section Specs
 
 variable (I : A37Inputs n Sk Tp)
 
-/-- **Specification of Lemma A.24** for the exact optima `V, W` of (A.23): the returned rationals
-are certified lower values with tolerance `τ^cert_n = min{Δ/n, h/4}` (A.26). -/
+/-- **Specification of Lemma A24** for the exact optima `V, W` of (E23): the returned rationals
+are certified lower values with tolerance `τ^cert_n = min{Δ/n, h/4}` (E26). -/
 def A24Spec (V W : KSMain.Graph n → ℝ) : Prop :=
   ∀ G, CertifiedLower (V G) (I.lowerV G) (certificateTolerance n I.Δ I.h) ∧
     CertifiedLower (W G) (I.lowerW G) (certificateTolerance n I.Δ I.h)
@@ -408,12 +408,12 @@ def A24Spec (V W : KSMain.Graph n → ℝ) : Prop :=
 /-- The grid point `h_y g` of a cache key `g`. -/
 def gridPoint (g : Fin n → ℤ) : Cited.E n := WithLp.toLp 2 fun i => I.hy * g i
 
-/-- **Specification of Lemma A.28** for the cache field, relative to the exact log-integral
-`logJ G T = log J⁺_{G,T}` of (A.36) and the RIP event `rip` of the sketch: every estimate is
+/-- **Specification of Lemma A28** for the cache field, relative to the exact log-integral
+`logJ G T = log J⁺_{G,T}` of (E36) and the RIP event `rip` of the sketch: every estimate is
 bounded by `Wout` on every graph, sketch and tape; and for certified graphs, RIP sketches and grid
 points of `B(0, R+1)`, the estimate is within `ζ` of `logJ` except with probability `ϑ` over its
 tape (in the paper `ζ = ξ/32`, `ϑ = ϑ_n = 2^{-20n}/(4N_grid)`). It enters privacy only through
-Lemma A.29, i.e. through (A.50) and (A.54). -/
+Lemma A29, i.e. through (E50) and (E54). -/
 def A28Spec [Fintype Tp] [Nonempty Tp] (logJ : KSMain.Graph n → Sk → Cited.E n → ℝ)
     (rip : Sk → Prop) (ζ ϑ Wout : ℝ) : Prop :=
   (∀ G T g t, |I.field G T g t| ≤ Wout) ∧
@@ -424,17 +424,17 @@ def A28Spec [Fintype Tp] [Nonempty Tp] (logJ : KSMain.Graph n → Sk → Cited.E
 
 end Specs
 
-/-! ## 2. The comparison law `P⁰_G` of (A.58) -/
+/-! ## 2. The comparison law `P⁰_G` of (E58) -/
 
 section Deterministic
 
 variable (I : A37Inputs n Sk Tp)
 
-/-- The numerical certified class `C̃ = {G : d̃(G) > 0}` of (A.27). -/
+/-- The numerical certified class `C̃ = {G : d̃(G) > 0}` of (E27). -/
 abbrev certified (G : KSMain.Graph n) : Prop :=
   computedCertified n I.Δ I.h I.lowerV I.lowerW G
 
-/-- The rational numerical depth `d̃(G)` of (A.27). -/
+/-- The rational numerical depth `d̃(G)` of (E27). -/
 def depthQ (G : KSMain.Graph n) : ℚ := numericalDepth n I.Δ I.h (I.lowerV G) (I.lowerW G)
 
 /-- The cube of grid keys `|g_i| ≤ Kgrid` that carry independent cache tapes. -/
@@ -442,11 +442,11 @@ def keyBox : Finset (Fin n → ℤ) :=
   Fintype.piFinset fun _ => Finset.Icc (-(I.Kgrid : ℤ)) I.Kgrid
 
 /-- The cached field at drawn tapes `f`, scaled by the flattening power: `a(g) = α L_ω(g)`, so
-that `KSWalkSim.fieldWeight a h_y R` is the weight `w_ω = exp(α L_ω ∘ κ)` of (A.40) on `ℬ_R`. -/
+that `KSWalkSim.fieldWeight a h_y R` is the weight `w_ω = exp(α L_ω ∘ κ)` of (E40) on `ℬ_R`. -/
 def cachedField (G : KSMain.Graph n) (T : Sk) (f : (Fin n → ℤ) → Tp) : (Fin n → ℤ) → ℝ :=
   fun g => I.α * I.field G T g (f g)
 
-/-- The lazy Metropolis ball-walk kernel of Lemma A.29 for the cached field `a`. -/
+/-- The lazy Metropolis ball-walk kernel of Lemma A29 for the cached field `a`. -/
 def walkKernel (a : (Fin n → ℤ) → ℝ) : Kernel (Cited.E n) (Cited.E n) :=
   Classical.choose (KSWalkSim.exists_fieldKernel I.ℓ_pos a I.hy I.R)
 
@@ -465,9 +465,9 @@ theorem eq_walkKernel (a : (Fin n → ℤ) → ℝ) (P : Kernel (Cited.E n) (Cit
     P = I.walkKernel a :=
   Kernel.ext fun x => (hP x).trans (I.walkKernel_apply a x).symm
 
-/-- The rounded output law of the ideal comparison walk for the cached field `a` (Lemma A.29,
+/-- The rounded output law of the ideal comparison walk for the cached field `a` (Lemma A29,
 oriented positive component): uniform start on `ℬ_R`, `N` lazy Metropolis steps with exact
-continuous proposals and exact coins, then the label kernel (A.46) with scale `M`. -/
+continuous proposals and exact coins, then the label kernel (E46) with scale `M`. -/
 def walkLabelMeasure (a : (Fin n → ℤ) → ℝ) : Measure (Fin n → Bool) :=
   (Cited.stepLaw (I.walkKernel a) (KSCached.ballLaw I.R) I.N).bind (KSWalkSim.roundKernel I.Mr)
 
@@ -484,10 +484,10 @@ instance walkLabelMeasure_isProbability (a : (Fin n → ℤ) → ℝ) :
 /-- The walk label law as a discrete law. -/
 def walkLabelLaw (a : (Fin n → ℤ) → ℝ) : PMF (Fin n → Bool) := (I.walkLabelMeasure a).toPMF
 
-/-- The inner tolerance `τ^in_n = e^{-10n}` of (A.50). -/
+/-- The inner tolerance `τ^in_n = e^{-10n}` of (E50). -/
 def tauIn (n : ℕ) : ℝ := Real.exp (-10 * n)
 
-/-- **`λ_n` of (A.51)**: the weight of Lemma 8.20 on the label space; `N = |{±1}ⁿ| = 2ⁿ`
+/-- **`λ_n` of (E51)**: the weight of Lemma 8.15 on the label space; `N = |{±1}ⁿ| = 2ⁿ`
 (`lamIn_eq_paper`). -/
 def lamIn : ℝ :=
   KS.FiniteRepair.repairWeight (Fintype.card (Fin n → Bool)) I.εa I.εp (tauIn n)
@@ -501,7 +501,7 @@ theorem lamIn_eq_paper :
 theorem lamIn_mem : 0 ≤ I.lamIn ∧ I.lamIn ≤ 1 :=
   KS.FiniteRepair.repairWeight_mem _ _ _ _ I.εp_pos (Real.exp_pos _).le
 
-/-- The rounded reference measure of (A.53): at most `K_ref` Gaussian proposals `N(0, vI)`, the
+/-- The rounded reference measure of (E53): at most `K_ref` Gaussian proposals `N(0, vI)`, the
 first in `ℬ_R` (else `0`), then the same label kernel. -/
 def refLabelMeasure : Measure (Fin n → Bool) :=
   (KSRefSim.refLaw n I.v I.R I.Kref).bind (KSWalkSim.roundKernel I.Mr)
@@ -512,20 +512,20 @@ instance refLabelMeasure_isProbability : IsProbabilityMeasure I.refLabelMeasure 
     KSRefSim.firstLaw_isProbability _ _ _
   exact bind_isProbability _ _
 
-/-- **`V_n`** of (A.53), as a discrete law. -/
+/-- **`V_n`** of (E53), as a discrete law. -/
 def refLabelLaw : PMF (Fin n → Bool) := I.refLabelMeasure.toPMF
 
-/-- `K_n = 4e^{b_σ n + 2ξ}` of (A.54). -/
+/-- `K_n = 4e^{b_σ n + 2ξ}` of (E54). -/
 def Kn : ℝ := 4 * Real.exp (I.bσ * n + 2 * I.ξ)
 
-/-- **`R_{2,n}`** of (A.55). -/
+/-- **`R_{2,n}`** of (E55). -/
 def R2 : ℝ := KSCompare.outerR (2 ^ n) I.lamIn (tauIn n) I.Kn
 
-/-- **`U_{2,n}`** of (A.55). -/
+/-- **`U_{2,n}`** of (E55). -/
 def outerRefLaw : PMF (Fin n → Bool) :=
   KSCompare.outerReference I.refLabelLaw (2 ^ n) I.lamIn (tauIn n) I.Kn
 
-/-- (A.56): `R_{2,n} ≥ 1`. -/
+/-- (E56): `R_{2,n} ≥ 1`. -/
 theorem one_le_R2 : 1 ≤ I.R2 := by
   have hK : 1 ≤ I.Kn := by
     have := Real.one_le_exp (show 0 ≤ I.bσ * n + 2 * I.ξ by
@@ -534,7 +534,7 @@ theorem one_le_R2 : 1 ≤ I.R2 := by
   exact (KSCompare.outerR_bounds hK (Real.exp_pos _).le (by positivity) I.lamIn_mem.1
     I.lamIn_mem.2).1
 
-/-- The weight `ρ = A_{2,n}/R_{2,n}` of `V_n` in `U_{2,n}` (A.55). -/
+/-- The weight `ρ = A_{2,n}/R_{2,n}` of `V_n` in `U_{2,n}` (E55). -/
 def rhoComp : ℝ :=
   1 - KSCompare.clipWeight (KSCompare.outerB (2 ^ n) I.lamIn (tauIn n) / I.R2)
 
@@ -544,7 +544,7 @@ theorem rhoComp_mem : I.rhoComp ∈ Set.Icc (0 : ℝ) 1 := by
   have h1 := KSCompare.clipWeight_le_one (KSCompare.outerB (2 ^ n) I.lamIn (tauIn n) / I.R2)
   exact ⟨by unfold rhoComp; linarith, by unfold rhoComp; linarith⟩
 
-/-- The extension weight `v_n(d̃(G))` of (A.57), and `0` when the exact zero test fails. -/
+/-- The extension weight `v_n(d̃(G))` of (E57), and `0` when the exact zero test fails. -/
 def vComp (G : KSMain.Graph n) : ℝ :=
   if certifiedTest n I.Δ I.h (I.lowerV G) (I.lowerW G) then
     PurePrivacy1694.weight I.R2 I.s (I.depthQ G)
@@ -574,21 +574,21 @@ section Comparison
 
 variable [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp] (I : A37Inputs n Sk Tp)
 
-/-- The law of the conceptually preassigned cache tapes (A.4.5): independent uniform tapes on
+/-- The law of the conceptually preassigned cache tapes (A.4): independent uniform tapes on
 the key cube, a fixed default elsewhere. This is `LazyCache.tapeLawOn`, so the lazy evaluation
-of Algorithm A.37 has this law by `LazyCache.eagerLawOn_eq_lazyLaw`. -/
+of Algorithm A37 has this law by `LazyCache.eagerLawOn_eq_lazyLaw`. -/
 def cacheLaw : PMF ((Fin n → ℤ) → Tp) :=
   LazyCache.tapeLawOn (PMF.uniformOfFintype Tp) I.keyBox fun _ => Classical.arbitrary Tp
 
 /-- **The oriented positive-component label law** of the comparison algorithm for `G`: draw the
-sketch `T`, the cache tapes, run the comparison walk of Lemma A.29 and round (A.50 paragraph). -/
+sketch `T`, the cache tapes, run the comparison walk of Lemma A29 and round (E50 paragraph). -/
 def posLaw (G : KSMain.Graph n) : PMF (Fin n → Bool) :=
   (sketchLaw Sk).bind fun T => I.cacheLaw.bind fun f => I.walkLabelLaw (I.cachedField G T f)
 
-/-- **`P_G`** (A.50 paragraph): the symmetrization of the comparison label law. -/
+/-- **`P_G`** (E50 paragraph): the symmetrization of the comparison label law. -/
 def compLaw (G : KSMain.Graph n) : PMF (Fin n → Bool) := symLabelPMF (I.posLaw G)
 
-/-- **`P'_G = (1 − λ_n) P_G + λ_n U_{1,n}`** of (A.51). -/
+/-- **`P'_G = (1 − λ_n) P_G + λ_n U_{1,n}`** of (E51). -/
 def repairedLaw (G : KSMain.Graph n) : PMF (Fin n → Bool) :=
   KS.FiniteRepair.uniformRepairLaw I.lamIn I.lamIn_mem.1 I.lamIn_mem.2 (I.compLaw G)
 
@@ -597,13 +597,13 @@ def certFamily (d : {G : KSMain.Graph n // I.certified G}) :
     ProbabilityMeasure (Fin n → Bool) :=
   KSGlue.toProbabilityMeasure (I.repairedLaw d.val)
 
-/-- **`P''_G`** of (A.57): the extension of Lemma 5.1 with certified class `C̃`, certified laws
+/-- **`P''_G`** of (E57): the extension of Lemma 5.1 with certified class `C̃`, certified laws
 `P'`, reference `U_{2,n}`, constant `R_{2,n}`, rational depth `d̃` and rate `s`. -/
 def extLaw (G : KSMain.Graph n) : ProbabilityMeasure (Fin n → Bool) :=
   numericalExtension n I.Δ I.h I.lowerV I.lowerW (KSGlue.toProbabilityMeasure I.outerRefLaw)
     I.certFamily I.R2 I.s I.Δ_pos I.one_le_R2 I.s_nonneg G
 
-/-- **`P⁰_G = c_# P''_G`** of (A.58), the canonical comparison law (`KS.canonicalExtension`). -/
+/-- **`P⁰_G = c_# P''_G`** of (E58), the canonical comparison law (`KS.canonicalExtension`). -/
 def P0 (G : KSMain.Graph n) : PMF (KS.CanonicalLabel n) :=
   KS.canonicalExtension n I.Δ I.h I.lowerV I.lowerW (KSGlue.toProbabilityMeasure I.outerRefLaw)
     I.certFamily I.R2 I.s I.Δ_pos I.one_le_R2 I.s_nonneg G
@@ -644,7 +644,7 @@ instance Pmix_isProbability (G : KSMain.Graph n) : IsProbabilityMeasure (I.Pmix 
   have : IsProbabilityMeasure (U1 n) := by unfold U1; infer_instance
   exact isProbability_nested _ _ _ (I.vComp_mem G) I.lamIn_mem (I.rhoComp_mem)
 
-/-- **(A.57) in nested mixture form**: `P''_G = Pmix G` on every graph. -/
+/-- **(E57) in nested mixture form**: `P''_G = Pmix G` on every graph. -/
 theorem extLaw_eq_Pmix (G : KSMain.Graph n) :
     (I.extLaw G : Measure (Fin n → Bool)) = I.Pmix G := by
   by_cases hc : I.certified G
@@ -677,57 +677,57 @@ end Comparison
 
 end A37Inputs
 
-/-! ## 3. The finite law `P^fin_G` and Algorithm A.37 -/
+/-! ## 3. The finite law `P^fin_G` and Algorithm A37 -/
 
-/-- **The finite evaluators and precisions of Algorithm A.37** for the inputs `I`: the A.31
+/-- **The finite evaluators and precisions of Algorithm A37** for the inputs `I`: the A31
 uniform-ball sources of the walk start (radius `R`, precision `qR`) and of the proposals (radius
-`ℓ`, precision `qℓ`), the A.30 acceptance-coin evaluator `accEval L L'` (approximating
+`ℓ`, precision `qℓ`), the A30 acceptance-coin evaluator `accEval L L'` (approximating
 `min{1, e^{L' - L}}` from two scaled cached values) and rounding coins, the variance-`v` Gaussian
-source of Lemma A.34 at precision `qG`, and the dyadic branch coins of Lemma A.35 (`numV`
+source of Lemma A34 at precision `qG`, and the dyadic branch coins of Lemma A35 (`numV`
 approximates `2^{bV} v_n(d̃)`, `numL` approximates `2^{bL} λ_n`, `numR` approximates
 `2^{bR} A_{2,n}/R_{2,n}`). The paper's precisions `qR = ballPrecision n kW R`,
 `qℓ = ballPrecision n kW ℓ`, `qG = gaussPrecision n kG` and all accuracy properties are in
 `A37Finite.FiniteSpec`, not here. The measurability of the rounding evaluators is needed for
 their kernels. -/
 structure A37Finite {n : ℕ} {Sk Tp : Type} (I : A37Inputs n Sk Tp) where
-  /-- Walk tolerance exponent: `ϑ = 2^{-kW}` in Lemma A.33. -/
+  /-- Walk tolerance exponent: `ϑ = 2^{-kW}` in Lemma A33. -/
   kW : ℕ
-  /-- Precision of the A.31 start source (radius `R`). -/
+  /-- Precision of the A31 start source (radius `R`). -/
   qR : ℕ
-  /-- A.31 Box–Muller evaluator of the start source. -/
+  /-- A31 Box–Muller evaluator of the start source. -/
   approx₀ : (Fin (KSFinite.numPairs n) → Fin (KSFinite.gridSize qR) ×
     Fin (KSFinite.gridSize qR)) → Cited.E n
-  /-- A.31 radial evaluator of the start source. -/
+  /-- A31 radial evaluator of the start source. -/
   ahat₀ : Fin (KSFinite.gridSize qR) → ℝ
-  /-- A.31 norm evaluator of the start source. -/
+  /-- A31 norm evaluator of the start source. -/
   Dn₀ : Cited.E n → ℝ
-  /-- Precision of the A.31 proposal source (radius `ℓ`). -/
+  /-- Precision of the A31 proposal source (radius `ℓ`). -/
   qℓ : ℕ
-  /-- A.31 Box–Muller evaluator of the proposal source. -/
+  /-- A31 Box–Muller evaluator of the proposal source. -/
   approx : (Fin (KSFinite.numPairs n) → Fin (KSFinite.gridSize qℓ) ×
     Fin (KSFinite.gridSize qℓ)) → Cited.E n
-  /-- A.31 radial evaluator of the proposal source. -/
+  /-- A31 radial evaluator of the proposal source. -/
   ahat : Fin (KSFinite.gridSize qℓ) → ℝ
-  /-- A.31 norm evaluator of the proposal source. -/
+  /-- A31 norm evaluator of the proposal source. -/
   Dn : Cited.E n → ℝ
-  /-- A.30 acceptance coin from the two scaled cached values `α L(κ y)`, `α L(κ ŷ')`. -/
+  /-- A30 acceptance coin from the two scaled cached values `α L(κ y)`, `α L(κ ŷ')`. -/
   accEval : ℝ → ℝ → ℝ
-  /-- A.30 rounding coins (A.46) of the walk output. -/
+  /-- A30 rounding coins (E46) of the walk output. -/
   rProbW : Cited.E n → Fin n → ℝ
   /-- The walk rounding evaluator is measurable (needed for its kernel). -/
   rProbW_meas : Measurable rProbW
-  /-- Reference tolerance exponent: `ϑ = 2^{-kRef}` in Lemma A.34. -/
+  /-- Reference tolerance exponent: `ϑ = 2^{-kRef}` in Lemma A34. -/
   kRef : ℕ
-  /-- Gaussian-source exponent `k'` of Lemma A.34. -/
+  /-- Gaussian-source exponent `k'` of Lemma A34. -/
   kG : ℕ
-  /-- Precision of the A.31 Gaussian source of the reference. -/
+  /-- Precision of the A31 Gaussian source of the reference. -/
   qG : ℕ
-  /-- A.31 Box–Muller evaluator of the reference source. -/
+  /-- A31 Box–Muller evaluator of the reference source. -/
   approxG : (Fin (KSFinite.numPairs n) → Fin (KSFinite.gridSize qG) ×
     Fin (KSFinite.gridSize qG)) → Cited.E n
-  /-- A.30 evaluation of `√v`. -/
+  /-- A30 evaluation of `√v`. -/
   shat : ℝ
-  /-- A.30 rounding coins (A.46) of the reference output. -/
+  /-- A30 rounding coins (E46) of the reference output. -/
   rProbRef : Cited.E n → Fin n → ℝ
   /-- The reference rounding evaluator is measurable (needed for its kernel). -/
   rProbRef_meas : Measurable rProbRef
@@ -750,11 +750,11 @@ variable {n : ℕ} {Sk Tp : Type} {I : A37Inputs n Sk Tp} (F : A37Finite I)
 
 section Deterministic
 
-/-- The finite start source `Û₀` of Lemma A.31 (radius `R`). -/
+/-- The finite start source `Û₀` of Lemma A31 (radius `R`). -/
 def startSource : (Fin (KSFinite.numPairs n) → ℝ × ℝ) × ℝ → Cited.E n :=
   KSWalkSim.finiteBallSource I.R F.qR F.approx₀ F.ahat₀ F.Dn₀
 
-/-- The finite proposal source `Û` of Lemma A.31 (radius `ℓ`). -/
+/-- The finite proposal source `Û` of Lemma A31 (radius `ℓ`). -/
 def propSource : (Fin (KSFinite.numPairs n) → ℝ × ℝ) × ℝ → Cited.E n :=
   KSWalkSim.finiteBallSource I.ℓ F.qℓ F.approx F.ahat F.Dn
 
@@ -762,8 +762,8 @@ def propSource : (Fin (KSFinite.numPairs n) → ℝ × ℝ) × ℝ → Cited.E n
 def coinProb (a : (Fin n → ℤ) → ℝ) : (Fin n → ℤ) → (Fin n → ℤ) → ℝ :=
   fun g g' => F.accEval (a g) (a g')
 
-/-- The finite step kernel of Lemma A.33: lazy bit, the A.31 proposal source, the exact support
-test and the A.30 acceptance coin. -/
+/-- The finite step kernel of Lemma A33: lazy bit, the A31 proposal source, the exact support
+test and the A30 acceptance coin. -/
 def finKernel (a : (Fin n → ℤ) → ℝ) : Kernel (Cited.E n) (Cited.E n) :=
   Classical.choose (KSWalkSim.exists_finiteKernel (KSFinite.ballInputLaw n) I.hy I.R
     (measurable_finiteBallSource I.ℓ F.qℓ F.approx F.ahat F.Dn) (F.coinProb a))
@@ -806,7 +806,7 @@ theorem roundKernelRef_apply (y : Cited.E n) :
     F.roundKernelRef y = KSWalkSim.coinLaw (F.rProbRef y) :=
   (Classical.choose_spec (KSWalkSim.exists_coinKernel F.rProbRef_meas)).2 y
 
-/-- The rounded label law of the finite cached walk for the field `a` (Lemma A.33): start at
+/-- The rounded label law of the finite cached walk for the field `a` (Lemma A33): start at
 `Û₀`, `N` finite steps, then the finite rounding coins. -/
 def finWalkMeasure (a : (Fin n → ℤ) → ℝ) : Measure (Fin n → Bool) :=
   (KSWalkSim.iterLaw (F.finKernel a) ((KSFinite.ballInputLaw n).map F.startSource) I.N).bind
@@ -822,7 +822,7 @@ instance finWalkMeasure_isProbability (a : (Fin n → ℤ) → ℝ) :
 /-- The finite walk label law as a discrete law. -/
 def finWalkLaw (a : (Fin n → ℤ) → ℝ) : PMF (Fin n → Bool) := (F.finWalkMeasure a).toPMF
 
-/-- The rounded label measure of the finite reference sampler (Lemma A.34). -/
+/-- The rounded label measure of the finite reference sampler (Lemma A34). -/
 def finRefMeasure : Measure (Fin n → Bool) :=
   (KSRefSim.finiteRefLaw F.qG F.approxG F.shat I.R I.Kref).bind F.roundKernelRef
 
@@ -833,7 +833,7 @@ instance finRefMeasure_isProbability : IsProbabilityMeasure F.finRefMeasure :=
 /-- The finite reference label law as a discrete law. -/
 def finRefLabelLaw : PMF (Fin n → Bool) := F.finRefMeasure.toPMF
 
-/-- Step 3 of Algorithm A.37, reference branch: the dyadic mixture (A.55) of the finite
+/-- Step 3 of Algorithm A37, reference branch: the dyadic mixture (E55) of the finite
 Gaussian-reference sampler (coin `true`, probability `ρ̂ ≈ A_{2,n}/R_{2,n}`) and uniform signs,
 then canonicalization. -/
 def finRefBranch : PMF (KS.CanonicalLabel n) :=
@@ -860,18 +860,18 @@ theorem vFin_mem (G : KSMain.Graph n) : F.vFin G ∈ Set.Icc (0 : ℝ) 1 := by
   · exact dyadicProb_mem _ _
   · exact ⟨le_rfl, zero_le_one⟩
 
-/-- **The specification of the finite evaluators** (Lemmas A.30, A.31 at the precisions of
-Lemmas A.33–A.35): the hypotheses under which `KSWalkSim.lemmaA33` and `KSRefSim.lemmaA34` apply
+/-- **The specification of the finite evaluators** (Lemmas A30, A31 at the precisions of
+Lemmas A33–A35): the hypotheses under which `KSWalkSim.lemmaA33` and `KSRefSim.lemmaA34` apply
 to `finWalkMeasure` and `finRefMeasure`, and the dyadic coins are within `2^{-b}` of the exact
-branch probabilities of (A.51), (A.55), (A.57). Lemma A.35 is to be proved from it. -/
+branch probabilities of (E51), (E55), (E57). Lemma A35 is to be proved from it. -/
 def FiniteSpec : Prop :=
-  -- positivity of the public parameters used by Lemmas A.33 and A.34
+  -- positivity of the public parameters used by Lemmas A33 and A34
   1 ≤ n ∧ 0 < I.hy ∧ 0 < I.Mr ∧ 0 < I.v ∧
-  -- precisions of Lemma A.33 and A.34
+  -- precisions of Lemma A33 and A34
   F.qR = KSFinite.ballPrecision n F.kW I.R ∧ F.qℓ = KSFinite.ballPrecision n F.kW I.ℓ ∧
   F.qG = KSFinite.gaussPrecision n F.kG ∧
   (I.N + 1) * (1 / (2 : ℝ) ^ F.kW) ≤ min 1 (I.R / 2) ∧
-  -- Lemma A.31 evaluators of the start and of the proposals
+  -- Lemma A31 evaluators of the start and of the proposals
   (∀ t i, |F.approx₀ t i - KSFinite.finiteBoxMuller F.qR n t i| ≤ 1 / (2 : ℝ) ^ (3 * F.qR)) ∧
   (∀ c, 0 ≤ F.ahat₀ c ∧ F.ahat₀ c ≤ KSFinite.dyadicU F.qR c ^ (1 / (n : ℝ)) ∧
     KSFinite.dyadicU F.qR c ^ (1 / (n : ℝ)) - F.ahat₀ c ≤ 1 / (2 : ℝ) ^ (3 * F.qR)) ∧
@@ -880,16 +880,16 @@ def FiniteSpec : Prop :=
   (∀ c, 0 ≤ F.ahat c ∧ F.ahat c ≤ KSFinite.dyadicU F.qℓ c ^ (1 / (n : ℝ)) ∧
     KSFinite.dyadicU F.qℓ c ^ (1 / (n : ℝ)) - F.ahat c ≤ 1 / (2 : ℝ) ^ (3 * F.qℓ)) ∧
   (∀ x, ‖x‖ ≤ F.Dn x ∧ F.Dn x ≤ ‖x‖ + 1 / (2 : ℝ) ^ (3 * F.qℓ)) ∧
-  -- Lemma A.30 coins of the walk
+  -- Lemma A30 coins of the walk
   (∀ L L', |min 1 (Real.exp (L' - L)) - F.accEval L L'| ≤ 2 * (1 / (2 : ℝ) ^ F.kW)) ∧
   (∀ y i, |KSWalkSim.roundProb I.Mr y i - F.rProbW y i| ≤ 1 / (2 : ℝ) ^ F.kW) ∧
-  -- Lemma A.34 evaluators
+  -- Lemma A34 evaluators
   1 / (2 : ℝ) ^ F.kRef ≤ min 1 (I.R / 2) ∧
   1 / (2 : ℝ) ^ F.kG * (2 * max 1 I.v) ≤ 1 / (2 : ℝ) ^ F.kRef ∧
   (∀ t i, |F.approxG t i - KSFinite.finiteBoxMuller F.qG n t i| ≤ 1 / (2 : ℝ) ^ (3 * F.qG)) ∧
   |F.shat - √I.v| * (2 * (4 * √((n : ℝ) * ((F.qG : ℝ) + 1)))) ≤ 1 / (2 : ℝ) ^ F.kRef ∧
   (∀ y i, |KSWalkSim.roundProb I.Mr y i - F.rProbRef y i| ≤ 1 / (2 : ℝ) ^ F.kRef) ∧
-  -- Lemma A.30 dyadic branch coins of (A.57), (A.51), (A.55)
+  -- Lemma A30 dyadic branch coins of (E57), (E51), (E55)
   (∀ t : ℚ, 0 ≤ t →
     |dyadicProb F.bV (F.numV t) - PurePrivacy1694.weight I.R2 I.s t| ≤ 1 / (2 : ℝ) ^ F.bV) ∧
   |dyadicProb F.bL F.numL - I.lamIn| ≤ 1 / (2 : ℝ) ^ F.bL ∧
@@ -906,14 +906,14 @@ variable [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
 def finPosLaw (G : KSMain.Graph n) : PMF (Fin n → Bool) :=
   (sketchLaw Sk).bind fun T => I.cacheLaw.bind fun f => F.finWalkLaw (I.cachedField G T f)
 
-/-- Steps 4–6 of Algorithm A.37: the dyadic inner repair coin (A.51) with uniform canonical labels
+/-- Steps 4–6 of Algorithm A37: the dyadic inner repair coin (E51) with uniform canonical labels
 on its uniform branch; otherwise the sketch, the finite cached walk of the positive component,
 the rounding coins and one canonicalization. -/
 def finCertBranch (G : KSMain.Graph n) : PMF (KS.CanonicalLabel n) :=
   (dyadicCoin F.bL F.numL).bind fun u =>
     if u then KS.uniformCanonical n else (F.finPosLaw G).map (KS.canonicalize n)
 
-/-- **The finite canonical-label law `P^fin_G`** (Lemma A.35; steps 2–6 of Algorithm A.37): exact
+/-- **The finite canonical-label law `P^fin_G`** (Lemma A35; steps 2–6 of Algorithm A37): exact
 zero test of the rational depth; on `d̃(G) > 0` the dyadic extension coin `v̂(d̃(G))` chooses the
 certified branch, otherwise (and with probability one when `d̃(G) = 0`) the reference branch. -/
 def Pfin (G : KSMain.Graph n) : PMF (KS.CanonicalLabel n) :=
@@ -922,13 +922,13 @@ def Pfin (G : KSMain.Graph n) : PMF (KS.CanonicalLabel n) :=
       if c then F.finCertBranch G else F.finRefBranch
   else F.finRefBranch
 
-/-- **The output law of Algorithm A.37** on `KSMain.Label n`: the small-size branch and the exact
-dyadic repair (A.60)–(A.61) (`KS.finalLaw`, step 1) around `P^fin_G`, released through
+/-- **The output law of Algorithm A37** on `KSMain.Label n`: the small-size branch and the exact
+dyadic repair (E60)–(E61) (`KS.finalLaw`, step 1) around `P^fin_G`, released through
 `canonicalToLabel` (first label `+1`). -/
 def a37Law (cutoff q0 : ℕ) (G : KSMain.Graph n) : PMF (KSMain.Label n) :=
   (KS.finalLaw n cutoff q0 (F.Pfin G)).map (KSGlue.canonicalToLabel n)
 
-/-- **Lemma A.35** (not proved here): on every graph, `‖P^fin_G − P⁰_G‖_TV ≤ τ^fin_n = 2^{-30n}`. -/
+/-- **Lemma A35** (not proved here): on every graph, `‖P^fin_G − P⁰_G‖_TV ≤ τ^fin_n = 2^{-30n}`. -/
 def A35Holds : Prop :=
   ∀ G, SBM1694FiniteWalk.totalVariation (F.Pfin G) (I.P0 G) ≤ KS.simulationTolerance n
 
@@ -946,7 +946,7 @@ instance PfinMix_isProbability (G : KSMain.Graph n) : IsProbabilityMeasure (F.Pf
   have : IsProbabilityMeasure (U1 n) := by unfold U1; infer_instance
   exact isProbability_nested _ _ _ (F.vFin_mem G) (dyadicProb_mem _ _) (dyadicProb_mem _ _)
 
-/-- **Algorithm A.37 has the nested mixture law**: `P^fin_G = c_# PfinMix G`. The algorithm
+/-- **Algorithm A37 has the nested mixture law**: `P^fin_G = c_# PfinMix G`. The algorithm
 samples only the positive component and canonicalizes once. -/
 theorem Pfin_eq_PfinMix (G : KSMain.Graph n) : F.Pfin G = KS.canonicalLaw n (F.PfinMix G) := by
   apply PMF.toMeasure_injective
@@ -991,10 +991,10 @@ theorem Pfin_eq_PfinMix (G : KSMain.Graph n) : F.Pfin G = KS.canonicalLaw n (F.P
   · rw [hmap]
     simp
 
-/-- **Reduction of Lemma A.35 to its leaves** (`KSMix.lemmaA35_family`): if, on certified graphs,
+/-- **Reduction of Lemma A35 to its leaves** (`KSMix.lemmaA35_family`): if, on certified graphs,
 the canonical positive-component laws of the ideal and the finite cached walks are within
-`τ^fin_n/4` on events (Lemma A.33 averaged over sketches and tapes), the canonical reference
-laws are within `τ^fin_n/4` (Lemma A.34), and the three coins have total error at most
+`τ^fin_n/4` on events (Lemma A33 averaged over sketches and tapes), the canonical reference
+laws are within `τ^fin_n/4` (Lemma A34), and the three coins have total error at most
 `τ^fin_n/4`, then `A35Holds`. -/
 theorem A35Holds_of_leaves
     (hwalk : ∀ G, I.certified G →
@@ -1027,7 +1027,7 @@ end Laws
 
 end A37Finite
 
-/-! ## 5. Privacy of Algorithm A.37 -/
+/-! ## 5. Privacy of Algorithm A37 -/
 
 section Privacy
 
@@ -1052,11 +1052,11 @@ private lemma real_le_of_mass_le {Ω : Type*} [Fintype Ω] [MeasurableSpace Ω]
 variable {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
   {I : A37Inputs n Sk Tp}
 
-/-- **Privacy of Algorithm A.37** (Lemma A.36 with (A.57)–(A.58)): if Lemma A.35 holds, the
-lower optima meet the Lemma A.24 specification for exact optima `V, W` of edge sensitivity
+/-- **Privacy of Algorithm A37** (Lemma A36 with (E57)–(E58)): if Lemma A35 holds, the
+lower optima meet the Lemma A24 specification for exact optima `V, W` of edge sensitivity
 `Δ/n`, and the repaired comparison family `P'` is dominated by `R_{2,n} U_{2,n}` and
 `ε_p`-private on `C̃`, then `a37Law` is pure `ε`-edge-private under the parameter conditions
-of (A.60)–(A.61). -/
+of (E60)–(E61). -/
 theorem a37Law_private (F : A37Finite I) (cutoff q0 : ℕ) (ε : ℝ) (V W : KSMain.Graph n → ℝ)
     (hA35 : F.A35Holds) (hA24 : I.A24Spec V W)
     (hV : ∀ G G', KSMain.EdgeAdjacent G G' → |V G - V G'| ≤ ((guard n I.Δ : ℚ) : ℝ))
@@ -1084,11 +1084,11 @@ theorem a37Law_private (F : A37Finite I) (cutoff q0 : ℕ) (ε : ℝ) (V W : KSM
         exact ((KSGlue.gatedPureDP_iff_measure _ _ _).mp hpriv) d d' hadj A hA
   exact KSGlue.pureDP_map _ _ _ _ ((KSGlue.pureDP_iff_gated _ _ _).mpr hgated)
 
-/-- **Privacy of Algorithm A.37 from the comparison statements of A.4.7**: Lemma A.35, the
-Lemma A.24 specification and the optimum sensitivity, together with a comparison family `P̄` that
-is `ε_a`-private on `C̃` (Lemma 8.15 with (A.42)), within `τ^in_n` of `P_G` ((A.50)) and dominated
-by `K_n V_n` ((A.54)). The domination `P' ≤ R_{2,n} U_{2,n}` is (A.55)
-(`KSCompare.outer_domination_labels`) and the privacy of `P'` is Lemma 8.20
+/-- **Privacy of Algorithm A37 from the comparison statements of A.4**: Lemma A35, the
+Lemma A24 specification and the optimum sensitivity, together with a comparison family `P̄` that
+is `ε_a`-private on `C̃` (Lemma 8.10 with (E42)), within `τ^in_n` of `P_G` ((E50)) and dominated
+by `K_n V_n` ((E54)). The domination `P' ≤ R_{2,n} U_{2,n}` is (E55)
+(`KSCompare.outer_domination_labels`) and the privacy of `P'` is Lemma 8.15
 (`KS.FiniteRepair.lemma8_20`). -/
 theorem a37Law_private_of_comparison (F : A37Finite I) (cutoff q0 : ℕ) (ε : ℝ)
     (V W : KSMain.Graph n → ℝ) (Pbar : KSMain.Graph n → PMF (Fin n → Bool))
@@ -1119,7 +1119,7 @@ theorem a37Law_private_of_comparison (F : A37Finite I) (cutoff q0 : ℕ) (ε : �
 
 end Privacy
 
-/-! ## 6. The event decomposition of (A.62) for `a37Law` -/
+/-! ## 6. The event decomposition of (E62) for `a37Law` -/
 
 section Utility
 
@@ -1141,7 +1141,7 @@ private lemma eventProb_eq_mass {Ω : Type*} [Fintype Ω] (P : PMF Ω) (E : Set 
     KSMain.eventProb P E = SBM.eventMass (SBM1694FiniteWalk.mass P) E :=
   KSGlue.eventProb_eq_eventMass P E
 
-/-- The success event of Theorem 8.1, read through canonical labels and canonicalization:
+/-- The success event of Theorem 1.1, read through canonical labels and canonicalization:
 canonicalization and the sign convention of `canonicalToLabel` preserve the absolute overlap. -/
 theorem preimage_success (x : KSMain.Label n) (c₀ : ℝ) :
     KS.canonicalize n ⁻¹' (KSGlue.canonicalToLabel n ⁻¹' {y | c₀ ≤ KSMain.absOverlap y x}) =
@@ -1149,7 +1149,7 @@ theorem preimage_success (x : KSMain.Label n) (c₀ : ℝ) :
   ext ω
   simp only [Set.mem_preimage, Set.mem_ofPred_eq, KSGlue.absOverlap_canonicalize]
 
-/-- **(A.61) on events**: for `n ≥ n₀` the output law of Algorithm A.37 is the exact dyadic
+/-- **(E61) on events**: for `n ≥ n₀` the output law of Algorithm A37 is the exact dyadic
 mixture `(1 − λ^fin_n) P^fin_G + λ^fin_n U^can_n` (the split `f_Q = (1-λ)f_fin + λ u_Q` of
 `KSUtility.a62_utility_count`). -/
 theorem a37Law_eventProb (F : A37Finite I) (cutoff q0 : ℕ) (G : KSMain.Graph n) (hn : n ≠ 0)
@@ -1164,7 +1164,7 @@ theorem a37Law_eventProb (F : A37Finite I) (cutoff q0 : ℕ) (G : KSMain.Graph n
     eventProb_eq_mass, eventProb_eq_mass]
   exact KS.repairLaw_eventMass n q0 _ hthr _
 
-/-- **(A.59) on events**: under Lemma A.35 the finite law loses at most `τ^fin_n` on every
+/-- **(E59) on events**: under Lemma A35 the finite law loses at most `τ^fin_n` on every
 event against `P⁰_G` (the hypothesis `f_fin ≤ f_0 + 2^{-30n}` of `a62_utility_count`). -/
 theorem Pfin_eventProb_le (F : A37Finite I) (hA35 : F.A35Holds) (G : KSMain.Graph n)
     (E : Set (KS.CanonicalLabel n)) :
@@ -1173,14 +1173,14 @@ theorem Pfin_eventProb_le (F : A37Finite I) (hA35 : F.A35Holds) (G : KSMain.Grap
   have h := (SBM.eventMass_sub_le_totalVariation (F.Pfin G) (I.P0 G) E).trans (hA35 G)
   linarith [(abs_le.mp h).2]
 
-/-- **(A.58) on events**: `P⁰_G(E) = P''_G(c⁻¹ E)`. -/
+/-- **(E58) on events**: `P⁰_G(E) = P''_G(c⁻¹ E)`. -/
 theorem P0_eventProb (G : KSMain.Graph n) (E : Set (KS.CanonicalLabel n)) :
     KSMain.eventProb (I.P0 G) E =
       (I.extLaw G : Measure (Fin n → Bool)).real (KS.canonicalize n ⁻¹' E) := by
   rw [eventProb_eq_mass, A37Inputs.P0_eq]
   exact KS.canonicalLaw_eventMass n _ E
 
-/-- **(A.57) on events, certified graphs**: `P''_G = (1 − v_n(d̃)) U_{2,n} + v_n(d̃) P'_G`. -/
+/-- **(E57) on events, certified graphs**: `P''_G = (1 − v_n(d̃)) U_{2,n} + v_n(d̃) P'_G`. -/
 theorem extLaw_real_of_certified (G : KSMain.Graph n) (hc : I.certified G)
     (S : Set (Fin n → Bool)) :
     (I.extLaw G : Measure (Fin n → Bool)).real S =
@@ -1194,7 +1194,7 @@ theorem extLaw_real_of_certified (G : KSMain.Graph n) (hc : I.certified G)
     if_pos ((certifiedTest_iff _ _ _ _ _).mpr hc), ← A37Inputs.outerRefLaw_toMeasure,
     ← I.repairedLaw_toMeasure G, real_mix _ _ (sub_nonneg.mpr hw1) hw0]
 
-/-- **(A.57) on events, other graphs**: off `C̃` the extension is the reference `U_{2,n}`. -/
+/-- **(E57) on events, other graphs**: off `C̃` the extension is the reference `U_{2,n}`. -/
 theorem extLaw_real_of_not_certified (G : KSMain.Graph n) (hc : ¬I.certified G)
     (S : Set (Fin n → Bool)) :
     (I.extLaw G : Measure (Fin n → Bool)).real S = I.outerRefLaw.toMeasure.real S := by

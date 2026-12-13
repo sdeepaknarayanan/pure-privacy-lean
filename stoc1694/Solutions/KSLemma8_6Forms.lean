@@ -3,15 +3,15 @@ import Solutions.KSMainStatement
 set_option autoImplicit false
 
 /-!
-# Lemma 8.6, split into its two published inputs
+# Lemma 8.22, split into its two published inputs
 
-The finite algorithm (Appendix A.4.1) computes the certificate matrix in exact
+The finite algorithm (Appendix A.4) computes the certificate matrix in exact
 rational arithmetic, so the parameter `t` of the filtered Bethe-Hessian must be
 rational. The original hypothesis `WalkWitnessAndInertia` of
 `Solutions/KSMainStatement.lean` gives one real `t`. It is KEPT unchanged, together
 with every theorem proved from it; this file adds a second form.
 
-Lemma 8.6 (submitted p.67) combines two published inputs:
+Lemma 8.22 combines two published inputs:
 
 * the walk witness, from [MRW24, Algorithm 4.1 and Lemma 5.14], at one `t`
   slightly above `1/(dγ)`: `WalkWitness`;
@@ -34,9 +34,9 @@ open scoped BigOperators
 
 namespace PurePrivacy1694.KSMain
 
-/-! ## Parametrized forms of the two clauses of Lemma 8.6 -/
+/-! ## Parametrized forms of the two clauses of Lemma 8.22 -/
 
-/-- The walk-witness clause of Lemma 8.6 at fixed parameters `B, ℓ, t, α_w`. -/
+/-- The walk-witness clause of Lemma 8.22 at fixed parameters `B, ℓ, t, α_w`. -/
 def WalkWitnessAt (d γ : ℝ) (B ℓ : ℕ) (t αw : ℝ) : Prop :=
   Filter.Tendsto
     (fun n : ℕ => eventProb (randomLabelSBM d γ n)
@@ -47,7 +47,7 @@ def WalkWitnessAt (d γ : ℝ) (B ℓ : ℕ) (t αw : ℝ) : Prop :=
             p.1})
     Filter.atTop (nhds 1)
 
-/-- The inertia clause of Lemma 8.6 for the TRUNCATED filtered Bethe-Hessian at
+/-- The inertia clause of Lemma 8.22 for the TRUNCATED filtered Bethe-Hessian at
 fixed `B, t`. -/
 def TruncatedInertiaAt (d γ : ℝ) (B : ℕ) (t : ℝ) : Prop :=
   ∀ δ : ℝ, 0 < δ → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n →
@@ -55,7 +55,7 @@ def TruncatedInertiaAt (d γ : ℝ) (B : ℕ) (t : ℝ) : Prop :=
       1 - δ ≤ eventProb (sbmLaw d γ x)
         {G | positiveEigenvalues (filteredBetheHessian B t G) ≤ 2}
 
-/-- Both clauses of Lemma 8.6 at fixed parameters. -/
+/-- Both clauses of Lemma 8.22 at fixed parameters. -/
 def WalkWitnessAndInertiaAt (d γ : ℝ) (B ℓ : ℕ) (t αw : ℝ) : Prop :=
   WalkWitnessAt d γ B ℓ t αw ∧ TruncatedInertiaAt d γ B t
 
@@ -92,7 +92,7 @@ version, so positive eigenvalues there correspond to negative eigenvalues here. 
 noncomputable def betheHessian {n : ℕ} (t : ℝ) (G : Graph n) : Matrix (Fin n) (Fin n) ℝ :=
   1 - t • adjMatrix G + t ^ 2 • (degreeMatrix G - 1)
 
-/-- **Walk witness** ([MRW24, Algorithm 4.1 and Lemma 5.14], as used in Lemma 8.6):
+/-- **Walk witness** ([MRW24, Algorithm 4.1 and Lemma 5.14], as used in Lemma 8.22):
 there are a degree cutoff `B`, a walk length `ℓ ≥ 1`, a parameter
 `1/(dγ) < t < 1/√d` and `α_w > 0` such that the planted quadratic form of
 `W_G H_G W_G` is at least `α_w n` with probability tending to one under uniformly

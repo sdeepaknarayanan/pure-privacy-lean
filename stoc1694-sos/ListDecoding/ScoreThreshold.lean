@@ -17,7 +17,7 @@ theorem levelThreshold_mono (m offset : ℚ) : Monotone (levelThreshold m offset
   linarith
 
 /-- For a point in the sampling ball, the first accepted level has the exact
-rounding window used for A.69's density comparison. -/
+rounding window used for A69's density comparison. -/
 theorem firstLevelThreshold_bounds (m cap offset estimate : ℚ) (σ γ : ℝ)
     (hpos : 0 < offset) (hoff : offset ≤ 1 / 8) (hcap : estimate ≤ cap)
     (hm : (m : ℝ) ≤ σ + 1 / 32) (hγ : 0 ≤ γ) (hγ' : γ ≤ 1 / 8)

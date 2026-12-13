@@ -5,8 +5,8 @@ set_option autoImplicit false
 /-!
 # The lazy Metropolis ball walk: definitions and the mixing target
 
-Source: STOC 2027 submission 1694, Appendix A.4.2, paragraph "Mixing for a fixed
-approximate density" (printed p.224), and its use in Lemma A.29 (p.239):
+See Appendix A.4, paragraph "Mixing for a fixed
+approximate density", and its use in Lemma A29:
 
 > Let `π` be a logconcave density on a ball of radius `R_*` in dimension `d_*`,
 > and suppose `log π` is `L`-Lipschitz. Use a lazy Metropolis ball walk with
@@ -71,7 +71,7 @@ it is within `δ` of `π_w` on every event after `m ≥ C (R² d / ℓ²) log (2
 steps, for an absolute constant `C`. The weight must be measurable. The factor `2`
 inside the logarithm keeps it at least `log 2`: with `log (M / δ)`, which can be
 arbitrarily close to `0`, the bound would allow too few steps. Allowing every smaller radius covers both
-A.4.2 (`ℓ = walkRadius`) and Lemma A.29, whose walk uses `ℓ ≤ R / (10 n)`.
+A.4 (`ℓ = walkRadius`) and Lemma A29, whose walk uses `ℓ ≤ R / (10 n)`.
 
 The two published inputs, [LV07, Theorem 2.5] and [LV07, Lemma 9.1], are
 hypotheses. -/

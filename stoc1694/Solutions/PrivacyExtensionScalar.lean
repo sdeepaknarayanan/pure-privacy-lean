@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 namespace PurePrivacy1694
 
-/-- Weight used for the privacy extension in paper #1694. -/
+/-- Weight used for the privacy extension in Lemma 5.1. -/
 noncomputable def weight (R s t : ℝ) : ℝ :=
   (Real.exp (s * t) - 1) / (Real.exp (s * t) + R - 1)
 

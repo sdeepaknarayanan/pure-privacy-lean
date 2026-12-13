@@ -10,7 +10,7 @@ set_option autoImplicit false
 # Uniform noise for private partial recovery in the SBM
 
 Lemma `sha:lem:concentration` and its proof in
-`sections/sbm_high_accuracy/deferred_proofs.tex`. Concentration for a fixed
+Section 7. Concentration for a fixed
 pair of signs is obtained from the SBM Bernstein bound already in the library.
 -/
 

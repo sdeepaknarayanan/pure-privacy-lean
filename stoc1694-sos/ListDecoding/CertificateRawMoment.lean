@@ -172,7 +172,7 @@ theorem gramColumn_bounds_graded (a : Layout)
     simpa only [Finset.card_univ, Fintype.card_fin] using coeffNorm1_sum_le_card_mul _ _ hh
 
 /-- The main solver's paired moment equations control each substituted
-moment test, including the degree-two residual direction in A.64. -/
+moment test, including the degree-two residual direction in A64. -/
 theorem scoreMomentGap_local_lower (a : Layout) (m cap gramScale : ℚ) (heven : Even a.order)
     (v : Fin a.dimension → MvPolynomial (Fin a.size) ℝ)
     (L : MvPolynomial (Fin a.size) ℝ →ₗ[ℝ] ℝ) (b D : ℕ) {δ B : ℝ}

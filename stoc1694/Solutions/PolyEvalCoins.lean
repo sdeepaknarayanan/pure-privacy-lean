@@ -6,7 +6,7 @@ import Solutions.PolyEvalRealBridge
 
 set_option autoImplicit false
 
-/-! Rational computations and accuracy statements for the A.30 coin fields. -/
+/-! Rational computations and accuracy statements for the A30 coin fields. -/
 
 namespace PurePrivacy1694.PolyEval
 

@@ -6,52 +6,52 @@ open MeasureTheory ProbabilityTheory Metric
 open scoped ENNReal
 
 /-!
-# Finite Gaussian-reference simulation (Lemma A.34)
+# Finite Gaussian-reference simulation (Lemma A34)
 
-Submitted paper #1694, "Pure privacy for structured problems in polynomial time", Appendix A,
-Lemma A.34 (Finite Gaussian-reference simulation), printed p.245 (proof p.246), with the constant
-(A.48), the bound (A.49) and the choice `v = σ²/(αn)`, `K_ref = 12n` that follows the proof; the
-reference law is the one of (A.53), printed p.247.
+Appendix A.4, finite implementation of weak recovery,
+Lemma A34 (Finite Gaussian-reference simulation), with the constant
+(E48), the bound (E49) and the choice `v = σ²/(αn)`, `K_ref = 12n` that follows the proof; the
+reference law is the one of (E53).
 
 ## Notation
 
 * `E n = ℝⁿ`. `gaussLaw n v` is `N(0, v Iₙ)`, the law of `n` independent `N(0, v)` coordinates
-  (the law of Lemma A.31, variance `v`).
+  (the law of Lemma A31, variance `v`).
 * `firstIn R K ys` is the first of the proposals `ys 0, …, ys (K-1)` in the closed ball
   `B(R) = closedBall 0 R`, and `0` if none is in it. `firstLaw γ R K` is its law for `K`
   independent `γ`-proposals, and `refLaw n v R K = firstLaw (gaussLaw n v) R K` is the reference
-  sampler of (A.53) before rounding.
-* The rounding scale `M` of (A.46) is called `Mr` (as in `KSWalkSimulation`); `roundKernel Mr` is
+  sampler of (E53) before rounding.
+* The rounding scale `M` of (E46) is called `Mr` (as in `KSWalkSimulation`); `roundKernel Mr` is
   the ideal label kernel and `coinLaw (rProb y)` the finite label coins.
-* `gaussFactor n R v = 2n 2ⁿ (R+1)ⁿ⁻¹ max{1, v⁻¹}ⁿ` is `𝓑^Gauss_n` of (A.48).
+* `gaussFactor n R v = 2n 2ⁿ (R+1)ⁿ⁻¹ max{1, v⁻¹}ⁿ` is `𝓑^Gauss_n` of (E48).
 
 ## Main results
 
 * `firstLaw_succ`, `firstLaw_eq_mixture`, `refLaw_eq_mixture`: the reference law is
   `(1 − r) · N(0, vI)[· | B(R)] + r · δ₀` with `r = (1 − p_R)^K`, `p_R = N(0, vI)(B(R))`, the
-  form used in (A.53); `firstLaw_allFail` identifies `r` as the probability that all proposals
+  form used in (E53); `firstLaw_allFail` identifies `r` as the probability that all proposals
   fail, and `refLabelLaw_eq_mixture` is the same identity after rounding, where rounding `0`
   gives uniform labels (`roundKernel_zero_singleton`).
 * `gaussLaw_le_volume`: `N(0, vI)(A) ≤ (2πv)^{-n/2} vol(A)`.
 * `gaussLaw_shell_le`: the Gaussian shell bound `N(0, vI){|‖y‖ − R| ≤ ϑ} ≤ ϑ 𝓑^Gauss_n` for
   `0 ≤ ϑ ≤ min{1, R/2}`.
 * `lemmaA34_core`: the coupling bound `K ϑ (1 + 𝓑) + n ϑ/(2Mr) + n ϑ` for any proposal law with a
-  shell bound `𝓑`, any source with the coupling property of Lemma A.31 and any rounding
-  coins within `ϑ` of (A.46).
-* `lemmaA34_abstract`: (A.49) for any source with the A.31 coupling property for `N(0, vI)`.
-* `lemmaA34`: (A.49) with the variance-`v` source of Lemma A.31 (`lemmaA31_variance`);
+  shell bound `𝓑`, any source with the coupling property of Lemma A31 and any rounding
+  coins within `ϑ` of (E46).
+* `lemmaA34_abstract`: (E49) for any source with the A31 coupling property for `N(0, vI)`.
+* `lemmaA34`: (E49) with the variance-`v` source of Lemma A31 (`lemmaA31_variance`);
   `lemmaA34_canonical`: the same after any map of the labels (canonicalization).
 * `finiteRefLaw_eq_tape`, `finiteRefLabel_eq_tape`: the finite reference reads a uniform finite
-  tape (the A.31 tapes of the proposals and the `8c`-bit rounding-coin integers).
+  tape (the A31 tapes of the proposals and the `8c`-bit rounding-coin integers).
 * `lemmaA34_paper`: the instance `v = σ²/(αn)`, `K_ref = 12n`. `labelError_le_pow`: the label
   error is at most `2^{-m}` once `k ≥ m + ⌈log₂ ⌈C⌉⌉`. `refReject_le`, `refReject_paper`:
   `r ≤ 16^{-K}` when `nv ≤ R²/16` (Markov), hence `r ≤ 16^{-12n} ≤ e^{-12n}` and `r ≤ 1/2` under the
-  radius condition `R² ≥ 16(1 + σ²/α)` of (8.30) and (A.20).
+  radius condition `R² ≥ 16(1 + σ²/α)` of (8.23) and (E20).
 
 ## Not covered
 
 Bit-operation and fair-bit counts, and the rational interval evaluations behind `shat`, `approx`
-and `rProb` (Lemma A.30); they enter only through the stated error tolerances.
+and `rProb` (Lemma A30); they enter only through the stated error tolerances.
 -/
 
 namespace PurePrivacy1694.KSRefSim
@@ -174,7 +174,7 @@ theorem restrict_eq_smul_cond (γ : Measure (E n)) [IsFiniteMeasure γ] (B : Set
   · rw [ProbabilityTheory.cond, smul_smul, ENNReal.mul_inv_cancel h0 (measure_ne_top γ B),
       one_smul]
 
-/-- **The reference law as a mixture** (the form used in (A.53)): the law of the first of `K`
+/-- **The reference law as a mixture** (the form used in (E53)): the law of the first of `K`
 independent `γ`-proposals in `B(0,R)`, else `0`, is
 `(1 − r) · γ[· | B(0,R)] + r · δ₀` with `r = (1 − γ(B(0,R)))^K`. -/
 theorem firstLaw_eq_mixture (γ : Measure (E n)) [IsProbabilityMeasure γ] (R : ℝ) (K : ℕ) :
@@ -219,7 +219,7 @@ end First
 section Gaussian
 
 /-- `N(0, v Iₙ)` on `ℝⁿ`: the law of `n` independent `N(0, v)` coordinates (the law of the
-variance-`v` source of Lemma A.31). -/
+variance-`v` source of Lemma A31). -/
 def gaussLaw (n : ℕ) (v : ℝ) : Measure (E n) :=
   (Measure.pi fun _ : Fin n => gaussianReal 0 v.toNNReal).map (WithLp.toLp 2)
 
@@ -227,11 +227,11 @@ def gaussLaw (n : ℕ) (v : ℝ) : Measure (E n) :=
 instance gaussLaw_isProbability (v : ℝ) : IsProbabilityMeasure (gaussLaw n v) :=
   Measure.isProbabilityMeasure_map (WithLp.measurable_toLp 2 _).aemeasurable
 
-/-- The ideal reference sampler of (A.53) before rounding: the first of `K` independent
+/-- The ideal reference sampler of (E53) before rounding: the first of `K` independent
 `N(0, v Iₙ)` proposals in `B(0,R)`, and `0` if all fail. -/
 def refLaw (n : ℕ) (v R : ℝ) (K : ℕ) : Measure (E n) := firstLaw (gaussLaw n v) R K
 
-/-- **(A.53) before rounding.** The reference law is
+/-- **(E53) before rounding.** The reference law is
 `(1 − r) · N(0, vI)[· | B(0,R)] + r · δ₀` with `r = (1 − p_R)^K`, `p_R = N(0, vI)(B(0,R))`. -/
 theorem refLaw_eq_mixture (n : ℕ) (v R : ℝ) (K : ℕ) :
     refLaw n v R K =
@@ -239,12 +239,12 @@ theorem refLaw_eq_mixture (n : ℕ) (v R : ℝ) (K : ℕ) :
         (1 - gaussLaw n v (closedBall 0 R)) ^ K • Measure.dirac 0 :=
   firstLaw_eq_mixture _ R K
 
-/-- The rational constant `𝓑^Gauss_n = 2n 2ⁿ (R+1)ⁿ⁻¹ max{1, v⁻¹}ⁿ` of (A.48), over any linearly
+/-- The rational constant `𝓑^Gauss_n = 2n 2ⁿ (R+1)ⁿ⁻¹ max{1, v⁻¹}ⁿ` of (E48), over any linearly
 ordered field. -/
 def gaussFactor {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] (n : ℕ) (R v : 𝕜) : 𝕜 :=
   2 * n * 2 ^ n * (R + 1) ^ (n - 1) * max 1 v⁻¹ ^ n
 
-/-- For rational inputs, `𝓑^Gauss_n` is the cast of the rational number given by (A.48). -/
+/-- For rational inputs, `𝓑^Gauss_n` is the cast of the rational number given by (E48). -/
 theorem gaussFactor_ratCast (n : ℕ) (R v : ℚ) :
     ((gaussFactor n R v : ℚ) : ℝ) = gaussFactor n (R : ℝ) v := by
   simp only [gaussFactor]
@@ -414,7 +414,7 @@ private lemma shell_volume_le {R t : ℝ} (ht : 0 ≤ t) (ht1 : t ≤ 1) (htR : 
 theorem measurableSet_shell (R ϑ : ℝ) : MeasurableSet {y : E n | |‖y‖ - R| ≤ ϑ} :=
   measurableSet_le (by fun_prop) measurable_const
 
-/-- **Gaussian shell bound** (proof of Lemma A.34): for `0 ≤ ϑ ≤ min{1, R/2}`,
+/-- **Gaussian shell bound** (proof of Lemma A34): for `0 ≤ ϑ ≤ min{1, R/2}`,
 `N(0, vI){y : |‖y‖ − R| ≤ ϑ} ≤ 2nϑ vol(Bⁿ₂)(R+1)ⁿ⁻¹(2πv)^{-n/2} ≤ ϑ 𝓑^Gauss_n`. -/
 theorem gaussLaw_shell_le {v R ϑ : ℝ} (hv : 0 < v) (hR : 0 < R) (hϑ : 0 ≤ ϑ)
     (hϑm : ϑ ≤ min 1 (R / 2)) :
@@ -453,7 +453,7 @@ theorem gaussFactor_nonneg {R : ℝ} (hR : 0 ≤ R) (v : ℝ) : 0 ≤ gaussFacto
 
 end Gaussian
 
-/-! ## The coupling: Lemma A.34 -/
+/-! ## The coupling: Lemma A34 -/
 
 section Coupling
 
@@ -489,22 +489,22 @@ private lemma abs_toReal_sub_le' {a b : ℝ≥0∞} (ha : a ≠ ⊤) (hb : b ≠
   rw [abs_le]
   constructor <;> linarith
 
-/-- **Lemma A.34, core coupling bound.** Let `γ` be any proposal law whose shell
+/-- **Lemma A34, core coupling bound.** Let `γ` be any proposal law whose shell
 `{|‖y‖ − R| ≤ ϑ}` has mass at most `ϑ𝓑`. Let the ideal reference take the first of `K`
-independent `γ`-proposals in `B(0,R)` (else `0`) and round it with (A.46) at scale `Mr`. Let the
-finite reference use a source `Ŷ` coupled with an exact source `Y ∼ γ` as in Lemma A.31
+independent `γ`-proposals in `B(0,R)` (else `0`) and round it with (E46) at scale `Mr`. Let the
+finite reference use a source `Ŷ` coupled with an exact source `Y ∼ γ` as in Lemma A31
 (`‖Ŷ − Y‖ > ϑ` with probability `≤ ϑ`), decide membership exactly, return `0` if all fail, and
-round with coins `rProb` within `ϑ` of (A.46). Then the two label laws differ on every label set
+round with coins `rProb` within `ϑ` of (E46). Then the two label laws differ on every label set
 by at most `Kϑ(1 + 𝓑) + nϑ/(2Mr) + nϑ`. -/
 theorem lemmaA34_core {Ω : Type*} [MeasurableSpace Ω] {R Mr ϑ 𝓑 : ℝ} (K : ℕ)
     (hMr : 0 < Mr) (hϑ : 0 ≤ ϑ) (h𝓑 : 0 ≤ 𝓑)
     (γ : Measure (E n)) [IsProbabilityMeasure γ]
     (hshell : γ {y | |‖y‖ - R| ≤ ϑ} ≤ ENNReal.ofReal (ϑ * 𝓑))
-    -- Lemma A.31 coupling for each proposal
+    -- Lemma A31 coupling for each proposal
     (μ : Measure Ω) [IsProbabilityMeasure μ] {Y Yh : Ω → E n}
     (hY : Measurable Y) (hYh : Measurable Yh) (hYlaw : μ.map Y = γ)
     (hYerr : μ {ω | ϑ < ‖Yh ω - Y ω‖} ≤ ENNReal.ofReal ϑ)
-    -- Lemma A.30 rounding coins
+    -- Lemma A30 rounding coins
     (rProb : E n → Fin n → ℝ) (hrProb : ∀ y i, |roundProb Mr y i - rProb y i| ≤ ϑ)
     (ρ : Kernel (E n) (Fin n → Bool)) (hρ : ∀ y, ρ y = coinLaw (rProb y))
     (S : Set (Fin n → Bool)) :
@@ -573,7 +573,7 @@ theorem lemmaA34_core {Ω : Type*} [MeasurableSpace Ω] {R Mr ϑ 𝓑 : ℝ} (K 
             ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
           congr 1
           ring
-  -- the rounding coupling of Lemma A.33 on matched outputs
+  -- the rounding coupling of Lemma A33 on matched outputs
   have hround : ∀ z ∈ G,
       roundKernel Mr z.1 S ≤ ρ z.2 S + ENNReal.ofReal (n * ϑ / (2 * Mr) + n * ϑ) ∧
         ρ z.2 S ≤ roundKernel Mr z.1 S + ENNReal.ofReal (n * ϑ / (2 * Mr) + n * ϑ) := by
@@ -595,20 +595,20 @@ theorem lemmaA34_core {Ω : Type*} [MeasurableSpace Ω] {R Mr ϑ 𝓑 : ℝ} (K 
   exact abs_toReal_sub_le' (measure_ne_top _ _) (measure_ne_top _ _) (by positivity)
     (h1.trans (add_le_add le_rfl htot)) (h2.trans (add_le_add le_rfl htot))
 
-/-- **Lemma A.34 (finite Gaussian-reference simulation), abstract source.** For `v, R, Mr > 0`
+/-- **Lemma A34 (finite Gaussian-reference simulation), abstract source.** For `v, R, Mr > 0`
 and `0 ≤ ϑ ≤ min{1, R/2}`, let the ideal reference take the first of `K` independent
-`N(0, v Iₙ)` proposals in `B(0,R)` (else `0`) and round with (A.46). Let the finite reference use
-any source `Ŷ` with the coupling property of Lemma A.31 for `N(0, v Iₙ)` (`‖Ŷ − Y‖ > ϑ` with
+`N(0, v Iₙ)` proposals in `B(0,R)` (else `0`) and round with (E46). Let the finite reference use
+any source `Ŷ` with the coupling property of Lemma A31 for `N(0, v Iₙ)` (`‖Ŷ − Y‖ > ϑ` with
 probability `≤ ϑ`, `Y ∼ N(0, v Iₙ)`), decide membership exactly, return `0` if all fail, and round
-with any coins within `ϑ` of (A.46). Then on every label set the two laws differ by at most (A.49),
+with any coins within `ϑ` of (E46). Then on every label set the two laws differ by at most (E49),
 `K ϑ (1 + 𝓑^Gauss_n) + nϑ/(2Mr) + nϑ`. -/
 theorem lemmaA34_abstract {Ω : Type*} [MeasurableSpace Ω] {v R Mr ϑ : ℝ} (K : ℕ)
     (hv : 0 < v) (hR : 0 < R) (hMr : 0 < Mr) (hϑ : 0 ≤ ϑ) (hϑm : ϑ ≤ min 1 (R / 2))
-    -- Lemma A.31 coupling for each proposal
+    -- Lemma A31 coupling for each proposal
     (μ : Measure Ω) [IsProbabilityMeasure μ] {Y Yh : Ω → E n}
     (hY : Measurable Y) (hYh : Measurable Yh) (hYlaw : μ.map Y = gaussLaw n v)
     (hYerr : μ {ω | ϑ < ‖Yh ω - Y ω‖} ≤ ENNReal.ofReal ϑ)
-    -- Lemma A.30 rounding coins
+    -- Lemma A30 rounding coins
     (rProb : E n → Fin n → ℝ) (hrProb : ∀ y i, |roundProb Mr y i - rProb y i| ≤ ϑ)
     (ρ : Kernel (E n) (Fin n → Bool)) (hρ : ∀ y, ρ y = coinLaw (rProb y))
     (S : Set (Fin n → Bool)) :
@@ -620,7 +620,7 @@ theorem lemmaA34_abstract {Ω : Type*} [MeasurableSpace Ω] {v R Mr ϑ : ℝ} (K
 
 end Coupling
 
-/-! ## Instantiation with the variance-`v` source of Lemma A.31 -/
+/-! ## Instantiation with the variance-`v` source of Lemma A31 -/
 
 section Instance
 
@@ -665,28 +665,28 @@ private lemma ms_boxMullerVec (d : ℕ) : Measurable (boxMullerVec d) :=
   (WithLp.measurable_toLp 2 _).comp ((ms_pairsToVec d).comp
     (measurable_pi_lambda _ (fun j => ms_boxMuller.comp (measurable_pi_apply j))))
 
-/-- The finite tape of Lemma A.31 is a probability law. -/
+/-- The finite tape of Lemma A31 is a probability law. -/
 instance tapeLaw_isProbability (q d : ℕ) : IsProbabilityMeasure (tapeLaw q d) := by
   unfold tapeLaw; infer_instance
 
 /-- The finite reference sampler before rounding: `K` proposals `ŝ Ĝ`, each from its own tape of
-the variance-`v` source of Lemma A.31 at precision `q` (`Ĝ = approx` of the rounded tape), with the
+the variance-`v` source of Lemma A31 at precision `q` (`Ĝ = approx` of the rounded tape), with the
 exact support test `‖ŷ‖² ≤ R²`, the first accepted, or `0` if all fail. -/
 def finiteRefLaw (q : ℕ)
     (approx : (Fin (numPairs n) → Fin (gridSize q) × Fin (gridSize q)) → E n) (shat R : ℝ)
     (K : ℕ) : Measure (E n) :=
   sourceRefLaw (inputLaw n) (fun w => shat • approx (tapeOf q n w)) R K
 
-/-- **Lemma A.34 (finite Gaussian-reference simulation)** with the variance-`v` source of
-Lemma A.31. Let `ϑ = 2^{-k} ≤ min{1, R/2}` and `v, R, Mr > 0`. Each of the `K` proposals of the
+/-- **Lemma A34 (finite Gaussian-reference simulation)** with the variance-`v` source of
+Lemma A31. Let `ϑ = 2^{-k} ≤ min{1, R/2}` and `v, R, Mr > 0`. Each of the `K` proposals of the
 finite reference is `ŝ Ĝ` from the Gaussian source at precision `gaussPrecision n k'`, with the
 evaluator tolerances of `lemmaA31_variance` (`2^{-k'} · 2 max{1,v} ≤ 2^{-k}`, `Ĝ` within
-`2^{-3q'}` per coordinate, `|ŝ − √v| · 2B₀ ≤ 2^{-k}`); the rounding coins are within `ϑ` of (A.46).
+`2^{-3q'}` per coordinate, `|ŝ − √v| · 2B₀ ≤ 2^{-k}`); the rounding coins are within `ϑ` of (E46).
 Then on every label set the ideal reference label law and the finite one differ by at most
-(A.49), `K ϑ (1 + 𝓑^Gauss_n) + nϑ/(2Mr) + nϑ`. -/
+(E49), `K ϑ (1 + 𝓑^Gauss_n) + nϑ/(2Mr) + nϑ`. -/
 theorem lemmaA34 {v R Mr : ℝ} (hv : 0 < v) (hR : 0 < R) (hMr : 0 < Mr) (k k' K : ℕ)
     (hϑm : 1 / (2 : ℝ) ^ k ≤ min 1 (R / 2))
-    -- Lemma A.31 (variance `v`) evaluators
+    -- Lemma A31 (variance `v`) evaluators
     (shat : ℝ) (hk' : 1 / (2 : ℝ) ^ k' * (2 * max 1 v) ≤ 1 / (2 : ℝ) ^ k)
     (approx : (Fin (numPairs n) → Fin (gridSize (gaussPrecision n k')) ×
       Fin (gridSize (gaussPrecision n k'))) → E n)
@@ -694,7 +694,7 @@ theorem lemmaA34 {v R Mr : ℝ} (hv : 0 < v) (hR : 0 < R) (hMr : 0 < Mr) (k k' K
       1 / (2 : ℝ) ^ (3 * gaussPrecision n k'))
     (hs : |shat - √v| * (2 * (4 * √((n : ℝ) * ((gaussPrecision n k' : ℝ) + 1)))) ≤
       1 / (2 : ℝ) ^ k)
-    -- Lemma A.30 rounding coins
+    -- Lemma A30 rounding coins
     (rProb : E n → Fin n → ℝ) (hrProb : ∀ y i, |roundProb Mr y i - rProb y i| ≤ 1 / (2 : ℝ) ^ k)
     (ρ : Kernel (E n) (Fin n → Bool)) (hρ : ∀ y, ρ y = coinLaw (rProb y))
     (S : Set (Fin n → Bool)) :
@@ -711,7 +711,7 @@ theorem lemmaA34 {v R Mr : ℝ} (hv : 0 < v) (hR : 0 < R) (hMr : 0 < Mr) (k k' K
   exact lemmaA34_abstract K hv hR hMr (by positivity) hϑm (inputLaw n) hY hYh hlaw herr
     rProb hrProb ρ hρ S
 
-/-- **Lemma A.34 after canonicalization.** The bound (A.49) also holds for the image laws under
+/-- **Lemma A34 after canonicalization.** The bound (E49) also holds for the image laws under
 any map `c` of the labels (for example the canonicalization of labels), on every measurable set. -/
 theorem lemmaA34_canonical {Ω' : Type*} [MeasurableSpace Ω'] (c : (Fin n → Bool) → Ω')
     {v R Mr : ℝ} (hv : 0 < v) (hR : 0 < R) (hMr : 0 < Mr) (k k' K : ℕ)
@@ -741,7 +741,7 @@ end Instance
 section Tape
 
 /-- **The finite reference is a finite-randomness algorithm.** Its output law is the pushforward
-of the uniform law on `K` independent A.31 tapes (one per proposal) under the deterministic map
+of the uniform law on `K` independent A31 tapes (one per proposal) under the deterministic map
 "evaluate `ŝ Ĝ` on each tape, return the first in `B(0,R)`, else `0`". -/
 theorem finiteRefLaw_eq_tape (q : ℕ)
     (approx : (Fin (numPairs n) → Fin (gridSize q) × Fin (gridSize q)) → E n) (shat R : ℝ)
@@ -765,7 +765,7 @@ theorem finiteRefLaw_eq_tape (q : ℕ)
 
 /-- **The finite reference with dyadic rounding coins is a finite-randomness algorithm.** If the
 rounding coins are dyadic, `rProb y i = m y i / 2^{8c}`, the finite reference label law is the
-pushforward of the uniform law on (`K` independent A.31 tapes) × (`n` independent `8c`-bit
+pushforward of the uniform law on (`K` independent A31 tapes) × (`n` independent `8c`-bit
 integers) under the deterministic map "first accepted proposal `ŷ`, then labels `kᵢ < m ŷ i`". -/
 theorem finiteRefLabel_eq_tape (q c : ℕ)
     (approx : (Fin (numPairs n) → Fin (gridSize q) × Fin (gridSize q)) → E n) (shat R : ℝ)
@@ -790,11 +790,11 @@ theorem finiteRefLabel_eq_tape (q c : ℕ)
 
 end Tape
 
-/-! ## The rounded reference of (A.53) -/
+/-! ## The rounded reference of (E53) -/
 
 section Rounded
 
-/-- **(A.53) after rounding.** The rounded reference is
+/-- **(E53) after rounding.** The rounded reference is
 `V_n = (1 − r) V_{0,n} + r · (labels of 0)`, where `V_{0,n}` rounds `N(0, vI)` conditioned on
 `B(0,R)` with the same kernel and `r = (1 − p_R)^K`. -/
 theorem refLabelLaw_eq_mixture (n : ℕ) (v R Mr : ℝ) (K : ℕ) :
@@ -810,7 +810,7 @@ theorem refLabelLaw_eq_mixture (n : ℕ) (v R Mr : ℝ) (K : ℕ) :
     Measure.bind_apply hs (hk _), lintegral_add_measure, lintegral_smul_measure,
     lintegral_smul_measure, lintegral_dirac, smul_eq_mul, smul_eq_mul]
 
-/-- The rounding probabilities (A.46) at the point `0` are all `1/2`. -/
+/-- The rounding probabilities (E46) at the point `0` are all `1/2`. -/
 theorem roundProb_zero (Mr : ℝ) (i : Fin n) : roundProb Mr 0 i = 1 / 2 := by
   simp [roundProb, KS1694Rounding.clip]
 
@@ -844,7 +844,7 @@ private lemma unitUniform_half (b : Bool) :
       ENNReal.ofReal_inv_of_pos (by norm_num), ENNReal.ofReal_ofNat]
 
 /-- Rounding the point `0` produces uniform labels: every label vector has probability `2^{-n}`
-(the law `U_{1,n}` of (A.53)). -/
+(the law `U_{1,n}` of (E53)). -/
 theorem roundKernel_zero_singleton (Mr : ℝ) (x : Fin n → Bool) :
     roundKernel Mr 0 {x} = (2 : ℝ≥0∞)⁻¹ ^ n := by
   have hp : roundProb (n := n) Mr 0 = fun _ => 1 / 2 := funext (roundProb_zero Mr)
@@ -864,8 +864,8 @@ end Rounded
 
 section Paper
 
-/-- **Lemma A.34 for the reference of (A.53)**: `v = σ²/(αn)` and `K_ref = 12n`, with the
-variance-`v` source of Lemma A.31. The label error is (A.49) with these values. -/
+/-- **Lemma A34 for the reference of (E53)**: `v = σ²/(αn)` and `K_ref = 12n`, with the
+variance-`v` source of Lemma A31. The label error is (E49) with these values. -/
 theorem lemmaA34_paper (hn : 1 ≤ n) {σ α R Mr : ℝ} (hσ : 0 < σ) (hα : 0 < α) (hR : 0 < R)
     (hMr : 0 < Mr) (k k' : ℕ) (hϑm : 1 / (2 : ℝ) ^ k ≤ min 1 (R / 2))
     (shat : ℝ) (hk' : 1 / (2 : ℝ) ^ k' * (2 * max 1 (σ ^ 2 / (α * n))) ≤ 1 / (2 : ℝ) ^ k)
@@ -886,7 +886,7 @@ theorem lemmaA34_paper (hn : 1 ≤ n) {σ α R Mr : ℝ} (hσ : 0 < σ) (hα : 0
   exact lemmaA34 (div_pos (pow_pos hσ 2) (mul_pos hα hn')) hR hMr k k' (12 * n) hϑm shat hk'
     approx happrox hs rProb hrProb ρ hρ S
 
-/-- **Exponentially small label error at polynomial precision.** At `ϑ = 2^{-k}` the bound (A.49)
+/-- **Exponentially small label error at polynomial precision.** At `ϑ = 2^{-k}` the bound (E49)
 equals `C 2^{-k}` with `C = K(1 + 𝓑) + n/(2Mr) + n`; it is at most `2^{-m}` as soon as
 `k ≥ m + ⌈log₂ ⌈C⌉⌉`. With `K = 12n` and `v = σ²/(αn)`, `log C = O(n log n)` for fixed public
 parameters, so the label error `2^{-n}` (or `2^{-m}` for any `m`) needs only `O(m + n log n)` bits
@@ -967,7 +967,7 @@ theorem gaussLaw_compl_closedBall_le {v R : ℝ} (hv : 0 ≤ v) (hR : 0 < R) :
       (Or.inl ENNReal.ofReal_ne_top)]
   exact h1
 
-/-- **The cutoff weight of (A.53).** If `nv ≤ R²/16` (the expected squared norm `E‖y‖² = nv` is
+/-- **The cutoff weight of (E53).** If `nv ≤ R²/16` (the expected squared norm `E‖y‖² = nv` is
 at most `R²/16`), each proposal is rejected with probability at most `1/16`, so the weight of the
 point `0` is `r = (1 − p_R)^K ≤ 16^{-K}`. -/
 theorem refReject_le {v R : ℝ} (hv : 0 ≤ v) (hR : 0 < R) (h16 : n * v ≤ R ^ 2 / 16) (K : ℕ) :
@@ -982,8 +982,8 @@ theorem refReject_le {v R : ℝ} (hv : 0 ≤ v) (hR : 0 < R) (h16 : n * v ≤ R 
         linarith
     _ = 16⁻¹ := by rw [ENNReal.ofReal_inv_of_pos (by norm_num), ENNReal.ofReal_ofNat]
 
-/-- **(A.53) with the paper's parameters.** For `v = σ²/(αn)`, `K_ref = 12n` and the radius
-condition `R² ≥ 16(1 + σ²/α)` of (8.30) and (A.20) (so `E‖y‖² = σ²/α ≤ R²/16`), the cutoff weight
+/-- **(E53) with the paper's parameters.** For `v = σ²/(αn)`, `K_ref = 12n` and the radius
+condition `R² ≥ 16(1 + σ²/α)` of (8.23) and (E20) (so `E‖y‖² = σ²/α ≤ R²/16`), the cutoff weight
 satisfies `r ≤ 16^{-12n}`; as a real number `r ≤ e^{-12n}` and `r ≤ 1/2`. -/
 theorem refReject_paper (hn : 1 ≤ n) {σ α R : ℝ} (hα : 0 < α) (hR : 0 < R)
     (hrad : 16 * (1 + σ ^ 2 / α) ≤ R ^ 2) :

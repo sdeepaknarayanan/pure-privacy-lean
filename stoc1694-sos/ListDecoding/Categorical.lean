@@ -5,7 +5,7 @@ public import MaxCut.DyadicCat
 /-!
 # Rational weights on a finite coin tape
 
-The distinguished baseline receives the dyadic remainder, as in step 5 of A.69. The
+The distinguished baseline receives the dyadic remainder, as in step 5 of A69. The
 input is the rational weight table produced by step 4, including the baseline weight.
 -/
 

@@ -9,7 +9,7 @@ namespace PurePrivacy1694.SBMPartial
 open KSMain KST81
 
 /-- The last law and bit-time composition for Theorem 7.1, once the three
-A.18 evaluators have been implemented. -/
+A18 evaluators have been implemented. -/
 theorem privatePartialRecovery_of_numerics
     (hRIP : Cited.RandomSignRIP) (hP : Cited.WeightedPoincare) (hGroth : Cited.RealGrothendieck)
     (hNum : ∀ (C₀ : ℕ) (ε₀ : ℚ), 0 < C₀ → 0 < ε₀ → ∃ N : Numerics C₀ ε₀, N.Computable) :

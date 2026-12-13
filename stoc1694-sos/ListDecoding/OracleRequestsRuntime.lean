@@ -3,7 +3,7 @@ module
 public import ListDecoding.OracleCodecRuntime
 
 /-!
-# Bit complexity of the A.9 and A.10 call sites
+# Bit complexity of the A9 and A10 call sites
 
 The grid requests retain the cited binary layout. The wrapper encodes its public
 dimension in unary to charge the dimension-sized lattice fallback. Given a supplied
@@ -40,7 +40,7 @@ private theorem hkmnGridDimension_polyTime :
     ComputableInPolyTime Cited.HKMNGridParams.dimension encHKMNGridParams encUnary :=
   hkmnGridFields_polyTime.fst'
 
-/-- Write the exact A.9 parameter word. -/
+/-- Write the exact A9 parameter word. -/
 theorem hkmnGridBits_polyTime :
     ComputableInPolyTime Cited.hkmnGridBits encHKMNGridParams encBits := by
   have hdim := ComputableInPolyTime.unary_to_binary.comp hkmnGridDimension_polyTime
@@ -50,7 +50,7 @@ theorem hkmnGridBits_polyTime :
       (ComputableInPolyTime.cons' hrad.snd'.snd' (ComputableInPolyTime.const [])))
   exact (hdim.prod hscalars).of_enc_eq fun _ => rfl
 
-/-- Write the exact A.10 parameter word with both requested tolerances. -/
+/-- Write the exact A10 parameter word with both requested tolerances. -/
 theorem hkmnCountBits_polyTime :
     ComputableInPolyTime
       (fun p : Cited.HKMNGridParams × (ℚ × ℚ) => Cited.hkmnCountBits p.1 p.2.1 p.2.2)
@@ -84,7 +84,7 @@ private theorem hkmnZeroLatticeWord_polyTime :
   rw [List.ofFn_const]
   rfl
 
-/-- An exact A.10 request, clocked replay, and canonical rational decoding compose in
+/-- An exact A10 request, clocked replay, and canonical rational decoding compose in
 polynomial time when the request, reply function and supplied tape have the stated bounds. -/
 theorem countHKMN_polyTime {k : ℕ} {State A : Type} [Finite State]
     (M : Turing.MultiTapePTM k Bool State Unit)
@@ -110,7 +110,7 @@ theorem countHKMN_polyTime {k : ℕ} {State A : Type} [Finite State]
   change ComputableInPolyTime (fun a => decodeHKMNRat (replay a)) encA (encOption encRat)
   exact decodeHKMNRat_polyTime.comp (g := replay) hrun
 
-/-- An exact A.9 request, clocked replay, bounded failure word, and rational translation
+/-- An exact A9 request, clocked replay, bounded failure word, and rational translation
 compose in polynomial time with the same output list as the finite sampler. -/
 theorem sampleHKMNTranslated_polyTime {k : ℕ} {State A : Type} [Finite State]
     (M : Turing.MultiTapePTM k Bool State Unit)

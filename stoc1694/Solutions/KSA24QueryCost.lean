@@ -3,7 +3,7 @@ import Solutions.PolyCertificateGridOps
 
 set_option autoImplicit false
 
-/-! Polynomial bit cost of the weak optimization query in Lemma A.24. -/
+/-! Polynomial bit cost of the weak optimization query in Lemma A24. -/
 
 namespace PurePrivacy1694.KST81.A24
 

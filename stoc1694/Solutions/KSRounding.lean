@@ -3,8 +3,8 @@ import Mathlib
 /-!
 # Clipping estimates for weak SBM recovery
 
-Submitted paper 1694, *Pure privacy for structured problems in polynomial time*,
-Lemma 8.3, printed pp. 65–66 (PDF pp. 66–67). These deterministic estimates are
+See *Pure privacy for structured problems in polynomial time*,
+Lemma 8.3. These deterministic estimates are
 used by the independent Bernoulli rounding law in `KSRoundingProbability`.
 We use scaled coordinates `y = sqrt(n) * x` and binary planted labels
 `z = sqrt(n) * x*`, so the average sign overlap contains no square roots.

@@ -12,7 +12,7 @@ import Solutions.SBMGatedComposition
 
 /-!
 Kernel dependency audit of the completed SBM components.
-This module is not a claim that Theorem 7.1, Proposition A.22, or polynomial
+This module is not a claim that Theorem 7.1, Proposition A22, or polynomial
 bit complexity has been proved. Read README.txt for the open obligations.
 -/
 

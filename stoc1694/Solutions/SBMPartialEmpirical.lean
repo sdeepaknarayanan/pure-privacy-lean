@@ -7,7 +7,7 @@ set_option autoImplicit false
 # Empirical centering for arbitrary planted labels
 
 The centered scores and comparisons of `sha:lem:empirical` in
-`sections/sbm_high_accuracy/unknown_degree.tex`.
+Section 7.
 -/
 
 open MeasureTheory

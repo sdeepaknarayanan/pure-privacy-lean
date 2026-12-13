@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 /-!
 The complete deterministic-decoder -> independent-label-recovery connection
-in Section 8.1, submitted printed p.65. The input operator approximation is
+in Section 8.1, the constant-privacy argument. The input operator approximation is
 the conclusion of the paper's sketch/RIP analysis, which is not proved here.
 This is a recovery theorem for the specified rounding law, not yet the full
 random-graph theorem, localized-powering algorithm, or a bit-time theorem.
@@ -29,7 +29,7 @@ theorem normalizedPlanted_norm {n : ℕ} (hn : 0 < n) (z : Fin n → ℝ)
   nlinarith [norm_nonneg (normalizedPlanted z)]
 
 /-- Under the stated decoded-operator certificate, the actual rounding in (8.9)
-has overlap at least `rho²/128` with the exact exponential confidence of p.65. -/
+has overlap at least `rho²/128` with the stated exponential confidence. -/
 theorem decoded_rounding_weak_recovery {n : ℕ} (hn : 0 < n)
     (B : Matrix (Fin n) (Fin n) ℝ) (hB : B.IsHermitian)
     (u w : EuclideanSpace ℝ (Fin n)) (z : Fin n → ℝ) (μ ρ : ℝ)

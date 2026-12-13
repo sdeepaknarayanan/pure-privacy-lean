@@ -41,7 +41,7 @@ theorem rationalLogUpper_bounds {x : ℚ} (hx : 1 ≤ x) :
     simp only [hzero, Nat.cast_zero]
     linarith
 
-/-- The nested logarithms in the frozen sample rate have a computable common majorant. -/
+/-- The nested logarithms in the sample rate have a computable common majorant. -/
 def rationalPublicLog (p : Parameters) (d : ℕ) : ℕ :=
   1 + rationalLogUpper (d + 1 : ℚ) +
     rationalLogUpper (1 + (rationalLogUpper p.R : ℚ)) +
@@ -94,7 +94,7 @@ theorem rationalPublicLog_bounds {p : Parameters} {n d : ℕ} (hv : p.Valid n d 
   dsimp only [ℓ, r] at *
   exact ⟨by linarith, by linarith⟩
 
-/-- A rational comparison for the exact inverse fractional power in the frozen rate. -/
+/-- A rational comparison for the exact inverse fractional power in the rate. -/
 def inversePowerTest (p : Parameters) (k : ℕ) : Bool :=
   decide (1 ≤ (k : ℚ) ^ p.t * p.α ^ 2)
 
@@ -153,7 +153,7 @@ theorem inversePowerCeil_eq {p : Parameters} {n d : ℕ} (hv : p.Valid n d 2) :
   unfold inversePowerCeil
   rw [hfind, Option.getD_some]
 
-/-- The rational replacement for the common fractional factor in the frozen sample rate. -/
+/-- The rational replacement for the common fractional factor in the sample rate. -/
 def rationalPowerUpper (p : Parameters) (n : ℕ) : ℚ := 2 / (inversePowerCeil p n : ℚ)
 
 theorem rationalPowerUpper_bounds {p : Parameters} {n d : ℕ} (hv : p.Valid n d 2) :

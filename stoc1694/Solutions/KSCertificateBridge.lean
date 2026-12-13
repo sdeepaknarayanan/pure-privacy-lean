@@ -3,24 +3,24 @@ import Solutions.KSCertificateProbability
 set_option autoImplicit false
 
 /-!
-# Proposition 8.5 on the bit representation, and Lemma 8.11 from Lemma 8.6
+# Proposition 8.2 on the bit representation, and Lemma 8.6 from Lemma 8.22
 
-Source: STOC 2027 submission 1694, Proposition 8.5 (printed p.67) and
-Lemma 8.11 (printed p.72).
+See Proposition 8.2 and
+Lemma 8.6.
 
 `Solutions/KSCertificateProbability.lean` proves the certificate probability
-(8.13) for the SBM measure of the main statement, on `Graph n = Edge n → Bool`
-with Boolean labels. `Solutions/KSCertificate.lean` states Lemma 8.11 for the
+(8.3) for the SBM measure of the main statement, on `Graph n = Edge n → Bool`
+with Boolean labels. `Solutions/KSCertificate.lean` states Lemma 8.6 for the
 library law `KS1694Graph.sbmLaw` on `Fin (n.choose 2) → Bool` with real signs,
 and leaves the certificate probability as a hypothesis. This file identifies
 the two laws and discharges that hypothesis.
 
 * `sbmLaw_map_graphOfBits`: the image of the library law under `graphOfBits`
   is the SBM measure of the main statement at the labelling `labelOfSigns z`.
-* `certificate_event_probability`: equation (8.13) for the library law, in the
+* `certificate_event_probability`: equation (8.3) for the library law, in the
   form of `KS1694ActualUsefulGraph.certificateEvent`.
-* `KS1694ActualUsefulGraph.lemma8_11_from_lemma8_6`: Lemma 8.11 for the actual
-  certificate matrix, with Lemma 8.6 as the only hypothesis about the graph.
+* `KS1694ActualUsefulGraph.lemma8_11_from_lemma8_6`: Lemma 8.6 for the actual
+  certificate matrix, with Lemma 8.22 as the only hypothesis about the graph.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -96,7 +96,7 @@ private theorem inner_normalizedPlanted (z : Fin n → ℝ) (hz : ∀ i, z i = 1
       = (Real.sqrt n)⁻¹ * (Real.sqrt n)⁻¹ * (z i * Q i j * z j) := by ring
     _ = 1 / (n : ℝ) * (z i * Q i j * z j) := by rw [hsq, one_div]
 
-/-- Proposition 8.5, equation (8.13), in the form of `certificateEvent`. -/
+/-- Proposition 8.2, equation (8.3), in the form of `certificateEvent`. -/
 theorem certificate_event_probability {d γ : ℝ} (hd : 0 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
     (h86 : WalkWitnessAndInertia d γ) :
     ∃ (B ℓ k : ℕ) (t s₀ η : ℝ), 1 ≤ k ∧ 0 < η ∧ 0 ≤ s₀ ∧
@@ -139,8 +139,8 @@ open MeasureTheory ProbabilityTheory
 open scoped BigOperators Matrix RealInnerProductSpace
 open PurePrivacy1694KSScoreSensitivity KS1694SDPGeometry KS1694SDPExistence
 
-/-- **Lemma 8.11 from Lemma 8.6.** With Lemma 8.6 as the only hypothesis about
-the random graph, the useful-graph event of Lemma 8.11 for the actual
+/-- **Lemma 8.6 from Lemma 8.22.** With Lemma 8.22 as the only hypothesis about
+the random graph, the useful-graph event of Lemma 8.6 for the actual
 certificate matrix fails with probability at most `2 exp (-rate · n)`, for all
 large even `n` and every balanced planted vector. The constants `K, L` are
 returned with the row and edge-sensitivity bounds of the same certificate

@@ -5,15 +5,15 @@ import Solutions.KSSBMTools
 set_option autoImplicit false
 
 /-!
-# Lemma 8.8, second part: the cross term has mean zero and concentrates
+# Lemma 8.24, second part: the cross term has mean zero and concentrates
 
-Source: STOC 2027 submission 1694, Lemma 8.8 and equation (8.16) (printed
-pp.68-69).
+See Lemma 8.24 and equation (8.59)
+in the proof of the certificate proposition.
 
 For a balanced labelling `x` and `G ∼ SBM(d, γ, x)` the normalized cross term
 `⟨x, W_G H_G h_G⟩ / n` has mean zero, because a permutation of the vertices
 that exchanges the two communities preserves the law of `G` and negates the
-cross term. By Lemma 8.7 the cross term changes by at most `Λ / n` under one
+cross term. By Lemma 8.23 the cross term changes by at most `Λ / n` under one
 edge edit, with `Λ` independent of `n`. Lemma 8.4 then gives concentration
 around zero.
 
@@ -35,7 +35,7 @@ private theorem crossSign_not (b : Bool) : sign (!b) = -sign b := by
 private theorem crossSign_abs (b : Bool) : |sign b| = 1 := by
   cases b <;> simp [sign]
 
-/-- Lemma 8.7 for `F_G = W_G H_G U_G^k`, with constants independent of `n`. -/
+/-- Lemma 8.23 for `F_G = W_G H_G U_G^k`, with constants independent of `n`. -/
 private theorem certF_localBounds_exists (B ℓ k : ℕ) (t K₀ : ℝ) :
     ∃ CF LF : ℝ, ∀ n : ℕ, LocalBounds (fun G : Graph n => certF B ℓ k t K₀ G) CF LF :=
   ⟨_, _, fun _ =>
@@ -66,7 +66,7 @@ private theorem cross_term_sens {CF LF : ℝ} (B ℓ k : ℕ) (t K₀ : ℝ) {n 
       ≤ 1 / (n : ℝ) * (LF + 1) := mul_le_mul_of_nonneg_left (hsum.trans (by linarith)) hn0
     _ = (LF + 1) / n := one_div_mul_eq_div _ _
 
-/-- (8.16), first part: under a balanced SBM the normalized cross term has mean zero. -/
+/-- (8.59), first part: under a balanced SBM the normalized cross term has mean zero. -/
 theorem integral_cross_term_eq_zero (d γ : ℝ) (B ℓ k : ℕ) (t K₀ : ℝ) {n : ℕ} (x : Label n)
     (hx : PurePrivacy1694.KSMain.Balanced x) :
     ∫ G, (1 / (n : ℝ)) * ∑ i, sign (x i) * certVec B ℓ k t K₀ G i ∂sbmMeasure d γ x = 0 := by
@@ -136,7 +136,7 @@ private theorem sbm_two_sided_of_mean_zero {n : ℕ} (hn : 0 < n) {d γ : ℝ} (
     probReal_compl_eq_one_sub (Set.toFinite _).measurableSet
   linarith
 
-/-- Lemma 8.8, second part: the normalized cross term is at most `δ` in absolute
+/-- Lemma 8.24, second part: the normalized cross term is at most `δ` in absolute
 value with probability at least `1 - ε`, for all large `n`, uniformly over
 balanced labellings. -/
 theorem cross_term_small {d γ : ℝ} (hd : 0 < d) (hγ : γ ∈ Set.Icc (0 : ℝ) 1)

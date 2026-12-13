@@ -3,7 +3,7 @@ import Solutions.SBMPartialPenalized
 
 set_option autoImplicit false
 
-/-! The scheduled sketch law of Algorithm A.21. -/
+/-! The scheduled sketch law of Algorithm A21. -/
 
 open PurePrivacy1694.KSMain
 open scoped BigOperators
@@ -205,8 +205,8 @@ private theorem sketch_sSup_eq_empiricalOpt {n C₀ : ℕ} (hn : 0 < n) {ε₀ :
     exact penalizedScore_le_opt G ξ hΛ x
   exact hGreat.csSup_eq
 
-/-- Algorithm A.21's conditional sketch law. The privacy budget is exactly
-`ε₀/2 + 2ω`; the score-loss bound is the original A.22 slack at `t = n`. -/
+/-- Algorithm A21's conditional sketch law. The privacy budget is exactly
+`ε₀/2 + 2ω`; the score-loss bound is the original A22 slack at `t = n`. -/
 theorem finiteSketch_law {n C₀ : ℕ} (hn : 2 ≤ n) (hC₀ : 0 < C₀) {ε₀ : ℚ}
     (hε₀ : 0 < ε₀) (hPoincare : Cited.WeightedPoincare) (ξ : SketchSignMap n C₀)
     (lower : Graph n → SketchVertex n C₀ → Fin (2 * (C₀ * n)) → ℚ)

@@ -5,8 +5,8 @@ set_option autoImplicit false
 /-!
 # Row, column and edge-sensitivity bounds for matrix-valued graph maps
 
-This is the calculus behind Lemma 8.7 of STOC 2027 submission 1694 (printed
-p.68): "Every fixed polynomial or product in these matrices and `I` has the
+This is the calculus behind Lemma 8.23
+on local bounds: "Every fixed polynomial or product in these matrices and `I` has the
 same properties, with possibly different constants."
 
 `LocalBounds F C L` says that the matrix `F G` has absolute row sums and column

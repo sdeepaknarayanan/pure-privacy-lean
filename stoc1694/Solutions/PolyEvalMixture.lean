@@ -3,7 +3,7 @@ import Solutions.PolyEvalCoinArithmetic
 
 set_option autoImplicit false
 
-/-! Stable rational formulas for the three mixture probabilities of Lemma A.30. -/
+/-! Stable rational formulas for the three mixture probabilities of Lemma A30. -/
 
 namespace PurePrivacy1694.PolyEval
 
@@ -11,7 +11,7 @@ open KSA37 PolyComputable PolyRational
 
 private abbrev pairCodec := citedCodec.prod citedCodec
 
-/-- Formula (A.57) in terms of a bounded exponential, with the two arguments
+/-- Formula (E57) in terms of a bounded exponential, with the two arguments
 clipped to their valid ranges. -/
 def extensionCenter (p : ℚ × ℚ) : ℚ :=
   (1 - clipUnit p.2) / (1 + (max 1 p.1 - 1) * clipUnit p.2)
@@ -90,7 +90,7 @@ theorem extensionCenter_error {R s t : ℝ} (hR : 1 ≤ R) (hs : 0 ≤ s) (ht : 
     _ = r' * |u - v| + |r' - R| := by ring
     _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left huh (by linarith)) hrh
 
-/-- The quotient of (A.51), given approximations to its numerator and to
+/-- The quotient of (E51), given approximations to its numerator and to
 `exp εp`. -/
 def repairCenter (p : ℚ × ℚ) : ℚ := p.1 / (p.2 - 1 + p.1)
 
@@ -124,7 +124,7 @@ theorem repairCenter_error {n : ℕ} {Sk Tp : Type} (I : A37Inputs n Sk Tp) (x p
     ((p : ℝ) - Real.exp I.εp) + ((x : ℝ) - X) by ring]
   linarith [abs_add_le ((p : ℝ) - Real.exp I.εp) ((x : ℝ) - X)]
 
-/-- The reference mixture (A.55) from approximations to its outer terms. -/
+/-- The reference mixture (E55) from approximations to its outer terms. -/
 def referenceCenter (p : ℚ × ℚ) : ℚ := 1 - clipUnit (p.1 / p.2)
 
 theorem poly_referenceCenter : PolyComputable pairCodec citedCodec referenceCenter := by

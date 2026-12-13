@@ -3,7 +3,7 @@ import Solutions.PolyNatDivision
 
 set_option autoImplicit false
 
-/-! An A.30 dyadic coin reads exactly its supplied number of fair bits. -/
+/-! An A30 dyadic coin reads exactly its supplied number of fair bits. -/
 
 namespace PurePrivacy1694.PolyEval
 
@@ -42,7 +42,7 @@ theorem dyadicCoinRun_encode {b : ℕ} (a : ℕ) (t : Fin b → Fin 2) :
     finFunctionFinEquiv_apply, ofBits_fin]
   exact decide_eq_decide.mpr Iff.rfl
 
-/-- Uniform fair bits give the specified A.30 dyadic coin law. -/
+/-- Uniform fair bits give the specified A30 dyadic coin law. -/
 theorem dyadicCoinRun_law (b a : ℕ) :
     (PMF.uniformOfFintype (Fin b → Fin 2)).map
       (fun t => dyadicCoinRun (a, List.ofFn (fun i => decide ((t i : ℕ) = 1)))) =

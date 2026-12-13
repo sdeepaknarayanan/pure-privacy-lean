@@ -4,7 +4,7 @@ import Solutions.KSRIPLocalization
 set_option autoImplicit false
 
 /-!
-Common-direction geometry on certified graphs, submitted Lemma 8.10 (p.72).
+Common-direction geometry on certified graphs, Lemma 8.5.
 This file derives the `1-5ν` quadratic alignment from actual PSD trace-one
 matrices and the spectral cap on their midpoint. The sketch localization
 consequence uses rank-two RIP directly, avoiding a separate nuclear norm API.
@@ -219,7 +219,7 @@ theorem not_cap_of_score_gt {n : ℕ} (Γ ν η W : ℝ)
     penalizedScore η Q '' cappedFeasibleSet Γ ν from ⟨X,⟨hX,hcap⟩,rfl⟩)
   linarith
 
-/-- The `1-5ν` conclusion of Lemma 8.10 follows from the actual score-gap
+/-- The `1-5ν` conclusion of Lemma 8.5 follows from the actual score-gap
 certificate. The leading eigendirection depends only on `Y`, not on `X`. -/
 theorem certified_common_direction {n : ℕ} (Γ ν η h W : ℝ)
     (hη : 0 ≤ η) (hh : 0 < h) (hν0 : 0 ≤ ν) (hν1 : ν < 1)

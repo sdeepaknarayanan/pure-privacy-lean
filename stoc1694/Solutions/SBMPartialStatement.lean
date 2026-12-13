@@ -6,7 +6,7 @@ set_option autoImplicit false
 /-!
 # Theorem 7.1: private partial recovery
 
-Source: `sections/sbm_high_accuracy/main.tex` at `2e542b4`,
+Section 7 and Appendix A.3, Theorem 7.1,
 labels `thm:sbm-partial`, `sha:eq:partial-conditions` and `sha:eq:partial-guarantee`.
 This file contains only definitions. The four external hypotheses of the final
 proof are `PurePrivacy1694.Cited.GLSWeakOptimization` and this namespace's

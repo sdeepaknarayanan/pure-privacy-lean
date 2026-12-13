@@ -3,7 +3,7 @@ import SparseMean.Deficit.ApproxSound
 /-!
 # A polynomial bound on the error constant `mainK` (`DEFICIT.md` §5.3)
 
-`SparseMean.Deficit.ApproxSound` proves Lemma 10.8 for approximate satisfaction with the error
+`SparseMean.Deficit.ApproxSound` proves Lemma 10.6 for approximate satisfaction with the error
 `a * mainK ι X Xs T u μs ρ`, an expression in coefficient norms. Here `mainK` is bounded uniformly
 over unit vectors `u` by an explicit polynomial in `n`, `d` and the data bounds.
 
@@ -301,14 +301,14 @@ theorem mainK_le {T ρ : ℝ} (hT0 : 0 ≤ T) (hTn : T ≤ n) (hρ0 : 0 ≤ ρ) 
 
 end Data
 
-/-! ### Lemma 10.8, part 2, with the polynomial error -/
+/-! ### Lemma 10.6, part 2, with the polynomial error -/
 
 section Sound
 
 variable {k : ℕ} {X Xs : Fin n → Vec d} {T : ℕ} {a : ℝ}
   {E : PseudoExpectation (PVar n d (DKAux d k)) 8}
 
-/-- **Lemma 10.8, part 2, for approximate satisfaction of the DK encoding, with a polynomial
+/-- **Lemma 10.6, part 2, for approximate satisfaction of the DK encoding, with a polynomial
 error**: for data with coordinates at most `R∞` and `‖μ⋆‖ ≤ R`, every `x` with
 `‖x - Ẽ[μ]‖_{2,k} ≤ ψ(η)` has
 `‖x - μ⋆‖_{2,k} ≤ (1 + √(20 + 10 C_res)) ψ(ρ) + √((8/5) a (3 Zdk + Kmain))`. -/

@@ -3,7 +3,7 @@ import Solutions.KSA28CertificateBound
 
 set_option autoImplicit false
 
-/-! The residual epigraph represents the exact latent-score objective of A.27. -/
+/-! The residual epigraph represents the exact latent-score objective of A27. -/
 
 namespace PurePrivacy1694.KST81.A27
 
@@ -14,7 +14,7 @@ noncomputable section
 
 variable {m s : ℕ}
 
-/-- The squared sketch residual at a point in the A.24 coordinates. -/
+/-- The squared sketch residual at a point in the A24 coordinates. -/
 def residual
     (A : EuclideanSpace ℝ (Fin (m + 1) × Fin (m + 1)) →L[ℝ] Cited.E s)
     (z : Cited.E s) (x : Fin (A24.dimA m) → ℝ) : ℝ :=
@@ -148,7 +148,7 @@ theorem pairing_scoreCoef (η w : ℚ) (Q : Matrix (Fin (m + 1)) (Fin (m + 1)) �
   ring
 
 /-- The affine optimum of the score body, including the two known constants, is exactly
-the latent score in the frozen component definition. -/
+the latent score in the component definition. -/
 theorem scoreBody_optimum {Γ ν η a w : ℚ} (hm : 3 ≤ m) (hΓ : 2 ≤ Γ) (hν : ν ≤ 1 / 4)
     (hη : 0 ≤ η) (hw : 0 ≤ w) (Q : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ)
     (T : Fin s → Fin (m + 1) → Fin (m + 1) → Bool) (z : Cited.E s)

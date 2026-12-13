@@ -13,7 +13,7 @@ paper's proofs.
 * `MaxCut.frob_sq_le`: Cauchy–Schwarz, `⟨A, B⟩² ≤ ⟨A, A⟩ ⟨B, B⟩`.
 * `MaxCut.abs_frob_mul_transpose_le`: if `|yᵀ M y| ≤ ‖y‖²` for all `y` and `M` is symmetric, then
   `|⟨M, P Qᵀ⟩| ≤ ‖P‖_F ‖Q‖_F`. This is the only use of `‖Z‖_op ≤ 1` and of nuclear norms in the
-  paper's Lemmas 9.9 and 9.10.
+  paper's Lemmas 9.7 and 9.8.
 * `MaxCut.frob_ge_of_quad_ge`: if `yᵀ M y ≥ -c ‖y‖²` for all `y`, then `⟨M, BᵀB⟩ ≥ -c tr(BᵀB)`.
 -/
 

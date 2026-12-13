@@ -3,7 +3,7 @@ module
 public import ListDecoding.ScoreDrawWidth
 
 /-!
-# Instantiating the two frozen HKMN contracts on the public sampler inputs
+# Instantiating the two HKMN contracts on the public sampler inputs
 -/
 
 @[expose] public section

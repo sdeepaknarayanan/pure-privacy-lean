@@ -75,7 +75,7 @@ theorem decoderE3_product_failure {T : ℕ} {Ω : Fin T → Type*} [∀ i, Finty
   dsimp only [μ]
   linarith
 
-/-- The frozen first block-count condition implies the logarithmic E3 budget.
+/-- The first block-count condition implies the logarithmic E3 budget.
 The same absolute constant may be enlarged to also meet the other stages' bounds. -/
 theorem preciseSamples_decoder_log_bound {p : Parameters} {n d T : ℕ}
     {C_RIP c_RIP C : ℝ} (hC : 14 ≤ C) (hp : p.Valid n d 1)

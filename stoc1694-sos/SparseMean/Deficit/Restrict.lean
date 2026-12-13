@@ -7,7 +7,7 @@ For an injective `f : σ → τ` and a pseudoexpectation `Ẽ` in the variables 
 pseudoexpectation in the variables `σ` (`pERestrict`). Renaming preserves coefficient norms, total
 degrees and sums of squares. So approximate satisfaction transfers to every system whose renamed
 constraints are constraints of the original system (`ApproxSatisfies.restrict`). This takes the
-deficit's program `𝒫^L_T` (variables `DVar`) back to the variables `PVar` of M2/M3.
+deficit's program `𝒫^L_T` (variables `DVar`) back to the variables `PVar` of the exact soundness proof.
 -/
 
 open MvPolynomial SoS

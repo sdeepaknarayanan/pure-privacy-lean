@@ -8,9 +8,9 @@ import SparseMean.Profile
 /-!
 # The deficit for the paper's instance: witness and soundness
 
-`SparseMean/Bit/ASSEMBLY_PLAN.md` ("The utility chain (A5)", steps 3–5) and
+For the witness and soundness statements, see Appendix A.6 and
 `SparseMean/Bit/DEFICIT.md` §5. The instance: deficit parameters `P`, equations
-`dkEqs n d P.k ηc` (M2's encoding at a real `ηc`, the level with `1 + ηc log(1/ηc) = s̄`), data
+`dkEqs n d P.k ηc` (the DK encoding at a real `ηc`, the level with `1 + ηc log(1/ηc) = s̄`), data
 `X` (the records of a corruption) and good records `Xs`.
 
 * **(W) Witness** (`certNP_witness`, `cert_witness`, `profile_le_witness`): for every

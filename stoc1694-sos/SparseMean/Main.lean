@@ -105,7 +105,7 @@ def constC (Csnd Crob CA c : ℝ) : ℝ :=
 def constc (Crob : ℝ) : ℝ := min (1 / 64) (1 / (50400 * Crob ^ 2))
 
 /-- The sample size (10.1) implies all conditions used in the proof of Theorem 10.1 after (E2):
-the slack conditions of Lemma 10.13 and the conditions of Fact 10.17 in the form of Lemma 10.18. -/
+the slack conditions of Lemma 10.11 and the conditions of Fact 10.15 in the form of Lemma 10.16. -/
 theorem sample_conditions {Csnd Crob CA c : ℝ} (hCsnd : 0 < Csnd) (hCrob : 0 < Crob)
     (hCA : 2 ≤ CA) (hc0 : 0 < c) (hc64 : c ≤ 1 / 64)
     {n d k : ℕ} {ε β α R : ℝ} (hk : 1 ≤ k) (hd : 2 ≤ d) (hε : 0 < ε)
@@ -207,7 +207,7 @@ theorem sample_conditions {Csnd Crob CA c : ℝ} (hCsnd : 0 < Csnd) (hCrob : 0 <
     calc (kd + lb) * a ≤ (kd + lb) * (s / α) := mul_le_mul_of_nonneg_left h1 (by linarith)
       _ ≤ Q * (s / α) := mul_le_mul_of_nonneg_right (by linarith) (by linarith)
       _ = s / α * Q := by ring
-  -- the slack conditions of Lemma 10.13
+  -- the slack conditions of Lemma 10.11
   have hτc : (Real.log ((coarseJ R : ℝ) + 1) + Real.log (1 / (β / 4 / 2))) / (ε / 4 / 2) ≤
       n / 128 := by
     refine le_trans (cond_coarse hR2 hβ hβ1 hε) ?_
@@ -221,7 +221,7 @@ theorem sample_conditions {Csnd Crob CA c : ℝ} (hCsnd : 0 < Csnd) (hCrob : 0 <
     le_trans (cond_fine hCrob hc0 hα hβ hβ1 hε hδ1 hδlow)
       (fine_final hB0 ha1 (by linarith) hs1 hc0 hα hε (by linarith)
         (hle2 k3 (by rw [hCsum]; linarith)))
-  -- the conditions of Fact 10.17
+  -- the conditions of Fact 10.15
   have hm := sketchDim_le (by linarith) (by omega : 1 ≤ d) hβ hβ1 (CA := CA) (k := k)
   obtain ⟨hℓ0, hℓ⟩ := ell_bounds hβ hβ1 hη0 hη64 hlogη
   have hEM1 : ∀ η' : ℝ, 3 * η ≤ η' → η' ≤ 1 / 8 - η →
@@ -354,8 +354,8 @@ theorem utility_main (F : CertFamily) {Csnd Crob CA c : ℝ} (hCsnd : 0 < Csnd) 
   exact inner_bound F hCsnd hCrob hCA hc0 hc64 hk hd hε hβ hβ1 hα hαc hR2 hδ1 h60 hδlow hn
     μs hμ hμR A hσ' X (hXs X hXη)
 
-/-- **Theorem 10.1** (`thm:sparse-main`) at law level, from Lemma 10.8 (`SparseSound`, a lemma
-of the paper not yet formalized) and Fact 6.24 (`SparseRIP`, cited). -/
+/-- **Theorem 10.1** (`thm:sparse-main`) at law level, from Lemma 10.6 (`SparseSound`, proved for
+`paperFamily` in `Robust/Sound.lean`) and Fact 6.26 (`SparseRIP`, cited). -/
 theorem theorem10_1_law (F : CertFamily) (hS : SparseSound F) (hR : SparseRIP) :
     Theorem10_1_Law F := by
   obtain ⟨Csnd, Crob, hCsnd, hCrob, hSound⟩ := hS

@@ -3,7 +3,7 @@ import Solutions.KSLogIntegral
 
 set_option autoImplicit false
 
-/-! Exact repetition counts and fixed-length cache tapes for Lemma A.28. -/
+/-! Exact repetition counts and fixed-length cache tapes for Lemma A28. -/
 
 namespace PurePrivacy1694.KST81.A28
 

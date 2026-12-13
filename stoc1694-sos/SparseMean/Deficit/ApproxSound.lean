@@ -3,20 +3,20 @@ import SparseMean.Deficit.DKSize
 import SparseMean.Robust.Sound
 
 /-!
-# Lemma 10.8 for approximate satisfaction (`DEFICIT.md` §5.3)
+# Lemma 10.6 for approximate satisfaction (`DEFICIT.md` §5.3)
 
-M3 (`SparseMean.Robust.Bound`, `SparseMean.Robust.Sound`) proves the bound of Lemma 10.8 in a fixed
+The exact proof (`SparseMean.Robust.Bound`, `SparseMean.Robust.Sound`) proves the bound of Lemma 10.6 in a fixed
 `k`-sparse direction for a degree-`8` pseudoexpectation that satisfies `𝒫_{X,T}` exactly. Here
-`Ẽ` satisfies `progSystemA eqs X T` up to `a ≥ 0`, and every step of M3 that uses a constraint is
+`Ẽ` satisfies `progSystemA eqs X T` up to `a ≥ 0`, and every step of the exact proof that uses a constraint is
 replaced by its counterpart `pEA_*` of `SparseMean.Deficit.ApproxTools`.
 
 * `pEA_P2`: (P2) inside the program for the encoding `dkEncoding n d k η̂`, up to `a Zdk`.
-* `pEA_main_ineq`: (10.21) with a certificate constant `s̄` and an explicit error `a mainK`.
+* `pEA_main_ineq`: (10.16) with a certificate constant `s̄` and an explicit error `a mainK`.
 * `pEA_direction_bound`: `⟨Ẽ[μ] - μ⋆, u⟩² ≤ (20 + 10 C_res) ψ(ρ)² + (8/5)(3ρ e₀ + a mainK)` for
   `s̄ - 1 ≤ 2 η log(1/η)`, and `pEA_direction_bound_dk` for the DK encoding.
 * `pEA_sparseNorm_bound`, `pEA_sound`: the bound in `‖·‖_{2,k}`, given a uniform bound on the error.
 
-The certificate constant `s̄` is separate from the resilience and corruption level `η`. M3's term
+The certificate constant `s̄` is separate from the resilience and corruption level `η`. the exact proof's term
 `6ρ η log(1/η)` becomes `3ρ(s̄ - 1) + 3ρ η log(1/η)`: the certificate contributes `s̄ - 1`, the
 resilience lower bound on the second moment contributes `η log(1/η)`.
 
@@ -109,7 +109,7 @@ def mainK (X Xs : Fin n → Vec d) (T : ℝ) (u μs : Vec d) (ρ : ℝ) : ℝ :=
 
 end Defs
 
-/-! ### The steps of the proof of (10.21) -/
+/-! ### The steps of the proof of (10.16) -/
 
 section Steps
 
@@ -231,7 +231,7 @@ theorem pEA_cs_rho (hE : E.ApproxSatisfies (progSystemA eqs X T) a) (ha : 0 ≤ 
     field_simp; ring
   linarith
 
-/-- **The tails via Lemma 10.23 (10.20)**, approximately: for an integer
+/-- **The tails via Lemma 10.23 (10.13)**, approximately: for an integer
 `q ≥ T + ∑ᵢ (1 - w⋆ᵢ)` with `q < n` and `n⁻¹ ∑_{i ∈ B} cᵢ² ≤ κ` for `|B| ≤ q`,
 `Ẽ[n⁻¹ ∑ᵢ bᵢ cᵢ²] ≤ κ + a selK`. -/
 theorem pEA_tail (hE : E.ApproxSatisfies (progSystemA eqs X T) a) (ha : 0 ≤ a)
@@ -259,7 +259,7 @@ theorem pEA_tail (hE : E.ApproxSatisfies (progSystemA eqs X T) a) (ha : 0 ≤ a)
     unfold selK; field_simp
   linarith
 
-/-- **The replaced points (10.22)–(10.23)**, approximately: given `Ẽ[s̄ - uᵀ Σ_Y u] ≥ -e₀`,
+/-- **The replaced points (10.14)–(10.15)**, approximately: given `Ẽ[s̄ - uᵀ Σ_Y u] ≥ -e₀`,
 `Ẽ[n⁻¹ ∑ bᵢ xᵢ²] ≤ Ẽ[m²] + s̄ + e₀ - n⁻¹ ∑ᵢ cᵢ² + Ẽ[n⁻¹ ∑ bᵢ cᵢ²] + a replK`. -/
 theorem pEA_replaced (hE : E.ApproxSatisfies (progSystemA eqs X T) a) (ha : 0 ≤ a)
     (hn : (n : ℝ) ≠ 0) (u μs : Vec d) {s e₀ : ℝ}
@@ -305,17 +305,17 @@ theorem pEA_replaced (hE : E.ApproxSatisfies (progSystemA eqs X T) a) (ha : 0 �
 
 end Steps
 
-/-! ### (10.21) for approximate satisfaction -/
+/-! ### (10.16) for approximate satisfaction -/
 
 section Main
 
 variable {ι : Type} {eqs : Set (MvPolynomial ((Fin n × Fin d) ⊕ ι) ℝ)} {X Xs : Fin n → Vec d}
   {T : ℕ} {a : ℝ} {E : PseudoExpectation (PVar n d ι) 8}
 
-/-- **(10.21) for approximate satisfaction**, with a certificate constant `s̄` separate from `η`:
+/-- **(10.16) for approximate satisfaction**, with a certificate constant `s̄` separate from `η`:
 if `Ẽ[s̄ - uᵀ Σ_Y u] ≥ -e₀`, then
 `(1 - 3ρ) Ẽ[⟨μ - μ⋆, u⟩²] ≤ 3ψ(η)² + 3ρ(s̄ - 1) + 3ρ η log(1/η) + 6 C_res ρ² log(1/ρ) + 3ρ e₀
-+ a mainK`, with `ρ = η + T/n ≤ 1/8`. For `s̄ = 1 + η log(1/η)`, `e₀ = a = 0` this is M3's
++ a mainK`, with `ρ = η + T/n ≤ 1/8`. For `s̄ = 1 + η log(1/η)`, `e₀ = a = 0` this is the exact proof's
 `pE_main_ineq`. -/
 theorem pEA_main_ineq (hE : E.ApproxSatisfies (progSystemA eqs X (T : ℝ)) a) (ha : 0 ≤ a)
     {k : ℕ} {η Cres s e₀ : ℝ} {μs : Vec d} (hn0 : (0 : ℝ) < n) (hη : 0 < η)
@@ -495,7 +495,7 @@ theorem pEA_sparseNorm_bound (hE : E.ApproxSatisfies (progSystemA eqs X (T : ℝ
   have : 0 ≤ 2 * (Real.sqrt (20 + 10 * Cres) * psi (η + T / n)) * Real.sqrt Eb := by positivity
   linarith
 
-/-- **Lemma 10.8, part 2, for approximate satisfaction**: every `x` with
+/-- **Lemma 10.6, part 2, for approximate satisfaction**: every `x` with
 `‖x - Ẽ[μ]‖_{2,k} ≤ ψ(η)` has `‖x - μ⋆‖_{2,k} ≤ (1 + √(20 + 10 C_res)) ψ(ρ) + √Eb`. -/
 theorem pEA_sound (hE : E.ApproxSatisfies (progSystemA eqs X (T : ℝ)) a)
     (ha : 0 ≤ a) {k : ℕ} {η Cres s e₀ Eb : ℝ} {μs : Vec d} (hn0 : (0 : ℝ) < n) (hη : 0 < η)

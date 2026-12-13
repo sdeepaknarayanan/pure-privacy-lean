@@ -5,7 +5,7 @@ public import MaxCut.Recovery
 /-!
 # Repair of approximate second moments
 
-The matrix implication P0–P3 of Lemma A.62 (`lem:psdrepair`). The signed
+The matrix implication P0–P3 of Lemma A62 (`PSDRepair`). The signed
 Laplacian of the approximate moment matrix gives a quadratic form for the
 two geometric bounds. The positive-part operation acts on the normalized
 matrix's eigenvalues.
@@ -196,7 +196,7 @@ theorem signedLaplacian_psd (W : Matrix (Fin n) (Fin n) ℝ) (hW : W.IsSymm)
     rw [heq] at h3
     linarith
 
-/-- The exact N3 premise implies every scalar bound used by A.62. -/
+/-- The exact N3 premise implies every scalar bound used by A62. -/
 theorem n3_consequences (hd : 0 < d) {t : ℕ} (ht : 2 ≤ t)
     {α η R e : ℝ} (hα : 0 < α) (hα₁ : α ≤ 1) (hη : 0 ≤ η) (hR : 1 ≤ R)
     (he : 0 ≤ e) (hN3 : e ≤ (α * min η 1 / (100 * d * R ^ 2)) ^ t) :
@@ -558,7 +558,7 @@ private theorem trace_positivePart_le {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.I
   rw [← h]
   exact Finset.sum_le_sum fun i _ => max_le (le_add_of_nonneg_right hb) (by linarith [ha i])
 
-/-- P0–P3 of Lemma A.62. The fourth approximate moment fact uses an arbitrary
+/-- P0–P3 of Lemma A62. The fourth approximate moment fact uses an arbitrary
 covariance cap `κ`, hence both the additive cap `2` and the strong cap are
 covered by the same repair. -/
 theorem repair_geometry {t : ℕ} (hd : 0 < d) (ht : 2 ≤ t)

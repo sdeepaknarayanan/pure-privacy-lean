@@ -3,9 +3,9 @@ import Mathlib
 /-!
 # The deterministic coordinate-sign step in SBM rounding
 
-Source: submitted paper 1694, *Pure privacy for structured problems in polynomial time*,
-Lemma 7.10, printed pp. 49–50 (PDF pp. 50–51), and Corollary A.20,
-printed p. 219 (PDF p. 220).
+See *Pure privacy for structured problems in polynomial time*,
+Lemma 7.10, and Corollary A20,
+the rational rounding step of Appendix A.3.
 
 This file proves the conversion from squared vector alignment to a bound on the
 fraction of mislabeled coordinates, with `sign(0) = 1` and a global sign flip.
@@ -122,8 +122,8 @@ theorem labeling_error_le_of_alignment {ι : Type*} [Fintype ι]
       hznegs hnorm hnegorient hnegalign
     exact (min_le_right _ _).trans ((div_le_iff₀ hnR).mpr h)
 
-/-- The normalized conclusion used both in Lemma 7.10 and at the end of A.20.
-For A.20 take `δ = h + α₀` after its squared-alignment estimate. -/
+/-- The normalized conclusion used both in Lemma 7.10 and at the end of A20.
+For A20 take `δ = h + α₀` after its squared-alignment estimate. -/
 theorem labeling_error_le_of_unit_alignment {ι : Type*} [Fintype ι]
     (w z : ι → ℝ) (δ : ℝ) (hn : 0 < Fintype.card ι)
     (hz : ∀ i, z i = 1 ∨ z i = -1) (hunit : ∑ i, w i ^ 2 = 1)

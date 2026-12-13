@@ -7,7 +7,7 @@ public import CslibFrontier.Probability.PMF.Map
 /-!
 # Rational DensestBall-and-prune
 
-Algorithm 11.55 (`alg:aggregation`) as used in Algorithm 11.57. The radius supplied by
+Algorithm 11.44 (`alg:aggregation`) as used in Algorithm 11.46. The radius supplied by
 the caller is the rational upper approximation from the numerical implementation.
 Each call takes the prescribed firstBits of its fresh tape. The pruning comparisons are
 over rationals and use squared distance.
@@ -147,7 +147,7 @@ theorem AggregationParameters.prune_append (p : AggregationParameters)
     p.prune center (candidates ++ other) = p.prune center candidates ++ p.prune center other := by
   simp [AggregationParameters.prune]
 
-/-- Algorithm 11.57 pads each block to `⌈80/α⌉` candidates. -/
+/-- Algorithm 11.46 pads each block to `⌈80/α⌉` candidates. -/
 def aggregationSlots (α : ℚ) : ℕ :=
   ⌈80 / α⌉₊
 

@@ -4,12 +4,12 @@ import Solutions.KSBalancedWitness
 set_option autoImplicit false
 
 /-!
-# Proposition 8.5, the probabilistic half (8.13)
+# Proposition 8.2, the probabilistic half (8.3)
 
-Source: STOC 2027 submission 1694, Proposition 8.5 (printed p.67) and its
-proof (p.70).
+See Proposition 8.2 and its
+proof.
 
-`certificate_probability`: from Lemma 8.6, taken as the hypothesis
+`certificate_probability`: from Lemma 8.22, taken as the hypothesis
 `WalkWitnessAndInertia d γ`, there are fixed parameters `B, ℓ, k, t, s₀` and
 `η > 0` such that, for every `ε > 0`, every large even `n` and every balanced
 labelling `x`, the graph `G ∼ SBM(d, γ, x)` satisfies with probability at
@@ -18,12 +18,12 @@ least `1 - ε`:
 * `Q_G` has positive index at most one (hence `λ₂(Q_G) ≤ 0`), and
 * `(1/n) xᵀ Q_G x ≥ η`.
 
-The three ingredients are the inertia half of Lemma 8.6, the balanced walk
-witness (Lemma 8.8, first part) and the small cross term (Lemma 8.8, second
+The three ingredients are the inertia half of Lemma 8.22, the balanced walk
+witness (Lemma 8.24, first part) and the small cross term (Lemma 8.24, second
 part). On the intersection of the three events the deterministic theorem
 `certificate_on_good_graph` applies.
 
-The only unproved input is Lemma 8.6, which rests on [MRW24] and [BLM18].
+The only unproved input is Lemma 8.22, which rests on [MRW24] and [BLM18].
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -50,7 +50,7 @@ private theorem real_inter_three_ge {Ω : Type*} [MeasurableSpace Ω] (μ : Meas
     probReal_compl_eq_one_sub ((hA.inter hB).inter hC)
   linarith
 
-/-- **Proposition 8.5, equation (8.13).** Given Lemma 8.6, the certificate
+/-- **Proposition 8.2, equation (8.3).** Given Lemma 8.22, the certificate
 matrix `Q_G` has positive index at most one and planted quadratic form at
 least `η n`, with probability at least `1 - ε` under every balanced SBM, for
 all large even `n`. The parameters `B, ℓ, k, t, s₀, η` do not depend on `n`,

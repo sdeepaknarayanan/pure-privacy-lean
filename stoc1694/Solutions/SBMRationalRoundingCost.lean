@@ -269,7 +269,7 @@ private theorem runSigns_eq {n : ℕ} (X : Matrix (Fin n) (Fin n) ℚ) (α : ℚ
     simp only [runSigns, fromIndex, asCandidate, hpos, decide_true, if_true, signs,
       List.map_ofFn, Function.comp_def]
 
-/-- Uniform deterministic bit-complexity for Corollary A.20. The input contains
+/-- Uniform deterministic bit-complexity for Corollary A20. The input contains
 the unary dimension, the canonical rational accuracy, and the matrix. -/
 theorem poly_spectralRound :
     ∃ f : List Bool → List Bool, PolyBit f ∧

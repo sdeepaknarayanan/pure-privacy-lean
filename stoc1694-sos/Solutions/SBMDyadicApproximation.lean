@@ -8,8 +8,8 @@ public import Mathlib
 set_option autoImplicit false
 
 /-!
-The downward dyadic rounding and self-loop remainder used in submitted Lemma A.16
-(printed p.213). The input is a certified rational lower endpoint. Constructing
+The downward dyadic rounding and self-loop remainder used in Lemma A16
+of Appendix A.3. The input is a certified rational lower endpoint. Constructing
 that endpoint by the score oracle and rational exponential evaluation is a separate
 obligation. These theorems do not assign a machine cost to rational arithmetic.
 -/
@@ -112,7 +112,7 @@ theorem withRemainder_halfL1 {ι : Type*} [Fintype ι] (p r : ι → ℝ)
   rw [Finset.sum_neg_distrib, Finset.sum_sub_distrib, Finset.sum_sub_distrib]
   ring
 
-/-- The exact transition-error estimate in A.16, before substituting its public schedule. -/
+/-- The exact transition-error estimate in A16, before substituting its public schedule. -/
 theorem rounded_row_halfL1_le {m : ℕ} (q : ℕ) (lower : Fin m → ℚ)
     (p : Fin m → ℝ) (ζ : ℝ) (hp : ∀ i, 0 ≤ p i)
     (hlower : ∀ i, (lower i : ℝ) ≤ p i) (hwidth : ∀ i, p i - lower i ≤ ζ) :

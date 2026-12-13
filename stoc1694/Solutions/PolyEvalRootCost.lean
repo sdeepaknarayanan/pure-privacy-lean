@@ -197,7 +197,7 @@ theorem poly_DnRat :
   have h := poly_sqrtRat.comp (((poly_scaleWord 3).comp fst).pair (poly_sumSquares.comp snd))
   exact (snd.comp h).congr fun p => by simp [DnRat, scaleWord]
 
-/-- The A.34 scale approximation takes polynomial bit time with unary adjusted precision. -/
+/-- The A34 scale approximation takes polynomial bit time with unary adjusted precision. -/
 theorem poly_shatRat :
     PolyComputable (Codec.bits.prod citedCodec) citedCodec
       (fun p => shatRat p.1.length p.2) :=

@@ -2,7 +2,7 @@ import Solutions.KSCertificate
 import Solutions.KSCertificateBridge
 
 /-!
-# Axiom audit for Proposition 8.5 and its link to Lemma 8.11
+# Axiom audit for Proposition 8.2 and its link to Lemma 8.6
 
 Every declaration listed below must depend only on `propext`,
 `Classical.choice` and `Quot.sound`.

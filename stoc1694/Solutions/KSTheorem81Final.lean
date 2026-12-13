@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 namespace PurePrivacy1694
 
-/-- Theorem 8.1, the polynomial-bit weak recovery theorem with the cited inputs. -/
+/-- Theorem 1.1, the polynomial-bit weak recovery theorem with the cited inputs. -/
 theorem theorem8_1 {d γ ε : ℝ} (hε : 0 < ε) (hγ0 : 0 < γ) (hγ1 : γ < 1)
     (hKS : 1 < d * γ ^ 2)
     (hW : KSMain.WalkWitness d γ) (hI : KSMain.BetheHessianInertia d γ) (hRIP : KSMain.RandomSignRIP)

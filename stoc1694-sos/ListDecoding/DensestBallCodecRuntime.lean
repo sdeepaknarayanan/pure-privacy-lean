@@ -83,7 +83,7 @@ abbrev encDensestRequestFields : DensestRequestFields ↪ List Bool :=
 def densestRequest (p : DensestRequestFields) : Cited.DensestBallInput :=
   ⟨p.1, p.2.1, p.2.2.1, p.2.2.2.1, p.2.2.2.2⟩
 
-/-- Sorting the multiset and writing the cited request use its exact frozen layout. -/
+/-- Sorting the multiset and writing the cited request use its exact layout. -/
 theorem densestRequestWord_polyTime :
     ComputableInPolyTime
       (fun a => Cited.encDensestBallInput (densestRequest a)) encDensestRequestFields encBits := by

@@ -4,7 +4,7 @@ import SparseMean.Basic
 # Shelling
 
 The decomposition of a vector into `k`-sparse pieces ordered by decreasing absolute value, used
-in the proofs of Lemma 10.9 (`lem:sparse-sketch`, display (10.10)–(10.11)) and Fact 6.25
+in the proofs of Lemma 10.7 (`lem:sparse-sketch`) and Fact 6.27
 (`fact:sparse-bp`). Instead of sorting, each block is chosen as a `k`-set maximizing the `ℓ₁`
 mass of the remaining entries; such a block dominates every remaining entry, which is the only
 property of the ordering the paper uses.
@@ -114,7 +114,7 @@ theorem shelling_aux {k : ℕ} (hk : 0 < k) (x : Vec d) :
         rw [h3, add_div]
         linarith
 
-/-- **Shelling** (proof of Lemma 10.9, displays (10.10)–(10.11)). For `k ≥ 1`, every `x_U`
+/-- **Shelling** (proof of Lemma 10.7). For `k ≥ 1`, every `x_U`
 splits as `x_{B₀} + ∑_t x_{B_t}` with `B₀ ⊆ U`, `|B₀| ≤ k`, and `k`-subsets `B_t ⊆ U \ B₀` with
 `∑_t ‖x_{B_t}‖₂ ≤ ‖x_U‖₁ / √k`. -/
 theorem shelling {k : ℕ} (hk : 0 < k) (x : Vec d) (U : Finset (Fin d)) :

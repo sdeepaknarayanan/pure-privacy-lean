@@ -6,18 +6,18 @@ import SparseMean.Bit.RadiusImpl
 /-!
 # Radius selection for an abstract profile
 
-`radius_select` (`SparseMean/Radius.lean`) is stated for M1's exact profile. Its utility proof
+`radius_select` (`SparseMean/Radius.lean`) is stated for the ideal law's exact profile. Its utility proof
 uses only two properties of the profile `f : ℝ → ℝ` (for the target `μ⋆` with `L⋆ = ‖μ⋆‖₁`):
 * (W) witness: `L⋆ ≤ L → f L ≤ η n`;
 * (S) soundness: `0 ≤ L → f L ≤ n/32 + n/128 → L⋆ ≤ L + C₀ √k`.
 No range, monotonicity or integrality of `f` is used. Here the proof is redone for an abstract `f`
-with these two hypotheses, a general exponent `a > 0` per stage (M1 has `a = ε/8`), general
+with these two hypotheses, a general exponent `a > 0` per stage (the ideal law has `a = ε/8`), general
 `δ₀ > 0`, `C₀` and grid sizes `J_c`, `J_f`.
 
 ## Main results
 
 * `radius_select_abs`: the bad pairs of the two exact crossing laws have mass at most `β`.
-* `radius_select_abs_M1`: the same with M1's grid sizes, `δ₀ = delta0 C_rob η`, `C₀ = constC0 C_rob`
+* `radius_select_abs_M1`: the same with the ideal law's grid sizes, `δ₀ = delta0 C_rob η`, `C₀ = constC0 C_rob`
   and `μ⋆` sparse with `‖μ⋆‖₂ ≤ R`.
 * `radius_select_abs_perturbed`, `radius_select_abs_perturbed'`: for laws pointwise at most
   `e^{κ₁}`, `e^{κ₂}` (or `e^{κ}`, `e^{κ}`) times the exact ones, as given by
@@ -44,7 +44,7 @@ def fineMassF (f : ℝ → ℝ) (k n : ℕ) (η δ0 a : ℝ) (Jf j₁ : ℕ) (j 
   expMass (fun i : Fin (Jf + 1) =>
     crossScore (fun i => f (fineGrid k δ0 (coarseGrid k j₁) i)) (2 * η * n) i) a j
 
-/-- The conclusion of Lemma 10.13 for the radius `L` and the profile `f`. -/
+/-- The conclusion of Lemma 10.11 for the radius `L` and the profile `f`. -/
 def RadiusGoodF (f : ℝ → ℝ) (k n : ℕ) (η δ0 : ℝ) (μs : Vec d) (L : ℝ) : Prop :=
   f L ≤ 5 / 2 * η * n ∧ L ≤ l1Norm μs + Real.sqrt k * δ0
 
@@ -230,7 +230,7 @@ theorem fine_good_abs {k n : ℕ} {f : ℝ → ℝ} {η τf δ0 Lc : ℝ} {μs :
 /-! ### Radius selection for an abstract profile -/
 
 open Classical in
-/-- **Radius selection for an abstract profile** (utility part of Lemma 10.13). The profile `f`
+/-- **Radius selection for an abstract profile** (utility part of Lemma 10.11). The profile `f`
 satisfies (W) `hW` and (S) `hS`; each stage uses the exponent `a`. The slack conditions are
 `τ_c ≤ n/128` and `τ_f ≤ η n/2` with `τ = (log(J+1) + log(2/β))/a`. The bad pairs have total mass
 at most `β`. -/
@@ -264,7 +264,7 @@ theorem radius_select_abs {k n Jc Jf : ℕ} {f : ℝ → ℝ} {η a β δ0 C0 : 
   linarith
 
 open Classical in
-/-- `radius_select_abs` with M1's grid sizes `J_c = ⌈R⌉`, `J_f = ⌈(1 + C₀)/δ₀⌉ + 1`, with
+/-- `radius_select_abs` with the ideal law's grid sizes `J_c = ⌈R⌉`, `J_f = ⌈(1 + C₀)/δ₀⌉ + 1`, with
 `δ₀ = delta0 C_rob η`, `C₀ = constC0 C_rob`, and `μ⋆` `k`-sparse with `‖μ⋆‖₂ ≤ R`. -/
 theorem radius_select_abs_M1 {k n : ℕ} {f : ℝ → ℝ} {R η a β Crob : ℝ} {μs : Vec d}
     (hη : 0 < η) (hη64 : η ≤ 1 / 64) (ha : 0 < a) (hβ : 0 < β) (hβ2 : β < 2) (hC : 0 < Crob)

@@ -178,7 +178,7 @@ private theorem e2_exp_budget {n T : ℕ} (hn : 0 < n) (hT : 0 < T) (hTn : T ≤
       div_le_div_of_nonneg_left (by positivity) (by positivity) hcube
     _ = _ := by field_simp; ring
 
-/-- Explicit frozen sample-size constant for the two E2 failure contributions of a block. -/
+/-- Explicit sample-size constant for the two E2 failure contributions of a block. -/
 theorem preciseSamples_subsample_budget {p : Parameters} {n d T r k : ℕ}
     {C_RIP c_RIP C : ℝ} (hC : 1920000 ≤ C) (hp : p.Valid n d 1)
     (hShape : BlockShape p n T) (hSamples : PreciseSamples C_RIP c_RIP C p n d T)

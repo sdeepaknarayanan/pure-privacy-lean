@@ -52,7 +52,7 @@ theorem frameMul_norm {d q : ℕ} (U : Matrix (Fin d) (Fin q) ℝ) (hU : Uᵀ * 
     simp [dotProduct, pow_two]
   nlinarith [norm_nonneg (frameMul U x), norm_nonneg x]
 
-/-- The final lifted error in A.80, with the exact target constant. -/
+/-- The final lifted error in A80, with the exact target constant. -/
 theorem liftedError_le {d q : ℕ} (U : Matrix (Fin d) (Fin q) ℝ) (hU : Uᵀ * U = 1)
     {c : Vec q} {μ : Vec d} {F : ℝ} (hF : 0 ≤ F)
     (hprojection : ‖frameMul U (frameMul Uᵀ μ) - μ‖ ≤ 8 * F)

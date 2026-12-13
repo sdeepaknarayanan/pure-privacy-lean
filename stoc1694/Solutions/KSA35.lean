@@ -3,49 +3,49 @@ import Solutions.KSAlgorithmLaw
 set_option autoImplicit false
 
 /-!
-# Lemma A.35 for Algorithm A.37
+# Lemma A35 for Algorithm A37
 
-Source: STOC 2027 submission 1694, Appendix A.4.8, Lemma A.35 (Uniform approximation on
-canonical labels), printed p.248 (proof pp.248–249); the choice of the least sufficient precision
-after the proof of Lemma A.33 (printed p.245); Lemma A.34 (printed pp.245–246); the dyadic coins
-of Lemma A.30; the exact optima (A.23) and the sensitivity argument in the proof of Lemma A.25
-(printed pp.228–231).
+See Appendix A.4, Lemma A35 (Uniform approximation on
+canonical labels); the choice of the least sufficient precision
+after the proof of Lemma A33; Lemma A34; the dyadic coins
+of Lemma A30; the exact optima (E23) and the sensitivity argument in the proof of Lemma A25
+for the certified depth estimate.
 
 This file discharges `A37Finite.A35Holds` for the concrete laws `posLaw`, `finPosLaw`,
 `refLabelMeasure`, `finRefMeasure` and the coins of `KSAlgorithmLaw`.
 
-1. **Rounding symmetry.** `roundKernel_neg`: the label kernel (A.46) commutes with the global
+1. **Rounding symmetry.** `roundKernel_neg`: the label kernel (E46) commutes with the global
    sign, `roundKernel Mr (-y) = (roundKernel Mr y).map (fun x i => !x i)`.
    `bind_symmetrize_roundKernel`: rounding the point-level symmetrization `KSCached.symmetrize μ`
    is the label-level symmetrization `symLabels` of rounding `μ`.
-2. **Precisions.** `walkConst` is the factor of (A.47) and `refConst` that of (A.49).
+2. **Precisions.** `walkConst` is the factor of (E47) and `refConst` that of (E49).
    `walkPrecision` and `refPrecision` are explicit public precisions
-   (`30n + 2 + ⌈log₂ ⌈C⌉⌉ + radius term`) that make (A.47), resp. (A.49), at most `τ^fin_n/4` and
-   meet the radius conditions of Lemmas A.33 and A.34. `leastWalkPrecision` is the paper's choice,
+   (`30n + 2 + ⌈log₂ ⌈C⌉⌉ + radius term`) that make (E47), resp. (E49), at most `τ^fin_n/4` and
+   meet the radius conditions of Lemmas A33 and A34. `leastWalkPrecision` is the paper's choice,
    the least admissible positive integer (`leastWalkPrecision_spec`: it is admissible, minimal, and
    at most `walkPrecision`).
-3. **Leaves.** `walkLeaf_field`: Lemma A.33 (`KSWalkSim.lemmaA33`) for every cached field, hence
+3. **Leaves.** `walkLeaf_field`: Lemma A33 (`KSWalkSim.lemmaA33`) for every cached field, hence
    every sketch and every cache-tape assignment (no RIP or accuracy property is used).
    `walkLeaf`: the same bound after averaging over sketches and tapes and canonicalizing, on every
-   graph. `refLeaf`: Lemma A.34 (`KSRefSim.lemmaA34`). `walkLeaf_quarter`, `refLeaf_quarter`: the
+   graph. `refLeaf`: Lemma A34 (`KSRefSim.lemmaA34`). `walkLeaf_quarter`, `refLeaf_quarter`: the
    hypotheses `hwalk`, `href` of `A35Holds_of_leaves` under the precision conditions.
 4. **Coins.** `coins_le` (from `FiniteSpec`) and `coins_le_nearest` (from nearest-dyadic
    numerators): `30n + 4` bits per branch coin keep the three coin errors within `τ^fin_n/4`.
-5. **Lemma A.35.** `lemmaA35` (precision conditions as hypotheses) and `lemmaA35_of_precision`
+5. **Lemma A35.** `lemmaA35` (precision conditions as hypotheses) and `lemmaA35_of_precision`
    (`kW ≥ walkPrecision`, `kRef ≥ refPrecision`, `30n + 4` coin bits).
 6. **A dyadic instance.** `dyadicFinite I` fills every field of `A37Finite I` with dyadic data:
-   floor- or ceiling-dyadic approximations at `3q` bits of the exact A.31 quantities (`bmEval`,
+   floor- or ceiling-dyadic approximations at `3q` bits of the exact A31 quantities (`bmEval`,
    `radialEval`, `normEval`) and of `√v` (`shat`), and nearest-dyadic coins `a/2^b` (`nearNum`,
    `accEvalDyadic`, `roundEvalDyadic`). `dyadicFinite_spec` proves `FiniteSpec` from the
    public-parameter facts `n ≥ 1`, `h_y > 0`, `M > 0`, `v > 0`; `dyadicFinite_dyadicData` proves
    that the coins have the tape form of `KSWalkSim.finiteStep_map_eq_tape` and
-   `KSWalkSim.coinLaw_dyadic`; `dyadicFinite_A35` and `exists_dyadic_finite` give Lemma A.35. At
+   `KSWalkSim.coinLaw_dyadic`; `dyadicFinite_A35` and `exists_dyadic_finite` give Lemma A35. At
    this layer the dyadic values are defined from the exact real quantities by floor and nearest
    rounding (an existence statement, as density of the dyadics would give). Computing them by
-   rational interval arithmetic (Lemma A.30) belongs to layers [F] and [C]; any computed value
-   within the same tolerances satisfies `FiniteSpec` as well, so Lemma A.35 transfers unchanged.
+   rational interval arithmetic (Lemma A30) belongs to layers [F] and [C]; any computed value
+   within the same tolerances satisfies `FiniteSpec` as well, so Lemma A35 transfers unchanged.
 7. **Optimum sensitivity.** `optima_edge_sensitivity`, `a37_hV_hW`, `certificate_hV_hW`: the exact
-   optima of (A.23), `V_G = max_{X ∈ 𝒦} s_G(X)` and `W_G = max_{X ∈ 𝒦, X ⪯ (1-ν)I} s_G(X)` with
+   optima of (E23), `V_G = max_{X ∈ 𝒦} s_G(X)` and `W_G = max_{X ∈ 𝒦, X ⪯ (1-ν)I} s_G(X)` with
    `s_G(X) = ⟨Q_G, X⟩ − (ηn/4) Σ X_ii²` (`KS1694ActualUsefulGraph.value`, `cappedValue` of the
    certificate matrix `Q_G = KSCert.certQ …`), have edge sensitivity at most `guard n Δ = Δ/n`
    with `Δ = ΓL`: these are the hypotheses `hV`, `hW` of `a37Law_private` for the `V, W` whose
@@ -142,14 +142,14 @@ private lemma clip_neg (u : ℝ) : KS1694Rounding.clip (-u) = -KS1694Rounding.cl
     · rw [min_eq_left (by linarith : (1 : ℝ) ≤ u), max_eq_right (by norm_num : (-1 : ℝ) ≤ 1),
         min_eq_right (by linarith : -u ≤ 1), max_eq_left (by linarith : -u ≤ -1)]
 
-/-- The rounding probabilities (A.46) are odd around `1/2`: `pᵢ(−y) = 1 − pᵢ(y)`. -/
+/-- The rounding probabilities (E46) are odd around `1/2`: `pᵢ(−y) = 1 − pᵢ(y)`. -/
 theorem roundProb_neg (Mr : ℝ) (y : E n) (i : Fin n) :
     roundProb Mr (-y) i = 1 - roundProb Mr y i := by
   unfold roundProb
   rw [PiLp.neg_apply, mul_neg, neg_div, clip_neg]
   ring
 
-/-- The rounding probabilities (A.46) lie in `[0, 1]`. -/
+/-- The rounding probabilities (E46) lie in `[0, 1]`. -/
 theorem roundProb_mem (Mr : ℝ) (y : E n) (i : Fin n) : roundProb Mr y i ∈ Set.Icc (0 : ℝ) 1 := by
   have := KS1694Rounding.clip_mem_Icc (Real.sqrt n * y i / Mr)
   unfold roundProb
@@ -202,7 +202,7 @@ private lemma mul_le_of_clog {C : ℝ} {m c k : ℕ} (hC : C ≤ (2 : ℝ) ^ c) 
     rw [pow_add]; field_simp
   linarith
 
-/-- The quarter tolerance of Lemma A.35: `τ^fin_n / 4 = 2^{-(30n+2)}`. -/
+/-- The quarter tolerance of Lemma A35: `τ^fin_n / 4 = 2^{-(30n+2)}`. -/
 theorem simulationTolerance_quarter (n : ℕ) :
     KS.simulationTolerance n / 4 = 1 / (2 : ℝ) ^ (30 * n + 2) := by
   unfold KS.simulationTolerance
@@ -233,8 +233,8 @@ private lemma radius0_of_clog {R : ℝ} (hR : 0 < R) {k : ℕ}
   have h := radius_of_clog (N := 0) hR (k := k) (by simpa using hk)
   simpa using h
 
-/-- The constant of (A.47): the walk label error at `ϑ = 2^{-k}` is `2^{-k} · walkConst`, with
-`𝓑_n = boundaryFactor n R ℓ h_y` of (A.45). -/
+/-- The constant of (E47): the walk label error at `ϑ = 2^{-k}` is `2^{-k} · walkConst`, with
+`𝓑_n = boundaryFactor n R ℓ h_y` of (E45). -/
 def walkConst (n N : ℕ) (R ℓ hy Mr : ℝ) : ℝ :=
   (N + 1) ^ 2 * KSFinite.boundaryFactor n R ℓ hy + 3 * N + 1 + n + n * (N + 1) / (2 * Mr)
 
@@ -244,8 +244,8 @@ def walkPrecision (n N : ℕ) (R ℓ hy Mr : ℝ) : ℕ :=
   30 * n + 2 + Nat.clog 2 ⌈walkConst n N R ℓ hy Mr⌉₊ +
     Nat.clog 2 ⌈((N : ℝ) + 1) * max 1 (2 / R)⌉₊
 
-/-- Every precision `k ≥ walkPrecision` makes (A.47) at most `τ^fin_n/4` and meets the radius
-condition `(N+1) 2^{-k} ≤ min{1, R/2}` of Lemma A.33. -/
+/-- Every precision `k ≥ walkPrecision` makes (E47) at most `τ^fin_n/4` and meets the radius
+condition `(N+1) 2^{-k} ≤ min{1, R/2}` of Lemma A33. -/
 theorem walkPrecision_spec (n N : ℕ) {R : ℝ} (hR : 0 < R) (ℓ hy Mr : ℝ) {k : ℕ}
     (hk : walkPrecision n N R ℓ hy Mr ≤ k) :
     1 / (2 : ℝ) ^ k * walkConst n N R ℓ hy Mr ≤ KS.simulationTolerance n / 4 ∧
@@ -255,8 +255,8 @@ theorem walkPrecision_spec (n N : ℕ) {R : ℝ} (hR : 0 < R) (ℓ hy Mr : ℝ) 
   rw [simulationTolerance_quarter]
   exact mul_le_of_clog (le_two_pow_clog _) (by omega)
 
-/-- The paper's admissibility condition on the walk precision `k` (proof of Lemma A.35): `k` is
-positive, (A.47) is at most `τ^fin_n/4`, and the radius condition of Lemma A.33 holds. -/
+/-- The paper's admissibility condition on the walk precision `k` (proof of Lemma A35): `k` is
+positive, (E47) is at most `τ^fin_n/4`, and the radius condition of Lemma A33 holds. -/
 def WalkPrecisionOK (n N : ℕ) (R ℓ hy Mr : ℝ) (k : ℕ) : Prop :=
   0 < k ∧ 1 / (2 : ℝ) ^ k * walkConst n N R ℓ hy Mr ≤ KS.simulationTolerance n / 4 ∧
     ((N : ℝ) + 1) * (1 / (2 : ℝ) ^ k) ≤ min 1 (R / 2)
@@ -287,7 +287,7 @@ theorem leastWalkPrecision_spec (n N : ℕ) {R : ℝ} (hR : 0 < R) (ℓ hy Mr : 
   rw [dif_pos h]
   exact ⟨Nat.find_spec h, fun k hk => Nat.find_min' h hk, Nat.find_min' h hW⟩
 
-/-- The constant of (A.49): the reference label error at `ϑ = 2^{-k}` is `2^{-k} · refConst`. -/
+/-- The constant of (E49): the reference label error at `ϑ = 2^{-k}` is `2^{-k} · refConst`. -/
 def refConst (n K : ℕ) (R v Mr : ℝ) : ℝ :=
   K * (1 + KSRefSim.gaussFactor n R v) + n / (2 * Mr) + n
 
@@ -295,8 +295,8 @@ def refConst (n K : ℕ) (R v Mr : ℝ) : ℝ :=
 def refPrecision (n K : ℕ) (R v Mr : ℝ) : ℕ :=
   30 * n + 2 + Nat.clog 2 ⌈refConst n K R v Mr⌉₊ + Nat.clog 2 ⌈max 1 (2 / R)⌉₊
 
-/-- Every precision `k ≥ refPrecision` makes (A.49) at most `τ^fin_n/4` and meets the condition
-`2^{-k} ≤ min{1, R/2}` of Lemma A.34. -/
+/-- Every precision `k ≥ refPrecision` makes (E49) at most `τ^fin_n/4` and meets the condition
+`2^{-k} ≤ min{1, R/2}` of Lemma A34. -/
 theorem refPrecision_spec (n K : ℕ) {R : ℝ} (hR : 0 < R) (v : ℝ) {Mr : ℝ} (hMr : 0 < Mr) {k : ℕ}
     (hk : refPrecision n K R v Mr ≤ k) :
     K * (1 / (2 : ℝ) ^ k) * (1 + KSRefSim.gaussFactor n R v) + n * (1 / (2 : ℝ) ^ k) / (2 * Mr) +
@@ -524,7 +524,7 @@ private lemma eventClose_pmf_bind {α β : Type*} [MeasurableSpace β] (p : PMF 
   exact toReal_abs_le (hfin _ hf1) (hfin _ hg1) hε (key _ _ hf1 hg1 fun a => h a S hS)
     (key _ _ hg1 hf1 fun a => by rw [abs_sub_comm]; exact h a S hS)
 
-/-- **Lemma A.33 for one field of Algorithm A.37**: for every cached field `a` (any sketch, any
+/-- **Lemma A33 for one field of Algorithm A37**: for every cached field `a` (any sketch, any
 tapes, no accuracy), the ideal and finite walk label laws are within `2^{-kW} · walkConst` on
 every event. -/
 theorem walkLeaf_field (F : A37Finite I) (hspec : F.FiniteSpec) (a : (Fin n → ℤ) → ℝ) :
@@ -540,7 +540,7 @@ theorem walkLeaf_field (F : A37Finite I) (hspec : F.FiniteSpec) (a : (Fin n → 
     (fun g g' => hacc (a g) (a g')) F.rProbW hrW (I.walkKernel a) (I.walkKernel_apply a)
     (F.finKernel a) (F.finKernel_apply a) F.roundKernelW F.roundKernelW_apply S
 
-/-- **The walk leaf of Lemma A.35**: on every graph, the canonical positive-component laws of the
+/-- **The walk leaf of Lemma A35**: on every graph, the canonical positive-component laws of the
 ideal and the finite cached walks (averaged over sketches and cache tapes) are within
 `2^{-kW} · walkConst` on every event. -/
 theorem walkLeaf [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp] (F : A37Finite I)
@@ -553,8 +553,8 @@ theorem walkLeaf [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp] (F : A37F
   exact eventClose_pmf_bind _ _ _ hε fun T => eventClose_pmf_bind _ _ _ hε fun f =>
     walkLeaf_field F hspec _
 
-/-- **The reference leaf of Lemma A.35** (Lemma A.34 with the A.31 variance-`v` source): the
-ideal and finite rounded reference laws are within (A.49) on every event. -/
+/-- **The reference leaf of Lemma A35** (Lemma A34 with the A31 variance-`v` source): the
+ideal and finite rounded reference laws are within (E49) on every event. -/
 theorem refLeaf (F : A37Finite I) (hspec : F.FiniteSpec) :
     KSMix.EventClose I.refLabelMeasure F.finRefMeasure
       (I.Kref * (1 / (2 : ℝ) ^ F.kRef) * (1 + KSRefSim.gaussFactor n I.R I.v) +
@@ -591,7 +591,7 @@ private lemma coins_core (F : A37Finite I) (hbV : 30 * n + 4 ≤ F.bV)
   · rw [abs_sub_comm]
     exact hcR.trans (hz _ hbR)
 
-/-- **The coin budget of Lemma A.35**: branch coins with at least `30n + 4` bits and the
+/-- **The coin budget of Lemma A35**: branch coins with at least `30n + 4` bits and the
 `FiniteSpec` errors keep `|v − v̂| + |λ − λ̂| + |ρ − ρ̂| ≤ τ^fin_n/4` on every graph. -/
 theorem coins_le (F : A37Finite I) (hspec : F.FiniteSpec) (hbV : 30 * n + 4 ≤ F.bV)
     (hbL : 30 * n + 4 ≤ F.bL) (hbR : 30 * n + 4 ≤ F.bR) (G : KSMain.Graph n) :
@@ -639,8 +639,8 @@ theorem refLeaf_quarter (F : A37Finite I) (hspec : F.FiniteSpec)
       (F.finRefMeasure.map (KS.canonicalize n)) (KS.simulationTolerance n / 4) :=
   ((refLeaf F hspec).map (measurable_of_countable _)).mono hkRef
 
-/-- **Lemma A.35** for Algorithm A.37: under `FiniteSpec`, if the walk precision makes (A.47) at
-most `τ^fin_n/4`, the reference precision makes (A.49) at most `τ^fin_n/4`, and the three branch
+/-- **Lemma A35** for Algorithm A37: under `FiniteSpec`, if the walk precision makes (E47) at
+most `τ^fin_n/4`, the reference precision makes (E49) at most `τ^fin_n/4`, and the three branch
 coins use at least `30n + 4` bits, then `‖P^fin_G − P⁰_G‖_TV ≤ 2^{-30n}` on every graph. -/
 theorem lemmaA35 [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp] (F : A37Finite I)
     (hspec : F.FiniteSpec)
@@ -653,7 +653,7 @@ theorem lemmaA35 [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp] (F : A37F
   F.A35Holds_of_leaves (fun G _ => walkLeaf_quarter F hspec hkW G) (refLeaf_quarter F hspec hkRef)
     (coins_le F hspec hbV hbL hbR)
 
-/-- **Lemma A.35 with explicit precisions**: under `FiniteSpec`, `kW ≥ walkPrecision`,
+/-- **Lemma A35 with explicit precisions**: under `FiniteSpec`, `kW ≥ walkPrecision`,
 `kRef ≥ refPrecision` and `30n + 4` bits per branch coin give `A35Holds`. -/
 theorem lemmaA35_of_precision [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
     (F : A37Finite I) (hspec : F.FiniteSpec)
@@ -674,35 +674,35 @@ variable {n : ℕ}
 
 open PurePrivacy1694.KSWalkSim PurePrivacy1694.Cited
 
-/-- The A.31 Box–Muller evaluator at precision `q`: each coordinate of the finite Box–Muller vector
+/-- The A31 Box–Muller evaluator at precision `q`: each coordinate of the finite Box–Muller vector
 rounded down to the grid `2^{-3q} ℤ`. -/
 def bmEval (n q : ℕ)
     (t : Fin (KSFinite.numPairs n) → Fin (KSFinite.gridSize q) × Fin (KSFinite.gridSize q)) :
     E n :=
   WithLp.toLp 2 fun i => floorDyadic (3 * q) (KSFinite.finiteBoxMuller q n t i)
 
-/-- The A.31 radial evaluator at precision `q`: `u^{1/n}` rounded down to the grid `2^{-3q} ℤ`. -/
+/-- The A31 radial evaluator at precision `q`: `u^{1/n}` rounded down to the grid `2^{-3q} ℤ`. -/
 def radialEval (n q : ℕ) (c : Fin (KSFinite.gridSize q)) : ℝ :=
   floorDyadic (3 * q) (KSFinite.dyadicU q c ^ (1 / (n : ℝ)))
 
-/-- The A.31 norm evaluator at precision `q`: `‖x‖₂` rounded up to the grid `2^{-3q} ℤ`. -/
+/-- The A31 norm evaluator at precision `q`: `‖x‖₂` rounded up to the grid `2^{-3q} ℤ`. -/
 def normEval (n q : ℕ) (x : E n) : ℝ := ceilDyadic (3 * q) ‖x‖
 
-/-- The A.30 acceptance coin on `8c` bits: the nearest dyadic `a/2^{8c}` to `min{1, e^{L'−L}}`. -/
+/-- The A30 acceptance coin on `8c` bits: the nearest dyadic `a/2^{8c}` to `min{1, e^{L'−L}}`. -/
 def accEvalDyadic (c : ℕ) (L L' : ℝ) : ℝ :=
   (nearNum (8 * c) (min 1 (Real.exp (L' - L))) : ℝ) / KSFinite.gridSize c
 
-/-- The A.30 rounding coins on `8c` bits: the nearest dyadic `a/2^{8c}` to each `pᵢ(y)` of
-(A.46). -/
+/-- The A30 rounding coins on `8c` bits: the nearest dyadic `a/2^{8c}` to each `pᵢ(y)` of
+(E46). -/
 def roundEvalDyadic (n : ℕ) (Mr : ℝ) (c : ℕ) (y : E n) (i : Fin n) : ℝ :=
   (nearNum (8 * c) (roundProb Mr y i) : ℝ) / KSFinite.gridSize c
 
-/-- The Box–Muller evaluator meets the A.31 tolerance `2^{-3q}` per coordinate. -/
+/-- The Box–Muller evaluator meets the A31 tolerance `2^{-3q}` per coordinate. -/
 theorem bmEval_spec (n q : ℕ) :
     ∀ t i, |bmEval n q t i - KSFinite.finiteBoxMuller q n t i| ≤ 1 / (2 : ℝ) ^ (3 * q) :=
   fun _ _ => abs_floorDyadic_sub_le _ _
 
-/-- The radial evaluator meets the one-sided A.31 tolerance. -/
+/-- The radial evaluator meets the one-sided A31 tolerance. -/
 theorem radialEval_spec (n q : ℕ) :
     ∀ c, 0 ≤ radialEval n q c ∧ radialEval n q c ≤ KSFinite.dyadicU q c ^ (1 / (n : ℝ)) ∧
       KSFinite.dyadicU q c ^ (1 / (n : ℝ)) - radialEval n q c ≤ 1 / (2 : ℝ) ^ (3 * q) := by
@@ -711,7 +711,7 @@ theorem radialEval_spec (n q : ℕ) :
   exact ⟨floorDyadic_nonneg _ (Real.rpow_nonneg hu _), floorDyadic_le _ _,
     sub_floorDyadic_le _ _⟩
 
-/-- The norm evaluator meets the one-sided A.31 tolerance. -/
+/-- The norm evaluator meets the one-sided A31 tolerance. -/
 theorem normEval_spec (n q : ℕ) :
     ∀ x : E n, ‖x‖ ≤ normEval n q x ∧ normEval n q x ≤ ‖x‖ + 1 / (2 : ℝ) ^ (3 * q) := by
   intro x
@@ -720,7 +720,7 @@ theorem normEval_spec (n q : ℕ) :
   unfold normEval
   linarith
 
-/-- The dyadic acceptance coin is within `2 · 2^{-c}` of `min{1, e^{L'−L}}` (Lemma A.30). -/
+/-- The dyadic acceptance coin is within `2 · 2^{-c}` of `min{1, e^{L'−L}}` (Lemma A30). -/
 theorem accEvalDyadic_spec (c : ℕ) (L L' : ℝ) :
     |min 1 (Real.exp (L' - L)) - accEvalDyadic c L L'| ≤ 2 * (1 / (2 : ℝ) ^ c) := by
   have hp : min 1 (Real.exp (L' - L)) ∈ Set.Icc (0 : ℝ) 1 :=
@@ -730,7 +730,7 @@ theorem accEvalDyadic_spec (c : ℕ) (L L' : ℝ) :
   unfold accEvalDyadic
   linarith
 
-/-- The dyadic rounding coins are within `2^{-c}` of (A.46) (Lemma A.30). -/
+/-- The dyadic rounding coins are within `2^{-c}` of (E46) (Lemma A30). -/
 theorem roundEvalDyadic_spec (Mr : ℝ) (c : ℕ) (y : E n) (i : Fin n) :
     |roundProb Mr y i - roundEvalDyadic n Mr c y i| ≤ 1 / (2 : ℝ) ^ c :=
   nearNum_grid_err (roundProb_mem Mr y i) c
@@ -763,8 +763,8 @@ def shatBits (n K : ℕ) (R v Mr : ℝ) : ℕ :=
 
 variable {Sk Tp : Type}
 
-/-- **A finite instance of Algorithm A.37 with dyadic data**: precisions `walkPrecision`,
-`refPrecision`, `30n + 4` coin bits, floor/ceiling-dyadic A.31 evaluators and nearest-dyadic
+/-- **A finite instance of Algorithm A37 with dyadic data**: precisions `walkPrecision`,
+`refPrecision`, `30n + 4` coin bits, floor/ceiling-dyadic A31 evaluators and nearest-dyadic
 coins. -/
 def dyadicFinite (I : A37Inputs n Sk Tp) : A37Finite I where
   kW := walkPrecision n I.N I.R I.ℓ I.hy I.Mr
@@ -796,7 +796,7 @@ def dyadicFinite (I : A37Inputs n Sk Tp) : A37Finite I where
 /-- A real number is dyadic when it is `z / 2^m` for some integer `z` and natural `m`. -/
 def IsDyadic (x : ℝ) : Prop := ∃ (z : ℤ) (m : ℕ), x = z / 2 ^ m
 
-/-- **Dyadic data** of a finite instance: every A.31 evaluator returns dyadic rationals, the
+/-- **Dyadic data** of a finite instance: every A31 evaluator returns dyadic rationals, the
 acceptance and rounding coins are `a/2^{8c}` with `a ≤ 2^{8c}` (the form of
 `KSWalkSim.finiteStep_map_eq_tape` and `KSWalkSim.coinLaw_dyadic`), and the branch numerators are
 at most `2^b` (so each branch coin has probability exactly `a/2^b`). -/
@@ -853,13 +853,13 @@ theorem dyadicFinite_spec (I : A37Inputs n Sk Tp) (hn : 1 ≤ n) (hhy : 0 < I.hy
     exact hcoin _ ⟨PurePrivacy1694.weight_nonneg _ _ _ I.one_le_R2 I.s_nonneg
       (by exact_mod_cast ht), PurePrivacy1694.weight_le_one _ _ _ I.one_le_R2⟩
 
-/-- **Lemma A.35 for the dyadic instance**: `‖P^fin_G − P⁰_G‖_TV ≤ 2^{-30n}` on every graph. -/
+/-- **Lemma A35 for the dyadic instance**: `‖P^fin_G − P⁰_G‖_TV ≤ 2^{-30n}` on every graph. -/
 theorem dyadicFinite_A35 [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
     (I : A37Inputs n Sk Tp) (hn : 1 ≤ n) (hhy : 0 < I.hy) (hMr : 0 < I.Mr) (hv : 0 < I.v) :
     (dyadicFinite I).A35Holds :=
   lemmaA35_of_precision _ (dyadicFinite_spec I hn hhy hMr hv) le_rfl le_rfl le_rfl le_rfl le_rfl
 
-/-- **Existence of a dyadic finite simulation** (Lemma A.35): some finite instance with dyadic
+/-- **Existence of a dyadic finite simulation** (Lemma A35): some finite instance with dyadic
 data satisfies `FiniteSpec` and `A35Holds`. -/
 theorem exists_dyadic_finite [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
     (I : A37Inputs n Sk Tp) (hn : 1 ≤ n) (hhy : 0 < I.hy) (hMr : 0 < I.Mr) (hv : 0 < I.v) :
@@ -896,7 +896,7 @@ private lemma optimum_sensitivity' {n : ℕ} (Γ L η : ℝ) (hΓ : 0 ≤ Γ)
     simp only [Set.image_empty, sub_self, abs_zero]
     positivity
 
-/-- **Optimum sensitivity** ((A.23), proof of Lemma A.25): if the certificate matrices of
+/-- **Optimum sensitivity** ((E23), proof of Lemma A25): if the certificate matrices of
 edge-adjacent graphs differ by at most `L` in entrywise `ℓ¹` and `Γ ≥ 0`, both exact optima
 `V_G = value Γ η Q_G` and `W_G = cappedValue Γ ν η Q_G` have edge sensitivity at most
 `guard n (ΓL) = ΓL/n`. -/
@@ -917,8 +917,8 @@ theorem optima_edge_sensitivity {n : ℕ} (Γ L : ℚ) (hΓ : 0 ≤ Γ) (η ν :
   · exact optimum_sensitivity' _ _ η hΓR _ _ (hQ G G' h) _ (fun _ hx => hx.1)
       (cappedFeasibleSet_compact _ _)
 
-/-- **`hV` and `hW` of `a37Law_private`**: with `Δ = ΓL` (A.16), the exact optima
-`V_G = value Γ η Q_G`, `W_G = cappedValue Γ ν η Q_G` of (A.23), whose certified lower values are
+/-- **`hV` and `hW` of `a37Law_private`**: with `Δ = ΓL` (E16), the exact optima
+`V_G = value Γ η Q_G`, `W_G = cappedValue Γ ν η Q_G` of (E23), whose certified lower values are
 the `lowerV`, `lowerW` of `A24Spec`, have edge sensitivity at most `guard n Δ`. -/
 theorem a37_hV_hW {n : ℕ} {Sk Tp : Type} (I : A37Inputs n Sk Tp) (Γ L : ℚ) (hΔ : I.Δ = Γ * L)
     (hΓ : 0 ≤ Γ) (η ν : ℝ) (Q : KSMain.Graph n → Matrix (Fin n) (Fin n) ℝ)
@@ -931,9 +931,9 @@ theorem a37_hV_hW {n : ℕ} {Sk Tp : Type} (I : A37Inputs n Sk Tp) (Γ L : ℚ) 
   rw [hΔ]
   exact optima_edge_sensitivity Γ L hΓ η ν Q hQ
 
-/-- **`hV`, `hW` for the actual certificate**: with the certificate of Lemma A.25
+/-- **`hV`, `hW` for the actual certificate**: with the certificate of Lemma A25
 (`KSGlue.lemmaA25`, whose fifth conclusion is `hedge`), `Γ = ksGamma K η` and `Δ = ΓL`, the
-exact optima of (A.23) on `Q_G = certQ … G` have edge sensitivity at most `guard n Δ`. -/
+exact optima of (E23) on `Q_G = certQ … G` have edge sensitivity at most `guard n Δ`. -/
 theorem certificate_hV_hW {n : ℕ} {Sk Tp : Type} (I : A37Inputs n Sk Tp) (B ℓ k : ℕ) (t s₀ : ℝ)
     (K L η : ℚ) (hη : 0 < η) (hηK : η ≤ K)
     (hedge : ∀ (n : ℕ) (G G' : KSMain.Graph n), KSMain.EdgeAdjacent G G' →

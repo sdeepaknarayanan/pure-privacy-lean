@@ -5,10 +5,10 @@ import SparseMean.Deficit.Decode
 import SparseMean.Score
 
 /-!
-# Volume growth for the deficit (Lemma 10.18, `lem:sparse-volume`)
+# Volume growth for the deficit (Lemma 10.16, `lem:sparse-volume`)
 
-`SparseMean/Bit/DEFICIT.md` §5.4 and `numerical_implementation.tex` (lines 259–265, 396–414):
-the deficit version of M1's `volume_lemma` (`SparseMean/Score.lean`). The sketch matrix is the
+`SparseMean/Bit/DEFICIT.md` §5.4 and Appendix A.6:
+the deficit version of the ideal law's `volume_lemma` (`SparseMean/Score.lean`). The sketch matrix is the
 linear map `bpMap P.A = matMap P.A`, and sketches `θ` live in `Vec m`; the deficit is evaluated at
 `WithLp.ofLp θ`.
 
@@ -212,7 +212,7 @@ theorem volume_subl_le_ratio_of_cont (hn : 4 ≤ n) (hκ : 2 ≤ P.kappa) (hnuc 
   volume_le_ratio_of_subset hr (Set.inter_subset_right.trans
     (subl_subset_closedBall_of_cont hn hκ hnuc hnur hk hA hμ hLΔ hsound hl1 htn hρ hBc))
 
-/-- **Lemma 10.18 for the deficit** (`lem:sparse-volume`). With `Θ = B(0, R₀)`, a pseudoexpectation
+/-- **Lemma 10.16 for the deficit** (`lem:sparse-volume`). With `Θ = B(0, R₀)`, a pseudoexpectation
 `Ẽ₀` feasible at `T₀ ∈ [0, n]` with `B(A Ẽ₀[μ̃], r) ⊆ Θ`, soundness `hsound` and the `ℓ₁` bound
 `hl1`:
 * `vol(r B_m) ≤ vol{θ ∈ Θ : σ(θ) ≤ T₀}`;

@@ -5,38 +5,38 @@ import Solutions.KSA37Run
 set_option autoImplicit false
 
 /-!
-# Theorem 8.1 at law level: privacy and utility of the law of Algorithm A.37
+# Theorem 1.1 at law level: privacy and utility of the law of Algorithm A37
 
-Source: STOC 2027 submission 1694, Theorem 8.1 (printed p.60) and its finite-bit form
-Proposition A.23 (printed p.222), proved in "Proof of Proposition A.23 and Theorem 8.1"
-(printed pp.250–251) with Algorithm A.37 (printed p.250); the planted-signal bound (8.28) of
-Lemma 8.13 (printed p.74), the useful-graph event of Lemma 8.11 (printed p.72) and Lemma A.25.
+See Theorem 1.1 and its finite-bit form
+Proposition A23, proved in "Proof of Proposition A23 and Theorem 1.1"
+ with Algorithm A37; the planted-signal bound (8.21) of
+Lemma 8.8, the useful-graph event of Lemma 8.6 and Lemma A25.
 
 ## Main statements
 
-1. **The first step of (8.28)** (`planted_overlap_of_signal`). If an optimizer `X_G` of the
+1. **The first step of (8.21)** (`planted_overlap_of_signal`). If an optimizer `X_G` of the
    penalized score over `𝒦` scores strictly above the capped optimum
    `max{s_G(X) : X ∈ 𝒦, X ⪯ (1 − ν)I}`, then its top eigenvalue exceeds `1 − ν` (otherwise `X_G`
    would be feasible for the capped problem); trace one and positive semidefiniteness leave
    less than `ν` of trace off the top direction `w_G`, so `(v*)ᵀ X_G v* ≤ ⟪w_G, v*⟫² + ν`, and
    `(v*)ᵀ X_G v* > b` gives `|⟪w_G, v*⟫| ≥ √(b − ν)`. This is the sentence "The trace outside
    the top eigenspace of `X_G` is less than `ν`, so `|w_Gᵀ v*| > √(b − ν)`" of the proof of
-   Lemma 8.13. (`KSUtility.lemma8_18_latent` takes exactly this conclusion as its hypothesis
+   Lemma 8.8. (`KSUtility.lemma8_18_latent` takes exactly this conclusion as its hypothesis
    `hsignal`.)
 2. **The planted signal on the rational ball** (`componentOf_signal`, `planted_signal_useful`).
-   For a graph whose Lemma A.24 outputs certify it (`KSField.CertifiedGraph`), a sign map with
+   For a graph whose Lemma A24 outputs certify it (`KSField.CertifiedGraph`), a sign map with
    rank-two RIP of distortion `r`, and an exact optimum gap with planted signal above `b` at
    every optimizer, the chart of `KSField.componentOf` satisfies
-   `|⟪u(z), v*⟫| ≥ √b/4` on `B̂_{G,T}`: Lemma A.26 puts `B̂_{G,T}` inside `B(z_G, r)`, Lemma 8.13
-   with (8.28) (`KSEigen.lemma8_13_signal`) gives `⟪u_G(z), s* v*⟫ ≥ √(b − ν) − 3r ≥ √b/4` there
+   `|⟪u(z), v*⟫| ≥ √b/4` on `B̂_{G,T}`: Lemma A26 puts `B̂_{G,T}` inside `B(z_G, r)`, Lemma 8.8
+   with (8.21) (`KSEigen.lemma8_13_signal`) gives `⟪u_G(z), s* v*⟫ ≥ √(b − ν) − 3r ≥ √b/4` there
    (`signal_margin` of the public parameters), and the chart of `componentOf` is `±u_G(z)`
-   (both are gapped top eigenvectors of `A_T* z`). On the useful event (A.29) of Lemma A.25
+   (both are gapped top eigenvectors of `A_T* z`). On the useful event (E29) of Lemma A25
    these are the hypotheses `hsig` of `KSField.hterm2_useful` and `KSField.A37UtilityClosed`.
-3. **Theorem 8.1 for the law of Algorithm A.37** (`weakRecovery_lawLevel`). Under the
-   hypotheses of Theorem 8.1 on `d, γ, ε` and the cited results, there are public data
-   `pub : A37Public d γ ε` (the rational certificate of Lemma A.25, the public parameters
-   (A.16)–(A.22) and the mixing constant `C_mix` of (A.41)), `c₀ = a_* > 0`, `c₁ > 0` and
-   `n₀ ≥ d(1 + γ)` such that, for every size `n` and every input `I` of Algorithm A.37 whose
+3. **Theorem 1.1 for the law of Algorithm A37** (`weakRecovery_lawLevel`). Under the
+   hypotheses of Theorem 1.1 on `d, γ, ε` and the cited results, there are public data
+   `pub : A37Public d γ ε` (the rational certificate of Lemma A25, the public parameters
+   (E16)–(E22) and the mixing constant `C_mix` of (E41)), `c₀ = a_* > 0`, `c₁ > 0` and
+   `n₀ ≥ d(1 + γ)` such that, for every size `n` and every input `I` of Algorithm A37 whose
    oracle outputs meet their specifications (`A37OracleSpec pub I`), the law
    `(dyadicFinite I).a37Law n₀(pub) q₀(pub)` is pure `ε`-edge private, and for every even
    `n ≥ n₀` and balanced `x` its absolute overlap with `x` is at least `c₀` except with
@@ -54,15 +54,15 @@ Lemma 8.13 (printed p.74), the useful-graph event of Lemma 8.11 (printed p.72) a
   `Cited.LV07Mixing` ([LV07]).
 * Oracle specifications and public-parameter facts on the inputs, bundled in
   `A37OracleSpec pub I`: `KSA37.ParamsMatch` and `KSField.InputsMatch` (the constants carried by
-  `I` are those of `pub`, the mesh (A.39), the key cube, the walk parameters (A.41) with
-  `C_mix`); Lemma A.24 (`A24Spec` for the exact optima and the near-optimal feasible rational
-  `X̄_G`); Lemma A.28 (`A28Spec` for the exact log-integral `log(C_σ J⁺_{G,T})` of
+  `I` are those of `pub`, the mesh (E39), the key cube, the walk parameters (E41) with
+  `C_mix`); Lemma A24 (`A24Spec` for the exact optima and the near-optimal feasible rational
+  `X̄_G`); Lemma A28 (`A28Spec` for the exact log-integral `log(C_σ J⁺_{G,T})` of
   `componentOf`). These are what the [C] layer must establish for its oracles.
 
 ## Deviations from the paper
 
 * The paper's hypothesis `d > 0` is omitted: `γ²d > 1` with `0 < γ < 1` gives `d > 1`.
-* The size cutoff of step 1 of Algorithm A.37 is `n₀(pub)` (the public cutoff of
+* The size cutoff of step 1 of Algorithm A37 is `n₀(pub)` (the public cutoff of
   `KSParams.KSPublicParams`); below it the output law is the uniform canonical law, which is
   graph-independent and hence private. The utility size `n₀` may be larger than the cutoff.
 * The chart of `componentOf` is the tie-broken top eigenvector oriented by the rational anchor
@@ -82,11 +82,11 @@ open PurePrivacy1694KSScoreSensitivity KS1694ActualUsefulGraph PurePrivacy1694KS
 
 noncomputable section
 
-/-! ## 1. The first step of (8.28) -/
+/-! ## 1. The first step of (8.21) -/
 
 section Signal
 
-/-- **The first step of (8.28)** (proof of Lemma 8.13, printed p.74): if an optimizer `Y = X_G`
+/-- **The first step of (8.21)** (proof of Lemma 8.8): if an optimizer `Y = X_G`
 of the penalized score over `𝒦` scores strictly above the capped optimum `W` over
 `{X ∈ 𝒦 : X ⪯ (1 − ν)I}`, and `(v*)ᵀ Y v* > b` for a unit `v*`, then the top unit eigenvector
 `w_G` of `Y` satisfies `|⟪w_G, v*⟫| ≥ √(b − ν)`. -/
@@ -123,11 +123,11 @@ private lemma sign_cases' {n : ℕ} (x : KSMain.Label n) (i : Fin n) :
   unfold KSMain.sign
   cases x i <;> simp
 
-/-- **The planted signal (8.28) for the chart of `componentOf`**: for `n ≥ n₀`, a graph whose
-Lemma A.24 outputs certify it, a sign map with rank-two RIP of distortion `r`, a positive gap
+/-- **The planted signal (8.21) for the chart of `componentOf`**: for `n ≥ n₀`, a graph whose
+Lemma A24 outputs certify it, a sign map with rank-two RIP of distortion `r`, a positive gap
 `W_G < V_G` of the exact optima and planted signal `(v*)ᵀ X v* > b` at every optimizer `X` of
 `V_G`, the chart of `KSField.componentOf` satisfies `|⟪u(z), v*⟫| ≥ √b/4` on the rational ball
-`B̂_{G,T}` of Lemma A.26. -/
+`B̂_{G,T}` of Lemma A26. -/
 theorem componentOf_signal (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
     (hn : P.n0 ≤ n) (Q : KSMain.Graph n → Matrix (Fin n) (Fin n) ℝ)
     (Xbar : KSMain.Graph n → Matrix (Fin n) (Fin n) ℚ) {G : KSMain.Graph n} {lV lW : ℚ}
@@ -160,7 +160,7 @@ theorem componentOf_signal (P : KSParams.KSPublicParams d γ ε K L η RIPConst)
   have hW := cappedValue_isGreatest hn0 (P.Γ : ℝ) (P.ν : ℝ) (η : ℝ) hΓ1 hsize (Q G)
   have : Nonempty (Fin n) := ⟨⟨0, hn0⟩⟩
   obtain ⟨j, hj⟩ := Finite.exists_max hY.1.isHermitian.eigenvalues
-  -- Lemma A.26: `B̂_{G,T} ⊆ B(z_G, r)`
+  -- Lemma A26: `B̂_{G,T} ⊆ B(z_G, r)`
   have hV : CertifiedLower (penalizedScore (η : ℝ) (Q G) Y) lV
       (certificateTolerance n P.Δ P.h) := by
     rw [hYv]
@@ -168,14 +168,14 @@ theorem componentOf_signal (P : KSParams.KSPublicParams d γ ε K L η RIPConst)
   obtain ⟨-, -, -, hsub, -, -⟩ := KSLocal.lemmaA26_params P n (KSGlue.signSketchCLM T)
     (KSGlue.rankTwoRIP_bridge hT) (Q G) Y hY hopt _ hW j hj lV lW hV hG.lowerW hG.depth (Xbar G)
     hG.feasible hG.near
-  -- the first step of (8.28)
+  -- the first step of (8.21)
   have hν0 : (0 : ℝ) ≤ P.ν := by exact_mod_cast P.ν_pos.le
   have hgapY : cappedValue (P.Γ : ℝ) (P.ν : ℝ) (η : ℝ) (Q G) <
       penalizedScore (η : ℝ) (Q G) Y := by
     rw [hYv]
     exact hgap
   have hov := planted_overlap_of_signal hν0 (Q G) Y hY hW hgapY j hj v hv (hsig Y hY hYv)
-  -- Lemma 8.13 with (8.28) on `B(z_G, r)`
+  -- Lemma 8.8 with (8.21) on `B(z_G, r)`
   have hw : ‖hY.1.isHermitian.eigenvectorBasis j‖ = 1 :=
     hY.1.isHermitian.eigenvectorBasis.orthonormal.1 j
   have hr0 : (0 : ℝ) < P.r := by exact_mod_cast P.r_pos
@@ -214,9 +214,9 @@ theorem componentOf_signal (P : KSParams.KSPublicParams d γ ε K L η RIPConst)
   linarith
 
 /-- **The planted-signal input of term 2 on the useful event** (the hypothesis `hsig` of
-`KSField.hterm2_useful` and `KSField.A37UtilityClosed`): for `n ≥ n₀`, inputs of Algorithm A.37
-built from `P` whose lower optima meet Lemma A.24 and whose near optimizer `X̄_G` meets the third
-conclusion of (A.24), every graph of the useful event (A.29) and every sign map with rank-two RIP
+`KSField.hterm2_useful` and `KSField.A37UtilityClosed`): for `n ≥ n₀`, inputs of Algorithm A37
+built from `P` whose lower optima meet Lemma A24 and whose near optimizer `X̄_G` meets the third
+conclusion of (E24), every graph of the useful event (E29) and every sign map with rank-two RIP
 of distortion `r`, the chart of `componentOf` has planted signal `√b/4` on `B̂_{G,T}`. -/
 theorem planted_signal_useful (P : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ}
     (hn : P.n0 ≤ n) {Tp : Type}
@@ -266,75 +266,75 @@ theorem planted_signal_useful (P : KSParams.KSPublicParams d γ ε K L η RIPCon
 
 end Signal
 
-/-! ## 2. The public data and the oracle specifications of Algorithm A.37 -/
+/-! ## 2. The public data and the oracle specifications of Algorithm A37 -/
 
 section Spec
 
-/-- The sketch type of (A.17): sign maps `Fin m → Fin n → Fin n → Bool` with `m = sketchDim C_T n`. -/
+/-- The sketch type of (E17): sign maps `Fin m → Fin n → Fin n → Bool` with `m = sketchDim C_T n`. -/
 abbrev SignSketch (CT n : ℕ) : Type := Fin (KSParams.sketchDim CT n) → Fin n → Fin n → Bool
 
-/-- **The public data of Algorithm A.37** for fixed `d, γ, ε`: the rational certificate
-`Q_G = certQ B ℓ k t (certK₀ B t) s₀ G` of Lemma A.25 with its constants `K, L, η`, the public
-parameters (A.16)–(A.22) (with sketch constants sufficient for [CP11], `KSField.SignRIPConst`), and
-the mixing constant `C_mix` of (A.41). -/
+/-- **The public data of Algorithm A37** for fixed `d, γ, ε`: the rational certificate
+`Q_G = certQ B ℓ k t (certK₀ B t) s₀ G` of Lemma A25 with its constants `K, L, η`, the public
+parameters (E16)–(E22) (with sketch constants sufficient for [CP11], `KSField.SignRIPConst`), and
+the mixing constant `C_mix` of (E41). -/
 structure A37Public (d γ ε : ℝ) where
-  /-- Lemma 8.6: the degree cutoff `B`. -/
+  /-- Lemma 8.22: the degree cutoff `B`. -/
   B : ℕ
-  /-- Lemma 8.6: the walk length `ℓ`. -/
+  /-- Lemma 8.22: the walk length `ℓ`. -/
   ℓ : ℕ
-  /-- Proposition 8.5: the power `k`. -/
+  /-- Proposition 8.2: the power `k`. -/
   k : ℕ
-  /-- Lemma 8.6: the rational Bethe-Hessian parameter `t`. -/
+  /-- Lemma 8.22: the rational Bethe-Hessian parameter `t`. -/
   t : ℚ
-  /-- (8.18): the rational shift `s₀`. -/
+  /-- (8.61): the rational shift `s₀`. -/
   s₀ : ℚ
-  /-- (8.12): the row bound `K`. -/
+  /-- (8.2): the row bound `K`. -/
   K : ℚ
-  /-- (8.12): the edge sensitivity `L`. -/
+  /-- (8.2): the edge sensitivity `L`. -/
   L : ℚ
-  /-- (8.12): the planted signal `η`. -/
+  /-- (8.2): the planted signal `η`. -/
   η : ℚ
-  /-- The public parameters (A.16)–(A.22). -/
+  /-- The public parameters (E16)–(E22). -/
   prm : KSParams.KSPublicParams d γ ε K L η KSField.SignRIPConst
-  /-- (A.41): the mixing constant `C_mix` of the ball walk. -/
+  /-- (E41): the mixing constant `C_mix` of the ball walk. -/
   Cmix : ℝ
 
 variable {d γ ε : ℝ}
 
-/-- The certificate matrix `Q_G` of the public data (Proposition 8.5 with rational `t`, `s₀`). -/
+/-- The certificate matrix `Q_G` of the public data (Proposition 8.2 with rational `t`, `s₀`). -/
 abbrev A37Public.certificate (pub : A37Public d γ ε) (n : ℕ) (G : KSMain.Graph n) :
     Matrix (Fin n) (Fin n) ℝ :=
   KSCert.certQ pub.B pub.ℓ pub.k (pub.t : ℝ) (KSCert.certK₀ pub.B (pub.t : ℝ)) (pub.s₀ : ℝ) G
 
-/-- **The oracle specifications of Algorithm A.37 at one size `n`**, for inputs `I` built from the
-public data `pub`: the public-parameter facts (`ParamsMatch`, `InputsMatch`), Lemma A.24 (the
+/-- **The oracle specifications of Algorithm A37 at one size `n`**, for inputs `I` built from the
+public data `pub`: the public-parameter facts (`ParamsMatch`, `InputsMatch`), Lemma A24 (the
 certified lower optima and the feasible near optimizer `X̄_G` with `s_G(X̄_G) ≥ ℓ_V`), and
-Lemma A.28 (the cache field estimates `log(C_σ J⁺_{G,T})` of the component data built from `X̄`,
+Lemma A28 (the cache field estimates `log(C_σ J⁺_{G,T})` of the component data built from `X̄`,
 with `ζ = ξ/32`, `ϑ = ϑ_n` and output bound `W_out`). -/
 structure A37OracleSpec (pub : A37Public d γ ε) {n : ℕ} {Tp : Type} [Fintype Tp] [Nonempty Tp]
     (I : A37Inputs n (SignSketch pub.prm.CT n) Tp) where
-  /-- (A.16), (A.19), (A.20): the constants `Δ, h, ε_a, ε_p, s, ξ, b_σ` of `I` are those of `pub`. -/
+  /-- (E16), (E19), (E20): the constants `Δ, h, ε_a, ε_p, s, ξ, b_σ` of `I` are those of `pub`. -/
   params : ParamsMatch pub.prm I
-  /-- (A.19)–(A.21), (A.39), (A.41), (A.53): `α, M, R, v, K_ref`, the mesh, the key cube and the
+  /-- (E19)–(E21), (E39), (E41), (E53): `α, M, R, v, K_ref`, the mesh, the key cube and the
   walk parameters of `I`, with the mixing constant `C_mix`. -/
   inputs : KSField.InputsMatch pub.prm I pub.Cmix
-  /-- Lemma A.24: the rational near optimizer `X̄_G`. -/
+  /-- Lemma A24: the rational near optimizer `X̄_G`. -/
   Xbar : KSMain.Graph n → Matrix (Fin n) (Fin n) ℚ
-  /-- Lemma A.24: the certified lower optima `ℓ_V, ℓ_W` for the exact optima of (A.23). -/
+  /-- Lemma A24: the certified lower optima `ℓ_V, ℓ_W` for the exact optima of (E23). -/
   lowerSpec : I.A24Spec
     (fun G => value (KSGlue.ksGamma pub.K pub.η : ℝ) pub.η (pub.certificate n G))
     (fun G => cappedValue (KSGlue.ksGamma pub.K pub.η : ℝ) pub.prm.ν pub.η (pub.certificate n G))
-  /-- Lemma A.24, third conclusion of (A.24): `X̄_G ∈ 𝒦` and `s_G(X̄_G) ≥ ℓ_V` on `C̃`. -/
+  /-- Lemma A24, third conclusion of (E24): `X̄_G ∈ 𝒦` and `s_G(X̄_G) ≥ ℓ_V` on `C̃`. -/
   nearOpt : ∀ G, I.certified G →
     ((Xbar G).map (↑) : Matrix (Fin n) (Fin n) ℝ) ∈ feasibleSet (KSGlue.ksGamma pub.K pub.η : ℝ) ∧
       (I.lowerV G : ℝ) ≤ penalizedScore (pub.η : ℝ) (pub.certificate n G) ((Xbar G).map (↑))
-  /-- (A.36): the normalizing constant `C_σ` of the log-integral. -/
+  /-- (E36): the normalizing constant `C_σ` of the log-integral. -/
   Cσ : ℝ
-  /-- Lemma A.28: the output bound `W_out` of every estimate. -/
+  /-- Lemma A28: the output bound `W_out` of every estimate. -/
   Wout : ℝ
   /-- `C_σ > 0`. -/
   Cσ_pos : 0 < Cσ
-  /-- Lemma A.28: the cache field estimates `log(C_σ J⁺_{G,T})` of `componentOf`. -/
+  /-- Lemma A28: the cache field estimates `log(C_σ J⁺_{G,T})` of `componentOf`. -/
   logIntegralSpec : I.A28Spec
     (KSField.logJOf (pub.prm.β : ℝ) (pub.prm.σ : ℝ) Cσ
       (KSField.componentOf pub.prm (pub.certificate n) Xbar))
@@ -342,13 +342,13 @@ structure A37OracleSpec (pub : A37Public d γ ε) {n : ℕ} {Tp : Type} [Fintype
 
 end Spec
 
-/-! ## 3. Theorem 8.1 for the law of Algorithm A.37 -/
+/-! ## 3. Theorem 1.1 for the law of Algorithm A37 -/
 
 section Main
 
 variable {d γ ε : ℝ}
 
-/-- Below the size cutoff, the output law of Algorithm A.37 is graph-independent, hence private. -/
+/-- Below the size cutoff, the output law of Algorithm A37 is graph-independent, hence private. -/
 private lemma a37Law_small_private {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonempty Sk]
     [Fintype Tp] [Nonempty Tp] {I : A37Inputs n Sk Tp} (F : A37Finite I) {cutoff q0 : ℕ}
     (hn : n < cutoff) {ε : ℝ} (hε : 0 ≤ ε) :
@@ -358,10 +358,10 @@ private lemma a37Law_small_private {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonemp
     KS.finalLaw_small_private _ n cutoff q0 _ ε (Or.inr hn) hε
   exact KSGlue.pureDP_map _ _ _ _ ((KSGlue.pureDP_iff_gated _ _ _).mpr hgated)
 
-/-- **Theorem 8.1 at law level for Algorithm A.37** (Proposition A.23 for the law of the dyadic
-finite algorithm): under the hypotheses of Theorem 8.1 on `d, γ, ε` (printed p.60) and the cited
+/-- **Theorem 1.1 at law level for Algorithm A37** (Proposition A23 for the law of the dyadic
+finite algorithm): under the hypotheses of Theorem 1.1 on `d, γ, ε` and the cited
 results, there are public data `pub`, constants `c₀, c₁ > 0` and `n₀ ≥ d(1 + γ)` such that for
-every size `n` and every input `I` of Algorithm A.37 meeting `A37OracleSpec pub I`, the output law
+every size `n` and every input `I` of Algorithm A37 meeting `A37OracleSpec pub I`, the output law
 `(dyadicFinite I).a37Law n₀(pub) q₀(pub)` is pure `ε`-edge private, and for every even `n ≥ n₀` and
 balanced `x` it has absolute overlap at least `c₀` with `x` except with probability at most
 `e^{-c₁ n}` over `G ∼ SBM(d, γ, x)` and the algorithm. -/
@@ -386,7 +386,7 @@ theorem weakRecovery_lawLevel (hε : 0 < ε) (hγ0 : 0 < γ) (hγ1 : γ < 1)
     push Not at h
     have hγ2 : γ ^ 2 < 1 := by nlinarith
     nlinarith [sq_nonneg γ]
-  -- the rational certificate (Lemma A.25 from Lemma 8.6), with utility for every `prm`
+  -- the rational certificate (Lemma A25 from Lemma 8.22), with utility for every `prm`
   obtain ⟨B, ℓ, k, t, s₀, K, L, η, hη, hηK, hL, -, hedge, hU⟩ :=
     a37Law_utility_rat (ε := ε) hd1 hγ0 hγ1.le hW hI
   -- the mixing constant ([LV07]) and the public parameters ([CP11] for the sketch constant)
@@ -451,7 +451,7 @@ theorem weakRecovery_lawLevel (hε : 0 < ε) (hγ0 : 0 < γ) (hγ1 : γ < 1)
       (KS1694Latent.publicCube_compact _) (KSLocal.publicCube_volume_pos _).ne' hD hL hsig
       (KSField.rip_of_signRIPConst prm hn1) hm hA24 hA35 hn0
 
-/-- **Theorem 8.1 at law level for the tape function `a37Run`**: as `weakRecovery_lawLevel`, for
+/-- **Theorem 1.1 at law level for the tape function `a37Run`**: as `weakRecovery_lawLevel`, for
 the law of `a37Run` on a uniform tape of `bitsA37 mS mT` fair bits, with any encodings `eS`, `eT`
 of the sketch and the cache tapes by bit strings. This is the law that a `RandAlg` computing
 `a37Run` produces. -/

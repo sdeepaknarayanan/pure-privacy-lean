@@ -5,20 +5,20 @@ import Solutions.KSMainStatement
 set_option autoImplicit false
 
 /-!
-# Lemma A.28 ("A bounded finite log-integral oracle"), law-level content
+# Lemma A28 ("A bounded finite log-integral oracle"), law-level content
 
-This file proves the mathematical content of Lemma A.28 of submission 1694 (printed p.236),
+This file proves the mathematical content of Lemma A28 of the paper,
 which turns a volume algorithm for convex bodies into an estimator of `log J⁺_{G,T}(y)`.
 Bit costs are not treated here.
 
 ## Main statements
 
-* Lift identity (A.37)–(A.38). For a convex `g` on `B` with `0 ≤ g ≤ W` and `2W ≤ j`, the body
+* Lift identity (E37)–(E38). For a convex `g` on `B` with `0 ≤ g ≤ W` and `2W ≤ j`, the body
   `lift B g j = {(z, v) : z ∈ B, ‖v‖ + g(z)/j ≤ 1}` is convex (`lift_convex`), satisfies
   `B × B^j(1/2) ⊆ lift ⊆ B × B^j(1)` (`lift_sandwich`), and by Fubini
   `vol(lift) = vol(B^j) ∫_B (1 - g/j)^j` (`lift_volume`, `lift_volume_ratio`). If moreover
   `16 W² ≤ ζ j`, then `e^{-ζ/16} ∫_B e^{-g} ≤ ∫_B (1 - g/j)^j ≤ ∫_B e^{-g}`
-  (`lift_volume_identity`). For the integrand of Lemma 8.14 this is (A.38)
+  (`lift_volume_identity`). For the integrand of Lemma 8.9 this is (E38)
   (`lift_volume_identity_J`).
 * Weak membership. The paper's test (reject if `‖z - z̄‖² > r²/4`, else accept iff the
   computed `‖v‖ + g(z)/j` is at most `1 + δ/2`) is a valid weak-membership oracle in the sense
@@ -106,13 +106,13 @@ theorem pow_bounds {j : ℕ} {g W ζ : ℝ} (hj : 0 < j) (hg0 : 0 ≤ g) (hgW : 
     congr 1
     rw [mul_neg, hjt]
 
-/-! ## The lift of (A.37) in a product space -/
+/-! ## The lift of (E37) in a product space -/
 
 section Lift
 
 variable {X V : Type*} [NormedAddCommGroup V]
 
-/-- The lift `{(z, v) : z ∈ B, ‖v‖ + g(z)/j ≤ 1}` of (A.37). -/
+/-- The lift `{(z, v) : z ∈ B, ‖v‖ + g(z)/j ≤ 1}` of (E37). -/
 def lift (B : Set X) (g : X → ℝ) (j : ℝ) : Set (X × V) :=
   {p | p.1 ∈ B ∧ ‖p.2‖ + g p.1 / j ≤ 1}
 
@@ -415,7 +415,7 @@ theorem abs_clamp_sub_le {lo hi x t : ℝ} (hlo : lo ≤ t) (hhi : t ≤ hi) :
       abs_of_nonneg (by linarith)]
     linarith
 
-/-! ## The integral comparison and (A.38) -/
+/-! ## The integral comparison and (E38) -/
 
 section Identity
 
@@ -452,7 +452,7 @@ theorem integral_pow_bounds (μ : Measure X) {B : Set X} {g : X → ℝ} {j : �
   · exact setIntegral_mono_on hi2 hi1 hB fun z hz =>
       (pow_bounds hj (hg z hz).1 (hg z hz).2 h2W h16).2
 
-/-- **(A.38), general form.** With `j = dim V`, `0 ≤ g ≤ W` on `B`, `2W ≤ j` and `16 W² ≤ ζ j`:
+/-- **(E38), general form.** With `j = dim V`, `0 ≤ g ≤ W` on `B`, `2W ≤ j` and `16 W² ≤ ζ j`:
 `e^{-ζ/16} ∫_B e^{-g} ≤ vol(lift)/vol(B^j) ≤ ∫_B e^{-g}`. -/
 theorem lift_volume_identity (μ : Measure X) (ν : Measure V) [ν.IsAddHaarMeasure] {B : Set X}
     {g : X → ℝ} {j : ℕ} {W ζ : ℝ} (hdim : Module.finrank ℝ V = j) (hB : MeasurableSet B)
@@ -505,7 +505,7 @@ theorem lift_isCompact [NormedSpace ℝ V] [FiniteDimensional ℝ V] {B : Set X}
 
 end Topology
 
-/-! ## The integrand of Lemma 8.14 -/
+/-! ## The integrand of Lemma 8.9 -/
 
 section Component
 
@@ -513,11 +513,11 @@ open PurePrivacy1694.KSLogConcave (J psi)
 
 variable {m n : ℕ}
 
-/-- The function `g_y(z) = C - κ ψ(z, y)` of (A.34); the paper has `C = nβK` and `κ = n`. -/
+/-- The function `g_y(z) = C - κ ψ(z, y)` of (E34); the paper has `C = nβK` and `κ = n`. -/
 noncomputable def gY (β σ κ C : ℝ) (F : E m → ℝ) (u : E m → E n) (y : E n) (z : E m) : ℝ :=
   C - κ * psi β σ F u (z, y)
 
-/-- `g_y` is convex on `B(c, ρ)` when `ψ` is jointly concave (Lemma 8.14) and `κ ≥ 0`. -/
+/-- `g_y` is convex on `B(c, ρ)` when `ψ` is jointly concave (Lemma 8.9) and `κ ≥ 0`. -/
 theorem gY_convexOn {c : E m} {ρ R β σ κ C : ℝ} {F : E m → ℝ} {u : E m → E n}
     (hψ : ConcaveOn ℝ (closedBall c ρ ×ˢ closedBall (0 : E n) (R + 1)) (psi β σ F u))
     (hκ : 0 ≤ κ) {y : E n} (hy : y ∈ closedBall (0 : E n) (R + 1)) :
@@ -553,7 +553,7 @@ theorem integral_exp_neg_gY (c : E m) (ρ β σ κ C : ℝ) (F : E m → ℝ) (u
   simp only [gY]
   ring
 
-/-- **(A.38).** If `0 ≤ g_y ≤ W` on `B(c, ρ)`, `2W ≤ j` and `16 W² ≤ ζ j`, then
+/-- **(E38).** If `0 ≤ g_y ≤ W` on `B(c, ρ)`, `2W ≤ j` and `16 W² ≤ ζ j`, then
 `e^{-ζ/16} e^{-C} J(y) ≤ vol(𝓛_y)/vol(B^j) ≤ e^{-C} J(y)`. -/
 theorem lift_volume_identity_J {j : ℕ} {c : E m} {ρ β σ κ C W ζ : ℝ} {F : E m → ℝ}
     {u : E m → E n} (y : E n) (hF : ContinuousOn F (closedBall c ρ))
@@ -574,7 +574,7 @@ theorem lift_volume_identity_J {j : ℕ} {c : E m} {ρ β σ κ C W ζ : ℝ} {F
     h16
 
 /-- `e^{C - W} vol(B) ≤ J(y) ≤ e^{C} vol(B)` when `0 ≤ g_y ≤ W` on `B = B(c, ρ)`; these give the
-public clamping interval of Lemma A.28. -/
+public clamping interval of Lemma A28. -/
 theorem J_bounds {c : E m} {ρ β σ κ C W : ℝ} {F : E m → ℝ} {u : E m → E n} (y : E n)
     (hF : ContinuousOn F (closedBall c ρ)) (hu : ContinuousOn u (closedBall c ρ))
     (hg : ∀ z ∈ closedBall c ρ, 0 ≤ gY β σ κ C F u y z ∧ gY β σ κ C F u y z ≤ W) :
@@ -617,14 +617,14 @@ noncomputable def zBlock (x : Fin (m + j) → ℝ) : E m := WithLp.toLp 2 fun i 
 /-- The `v`-block `(x_m, …, x_{m+j-1})` of a point of `ℝ^{m+j}`. -/
 noncomputable def vBlock (x : Fin (m + j) → ℝ) : E j := WithLp.toLp 2 fun i => x (Fin.natAdd m i)
 
-/-- The lift (A.37) as a subset of `ℝ^{m+j}`, the form in which [LV06] receives it. -/
+/-- The lift (E37) as a subset of `ℝ^{m+j}`, the form in which [LV06] receives it. -/
 def liftFin (m j : ℕ) (B : Set (E m)) (g : E m → ℝ) : Set (Fin (m + j) → ℝ) :=
   {x | zBlock x ∈ B ∧ ‖vBlock x‖ + g (zBlock x) / j ≤ 1}
 
 /-- The rational center `z̄` as a point of `ℝ^m`. -/
 noncomputable def zCenter (zbar : Fin m → ℚ) : E m := WithLp.toLp 2 fun i => (zbar i : ℝ)
 
-/-- The weak-membership test of Lemma A.28 on a rational query `x` with tolerance `δ`: reject
+/-- The weak-membership test of Lemma A28 on a rational query `x` with tolerance `δ`: reject
 if `‖z - z̄‖² > r²/4` (exact rational arithmetic); otherwise accept iff the supplied rational
 evaluation `hhat` of `‖v‖ + g(z)/j` is at most `1 + δ/2`. -/
 def memTest (zbar : Fin m → ℚ) (r : ℚ) (x : Fin (m + j) → ℚ) (hhat δ : ℚ) : Bool :=
@@ -652,7 +652,7 @@ private lemma ballTest_iff (zbar : Fin m → ℚ) {r : ℚ} (hr : 0 ≤ r) (x : 
   rw [← hcast, div_pow, show ((2 : ℝ) ^ 2) = 4 by norm_num]
   exact_mod_cast Iff.rfl
 
-/-- **Weak membership (Lemma A.28).** If `g ≤ j` on `B = B(z̄, r/2)` and the supplied evaluation
+/-- **Weak membership (Lemma A28).** If `g ≤ j` on `B = B(z̄, r/2)` and the supplied evaluation
 `hhat` is within `δ/2` of `‖v‖ + g(z)/j` whenever `z ∈ B`, then `memTest` answers the weak
 membership problem for the lift correctly, in the sense of `Cited.WMEMValid`. -/
 theorem memTest_valid (hj : 0 < j) (zbar : Fin m → ℚ) {r : ℚ} (hr : 0 ≤ r) {g : E m → ℝ}
@@ -838,7 +838,7 @@ theorem liftFin_isCompact {c : E m} {ρ : ℝ} {g : E m → ℝ} (hg : Continuou
 noncomputable def liftCenter (zbar : Fin m → ℚ) : Fin (m + j) → ℝ :=
   Fin.append (fun i => (zbar i : ℝ)) 0
 
-/-- **Inner and outer balls (Lemma A.28).** The lift over `B(z̄, r/2)` contains the Euclidean
+/-- **Inner and outer balls (Lemma A28).** The lift over `B(z̄, r/2)` contains the Euclidean
 ball of radius `min (r/2) (1/2)` about `(z̄, 0)` and lies in the ball of radius `r/2 + 1`. -/
 theorem liftFin_ball_sandwich (zbar : Fin m → ℚ) {r W : ℝ} {g : E m → ℝ} (hj : 0 < j)
     (hg : ∀ z ∈ closedBall (zCenter zbar) (r / 2), 0 ≤ g z ∧ g z ≤ W) (h2W : 2 * W ≤ j)
@@ -1094,7 +1094,7 @@ section Assembly
 
 open PurePrivacy1694.KSMain (eventProb)
 
-/-- The repetition parameter `k = ⌈log₂(1/ϑ)⌉` of Lemma A.28; the paper takes the median of
+/-- The repetition parameter `k = ⌈log₂(1/ϑ)⌉` of Lemma A28; the paper takes the median of
 `2k + 1` runs. -/
 noncomputable def logReps (ϑ : ℝ) : ℕ := ⌈Real.logb 2 ϑ⁻¹⌉₊
 
@@ -1108,7 +1108,7 @@ theorem one_le_mul_two_pow_logReps {ϑ : ℝ} (hϑ : 0 < ϑ) : 1 ≤ ϑ * 2 ^ lo
     _ ≤ ϑ * 2 ^ logReps ϑ := mul_le_mul_of_nonneg_left h2 hϑ.le
 
 /-- **One truncated run.** A volume estimate with relative error `ζ/32`, the lift identity
-(A.38) and a log evaluation with error `ζ/8` give an estimate of `log (C_σ J)` with error `ζ/4`. -/
+(E38) and a log evaluation with error `ζ/8` give an estimate of `log (C_σ J)` with error `ζ/4`. -/
 theorem one_run_log_error {Vol volBall Jv Cσ C ζ Vhat L : ℝ} (hζ0 : 0 ≤ ζ) (hζ1 : ζ ≤ 1)
     (hVol : 0 < Vol) (hball : 0 < volBall) (hJ : 0 < Jv) (hCσ : 0 < Cσ)
     (h38 : Real.exp (-ζ / 16) * (Real.exp (-C) * Jv) ≤ Vol / volBall ∧
@@ -1161,9 +1161,9 @@ private lemma clamped_run {Vol volBall Jv Cσ C ζ lo hi Vhat L : ℝ} (hζ0 : 0
   have h2 := abs_clamp_sub_le (x := L) hlo hhi
   linarith
 
-/-- **Lemma A.28, law level, general probability space.** If one run's volume estimate `Vhat`
+/-- **Lemma A28, law level, general probability space.** If one run's volume estimate `Vhat`
 misses relative accuracy `ζ/32` with probability at most `1/8` and on success its log value `L`
-is within `ζ/8` of `log Vhat - log vol(B^j) + C + log C_σ`, then under (A.38) the median of
+is within `ζ/8` of `log Vhat - log vol(B^j) + C + log C_σ`, then under (E38) the median of
 `2⌈log₂(1/ϑ)⌉ + 1` independent runs clamped to `[lo, hi] ∋ log (C_σ J)` is within `ζ` of
 `log (C_σ J)` with probability at least `1 - ϑ`. -/
 theorem logIntegral_median {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
@@ -1182,7 +1182,7 @@ theorem logIntegral_median {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (one_le_mul_two_pow_logReps hϑ) ((measure_mono fun ω hω => ?_).trans hrun)
   exact clamped_run hζ0 hζ1 hVol hball hJ hCσ h38 hlo hhi (hL ω) hω
 
-/-- **Lemma A.28, law level, uniform tapes.** The statement of `logIntegral_median` for runs
+/-- **Lemma A28, law level, uniform tapes.** The statement of `logIntegral_median` for runs
 driven by independent uniform random tapes, in the `eventProb` form of the main statement. -/
 theorem logIntegral_median_uniform {T : Type*} [Fintype T] [Nonempty T]
     {Vol volBall Jv Cσ C ζ ϑ lo hi : ℝ} (Vhat L : T → ℝ)
@@ -1206,7 +1206,7 @@ theorem logIntegral_median_uniform {T : Type*} [Fintype T] [Nonempty T]
 
 end Assembly
 
-/-! ## Assembly for the component `J` of Lemma 8.14 -/
+/-! ## Assembly for the component `J` of Lemma 8.9 -/
 
 section AssemblyJ
 
@@ -1233,7 +1233,7 @@ private lemma volume_lift_pos {j : ℕ} {c : E m} {ρ β σ κ C W : ℝ} {F : E
     rw [Measure.prod_prod]
     exact ENNReal.mul_ne_top measure_closedBall_lt_top.ne measure_closedBall_lt_top.ne
 
-/-- **Lemma A.28 for the component `J` (law level).** If `0 ≤ g_y ≤ W` on `B(c, ρ)`,
+/-- **Lemma A28 for the component `J` (law level).** If `0 ≤ g_y ≤ W` on `B(c, ρ)`,
 `2W ≤ j`, `16 W² ≤ ζ j`, and one run on a uniform tape estimates `vol(𝓛_y)` to relative error
 `ζ/32` except with probability `1/8` and then evaluates the log formula to within `ζ/8`, the
 median of `2⌈log₂(1/ϑ)⌉ + 1` runs clamped to `[lo, hi] ∋ log (C_σ J(y))` is within `ζ` of

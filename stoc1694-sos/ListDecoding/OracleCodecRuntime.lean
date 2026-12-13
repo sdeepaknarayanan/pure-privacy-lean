@@ -6,7 +6,7 @@ public import ListDecoding.OracleReplayRuntime
 public import MaxCut.TM.Prim
 
 /-!
-# Bit complexity of the A.9 lattice output codec
+# Bit complexity of the A9 lattice output codec
 
 The raw list version preserves the canonical lattice-word check and the exact rational
 translation, with the same output convention for both ordinary and fallback words.

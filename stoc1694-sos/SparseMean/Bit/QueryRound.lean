@@ -4,28 +4,28 @@ import Mathlib
 # Query rounding of the sparse sketch sampler
 
 This file formalizes the query rounding of the sampler for private sparse mean estimation
-(`sections/sparse_mean/numerical_implementation.tex`, lines 341–350).
+(Appendix A.6).
 
 Given rationals `ν, γ ∈ (0, 1]` and a dimension `m ≥ 1`, the grid spacing `γ_q` is the largest
-power of two with `γ_q ≤ νγ/√m` (tex line 342). We write `γ_q = 2^{-j}` with
+power of two with `γ_q ≤ νγ/√m`. We write `γ_q = 2^{-j}` with
 `j = Nat.clog 4 ⌈m / (νγ)²⌉₊`, the least `j` with `4^j ≥ m / (νγ)²`. It is computed exactly from
 rationals, by comparing squares, with no square roots.
 
 For `θ ∈ ℝ^m`, the point `[θ]_q` has coordinates `γ_q r_i`, where `r_i` is the integer nearest to
-`θ_i / γ_q`, ties going to the smaller one (tex line 343). Explicitly `r_i = ⌈θ_i / γ_q - 1/2⌉`,
+`θ_i / γ_q`, ties going to the smaller one. Explicitly `r_i = ⌈θ_i / γ_q - 1/2⌉`,
 the unique integer with `r_i - 1/2 < θ_i / γ_q ≤ r_i + 1/2`.
 
-The deficit is evaluated at `[θ]_q` (tex line 346), which is
+The deficit is evaluated at `[θ]_q`, which is
 
 * a deterministic function of `θ` (it is a function of `θ`; for a rational query it is computed
   from the rational `θ`, see `qRound_ratCast`),
-* within `√m γ_q / 2 ≤ νγ/2` of `θ` in Euclidean norm (tex line 347, `qPoint_dist_le_gammaQ`),
+* within `√m γ_q / 2 ≤ νγ/2` of `θ` in Euclidean norm (`qPoint_dist_le_gammaQ`),
 * a point whose coordinates have absolute value at most `ρ + 1` when `‖θ‖₂ ≤ ρ`
-  (tex line 349, `qPoint_abs_le`).
+  (`qPoint_abs_le`).
 
 Together with the Lipschitz bound `σ(θ') ≤ σ(θ) + ‖θ' - θ‖₂ / ν` of the deficit, the second
 point turns an evaluation of `σ([θ]_q)` up to additive error `γ/2` into an evaluation of `σ(θ)`
-up to additive error `γ` (tex line 348).
+up to additive error `γ`.
 -/
 
 namespace SparseMean.Bit
@@ -33,12 +33,12 @@ namespace SparseMean.Bit
 /-! ## The grid spacing `γ_q` -/
 
 /-- The exponent `j` with `γ_q = 2^{-j}`: the least `j` with `4^j ≥ m / (νγ)²`
-(`numerical_implementation.tex` line 342). -/
+(Appendix A.6). -/
 def qExp (ν γ : ℚ) (m : ℕ) : ℕ :=
   Nat.clog 4 ⌈(m : ℚ) / (ν * γ) ^ 2⌉₊
 
 /-- The grid spacing `γ_q = 2^{-qExp ν γ m}`, the largest power of two with `γ_q ≤ νγ/√m`
-(`numerical_implementation.tex` line 342). -/
+(Appendix A.6). -/
 def gammaQ (ν γ : ℚ) (m : ℕ) : ℚ :=
   (1 / 2) ^ qExp ν γ m
 
@@ -110,7 +110,7 @@ theorem lt_two_gammaQ_sq {ν γ : ℚ} {m : ℕ} (hν : 0 < ν) (hγ : 0 < γ) (
       ring
     rw [h3]; exact h2
 
-/-- `γ_q ≤ νγ/√m` (`numerical_implementation.tex` line 342). -/
+/-- `γ_q ≤ νγ/√m` (Appendix A.6). -/
 theorem gammaQ_le {ν γ : ℚ} {m : ℕ} (hν : 0 < ν) (hγ : 0 < γ) (hm : 1 ≤ m) :
     (gammaQ ν γ m : ℝ) ≤ (ν : ℝ) * γ / Real.sqrt m := by
   have hνγ : (0 : ℝ) ≤ (ν : ℝ) * γ := by positivity
@@ -123,7 +123,7 @@ theorem gammaQ_le {ν γ : ℚ} {m : ℕ} (hν : 0 < ν) (hγ : 0 < γ) (hm : 1 
   exact h'
 
 /-- Maximality: `νγ/√m < 2γ_q`, so `γ_q` is the largest power of two below `νγ/√m`
-(`numerical_implementation.tex` line 342). -/
+(Appendix A.6). -/
 theorem lt_two_gammaQ {ν γ : ℚ} {m : ℕ} (hν : 0 < ν) (hγ : 0 < γ) (hνγ : ν * γ ≤ 1)
     (hm : 1 ≤ m) : (ν : ℝ) * γ / Real.sqrt m < 2 * (gammaQ ν γ m : ℝ) := by
   have hνγ0 : (0 : ℝ) ≤ (ν : ℝ) * γ := by positivity
@@ -147,7 +147,7 @@ theorem lt_two_gammaQ_of_le_one {ν γ : ℚ} {m : ℕ} (hν : 0 < ν) (hγ : 0 
 /-! ## Rounding a query point to the grid `g ℤ^m` -/
 
 /-- The integers `r_i = ⌈θ_i / g - 1/2⌉`: `r_i` is the integer nearest to `θ_i / g`, ties going
-to the smaller one, so `[θ]_q = g r` (`numerical_implementation.tex` line 343). -/
+to the smaller one, so `[θ]_q = g r` (Appendix A.6). -/
 noncomputable def qRound {m : ℕ} (g : ℚ) (θ : Fin m → ℝ) : Fin m → ℤ :=
   fun i => ⌈θ i / (g : ℝ) - 1 / 2⌉
 
@@ -174,7 +174,7 @@ theorem qPoint_cast {m : ℕ} (g : ℚ) (θ : Fin m → ℝ) (i : Fin m) :
   simp [qPoint]
 
 /-- `r_i` is the unique integer with `r_i - 1/2 < θ_i / g ≤ r_i + 1/2`; in particular ties go to
-the smaller multiple (`numerical_implementation.tex` line 343). -/
+the smaller multiple (Appendix A.6). -/
 theorem qRound_spec {m : ℕ} (g : ℚ) (θ : Fin m → ℝ) (i : Fin m) :
     (qRound g θ i : ℝ) - 1 / 2 < θ i / g ∧ θ i / g ≤ (qRound g θ i : ℝ) + 1 / 2 := by
   unfold qRound
@@ -193,7 +193,7 @@ theorem qPoint_coord_le {m : ℕ} {g : ℚ} (hg : 0 < g) (θ : Fin m → ℝ) (i
   · rw [e]; nlinarith
   · rw [e]; nlinarith
 
-/-- The Euclidean bound `‖[θ]_q - θ‖₂ ≤ √m g / 2` (`numerical_implementation.tex` line 347). -/
+/-- The Euclidean bound `‖[θ]_q - θ‖₂ ≤ √m g / 2` (Appendix A.6). -/
 theorem qPoint_dist_le {m : ℕ} {g : ℚ} (hg : 0 < g) (θ : Fin m → ℝ) :
     Real.sqrt (∑ i, ((qPoint g θ i : ℝ) - θ i) ^ 2) ≤ Real.sqrt m * (g : ℝ) / 2 := by
   have hg' : (0 : ℝ) ≤ (g : ℝ) / 2 := by
@@ -214,7 +214,7 @@ theorem qPoint_dist_le {m : ℕ} {g : ℚ} (hg : 0 < g) (θ : Fin m → ℝ) :
       rw [Real.sqrt_mul (Nat.cast_nonneg m), Real.sqrt_sq hg']; ring
 
 /-- With the spacing `γ_q`: `‖[θ]_q - θ‖₂ ≤ √m γ_q / 2 ≤ νγ/2`
-(`numerical_implementation.tex` line 347). -/
+(Appendix A.6). -/
 theorem qPoint_dist_le_gammaQ {ν γ : ℚ} {m : ℕ} (hν : 0 < ν) (hγ : 0 < γ) (hm : 1 ≤ m)
     (θ : Fin m → ℝ) :
     Real.sqrt (∑ i, ((qPoint (gammaQ ν γ m) θ i : ℝ) - θ i) ^ 2) ≤ (ν : ℝ) * γ / 2 := by
@@ -237,7 +237,7 @@ theorem qPoint_abs_le_add_half {m : ℕ} {g : ℚ} (hg : 0 < g) {ρ : ℝ} (hρ 
     _ ≤ ρ + (g : ℝ) / 2 := by linarith
 
 /-- Bounded coordinates: if `‖θ‖₂ ≤ ρ` and `g ≤ 1`, then `|g r_i| ≤ ρ + 1`
-(`numerical_implementation.tex` line 349, with `ρ = 3R`). -/
+(Appendix A.6, with `ρ = 3R`). -/
 theorem qPoint_abs_le {m : ℕ} {g : ℚ} (hg : 0 < g) (hg1 : g ≤ 1) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (θ : Fin m → ℝ) (hθ : ∑ i, θ i ^ 2 ≤ ρ ^ 2) (i : Fin m) :
     |(qPoint g θ i : ℝ)| ≤ ρ + 1 := by

@@ -3,9 +3,9 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-Measure-theoretic helpers for Lemma 5.1 of the authoritative submitted paper
-"Pure privacy for structured problems in polynomial time", paper 1694,
-stoc27-paper1694-2.pdf, PDF pages 29--30 (printed pages 28--29).
+Measure-theoretic helpers for Lemma 5.1, the privacy extension lemma.
+See Section 5 and Appendix A.2 for the statement and `PrivacyExtension`
+for the proof on general measurable output spaces.
 
 These definitions use an arbitrary measurable output space. No discreteness,
 topology, or density assumptions are imposed. Total variation follows the
@@ -75,7 +75,7 @@ theorem probability_event_difference_le_one
   rw [abs_le]
   constructor <;> linarith
 
-/-- The measure-theoretic part of the submitted proof of equation (5.2). -/
+/-- The measure-theoretic part of the proof of equation (5.2). -/
 theorem mixture_totalVariation_le
     (U P : ProbabilityMeasure Ω) (w : ℝ) (hw0 : 0 ≤ w) (hw1 : w ≤ 1) :
     totalVariation (mixture U P w hw0 hw1) P ≤ 1 - w := by

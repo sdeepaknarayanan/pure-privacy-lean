@@ -1,49 +1,15 @@
-# The deficit for the sos-lean solver (design note, mathematics only)
+# The sparse mean deficit in the finite algorithm
 
-Status: the route is decided, and the independent check came back "go with fixes" (2026-12-02);
-the fixes are applied below. The route was decided Deepak chose the proved sos-lean solver on 2026-12-02. This note
-fixes the modified deficit and is to be checked independently before any deficit code is written.
-It replaces `def:sparse-cert` (`sections/sparse_mean/numerical_implementation.tex` lines 229–239)
-by a deficit that `SoS.Solver.exists_solver_quadratic` computes. §0 is the definition in a form that
-could go into the paper. Tex line numbers refer to the 468-line `numerical_implementation.tex` of
-2026-12-02.
-
-**Why not HKMN23 Appendix C.** [HKMN23, Assumption C.1] covers families $\{Q_T\}$ of constraints
-on a linear functional $\mathcal L$ only:
-* regular constraints, $\mathcal L q \ge -\tau T$;
-* PSD constraints, $\mathcal L(qh^2) \ge -\tau T$ for $\lVert h\rVert = 1$;
-* matrix PSD constraints, $\mathcal L q \succeq -\tau T\,I$;
-* exactly one $T$-constraint, a PSD constraint with $q_T - q_{T'} = (T - T')/(2T_{\max})$;
-* plus the norm bound $\lVert\mathcal R(\mathcal L)\rVert \le R + \tau T$ (Definition C.2).
-
-Theorem C.6 computes $\inf\{T : \exists\mathcal L \models_\tau Q_T\}$ by binary search over the
-ellipsoid search of Lemma C.3, with Lemmas C.4 and C.5. In HKMN's own use (Definition 5.5) the
-candidate $\tilde\mu$ is the scored parameter itself; it enters $Q_T$ only as coefficients
-(condition 3 is a regular constraint).
-
-In `def:sparse-cert` the scored parameter is $\theta \in \mathbb R^m$, and $\tilde\mu \in \mathbb R^d$ is
-an extra search variable. Its conditions ($\lVert\tilde\mu - \mathcal L\mu\rVert_{2,k} \le \psi + \nu T$,
-the norm and $\ell_1$ bounds, and proximity to $\theta$) are not constraints on $\mathcal L$. So
-`def:sparse-cert` as written is not an instance of Assumption C.1, and Theorem C.6 does not apply
-to it. It could be made one:
-* turn $\tilde\mu$ into indeterminates of $\mathcal L$, with the $\ell_1$ and top-$k$ bounds as
-  regular constraints through auxiliary indeterminates;
-* turn the Euclidean bounds and proximity into $(d+1)\times(d+1)$ Schur-complement matrix PSD
-  constraints;
-* normalize the cardinality constraint to $(\sum_i w_i - n + T)/(2n)$, slack $2\nu Tn$ instead of
-  $5\nu Tn$;
-* write each equality as two PSD constraints.
-
-Theorem C.6 would then still be a cited result. With the solver, no Appendix C result is cited.
+Appendix A.6 uses a score computed by the verified sum-of-squares solver. This note describes the function in [Defs.lean](../Deficit/Defs.lean), the bounds used to instantiate the [sampler contract](Cited.lean) and its role in the [bit algorithm](../README.md). The solver implements approximate feasibility. The sensitivity and utility proofs account for that approximation.
 
 Notation: for a real polynomial $p$, $\lVert p\rVert$ is the Euclidean norm of its coefficient
 vector (sos-lean `coeffNorm`), and $\lVert p\rVert_1$ is the sum of the absolute values of the
 coefficients (`coeffNorm1`); $\lVert p\rVert \le \lVert p\rVert_1$.
 
-## 0. The modified deficit, in paper form
+## 0. Definition of the deficit
 
-The text below is written so that it could replace `def:sparse-cert` and the paragraph before it.
-To avoid clashes with the paper, it writes:
+The notation in this section distinguishes the slack parameters from the contamination and accuracy parameters.
+
 * $\varsigma(T)$ for the constraint slack, since $\eta$ is the corruption fraction;
 * $\kappa$ for the rate, since $c$ is the paper's constant;
 * $g^{\rm card}_T$ for the cardinality polynomial;
@@ -86,13 +52,13 @@ To avoid clashes with the paper, it writes:
 > * $f_{\mathcal X}(L') \le f_{\mathcal X}(L) + 1/\kappa$ for $L' \ge L$.
 >
 > The implementation checks $n \ge 64$ on the public input and uses the constant score $0$
-> otherwise (§1.0). Proofs: §3 below, where $\varsigma$, $\kappa$, $g^{\rm card}_T$, $\Lambda$ are
+> otherwise (§0.1). Proofs: §3 below, where $\varsigma$, $\kappa$, $g^{\rm card}_T$, $\Lambda$ are
 > written $\eta(T)$, $c$, $c_T$, $B$.
 
 ### 0.1 Totality (`HKMNPure.Hyp` holds for every public input and every list of records)
 
 `HKMNPure.Hyp` quantifies sensitivity, the evaluator and the low-scoring ball over every public
-input $p$ and every list $Y$, of any length and with records of any length. The frozen privacy
+input $p$ and every list $Y$, of any length and with records of any length. The privacy
 clause is for every $n$. The score handed to `HKMNPure` is therefore total:
 
 * **Public input.** $p$ carries $n$, together with the parameters $(k, d, R, \varepsilon, \alpha, \beta)$,
@@ -135,7 +101,7 @@ Where the bounds on $n$ are used:
   `SparseMean.Bit.sampleLaw_coord_bound`.
 * $n \ge 64$ (from the sample-size condition), $1 \le k \le d$, the rational $\eta$ of the
   computational model, the rational $\bar\psi \ge \psi(\eta)$ and $\bar s \ge 1 + \eta\log(1/\eta)$
-  (lines 31–35), the sketch $A \in \mathbb{Q}^{m\times d}$, $R \ge 2$, the radius $L \ge 0$ (rational),
+ , the sketch $A \in \mathbb{Q}^{m\times d}$, $R \ge 2$, the radius $L \ge 0$ (rational),
   and the proximity radius $r \in (0, 1)$. The bounds on $n$ are discussed in §0.1.
 * Slacks: an integer $c \ge 128$, rationals $\nu_c, \nu_\rho \in (0,1]$, and the ball radius
   $B \ge 1$ (rational). They are chosen in §5.5. The bound $c \ge 128$ comes from the tolerance
@@ -147,7 +113,7 @@ Where the bounds on $n$ are used:
 Indeterminates $V$:
 * $w_i$ ($i \le n$);
 * $Y_{ia}$;
-* the auxiliary indeterminates $\iota$ of the DKKPP22 encoding (M2, `dkEqs`);
+* the auxiliary indeterminates $\iota$ of the DKKPP22 encoding (`dkEqs`);
 * the candidate $\tilde\mu_j$;
 * the $\ell_1$ variables $s_j$;
 * the top-$k$ variables $y_j$, $\lambda$, $t_j$ ($j \le d$).
@@ -168,7 +134,7 @@ Inequalities (polynomials $p$ with the constraint $p \ge 0$), for $T \in [0, n]$
 Equalities ($h = 0$):
 * $w_i^2 - w_i$;
 * $w_i(Y_{ia} - X_{ia})$;
-* the DKKPP22 equalities (M2 `dkEqs`), in $Y$ and $\iota$, of degree $\le 2$, built with $\bar s$
+* the DKKPP22 equalities (`dkEqs`), in $Y$ and $\iota$, of degree $\le 2$, built with $\bar s$
   in place of $1 + \eta\log(1/\eta)$. In Lean `dkEqs` is a `Set.range` over all monomials $m$; it
   contains the zero polynomial, and its nonzero members are the coefficients at $m \in$ `monSet`
   (`dkEqs_mem_monSet`). The solver gets the finite list of these coefficients over `monSet`, with
@@ -254,7 +220,7 @@ With the HKMN schedule $a = \nu T$, $a' = \nu(T+1)$, at $T = n-1$ this reads
 $(n-1)(\sqrt{n+1} + \sqrt 2) \le n\sqrt n$. The left side minus the right side is
 $\sqrt2\,n - O(\sqrt n) > 0$; numerically it fails at $n = 10, 100, 10^4$. HKMN avoid this because
 their slack is absolute, $-\nu T$ for $\lVert h\rVert = 1$, with the separate slack $5\nu Tn$ for the
-cardinality constraint (line 227). The solver's slack is relative to $\prod\lVert p\rVert$, so the
+cardinality constraint. The solver's slack is relative to $\prod\lVert p\rVert$, so the
 argument above is the one available. (This shows the direct argument fails; it does not prove that
 no linear schedule works. The checker found that the direct bound fails for every $T > n/(2+\sqrt2)$, and that
 padding the cardinality constraint, $c_T + Mz$ with an equation $z = 0$ and $M, B \ge 8n$, passes the
@@ -482,7 +448,7 @@ $T_{\rm hi}$ and the center is $A\tilde E^\ast[\tilde\mu]$, with rational coordi
 
 *Time.* By `timeBound`, one call costs $(\lvert P_T\rvert + 2)^{9C}(\lvert\eta,\gamma_s\rvert + 2)^C$. Here:
 * $N = n + nd + \lvert\iota\rvert + 4d + 1$, with $\lvert\iota\rvert \le (2d+1)^3 + 2(2d+1)^4$
-  (M2 `card_dkAux_le`);
+  (`card_dkAux_le`);
 * the problem has $O(n + d)$ inequalities and $\mathrm{poly}(n, d)$ equalities, with coefficients of
   bit length polynomial in the input, $\log B$, and the bits of $\bar\psi, \bar s, L, R, \theta$;
 * $\lvert\eta(T)\rvert = O(cn + \log(1/\nu_0))$ bits, and $\lvert\gamma_s\rvert$ similarly.
@@ -500,7 +466,7 @@ paper and `certMeans_sound`), evaluate at the point:
 * $w$ = indicator of the uncorrupted indices;
 * $Y_i = \pi(X^\ast_i)$;
 * the DK auxiliaries from the certificate of the records: `exists_coreSqCert` for $X^\ast$ at
-  $\eta/4$, plus the rounding part (lines 440–443). Its `normSq` is
+  $\eta/4$, plus the rounding part. Its `normSq` is
   $\le d\lVert m\rVert^2 + 16(d+1)^3 + \mathrm{poly}(n,d)$ with $m = \bar X^\ast - \mu^\ast$, by
   (P1) `dk_extend_norm`;
 * $\tilde\mu = \mu^\ast$ and $s = \lvert\mu^\ast\rvert$;
@@ -535,71 +501,27 @@ Each item uses one constraint and $\tilde E[p]^2 \le \tilde E[p^2]$ (exact):
    and $\sum_j\tilde E t_j + k\tilde E\lambda \le \bar\psi^2 + a\lVert\bar\psi^2 - k\lambda - \sum t\rVert + da$.
    So $\lVert\bar m - \tilde E\mu\rVert_{2,k}^2 \le \bar\psi^2 + a\cdot\mathrm{poly}(d, k, \bar\psi)$.
 
-These replace conditions 3 of `def:sparse-cert` and condition 4 (proximity is exact on first
+These replace conditions 3 of the score program and condition 4 (proximity is exact on first
 moments).
 
-### 5.3 Lemma 10.8 for approximate satisfaction (the M3 upgrade) — OPEN WORK, a plan, not a proof
 
-Missing pieces, to be built in Lean:
-* (i) a sized `Derives` for each M3 step (table below);
-* (ii) a restriction lemma, from approximate satisfaction of the enlarged system in the variables
-  $V$ to the M3 statements in `PVar`. The extra indeterminates $\tilde\mu, s, y, \lambda, t$ and the
-  new inequalities are dropped, by `ApproxSatisfies.of_subset` and renaming;
-* (iii) the scalar recombination of the error terms in `pE_main_ineq` and `pE_direction_bound`;
-* (iv) uniformity in the $k$-sparse unit vector $u$ of all sizes.
+### 5.3 Lemma 10.6 for approximate satisfaction
 
-Moment bounds come from sos-lean's `abs_apply_monomial_le` / `abs_apply_le`
-(`SumOfSquares/PseudoBounds.lean`), not from the induction sketched below. The DK size is to be
-read off the existing proof of `dk_derive`.
+[Restrict](../Deficit/Restrict.lean) transfers the pseudoexpectation to the variables of the robust program. [ApproxTools](../Deficit/ApproxTools.lean) tracks errors from the constraints and [ApproxSound](../Deficit/ApproxSound.lean) combines them in the directional inequality. [DKSize](../Deficit/DKSize.lean) and [ErrBound](../Deficit/ErrBound.lean) bound the coefficient sizes and accumulated error uniformly over sparse directions. [DeficitInstance](../Assembly/DeficitInstance.lean) applies the resulting estimates to the implemented score.
 
-`certMeans_sound` (M3) is proved at the pseudoexpectation level from `E.Satisfies (progSystem …)`.
-For $\tilde E \models_a$, every step that uses a constraint gets an error:
-* an equality used as $\tilde E[rh] = 0$ (`pE_null`, `pE_bb`, `pE_W`, `pE_WY`, `pE_card`,
-  `pE_null_sum`) becomes $\lvert\tilde E[rh]\rvert \le a\lVert r\rVert\lVert h\rVert$;
-* a derived inequality (`pE_sq_mul_b/w/one_sub_w/one_sub_b`, `pE_sq_mul_slack`, `pE_bb_sq`,
-  `pE_cauchySchwarz`, `pE_selector`, `pE_weighted`) becomes $\tilde E g \ge -aZ$ through an explicit
-  `Derives sys k q Z g` and `Derives.neg_le_apply`.
+### 5.4 Volume bound of Lemma 10.16
 
-The sizes needed, all for fixed $k$-sparse unit $u$, and the multipliers involved:
-
-| step | multipliers | needed bound |
-| --- | --- | --- |
-| Boolean facts $w_i \ge 0$, $1 - w_i \ge 0$, $w_i^2 = w_i$ times squares of degree $\le 3$ polynomials in $(w, Y)$ | now constraints of the system | $Z \le \lVert f\rVert^2\cdot O(1)$, where $f$ is the square's base, of norm $\mathrm{poly}(n, d, R_\infty)$ |
-| `pE_null` ($w_i(\langle Y_i - X_i, u\rangle)$ times degree-6 $r$) | $r$ of norm $\mathrm{poly}(n,d,R_\infty)$ | direct (eq) |
-| `pE_cauchySchwarz`, `pE_weighted` | sum-of-squares identities with coefficients $\le$ poly | $Z = \mathrm{poly}(n, d, R_\infty)$ |
-| `pE_selector` (dominating set) | per set $S$: $(\lvert S\rvert - \sum_{i\in S}w_i)$ times squares | $Z = \mathrm{poly}(n,d,R_\infty)$ |
-| certificate step: $\bar s - u^\top\Sigma_Y u \ge 0$ from DK equalities (`SparseEncoding.derive`, M2 `dk_derive`) | the DK identity at the fixed $u$: multipliers are the auxiliaries and $u$-monomials | **explicit $Z \le \mathrm{poly}(n, d)$ uniformly in $u$; not yet computed (M2 states only $\exists Z$)** |
-
-The error terms are combined through the scalar inequalities of `pE_main_ineq` and
-`pE_direction_bound`. That needs $\lvert\tilde E[x^\alpha]\rvert \le (B + 1)^{\lvert\alpha\rvert/2}$
-for $\lvert\alpha\rvert \le 8$. This follows from $b$ and exact positivity: by induction,
-$\tilde E[(\sum v^2)^{j+1}] \le B\,\tilde E[(\sum v^2)^j] + a\lVert(\sum v^2)^j\rVert\lVert b\rVert$
-(the product of $b$ with the sum of squares $(\sum v^2)^j$), then Cauchy–Schwarz. The conclusion
-is the M3 bound
-$\langle\tilde E\mu - \mu^\ast, u\rangle^2 \le (\text{M3 bound}) + a\cdot\mathrm{poly}(n, d, R_\infty, B)$,
-which is $\le (\delta_0/200)^2$ for $a \le 2\nu_0$, as in line 394.
-
-### 5.4 Lemma 10.18 for this deficit
-
-This follows the paper's route (lines 259–265, 396–414). Thresholds $T$ are real. For the M3
-soundness at integer thresholds use $\lceil T\rceil$ and Lemma M: $\rho = \eta + T/n$ grows by less
-than $1/n$, as in lines 396–399.
+The search uses real thresholds $T$. For the integer soundness argument apply Lemma M with $\lceil T\rceil$. The increase in $\rho=\eta+T/n$ is less than $1/n$.
 * **Lower bound on $V_{3\eta}$.** A profile witness at $\hat L$ with $f_X(\hat L) < T$ (§5.1 and
   §5.6) gives a ball $B(A\tilde E\tilde\mu, r) \subseteq \{\sigma \le T + \Delta\}$.
 * **Upper bounds.** If $\sigma(\theta) \le T$, take a witness at $T' \in (T, T + \epsilon)$. Then §5.2
   and §5.3 give $\lVert\bar m - \mu^\ast\rVert_{2,k} \le C'_{\rm rob}\psi(\eta + T'/n) + \delta_0/100$,
   $\lVert\bar m\rVert_1 \le \hat L + \mathrm{small}$ and $\lVert A\bar m - \theta\rVert \le r + \nu_\rho T'$.
-  The sketch lemma (`sketch_lemma`, M1) then gives the paper's bound, with the changes listed in
-  lines 404–414. The proximity slack is now $\nu_\rho n$ instead of $\nu T$.
+  Now apply `sketch_lemma`. The proximity error is at most $\nu_\rho n$.
 
 ### 5.5 Choice of slacks
 
-* $\nu_0 := (ndR/\varepsilon)^{-C}$ (line 390) also covers the term $a\cdot\mathrm{poly}$ of §5.3.
-* $\nu_c := \nu_0 2^{-cn-1}$, so $\eta(T) \le \nu_0$ for $T \le n$ (F5).
-* $\nu_\rho := \nu_0$.
-* $B := $ the polynomial of §5.1, rounded up to a power of two.
-* The Lipschitz constant $1/\nu_\rho$ enters the query rounding: $\gamma_q \approx \nu_\rho\gamma/\sqrt m$,
-  `SparseMean.Bit.QueryRound`.
+The [parameter choices](../README.md#constants-and-budgets) set $\kappa=128$, $\nu_c=\nu_0 2^{-\kappa n-1}$ and $\nu_\rho=\nu_0$. The schedule in Section 1.4 keeps the constraint slack below $\nu_0$ up to $T=n$. The Lipschitz constant $1/\nu_\rho$ enters the dyadic mesh used in [QueryRound](QueryRound.lean).
 
 ### 5.6 Radius selection with the approximate profile
 
@@ -613,78 +535,45 @@ $\{\Gamma \le s - 2(\gamma + 1/c)\} \subseteq I_s \subseteq \{\Gamma \le s + 2(\
 
 `SparseMean.Bit.RadiusLaw` takes exactly such sandwiched sets, with $\gamma$ replaced by
 $\gamma + 1/c$. Its explicit constants are privacy $a\lceil 8(\Delta + 4\gamma')\rceil/4 + 4\tau$ and
-accuracy $e^{\pm(2\tau + a(4\gamma' + 1/8))}$, with $\gamma' = \gamma + 1/c$. With $\gamma \le 1/128$, $c \ge 128$, $\tau = \varepsilon/16$
+accuracy $e^{\pm(2\tau + a(4\gamma' + 1/8))}$, with $\gamma' = \gamma + 1/c$. With $\gamma \le 1/128$, $c \ge 128$, $\tau = \varepsilon/32$
 and $\Delta = 1$, this gives $\gamma' \le 1/64$ and $r = \lceil 8(1 + 1/16)\rceil = 9$. The
-lem:sparse-radius analysis does not use monotonicity of the profile itself:
+analysis of Lemma 10.11 does not use monotonicity of the profile itself:
 * a crossing index exists by the discrete intermediate value property;
 * $f(L_{j-1}) \ge b - s$ forces $L_{j-1} < L^\ast$ through the witness of §5.1 at every
   $L \ge \lVert\mu^\ast\rVert_1$.
 
-## 6. Departures from the appendix
 
-| # | tex lines | paper | this note |
-| --- | --- | --- | --- |
-| 1 | 229–239, 221–227 | linear functionals $\mathcal L$ with $\mathcal L(h^2) \ge -\nu T$, constraint slacks $\nu T$ (cardinality $5\nu Tn$), norm bound $\lVert\mathcal R(\mathcal L)\rVert \le R_{\mathcal L} + \nu T$ | exact pseudoexpectations; the solver's relative slack $\nu_c F(T)$ on all constraints and products; explicit ball $B - \sum v^2 \ge 0$ instead of $R_{\mathcal L}$ |
-| 2 | 234 | $\mathcal L(gh^2) \ge -\nu T$ for $g \in \{w_i, 1-w_i\}$ | $w_i \ge 0$, $1 - w_i \ge 0$ are inequalities of the system (with products) |
-| 3 | 235 | candidate $\tilde\mu \in \mathbb R^d$ with $\lVert\tilde\mu - \mathcal L\mu\rVert_{2,k} \le \psi + \nu T$, norm and $\ell_1$ bounds | indeterminates $\tilde\mu, s, y, \lambda, t$ with polynomial constraints (top-$k$ LP for $\lVert\cdot\rVert_{2,k}$); consequences on $\tilde E[\tilde\mu]$ in §5.2 |
-| 4 | 236 | proximity $\lVert\theta - \mathscr A\tilde\mu\rVert \le r + \nu T$ | $\lVert\theta - A\tilde E[\tilde\mu]\rVert \le r + \nu_\rho T$, computed as the solver's quadratic objective |
-| 5 | 312–334, 142–146 | ellipsoid method of `thm:hkmn-compute`, `lem:hkmn-search/robust/gamma`, adapted to $\tilde\mu$ in prose (not an instance of HKMN Assumption C.1, see the top of this note) | binary search with `exists_solver_quadratic` (§4); no HKMN Appendix C result is cited |
-| 6 | 267–310 (`lem:sparse-deficit`) | the same five properties, for the HKMN notion | re-proved in §3 for the solver's notion; sensitivity needs the geometric schedule |
-| 7 | 270, 341–350 | Lipschitz constant $1/\nu$ | $1/\nu_\rho$ |
-| 8 | 372–386 | profile nonincreasing in $L$ | nonincreasing up to $1/\kappa$ (Lemma L); tolerance $\gamma + 1/c$ in the radius binary search |
-| 9 | 390 | $\nu = (ndR/\varepsilon)^{-C}$ | $\nu_\rho = \nu_0$, $\nu_c = \nu_0 2^{-\kappa n-1}$ ($O(n)$ more bits) |
-| 10 | 418–422 | zero records with $\lVert X_i\rVert_2 > \bar R$, Gaussian norm concentration | zero records with an absolute coordinate above $\bar R_{\rm alg} + 1$; coordinate tails (`GaussTail.lean`) suffice |
-| 11 | 437–443 | $R_{\mathcal L}$ from the certificate's entries | $B$ from `exists_coreSqCert` (normSq $\le d\lVert m\rVert^2 + 16(d+1)^3$) plus the rounding part |
-| 12 | 3–7 (and the statement) | — | parameter tests before running (statement header) |
-| 13 | 241–248 | deficit as a minimum, attained by a compactness argument | deficit as an infimum; the compactness paragraph is dropped (no proof uses attainment). It is in fact attained: moment bounds from the ball give a compact set of $\tilde E$, the conditions are closed, and $F$ is continuous |
-| 14 | 267–310 | `lem:sparse-deficit` for every data set | the properties need $n \ge 64$ (§0.1); the score is the constant $0$ on invalid public inputs and on lists of the wrong length |
-| 15 | 235 | candidate conditions with additive slack $\nu T$ | polynomial constraints with the solver's relative slack, used through first moments (§5.2) |
-| 16 | 325–334 | low-scoring ball with $\sigma \le \min + \gamma$ | $\sigma \le \min + 1$ (Lemma B), which is what `thm:hkmn-pure` needs |
-| 17 | 31, 248 (and `eqn:sparse-cert`) | bound $1 + \eta\log(1/\eta)$ in the certificate | rational $\bar s$ inside the encoding $\mathcal V_Y$ |
-| 18 | 235, `lem:sparse-sound` | soundness applied to a free candidate $\tilde\mu$ | soundness applied to $\tilde E[\tilde\mu]$, a first moment of the program |
-| 19 | `thm:hkmn-pure` (`sampling/main.tex` 174–183) | coin strings not discussed | `HKMNPure`'s conclusion also states that the coin count `coins(p, Y)` is computable within the sampler's time bound (our reading, approved by the author 2026-12-02; `Bit/Cited.lean` header) |
-| 20 | `lem:sparse-sound` | soundness of exact pseudoexpectations | soundness of the solver's approximate output: error $(2 + \sqrt{20 + 10 C_{\rm res}})\psi(\eta + \lceil T\rceil/n) + s_{\rm err}$ (`sound_deficit`, `Assembly/DeficitInstance.lean`) |
-| 21 | 235, Lemma M | soundness at the real threshold $T$ | soundness at the integer threshold $\lceil T\rceil$, reached by Lemma M (§5) |
-| 22 | `fact:sparse-em`, Fact 4.6 | grid tail of the exponential mechanism | grid version with $\log 4$ added to the volume ratio (`GridTail.lean`, `grid_law_tail_two`) |
-| 23 | 54–68 (`def:sparse-record-map`) | records of length $d$ | the score reads records with `getD` (pads or truncates), so it is defined and has sensitivity $1$ on every list; the algorithm outputs `[]` unless every record has length $d$ (always true on `Data n d`) |
-| 24 | 25–43 | relative $1+\nu$ rational upper bounds and the least square above the rounded sketch threshold | dyadic logarithm brackets and explicit constant-factor bounds (`etaQ`, `psiQ`, `sbarQ`, `stepQ`). `mQ` uses $\min(d,(\lfloor\sqrt{\lceil\mathrm{threshold}\rceil}\rfloor+1)^2)$ for the rational threshold from `mThreshQ`. `sbClamp` keeps the certificate constant in $[1,4/3]$ on all inputs and is inactive in the tuned utility range. |
-| 25 | 54–69, 418–444 | the record map uses any admissible $\bar R$ and the implementation must preserve uncorrupted records | the executable zeroing radius is its own rational upper bound `RbarQ`. The good data event uses $\min(\bar R,\texttt{RbarQ}-1)$, which is admissible and leaves room for the rounding error before zeroing. |
-| 26 | overview lines 739–797, appendix lines 364–386 and 453–457 | approximate mixture weights, fine grid with $J=\lceil(1+C_0)/\delta_0\rceil+1$ and a common rescaling of budgets | `radiusDraw` implements the level mixture and the interval index with bounded fair coins. The fine grid uses $J_f=\lceil2(1+C_0)/\bar\delta_0\rceil+1$. The proof absorbs the draw’s pointwise factor $e^{\pm\zeta}$ in each stage. The explicit budget split gives total privacy loss at most $13\varepsilon/16$. The utility proof accounts separately for radius and sampler error before the final union bound. |
-| 27 | 445–450 | bounded second-order cone program with additive fit and objective errors $\delta_0$ | `bpProblem` encodes basis pursuit as a degree-two solver problem with a squared fit constraint, linear absolute-value auxiliaries, an explicit ball and tolerances $\nu_0$. The decoder reads first moments and returns an empty list on a solver failure. `decode_error` and `tuneOf_del0_le` check the final bound $72\bar\delta_0\le\alpha$. |
-| 28 | 351–359, 458–460 | polynomial execution specified on admissible parameters and with no coin-string layout | `guardS` returns an empty list when the sampler's public parameter test fails. The whole machine uses a polynomial fixed-length fair-coin tape with exact stage prefixes. A local adapter fills short tapes with false bits, and the outer tape bound proves that this fill is inactive on reached calls. The proof uses per-call unary pads at the fixed SoS degrees to implement the certified solver calls. |
+## 6. Implementation choices
 
-## 7. Historical proof checklist
+The following bounds and conventions apply to the code used in the bit theorem.
 
-The following checklist predates the completed assembly. The verified solver bridge, sized rounding proof, and utility argument discharge the listed proof obligations.
-
-1. **General constant $\bar s$ (work item).** In Lean the following are tied to the real constant
-   $1 + \eta\log(1/\eta)$:
-   * `certPoly`, `bPoly`, `targetPoly`, `SqCert`, `SparseEncoding`;
-   * `dkEqs`, `dk_derive`, `dk_extend_norm`, `exists_coreSqCert`, `certMeans_sound`.
-
-   `RawPoly` needs rationals. These are to be generalized over the constant, not duplicated. The
-   current definitions become the instances at $1 + \eta\log(1/\eta)$, the existing theorem names
-   keep their statements, and `SparseMean/Statement.lean` stays byte-identical.
-
-   **Chosen approach.** Everything in M2 depends on $\eta$ only through the real number
-   $1 + \eta\log(1/\eta)$, and $x \mapsto 1 + x\log(1/x)$ is continuous and increasing on
-   $(0, 1/e]$, from $1$ to $1 + 1/e$. For a rational $\bar s \in [1 + \eta\log(1/\eta),\ 1 + 1/e]$
-   there is $\hat\eta \in [\eta, 1/e]$ with $1 + \hat\eta\log(1/\hat\eta) = \bar s$, and the encoding is
-   M2's at $\hat\eta$:
-   * `dkEqs n d k η̂`, `dkEncoding n d k η̂`, `dk_derive`, `dk_extend_norm` apply unchanged;
-   * their coefficients are rational, since the only irrational constant was $\bar s$;
-   * no M2 definition changes.
-
-   What does change is `certMeans_sound`, which uses one $\eta$ for resilience, corruptions and
-   the certificate constant. In the M3 upgrade (§5.3) it is generalized to a certificate constant
-   $\bar s \le 1 + 2\eta\log(1/\eta)$ separate from $\eta$. The existing name keeps its statement as
-   the instance $\bar s = 1 + \eta\log(1/\eta)$, and `exists_coreSqCert` is used at $\eta$ with the
-   constant raised by the nonnegative $\bar s - (1 + \eta\log(1/\eta))$.
-2. **M3 upgrade (§5.3)**: items (i)–(iv) there.
-3. **Rounding part of the certificate** (lines 440–443) in sized form. `cert_bilinear` is proved in
-   `Derives` form; the `SqCert` form with a norm bound for the rounded records is not yet in Lean.
-4. **Not verified by the checker**, still on me:
-   * the error polynomial of the M3 upgrade;
-   * the numbers inside `card_dkAux_le`, `dk_extend_norm` and the `normSq` formula. These three
-     are proved in Lean, so the numbers are machine-checked statements; what remains to check is
-     that they are the ones the solver's problem size needs.
+| Item | Implementation |
+|---|---|
+| Feasibility | exact pseudoexpectations; the solver's relative slack $\nu_c F(T)$ on all constraints and products; explicit ball $B - \sum v^2 \ge 0$ instead of $R_{\mathcal L}$ |
+| Boolean constraints | $w_i \ge 0$, $1 - w_i \ge 0$ are inequalities of the system (with products) |
+| Auxiliary variables | indeterminates $\tilde\mu, s, y, \lambda, t$ with polynomial constraints (top-$k$ LP for $\lVert\cdot\rVert_{2,k}$); consequences on $\tilde E[\tilde\mu]$ in §5.2 |
+| Proximity | $\lVert\theta - A\tilde E[\tilde\mu]\rVert \le r + \nu_\rho T$, computed as the solver's quadratic objective |
+| Evaluation | binary search with `exists_solver_quadratic` (§4); no HKMN Appendix C result is cited |
+| Sensitivity | re-proved in §3 for the solver's notion; sensitivity needs the geometric schedule |
+| Lipschitz constant | $1/\nu_\rho$ |
+| Profile monotonicity | nonincreasing up to $1/\kappa$ (Lemma L); tolerance $\gamma + 1/c$ in the radius binary search |
+| Slacks | $\nu_\rho = \nu_0$, $\nu_c = \nu_0 2^{-\kappa n-1}$ ($O(n)$ more bits) |
+| Zeroing | zero records with an absolute coordinate above $\bar R_{\rm alg} + 1$; coordinate tails (`GaussTail.lean`) suffice |
+| Ball bound | $B$ from `exists_coreSqCert` (normSq $\le d\lVert m\rVert^2 + 16(d+1)^3$) plus the rounding part |
+| Parameter tests | parameter tests before running (statement header) |
+| Infimum | deficit as an infimum; the compactness paragraph is dropped (no proof uses attainment). It is in fact attained: moment bounds from the ball give a compact set of $\tilde E$, the conditions are closed, and $F$ is continuous |
+| Invalid inputs | the properties need $n \ge 64$ (§0.1); the score is the constant $0$ on invalid public inputs and on lists of the wrong length |
+| Constraint slack | polynomial constraints with the solver's relative slack, used through first moments (§5.2) |
+| Low-score ball | $\sigma \le \min + 1$ (Lemma B), which is what `HKMNPure` needs |
+| Certificate threshold | rational $\bar s$ inside the encoding $\mathcal V_Y$ |
+| First moment | soundness applied to $\tilde E[\tilde\mu]$, a first moment of the program |
+| Coin count | `HKMNPure`'s conclusion also states that the coin count `coins(p, Y)` is computable within the sampler's time bound (see `Bit/Cited.lean`) |
+| Approximate soundness | soundness of the solver's approximate output: error $(2 + \sqrt{20 + 10 C_{\rm res}})\psi(\eta + \lceil T\rceil/n) + s_{\rm err}$ (`sound_deficit`, `Assembly/DeficitInstance.lean`) |
+| Integer threshold | soundness at the integer threshold $\lceil T\rceil$, reached by Lemma M (§5) |
+| Grid tail | grid version with $\log 4$ added to the volume ratio (`GridTail.lean`, `grid_law_tail_two`) |
+| Record lengths | the score reads records with `getD` (pads or truncates), so it is defined and has sensitivity $1$ on every list; the algorithm outputs `[]` unless every record has length $d$ (always true on `Data n d`) |
+| Rational constants | dyadic logarithm brackets and explicit constant-factor bounds (`etaQ`, `psiQ`, `sbarQ`, `stepQ`). `mQ` uses $\min(d,(\lfloor\sqrt{\lceil\mathrm{threshold}\rceil}\rfloor+1)^2)$ for the rational threshold from `mThreshQ`. `sbClamp` keeps the certificate constant in $[1,4/3]$ on all inputs and is inactive in the tuned utility range. |
+| Radius for zeroing | the executable zeroing radius is its own rational upper bound `RbarQ`. The good data event uses $\min(\bar R,\texttt{RbarQ}-1)$, which is admissible and leaves room for the rounding error before zeroing. |
+| Private radius selection | `radiusDraw` implements the level mixture and the interval index with bounded fair coins. The fine grid uses $J_f=\lceil2(1+C_0)/\bar\delta_0\rceil+1$. The proof absorbs the draw’s pointwise factor $e^{\pm\zeta}$ in each stage. The explicit budget split gives total privacy loss at most $13\varepsilon/16$. The utility proof accounts separately for radius and sampler error before the final union bound. |
+| Basis pursuit | `bpProblem` encodes basis pursuit as a degree-two solver problem with a squared fit constraint, linear absolute-value auxiliaries, an explicit ball and tolerances $\nu_0$. The decoder reads first moments and returns an empty list on a solver failure. `decode_error` and `tuneOf_del0_le` check the final bound $72\bar\delta_0\le\alpha$. |
+| Tape layout | `guardS` returns an empty list when the sampler's public parameter test fails. The whole machine uses a polynomial fixed-length fair-coin tape with exact stage prefixes. A local adapter fills short tapes with false bits, and the outer tape bound proves that this fill is inactive on reached calls. The proof uses per-call unary pads at the fixed SoS degrees to implement the certified solver calls. |

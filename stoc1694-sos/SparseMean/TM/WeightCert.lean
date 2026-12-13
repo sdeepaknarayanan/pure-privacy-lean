@@ -2,7 +2,7 @@ import SparseMean.TM.ConstCert
 import SparseMean.Assembly.RadiusRational
 
 /-!
-# Polynomial-time certificates for the radius stage's rational data (`TM_PLAN.md`, item C2)
+# Polynomial-time certificates for the radius stage's rational data
 
 The rational level weights, the level-probability floor, the bit counts and the grid step of
 `SparseMean/Assembly/RadiusRational.lean`.

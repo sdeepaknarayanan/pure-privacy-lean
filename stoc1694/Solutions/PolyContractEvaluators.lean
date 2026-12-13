@@ -155,7 +155,7 @@ private theorem contractEvaluatorFamily_spec (pub : A37Public d γ ε) (n : ℕ)
       contractNumV_le pub (precCoin n) n, contractNumL_le pub (precCoin n) n,
       contractNumR_le pub (precCoin n) n⟩
 
-/-- Discharge the rational evaluator and finite dyadic coin contract of Theorem 8.1. -/
+/-- Discharge the rational evaluator and finite dyadic coin contract of Theorem 1.1. -/
 theorem contractEvaluators {d γ ε : ℝ} : ∀ pub : A37Public d γ ε, ContractEvaluators pub := by
   intro pub
   refine ⟨contractEvaluatorFamily pub, contractEvaluatorFamily_computable pub, ?_⟩

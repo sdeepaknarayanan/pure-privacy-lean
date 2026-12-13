@@ -4,7 +4,7 @@ import Solutions.PolyEvalRootPower
 
 set_option autoImplicit false
 
-/-! Rescale the normalized [LV06] estimate to the volume in Lemma A.28. -/
+/-! Rescale the normalized [LV06] estimate to the volume in Lemma A28. -/
 
 namespace PurePrivacy1694.KST81.A28
 

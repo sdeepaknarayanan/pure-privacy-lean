@@ -8,7 +8,7 @@ public import Mathlib.Analysis.MeanInequalitiesPow
 # Bias and variance with numerical certificates
 
 This file formalizes the scalar replacement for pseudoexpectation Hölder
-and the final bias--variance calculation of `thm:certutility`.
+and the final bias--variance calculation of `CertificateUtility`.
 The model multiplier is one for additive contamination and two for strong
 contamination. The input directional inequalities are the three results
 where the paper invokes bounded-coefficient SoS transfer.
@@ -281,7 +281,7 @@ theorem tailContribution {α μ Q e root tail : ℝ} {t : ℕ}
   linarith only [hTail, hMono]
 
 /-- The covariance cap yields the two theorem scales. The factor `101/100`
-allows the approved rational upper approximation for the strong covariance cap. -/
+allows the rational upper approximation for the strong covariance cap. -/
 theorem physicalScale_upper {α j μ : ℝ} {t : ℕ} (hα : 0 < α)
     (hμ : μ ≤ (101 / 100 : ℝ) * (t : ℝ) * α ^ (-(2 * (j - 1)) / (t : ℝ))) :
     μ * α ^ (1 - 2 / (t : ℝ)) ≤ (101 / 100 : ℝ) * (α * errorScale α t j) := by
@@ -395,7 +395,7 @@ theorem quad_shift (M : Matrix (Fin d) (Fin d) ℝ) (e : ℝ) (v : Fin d → ℝ
     dotProduct_smul, smul_eq_mul]
 
 /-- From evaluated certificate inequalities, repaired spectral bounds and the
-decoder estimate to the additive and strong conclusions of Theorem A.64.
+decoder estimate to the additive and strong conclusions of Theorem A64.
 Use `j = 1, Q = 9, μ = t` or `j = 2, Q = 14, μ = κ`. -/
 theorem certificateProjectionBound {t s r : ℕ} (hd : 0 < d) (ht : 2 ≤ t) (hs : 1 ≤ s)
     {α η e R j Q μ overlap : ℝ} (hα : 0 < α) (hα₁ : α ≤ 1)

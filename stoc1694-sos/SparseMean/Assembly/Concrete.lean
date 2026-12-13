@@ -5,7 +5,7 @@ import SparseMean.TM.HKMNInstance
 import SparseMean.TM.DecodeProblem
 
 /-!
-# The concrete components of the algorithm, and their privacy (`ASSEMBLY_PLAN.md`, A3, A4)
+# The concrete components of the algorithm, and their privacy
 
 This file instantiates the abstract record `Parts` of `AlgPrivacy.lean` with the solver-based
 components, for a solver function `solve` and a sampler `(S, coinsS)` for the deficit score
@@ -21,8 +21,8 @@ privacy constant of `HKMNPure`, rounded up).
 
 ## The components (`parts`)
 
-* **Validity** (`ValidIn`): the frozen statement's parameter hypotheses `1 ≤ k ≤ d`, `2 ≤ d`,
-  `0 < ε ≤ 1`, `0 < β < 1/10`, `0 < α ≤ c`, `2 ≤ R`, and the plan's tests `n ≥ 64`, `1/ε ≤ n`,
+* **Validity** (`ValidIn`): the statement's parameter hypotheses `1 ≤ k ≤ d`, `2 ≤ d`,
+  `0 < ε ≤ 1`, `0 < β < 1/10`, `0 < α ≤ c`, `2 ≤ R`, and the input-shape tests `n ≥ 64`, `1/ε ≤ n`,
   `⌈log₂ ⌈R⌉⌉ ≤ n`, `α² n ≥ 1`, `⌈log₂ ⌈1/β⌉⌉ ≤ n`.
 * **Constants** (`mkCst`): `η̂ = etaQ c α`, `ψ̄ = psiQ η̂`, `s̄ = sbarQ η̂` clamped to
   `[1, 4/3]` (`sbClamp`), `δ̄₀ = delta0Q C_rob η̂`, `r = δ̄₀`, `m = mQ C_A d k β`,
@@ -64,8 +64,8 @@ coin count `coinsNOf` (`coinsEnough_parts`).
 * **`s̄` clamp** to `[1, 4/3]`, so that the solver's answers are always read as answers on
   `dkEqs` at the level `etaC s̄` (inactive for small `c`).
 * **`coinsNOf`** is an explicit finite maximum over the inputs of each length, not a polynomial;
-  a polynomial bound is blocked by `TM_PLAN.md` B1 (no record-shape test, `d` unbounded) and by
-  the encodings of the sampler's public input, which are not fixed yet.
+  the final machine guards the record shape and bounds the sampler input lengths.
+  See `runsWithin_concrete` for the polynomial budget of that implementation.
 -/
 
 open scoped ENNReal
@@ -207,7 +207,7 @@ def Lf (c : Cst) : ℕ := levelsQ c.dp.n (thrf c)
 
 /-! ### Validity -/
 
-/-- The parameter tests: the frozen statement's hypotheses and the plan's tests. -/
+/-- The parameter tests: the statement's hypotheses and the input-shape tests. -/
 def ValidIn (T : Tune) (p : Bit.Params) (n : ℕ) : Prop :=
   1 ≤ p.1 ∧ p.1 ≤ p.2.1 ∧ 2 ≤ p.2.1 ∧ 0 < p.2.2.2.1 ∧ p.2.2.2.1 ≤ 1 ∧ 0 < p.2.2.2.2.2 ∧
     p.2.2.2.2.2 < 1 / 10 ∧ 0 < p.2.2.2.2.1 ∧ p.2.2.2.2.1 ≤ T.c ∧ 2 ≤ p.2.2.1 ∧ 64 ≤ n ∧

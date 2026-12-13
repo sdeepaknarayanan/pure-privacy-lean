@@ -3,7 +3,7 @@ module
 public import ListDecoding.Statement
 public import Mathlib.Data.Nat.Size
 
-/-! The executable dyadic radial projection used for rational candidates in A.80. -/
+/-! The executable dyadic radial projection used for rational candidates in A80. -/
 
 @[expose] public section
 
@@ -28,7 +28,7 @@ def radialBisectNum (test : ℚ → Bool) : ℕ → ℕ
     let midpoint := ((a + 1 : ℕ) : ℚ) / (2 : ℚ) ^ (k + 1)
     if test midpoint then a + 1 else a
 
-/-- The exact rational factor selected by A.80's norm-square comparisons. -/
+/-- The exact rational factor selected by A80's norm-square comparisons. -/
 def radialScale {d : ℕ} (R τ : ℚ) (c : QPoint d) : ℚ :=
   let m := rationalNormSq c
   if m ≤ R ^ 2 then 1

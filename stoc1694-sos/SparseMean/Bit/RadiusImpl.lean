@@ -6,8 +6,8 @@ import SparseMean.Statement
 
 This file instantiates `SparseMean.Bit.LevelHyp` (from `RadiusLaw.lean`) for the crossing score
 `Γ x j = crossScore (f x) b j` of a profile `f`, computed by binary search over approximate
-profile values. It formalizes the paragraph of `sections/sparse_mean/numerical_implementation.tex`,
-lines 363–386 (see also `DEFICIT.md`, §5.6).
+profile values. It formalizes the finite radius-selection rule
+of Appendix A.6 (see also `DEFICIT.md`, §5.6).
 
 ## Setting (`ProfileHyp`)
 

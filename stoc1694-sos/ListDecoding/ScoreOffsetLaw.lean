@@ -4,7 +4,7 @@ public import ListDecoding.ScoreOraclePromises
 public import CslibFrontier.Probability.PMF.Union
 public import CslibFrontier.Probability.PMF.Uniform
 
-/-! Probability of the good-shell event for the exact offset tapes of A.69. -/
+/-! Probability of the good-shell event for the exact offset tapes of A69. -/
 
 @[expose] public section
 
@@ -147,7 +147,7 @@ def scoreOffsetsAccurate (p : ScoreSamplerParameters) (Cs cs Cc cc : ℕ)
       (scoreOffsetTape width bits i)) ≤ ENNReal.ofReal (p.shellVolume Cs cs Cc cc : ℝ)
 
 /-- On the exact outer offset block, all the scheduled shells satisfy their volume budgets
-except with probability at most half the full A.69 failure budget. -/
+except with probability at most half the full A69 failure budget. -/
 theorem scoreSampler_offsetTapes_failure_le (p : ScoreSamplerParameters) (hp : p.grid.Valid)
     (hε : 0 < p.epsilon) (hρ : 1 ≤ p.radius) (Cs cs Cc cc : ℕ)
     (lowBall : ℕ → ℚ × QPoint p.dimension) (score : ℕ → Vec p.dimension → ℝ)

@@ -4,7 +4,7 @@ public import ListDecoding.CertificateSubstitution
 public import ListDecoding.Statement
 
 /-!
-# The selection and agreement rows of A.52
+# The selection and agreement rows of A52
 
 Selection variables have their own index type. This makes substituting zero in a
 selection variable preserve the auxiliary equations and their monomials automatically.

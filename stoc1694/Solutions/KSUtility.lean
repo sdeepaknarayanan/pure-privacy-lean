@@ -12,12 +12,12 @@ import Solutions.KSLemma8_13
 set_option autoImplicit false
 
 /-!
-# Utility of the powered law: Lemma 4.2, Lemma 8.18 and the count (A.62) (work package WP-G)
+# Utility of the powered law: Lemma 4.2, Lemma 8.13 and the count (E62)
 
-Source: STOC 2027 submission 1694, Lemma 4.2 (printed p.25, (4.1)–(4.7)), Lemma 8.18
-"Utility of the full powered distribution" (printed p.79) and the utility part of the proof of
-Proposition A.23 and Theorem 8.1, equation (A.62) (printed p.251), as in the submitted TeX at
-commit `eb5d2df`.
+Lemma 4.2, Lemma 8.13 on utility of the full powered distribution, and
+the utility part of Theorem 1.1 in Section 8.2 and Appendix A.4.
+For the finite implementation, see the utility estimate (E62) in
+`KSA37Utility` and the proof guide THEOREM_8_1_MAP.md.
 
 1. **Lemma 4.2** (`flattenedSmoothedLaw`, `lemma4_2_norm_tail`, `lemma4_2`,
    `lemma4_2_normalized`). For a probability law `P` on the unit ball of `ℝⁿ`, `q` is the density
@@ -31,24 +31,24 @@ commit `eb5d2df`.
    constant without differentiating under the integral. The good and bad components are handled
    as unnormalized restrictions of `P`, so no conditional densities are needed. The hypotheses are
    weaker than printed: `0 < θ ≤ 1`, `0 ≤ β < 1` and `a > 0`.
-2. **Lemma 8.18** (`comparisonBallLaw`, `roundingKernel`, `roundedLaw`, `lemma8_18`,
+2. **Lemma 8.13** (`comparisonBallLaw`, `roundingKernel`, `roundedLaw`, `lemma8_18`,
    `lemma8_18_exponential`, `lemma8_18_params`, `lemma8_18_latent`). The comparison law
    `p_G^{B_R}` is `GaussianEnvelope.poweredGaussianLaw` on the ball `B_R` (its normalizer
    hypotheses are discharged here). It is compared with Lemma 4.2 for the randomly signed decoder
    law (`comparisonBallLaw_le`, the factor `(1 - e^{-n})⁻¹`), and the rounding step is
-   `KS1694BallRounding.ball_rounding_failure` in the A.23 form (`M = 16R²/t_b`, threshold
+   `KS1694BallRounding.ball_rounding_failure` in the A23 form (`M = 16R²/t_b`, threshold
    `a_* = t_b/(32M)`). The rounded law is the genuine composition `p.bind roundingKernel`
    (the kernel is proved measurable). `lemma8_18_latent` instantiates the latent law of
-   Lemma 8.12 (`lemma8_12_params`) and the signal bound of Lemma 8.13 (`lemma8_13_signal`) for a
+   Lemma 8.7 (`lemma8_12_params`) and the signal bound of Lemma 8.8 (`lemma8_13_signal`) for a
    measurable unit decoder that is a top eigenvector on `B_G`; the inequality
-   `|⟪w_G, v*⟫| ≥ √(b - ν)` (first step of (8.28)) is a hypothesis there.
-3. **(A.62)** (`a62_term2`, `a62_inner_loss`, `outerConstant_bounds`, `a62_extension_loss`,
+   `|⟪w_G, v*⟫| ≥ √(b - ν)` (first step of (8.21)) is a hypothesis there.
+3. **(E62)** (`a62_term2`, `a62_inner_loss`, `outerConstant_bounds`, `a62_extension_loss`,
    `a62_utility_count`). Terms 2–6 are derived from the paper's mixture identities and the public
-   margins; the inputs not yet proved in Lean enter as hypotheses with exactly the paper's
-   bounds: the useful-graph failure `C_g e^{-c_g n}` (Lemma A.25), the simulation error
-   `2^{-30n}` (Lemma A.35), the depth bound `d̃ ≥ hn/(8Δ)` (Lemma A.25), the inner TV bound
-   (A.52) (which rests on (A.50)), and term 2 itself, which `a62_term2` proves per sketch from the
-   envelope (A.42) with Lemmas 8.16 and 8.17 as a hypothesis.
+   margins. The inputs established in other modules enter as hypotheses with the paper's
+   bounds: the useful-graph failure `C_g e^{-c_g n}` (Lemma A25), the simulation error
+   `2^{-30n}` (Lemma A35), the depth bound `d̃ ≥ hn/(8Δ)` (Lemma A25), the inner TV bound
+   (E52) (which rests on (E50)), and term 2 itself, which `a62_term2` proves per sketch from the
+   envelope (E42) with Lemmas 8.11 and 8.12 as a hypothesis.
 -/
 
 namespace PurePrivacy1694.KSUtility
@@ -291,7 +291,7 @@ private theorem normalizer_ne_zero (P : Measure (EuclideanSpace ℝ (Fin n)))
   ne_of_gt (lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (Real.rpow_pos_of_pos (by positivity) _))
     (normalizer_ge P κ θ hκ hθ0 hθ1))
 
-/-- The flattened smoothed law of Lemma 4.2 (`Amp`, printed p.25): the probability density
+/-- The flattened smoothed law of Lemma 4.2 (`Amp`): the probability density
 proportional to `q^θ` on `ℝⁿ`, where `q` is the density of `U + W`, `U ~ P`, `W ~ N(0, σ²I/n)`. -/
 def flattenedSmoothedLaw (P : Measure (EuclideanSpace ℝ (Fin n))) (θ σ : ℝ) :
     Measure (EuclideanSpace ℝ (Fin n)) :=
@@ -616,7 +616,7 @@ private theorem good_event_lintegral (P : Measure (EuclideanSpace ℝ (Fin n)))
         rw [htwo, ← mul_assoc, ← ENNReal.ofReal_mul hA0, ← ENNReal.ofReal_mul
           (mul_nonneg hA0 (Real.exp_pos _).le)]
 
-/-- **Lemma 4.2** (smoothing and flattening with an arbitrary smoothing parameter, printed p.25):
+/-- **Lemma 4.2** (smoothing and flattening with an arbitrary smoothing parameter):
 if `P` lives on the unit ball and puts mass `≥ 1 - β` on `{a ≤ |⟪u, v₀⟫|}`, then the flattened
 smoothed law puts mass at most `e^{-n} + 2 A_σ e^{-θna²/(8σ²)}` on
 `{‖y‖ > 4 max{1, σ/√θ}} ∪ {|⟪y, v₀⟫| < a/2}`. -/
@@ -752,7 +752,7 @@ open KS1694Rounding KS1694BallRounding PurePrivacy1694.KS.GaussianEnvelope Proba
 variable {n : ℕ} {Z : Type*} [MeasurableSpace Z]
 
 /-- The law of `S φ(Z)` for `Z ~ ν` and an independent uniform sign `S`: the randomly signed
-unit-vector decoder of Lemma 8.18. -/
+unit-vector decoder of Lemma 8.13. -/
 def signedDecoderLaw (ν : Measure Z) (φ : Z → EuclideanSpace ℝ (Fin n)) :
     Measure (EuclideanSpace ℝ (Fin n)) :=
   (2 : ℝ≥0∞)⁻¹ • (ν.map φ + ν.map (fun z => -φ z))
@@ -887,7 +887,7 @@ private theorem reference_normalizer_ne_top (α κ R : ℝ) (hα : 0 ≤ α) (h�
       measure_closedBall_lt_top.ne
   · exact lintegral_mono hle
 
-/-- The full powered comparison law `p_G^{B_R}` of Lemma 8.18 (printed p.79): the `α`-th power
+/-- The full powered comparison law `p_G^{B_R}` of Lemma 8.13: the `α`-th power
 of the symmetric Gaussian mixture `∫ [φ_σ(y - φ(z)) + φ_σ(y + φ(z))] ν(dz)`, `φ_σ` the density of
 `N(0, σ²I/n)`, restricted to the ball `B_R` and normalized. -/
 def comparisonBallLaw (ν : Measure Z) [IsProbabilityMeasure ν]
@@ -985,7 +985,7 @@ theorem comparisonBallLaw_le (hn : 0 < n) (ν : Measure Z) [IsProbabilityMeasure
     _ = (ENNReal.ofReal (1 - Real.exp (-n)))⁻¹ * (Zs⁻¹ * ∫⁻ y in A, f y) := by
         rw [ENNReal.mul_inv (Or.inl hc0) (Or.inl ENNReal.ofReal_ne_top), mul_assoc]
 
-/-- The rounding kernel (8.34) at scale `M`: independent labels with
+/-- The rounding kernel (8.27) at scale `M`: independent labels with
 `Pr(x̂ᵢ = 1 | y) = (1 + clip(√n yᵢ/M))/2`. -/
 def roundingKernel (M : ℝ) (y : EuclideanSpace ℝ (Fin n)) : Measure (Fin n → Bool) :=
   ballRoundingLaw M (fun i => Real.sqrt n * y i)
@@ -1032,7 +1032,7 @@ theorem measurable_roundingKernel (M : ℝ) : Measurable (roundingKernel (n := n
   apply Continuous.subtype_mk
   fun_prop
 
-/-- Drawing `y ~ p` and rounding it with the kernel (8.34). -/
+/-- Drawing `y ~ p` and rounding it with the kernel (8.27). -/
 def roundedLaw (p : Measure (EuclideanSpace ℝ (Fin n))) (M : ℝ) : Measure (Fin n → Bool) :=
   p.bind (roundingKernel M)
 
@@ -1043,7 +1043,7 @@ theorem roundedLaw_apply (p : Measure (EuclideanSpace ℝ (Fin n))) (M : ℝ)
   Measure.bind_apply hS (measurable_roundingKernel M).aemeasurable
 
 /-- Rounding preserves event domination: if `p̄ ≤ K p` on events, the rounded laws satisfy the
-same bound (used for term 2 of (A.62)). -/
+same bound (used for term 2 of (E62)). -/
 theorem roundedLaw_le_of_dominated (p q : Measure (EuclideanSpace ℝ (Fin n))) (K : ℝ≥0∞)
     (hdom : ∀ A, MeasurableSet A → p A ≤ K * q A) (M : ℝ) (S : Set (Fin n → Bool))
     (hS : MeasurableSet S) : roundedLaw p M S ≤ K * roundedLaw q M S := by
@@ -1106,7 +1106,7 @@ private theorem exp_neg_nine_le (n : ℕ) (hn : 0 < n) : Real.exp (-9 * n) ≤ 1
     div_le_div_iff₀ (Real.exp_pos _) (by norm_num)]
   linarith
 
-/-- The factor `A_σ` of Lemma 4.2 in the proof of Lemma 8.18 (`θ = α`, `β = e^{-9n}`) is at most
+/-- The factor `A_σ` of Lemma 4.2 in the proof of Lemma 8.13 (`θ = α`, `β = e^{-9n}`) is at most
 two for every `n ≥ 1`, once `4 max{1, σ/√α} ≤ R` and `2R/σ² ≤ 9/2`. -/
 private theorem Asigma_paper_le_two (α σ R : ℝ) (n : ℕ) (hn : 0 < n) (hα0 : 0 < α)
     (hα1 : α ≤ 1) (hσ : 0 < σ) (hRthr : 4 * max 1 (σ / Real.sqrt α) ≤ R)
@@ -1149,9 +1149,9 @@ private theorem Asigma_paper_le_two (α σ R : ℝ) (n : ℕ) (hn : 0 < n) (hα0
     _ ≤ (2 : ℝ) ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le (by norm_num) hα1
     _ = 2 := Real.rpow_one 2
 
-/-- **Lemma 8.18** (utility of the full powered distribution, printed p.79): if the randomly signed
+/-- **Lemma 8.13** (utility of the full powered distribution): if the randomly signed
 unit decoder has absolute correlation at least `√b/4` with `v* = x*/√n` except on a latent set of
-mass `e^{-9n}`, then rounding a draw from `p_G^{B_R}` with the kernel (8.34) at scale
+mass `e^{-9n}`, then rounding a draw from `p_G^{B_R}` with the kernel (8.27) at scale
 `M = 16R²/t_b` gives overlap below `a* = t_b/(32M)` with probability at most
 `(e^{-n} + 4e^{-αnb/(128σ²)})/(1 - e^{-n}) + e^{-n t_b²/(2048M²)}`. -/
 theorem lemma8_18 (hn : 0 < n) (ν : Measure Z) [IsProbabilityMeasure ν]
@@ -1270,7 +1270,7 @@ theorem lemma8_18 (hn : 0 < n) (ν : Measure Z) [IsProbabilityMeasure ν]
   refine (ENNReal.toReal_le_of_le_ofReal (by positivity) hround).trans_eq ?_
   rw [div_eq_inv_mul]
 
-/-- Lemma 8.18 in the form `C_u e^{-c_u n}`, with `C_u = 11` and
+/-- Lemma 8.13 in the form `C_u e^{-c_u n}`, with `C_u = 11` and
 `c_u = min{1, αb/(128σ²), t_b²/(2048M²)}`. -/
 theorem lemma8_18_exponential (hn : 0 < n) (ν : Measure Z) [IsProbabilityMeasure ν]
     (φ : Z → EuclideanSpace ℝ (Fin n)) (hφ : Measurable φ) (hφ1 : ∀ z, ‖φ z‖ = 1)
@@ -1340,12 +1340,12 @@ open KS1694Rounding KS1694BallRounding PurePrivacy1694.KSParams
 variable {n : ℕ} {Z : Type*} [MeasurableSpace Z]
 variable {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
 
-/-- The rate `c_u = min{1, αb/(128σ²), t_b²/(2048M²)}` of Lemma 8.18 for the public parameters. -/
+/-- The rate `c_u = min{1, αb/(128σ²), t_b²/(2048M²)}` of Lemma 8.13 for the public parameters. -/
 def utilityRate (prm : KSPublicParams d γ ε K L η RIPConst) : ℝ :=
   min 1 (min ((prm.α : ℝ) * prm.b / (128 * (prm.σ : ℝ) ^ 2))
     ((prm.tb : ℝ) ^ 2 / (2048 * (prm.M : ℝ) ^ 2)))
 
-/-- The utility rate of Lemma 8.18 is positive. -/
+/-- The utility rate of Lemma 8.13 is positive. -/
 theorem utilityRate_pos (prm : KSPublicParams d γ ε K L η RIPConst) : 0 < utilityRate prm := by
   unfold utilityRate
   have hα : (0 : ℝ) < prm.α := by exact_mod_cast prm.α_pos
@@ -1366,7 +1366,7 @@ theorem params_R_pos (prm : KSPublicParams d γ ε K L η RIPConst) : (0 : ℝ) 
   have := prm.four_le_R
   exact_mod_cast (by omega : 0 < prm.R)
 
-/-- **Lemma 8.18 with the public parameters of (A.16)–(A.21)**: overlap below `a_*` with
+/-- **Lemma 8.13 with the public parameters of (E16)–(E21)**: overlap below `a_*` with
 probability at most `11 e^{-c_u n}`. -/
 theorem lemma8_18_params (prm : KSPublicParams d γ ε K L η RIPConst) (hn : 0 < n)
     (ν : Measure Z) [IsProbabilityMeasure ν] (φ : Z → EuclideanSpace ℝ (Fin n))
@@ -1402,9 +1402,9 @@ theorem lemma8_18_params (prm : KSPublicParams d γ ε K L η RIPConst) (hn : 0 
   exact lemma8_18_exponential hn ν φ hφ hφ1 x hx prm.b hb Bg hBm hBc hsig prm.α prm.σ prm.R
     prm.tb prm.M hα0 hα1 hσ (params_R_pos prm) prm.norm_threshold hscale htb prm.tb_le_sqrt_b hM
 
-/-- Term 2 of (A.62): if the comparison law `p̄_{G,T}` is dominated on events by
-`e^ξ 2^{1-α} (1+θ_n)^α p_G^{B_R}` (the cached-density comparison (A.42) with Lemmas 8.16 and
-8.17), then its rounded failure probability is at most `2e^{2ξ} · 11 e^{-c_u n}` for `n ≥ n₀`. -/
+/-- Term 2 of (E62): if the comparison law `p̄_{G,T}` is dominated on events by
+`e^ξ 2^{1-α} (1+θ_n)^α p_G^{B_R}` (the cached-density comparison (E42) with Lemmas 8.11 and
+8.12), then its rounded failure probability is at most `2e^{2ξ} · 11 e^{-c_u n}` for `n ≥ n₀`. -/
 theorem a62_term2 (prm : KSPublicParams d γ ε K L η RIPConst) (hn : prm.n0 ≤ n)
     (ν : Measure Z) [IsProbabilityMeasure ν] (φ : Z → EuclideanSpace ℝ (Fin n))
     (hφ : Measurable φ) (hφ1 : ∀ z, ‖φ z‖ = 1) (x : Fin n → ℝ) (hx : ∀ i, x i = 1 ∨ x i = -1)
@@ -1441,7 +1441,7 @@ theorem a62_term2 (prm : KSPublicParams d γ ε K L η RIPConst) (hn : prm.n0 �
     _ ≤ c * (11 * Real.exp (-utilityRate prm * n)) := mul_le_mul_of_nonneg_left h18 hc0
     _ ≤ _ := mul_le_mul_of_nonneg_right henvel (by positivity)
 
-/-- Term 3 of (A.62), from (A.51)–(A.52): with `τ = e^{-10n}` and the exact repair weight
+/-- Term 3 of (E62), from (E51)–(E52): with `τ = e^{-10n}` and the exact repair weight
 `λ_n = 2ⁿa_n/(e^{ε_p} - 1 + 2ⁿa_n)`, `a_n = (1 + e^{ε_a})τ`, the inner repair loss satisfies
 `λ_n + (1-λ_n)τ ≤ C_ε̄ e^{-(10 - log 2)n}` with `C_ε̄ = 1 + (1 + e^{ε_a})/(e^{ε_p} - 1)`. -/
 theorem a62_inner_loss (n : ℕ) (εa εp : ℝ) (hεp : 0 < εp) :
@@ -1485,13 +1485,13 @@ theorem a62_inner_loss (n : ℕ) (εa εp : ℝ) (hεp : 0 < εp) :
   calc lam + (1 - lam) * τ ≤ (1 + Real.exp εa) / (Real.exp εp - 1) * E + E := add_le_add hlamle h2
     _ = _ := by ring
 
-/-- The outer domination constant `R_{2,n} = (1-λ_n)K_n + λ_n + (1-λ_n)τ_n^in 2ⁿ` of (A.55), with
+/-- The outer domination constant `R_{2,n} = (1-λ_n)K_n + λ_n + (1-λ_n)τ_n^in 2ⁿ` of (E55), with
 `K_n = 4e^{b_σ n + 2ξ}` and `τ_n^in = e^{-10n}`. -/
 def outerConstant (prm : KSPublicParams d γ ε K L η RIPConst) (n : ℕ) (lam : ℝ) : ℝ :=
   (1 - lam) * (4 * Real.exp (prm.bσ * n + 2 * prm.ξ)) +
     (lam + (1 - lam) * Real.exp (-10 * n) * 2 ^ n)
 
-/-- (A.56): `1 ≤ R_{2,n} ≤ 5e^{b_σ n + 2ξ}` for every repair weight `λ_n ∈ [0, 1]`. -/
+/-- (E56): `1 ≤ R_{2,n} ≤ 5e^{b_σ n + 2ξ}` for every repair weight `λ_n ∈ [0, 1]`. -/
 theorem outerConstant_bounds (prm : KSPublicParams d γ ε K L η RIPConst) (n : ℕ) (lam : ℝ)
     (h0 : 0 ≤ lam) (h1 : lam ≤ 1) :
     1 ≤ outerConstant prm n lam ∧
@@ -1508,8 +1508,8 @@ theorem outerConstant_bounds (prm : KSPublicParams d γ ε K L η RIPConst) (n :
   · nlinarith [mul_nonneg h0 hτ, mul_nonneg h0 (by linarith : (0 : ℝ) ≤ 4 * Real.exp
       (prm.bσ * n + 2 * prm.ξ) - 1)]
 
-/-- Term 4 of (A.62): with depth `d̃ ≥ hn/(8Δ)` (Lemma A.25 on the useful event), the extension
-mixture (A.57) loses at most `R_{2,n} e^{-s d̃} ≤ 5e^{2ξ} e^{-3shn/(32Δ)}`. -/
+/-- Term 4 of (E62): with depth `d̃ ≥ hn/(8Δ)` (Lemma A25 on the useful event), the extension
+mixture (E57) loses at most `R_{2,n} e^{-s d̃} ≤ 5e^{2ξ} e^{-3shn/(32Δ)}`. -/
 theorem a62_extension_loss (prm : KSPublicParams d γ ε K L η RIPConst) (n : ℕ) (lam : ℝ)
     (h0 : 0 ≤ lam) (h1 : lam ≤ 1) (dtil : ℝ) (hdepth : (prm.h : ℝ) * n / (8 * prm.Δ) ≤ dtil) :
     1 - PurePrivacy1694Utility.mixingWeight (outerConstant prm n lam) prm.s dtil ≤
@@ -1541,32 +1541,32 @@ theorem a62_extension_loss (prm : KSPublicParams d γ ε K L η RIPConst) (n : �
         have := mul_le_mul_of_nonneg_right hrate hn0
         linarith
 
-/-- **The utility count (A.62)** of the proof of Proposition A.23 (printed p.251): if a graph
+/-- **The utility count (E62)** of the proof of Proposition A23: if a graph
 outside the useful event has probability at most `C_g e^{-c_g n}` and, on useful graphs, the stage
-failure probabilities satisfy the paper's mixture identities, the simulation bound of Lemma A.35,
-the depth bound of Lemma A.25, the inner TV bound (A.52) and term 2, then for all large `n` the
+failure probabilities satisfy the paper's mixture identities, the simulation bound of Lemma A35,
+the depth bound of Lemma A25, the inner TV bound (E52) and term 2, then for all large `n` the
 final failure probability is at most `e^{-c₁ n}`, with `c₁` depending only on the parameters. -/
 theorem a62_utility_count (prm : KSPublicParams d γ ε K L η RIPConst) (Cg cg : ℝ)
     (hCg : 0 ≤ Cg) (hcg : 0 < cg) :
     ∃ c₁ : ℝ, 0 < c₁ ∧ ∃ n₁ : ℕ, prm.n0 ≤ n₁ ∧ ∀ n : ℕ, n₁ ≤ n →
       ∀ (fail pBad fQ uQ fFin f0 f'' uRef f' fBar lam dtil : ℝ),
-        -- (A.62) term 1: the useful-graph event (A.29) of Lemma A.25
+        -- (E62) term 1: the useful-graph event (E29) of Lemma A25
         pBad ≤ Cg * Real.exp (-cg * n) →
         fail ≤ pBad + fQ →
-        -- (A.60): `Q_G = (1 - λ_fin) P_fin + λ_fin U`
+        -- (E60): `Q_G = (1 - λ_fin) P_fin + λ_fin U`
         0 ≤ fFin → 0 ≤ uQ → uQ ≤ 1 →
         fQ = (1 - KS.repairWeight n prm.q0) * fFin + KS.repairWeight n prm.q0 * uQ →
-        -- Lemma A.35: `‖P_fin − P^0‖_TV ≤ 2^{-30n}`
+        -- Lemma A35: `‖P_fin − P^0‖_TV ≤ 2^{-30n}`
         fFin ≤ f0 + KS.simulationTolerance n →
-        -- (A.58): canonicalization preserves absolute overlap
+        -- (E58): canonicalization preserves absolute overlap
         f0 ≤ f'' →
-        -- (A.57): `P'' = (1 - v_n(d̃)) U_{2,n} + v_n(d̃) P'`, with `R_{2,n}` from (A.55)
+        -- (E57): `P'' = (1 - v_n(d̃)) U_{2,n} + v_n(d̃) P'`, with `R_{2,n}` from (E55)
         0 ≤ lam → lam ≤ 1 → 0 ≤ uRef → uRef ≤ 1 → 0 ≤ f' →
         f'' = (1 - PurePrivacy1694Utility.mixingWeight (outerConstant prm n lam) prm.s dtil) *
             uRef + PurePrivacy1694Utility.mixingWeight (outerConstant prm n lam) prm.s dtil * f' →
-        -- Lemma A.25 (A.28) on the useful event: `d̃(G) ≥ hn/(8Δ)`
+        -- Lemma A25 (E28) on the useful event: `d̃(G) ≥ hn/(8Δ)`
         (prm.h : ℝ) * n / (8 * prm.Δ) ≤ dtil →
-        -- (A.51)–(A.52): the inner repair weight and `‖P' − P̄‖_TV ≤ λ_n + (1-λ_n)τ_n^in`
+        -- (E51)–(E52): the inner repair weight and `‖P' − P̄‖_TV ≤ λ_n + (1-λ_n)τ_n^in`
         lam = KS.FiniteRepair.repairWeight (2 ^ n) prm.εa prm.εp (Real.exp (-10 * n)) →
         f' ≤ fBar + (lam + (1 - lam) * Real.exp (-10 * n)) →
         -- term 2 (`a62_term2`)
@@ -1642,7 +1642,7 @@ open KS1694ActualUsefulGraph
 variable {n : ℕ} {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
 
 /-- A unit eigenvector whose eigenvalue maximizes the Rayleigh quotient has the same absolute
-correlation as the eigenvector `u` of Lemma 8.13, since the top eigenspace is one-dimensional. -/
+correlation as the eigenvector `u` of Lemma 8.8, since the top eigenspace is one-dimensional. -/
 private theorem abs_inner_top_eq {m : ℕ}
     (A : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] EuclideanSpace ℝ (Fin m))
     (z : EuclideanSpace ℝ (Fin m)) (u f v : EuclideanSpace ℝ (Fin n)) (hu : ‖u‖ = 1)
@@ -1700,7 +1700,7 @@ private theorem latentLaw_compl_cube {m : ℕ}
     Measure.restrict_restrict (publicCube_measurableSet m).compl, Set.compl_inter_self,
     Measure.restrict_empty, lintegral_zero_measure, mul_zero]
 
-/-- **Lemma 8.18 for the latent law** (Lemmas 8.12 and 8.13 supply its hypotheses): on a certified
+/-- **Lemma 8.13 for the latent law** (Lemmas 8.7 and 8.8 supply its hypotheses): on a certified
 graph (the hypotheses of `lemma8_12_params`) with a rank-two RIP map, if the top SDP eigenvector
 `w` satisfies `|⟪w, v*⟫| ≥ √(b - ν)` and the decoder `φ` is a measurable unit top eigenvector of
 `A* z` on `B_G`, rounding a draw from `p_G^{B_R}` fails with probability at most `11 e^{-c_u n}`. -/

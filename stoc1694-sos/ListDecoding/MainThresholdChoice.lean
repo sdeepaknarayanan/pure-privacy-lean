@@ -123,7 +123,7 @@ private theorem log_pair_lower {p : Parameters} {n d : ℕ} (hv : p.Valid n d 2)
   exact ⟨hlog4.trans (Real.log_le_log (by norm_num) hA),
     hlog4.trans (Real.log_le_log (by norm_num) hB)⟩
 
-/-- The frozen main threshold gives the two exact block inequalities on the retained input. -/
+/-- The main threshold gives the two exact block inequalities on the retained input. -/
 theorem exists_main_block_choice (C : ℝ) (hC : 0 ≤ C) :
     ∃ K : ℕ, (4 : ℝ) ≤ K ∧ ∀ (p : Parameters) (n d : ℕ), p.Valid n d 2 →
       mainThreshold K p d ≤ n →

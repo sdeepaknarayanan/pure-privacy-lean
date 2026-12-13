@@ -4,17 +4,17 @@ import Solutions.KSLemma8_6Forms
 set_option autoImplicit false
 
 /-!
-# The certificate theorems at fixed Lemma 8.6 parameters
+# The certificate theorems at fixed Lemma 8.22 parameters
 
-Source: STOC 2027 submission 1694, Proposition 8.5 (printed p.67), Lemma 8.11
-(printed p.72), Appendix A.4.1–A.4.2 and Lemma A.25 (printed p.230).
+See Proposition 8.2, Lemma 8.6,
+Appendix A.4 and Lemma A25.
 
 The hypothesis `WalkWitnessAndInertia d γ` of `Solutions/KSMainStatement.lean` is
 existential in its parameters `B, ℓ, t, α_w`. Every theorem proved from it
 (`certificate_probability`, `certificate_event_probability`,
 `lemma8_11_from_lemma8_6`, `rationalCertificate`, `lemmaA25`) therefore hides
 which `t` the certificate matrix `certQ B ℓ k t (certK₀ B t) s₀` uses. The finite
-algorithm of Appendix A.4.1 computes this matrix in exact rational arithmetic,
+algorithm of Appendix A.4 computes this matrix in exact rational arithmetic,
 which needs a rational `t` and a rational shift `s₀`.
 
 This file restates each of these theorems with the suffix `_at`, from the
@@ -22,7 +22,7 @@ parametrized hypothesis `WalkWitnessAndInertiaAt d γ B ℓ t α_w` of
 `Solutions/KSLemma8_6Forms.lean`. The conclusion uses the given `B, ℓ, t`; the
 remaining parameters (`k`, `s₀`, `η`, `K`, `L`) stay existential. The shift is
 rational, `s₀ : ℚ` with `0 < s₀ < α_w/16`, in place of the real `s₀ = α_w/16` of
-`certificate_probability`. The proof of (8.13) only needs `s₀ ≤ α_w/16`: on a
+`certificate_probability`. The proof of (8.3) only needs `s₀ ≤ α_w/16`: on a
 good graph the planted form is at least `α_w/2 - α_w/8 - s₀ ≥ 5α_w/16 ≥ α_w/4`.
 For rational `t` the row bound `certK₀ B t = |t| B + 1 + t² (B + 1)` is rational
 (`certK₀_ratCast`), so every scalar input of the certificate matrix is rational.
@@ -34,7 +34,7 @@ the original statement from the `_at` version through `walkWitnessAndInertia_iff
 and checks that nothing was lost. The original files are unchanged.
 -/
 
-/-! ## Proposition 8.5 at fixed parameters -/
+/-! ## Proposition 8.2 at fixed parameters -/
 
 section CertificateAt
 
@@ -72,7 +72,7 @@ private theorem inter_three_ge' {Ω : Type*} [MeasurableSpace Ω] (μ : Measure 
     probReal_compl_eq_one_sub ((hA.inter hB).inter hC)
   linarith
 
-/-- **Proposition 8.5, equation (8.13), at fixed Lemma 8.6 parameters**: the
+/-- **Proposition 8.2, equation (8.3), at fixed Lemma 8.22 parameters**: the
 certificate matrix `certQ B ℓ k t (certK₀ B t) s₀` at the given `B, ℓ, t` and a
 rational shift `s₀`, which for rational `t` has rational scalar inputs
 (`certK₀ B t = |t| B + 1 + t² (B + 1)` is then rational), has positive index at most
@@ -175,8 +175,8 @@ private theorem inner_normalizedPlanted' (z : Fin n → ℝ) (hz : ∀ i, z i = 
       = (Real.sqrt n)⁻¹ * (Real.sqrt n)⁻¹ * (z i * Q i j * z j) := by ring
     _ = 1 / (n : ℝ) * (z i * Q i j * z j) := by rw [hsq, one_div]
 
-/-- **Proposition 8.5, equation (8.13), in the form of `certificateEvent`, at fixed
-Lemma 8.6 parameters**: the event holds for `certQBits B ℓ k t (certK₀ B t) s₀` at the
+/-- **Proposition 8.2, equation (8.3), in the form of `certificateEvent`, at fixed
+Lemma 8.22 parameters**: the event holds for `certQBits B ℓ k t (certK₀ B t) s₀` at the
 given `B, ℓ, t` and a rational shift `s₀`, which for rational `t` has rational scalar
 inputs (`certK₀ B t = |t| B + 1 + t² (B + 1)` is then rational). -/
 theorem certificate_event_probability_at {d γ : ℝ} (hd : 0 < d) (hγ0 : 0 < γ)
@@ -236,15 +236,15 @@ theorem certificate_event_probability_of_at {d γ : ℝ} (hd : 0 < d) (hγ0 : 0 
 
 end PurePrivacy1694.KSCert
 
-/-! ## Lemma 8.11 at fixed parameters -/
+/-! ## Lemma 8.6 at fixed parameters -/
 
 namespace KS1694ActualUsefulGraph
 
 open scoped Matrix RealInnerProductSpace
 open PurePrivacy1694KSScoreSensitivity KS1694SDPGeometry KS1694SDPExistence
 
-/-- **Lemma 8.11 from Lemma 8.6, at fixed Lemma 8.6 parameters**: the useful-graph event
-of Lemma 8.11 holds for the certificate matrix `certQBits B ℓ k t (certK₀ B t) s₀` at
+/-- **Lemma 8.6 from Lemma 8.22, at fixed Lemma 8.22 parameters**: the useful-graph event
+of Lemma 8.6 holds for the certificate matrix `certQBits B ℓ k t (certK₀ B t) s₀` at
 the given `B, ℓ, t`, with `K₀ = certK₀ B t` fixed and a rational shift `s₀`, so that for
 rational `t` the matrix has rational scalar inputs (`certK₀ B t = |t| B + 1 + t² (B + 1)`
 is then rational). -/
@@ -355,7 +355,7 @@ end KS1694ActualUsefulGraph
 
 end CertificateAt
 
-/-! ## Rational certificate and Lemma A.25 at fixed parameters -/
+/-! ## Rational certificate and Lemma A25 at fixed parameters -/
 
 section GlueAt
 
@@ -365,7 +365,7 @@ open PurePrivacy1694KSScoreSensitivity PurePrivacy1694KSCertifiedDepth KS1694Act
 
 namespace PurePrivacy1694.KSGlue
 
-/-- **Proposition 8.5 with rational bounds (A.4.1–A.4.2), at fixed Lemma 8.6
+/-- **Proposition 8.2 with rational bounds (A.4), at fixed Lemma 8.22
 parameters**: the certificate matrix `certQBits B ℓ k t (certK₀ B t) s₀` at the given
 `B, ℓ, t` and a rational shift `s₀`, which for rational `t` has rational scalar inputs
 (`certK₀ B t = |t| B + 1 + t² (B + 1)` is then rational), has rational row bound `K`,
@@ -437,7 +437,7 @@ theorem rationalCertificate_of_at {d γ : ℝ} (hd : 0 < d) (hγ0 : 0 < γ) (hγ
     rationalCertificate_at hd hγ0 hγ1 B ℓ t αw hℓ ht1 ht2 hαw h
   exact ⟨B, ℓ, k, t, s₀, K, L, η, hk, hη, hηK, hL, hrow, hedge, hcert⟩
 
-/-- **Lemma A.25 for the actual certificate, at fixed Lemma 8.6 parameters**: all four
+/-- **Lemma A25 for the actual certificate, at fixed Lemma 8.22 parameters**: all four
 assertions of `lemmaA25` hold for the certificate matrix `certQ B ℓ k t (certK₀ B t) s₀`
 at the given `B, ℓ, t`, with a rational shift `s₀` and rational bounds `K, L, η`, so that
 for rational `t` the matrix has rational scalar inputs (`certK₀ B t = |t| B + 1 +

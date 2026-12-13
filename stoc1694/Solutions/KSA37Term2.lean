@@ -4,37 +4,37 @@ import Solutions.KSA37UtilityRat
 set_option autoImplicit false
 
 /-!
-# Term 2 of (A.62): the comparison family of Algorithm A.37 on useful graphs
+# Term 2 of (E62): the comparison family of Algorithm A37 on useful graphs
 
-Source: STOC 2027 submission 1694, the proof of Proposition A.23 and Theorem 8.1 (printed
-pp.250–251), the paragraph from "On that event, Lemma A.26 preserves the latent-tail and
-planted-signal bounds used in Lemma 8.18" to "Therefore, `P_G` has failure probability at most
-`2e^{2ξ} C_u e^{-c_u n}`", which is term 2 of (A.62); the cached-density comparison (A.42) of
-Lemma A.29 (printed p.239), the phase comparison (8.46) (Lemma 8.17), the localization comparison
-(8.45) (Lemma 8.16) and Lemma 8.18 (printed pp.77–79).
+See Appendix A.4 and the proof of Theorem 1.1. Rational localization (A26)
+preserves the latent-tail and planted-signal estimates used by Lemma 8.13.
+The failure probability of `P_G` is then at most `2e^{2ξ} C_u e^{-c_u n}`,
+which gives term 2 of (E62). The proof combines the cached-density
+comparison (E42) of A29, the phase comparison (8.39) of Lemma 8.12,
+the localization comparison (8.38) of Lemma 8.11 and Lemma 8.13.
 
 1. **One graph, one RIP sketch** (`term2_sketch`). For a certified graph `G`, an RIP sketch `T`
    and valid, localized component data `D G T` whose chart has planted signal `√b/4` on the
-   rational ball `B̂` of Lemma A.26, the rounded comparison law of `p̄_{G,T}`
-   (`pbarMeasure`, the density `pbarSym` of `KSField` on `ℬ_R`, rounded with the kernel (A.46))
+   rational ball `B̂` of Lemma A26, the rounded comparison law of `p̄_{G,T}`
+   (`pbarMeasure`, the density `pbarSym` of `KSField` on `ℬ_R`, rounded with the kernel (E46))
    gives absolute overlap below `a_*` with probability at most `2e^{2ξ} · 11 e^{-c_u n}`.
-   The chain is pointwise on `ℬ_R` (`pbarSym_le_full`): (A.42) at `e^{ξ/8}`
-   (`pbarSym_symDensity`), Lemma 8.17 (`lemma8_17_density`), Lemma 8.16 (`lemma8_16`), and the
+   The chain is pointwise on `ℬ_R` (`pbarSym_le_full`): (E42) at `e^{ξ/8}`
+   (`pbarSym_symDensity`), Lemma 8.12 (`lemma8_17_density`), Lemma 8.11 (`lemma8_16`), and the
    identification of `KSCompare.fullDensity` with the density of
    `KSUtility.comparisonBallLaw` for the latent Gibbs law (`fullDensity_eq_gibbs`,
-   `comparisonBallLaw_eq`). Then `KSUtility.a62_term2` (Lemma 8.18 with
+   `comparisonBallLaw_eq`). Then `KSUtility.a62_term2` (Lemma 8.13 with
    `e^ξ 2^{1−α}(1+θ_n)^α ≤ 2e^{2ξ}`, `utility_envelope`) applies with the latent tail
    `≤ e^{-9n}` of `ComponentData.Localized` and the decoder `φ = u` on `B̂` (any fixed unit
    vector off `B̂`).
 2. **The comparison family** (`hterm2_graph`, `hterm2_useful`). Averaging over the RIP law of
    the sketches with `KSField.Pbar_eq_density` gives term 2 for `P̄_G = Pbar …` on every
-   certified graph with the planted-signal input, and, on the useful event (A.29), the
+   certified graph with the planted-signal input, and, on the useful event (E29), the
    hypothesis `hterm2` of `KSA37.A37UtilityClause` verbatim. The symmetrization is on labels;
    the failure event is invariant under the label flip, and `Pbar_eq_density` already writes
    `P̄_G` through the symmetric density `p̄_{G,T}`.
-3. **Utility with (A.50) and term 2 discharged** (`certified_of_useful`,
+3. **Utility with (E50) and term 2 discharged** (`certified_of_useful`,
    `A37UtilityClause_closed`, `a37Law_utility_rat_closed`, `a37Law_utility_rat_closed_LV07`).
-   Useful graphs are certified (Lemma A.24 with the gap `2h` and `numericalDepth_deep_margin`),
+   Useful graphs are certified (Lemma A24 with the gap `2h` and `numericalDepth_deep_margin`),
    `hTVin` is `KSField.hTVin_A50`, and `hterm2` is item 2.
 
 ## Remaining hypotheses (all in `A37UtilityClosed`)
@@ -44,23 +44,23 @@ Lemma A.29 (printed p.239), the phase comparison (8.46) (Lemma 8.17), the locali
 * Public-parameter facts: `FieldParams`, `WalkParams`, `Term2Params` (the inputs carry
   `α, R, σ, M` of `prm`), `ParamsMatch`, `0 < C_σ`, `Z0` compact of positive volume
   (`Z0 = publicCube m`: `KS1694Latent.publicCube_compact`, `KSLocal.publicCube_volume_pos`).
-* Oracle specifications: `A28Spec` (Lemma A.28), `A24Spec` (Lemma A.24), `A35Holds`
+* Oracle specifications: `A28Spec` (Lemma A28), `A24Spec` (Lemma A24), `A35Holds`
   (`KSA37.dyadicFinite_A35` for `dyadicFinite`).
 * RIP probability `1 − e^{-12n}` (`KSField.rip_prob_of_RandomSignRIP`).
-* Component data, for certified `G` and RIP `T`: `Valid` (Lemmas 8.13, A.26), `Localized`
+* Component data, for certified `G` and RIP `T`: `Valid` (Lemmas 8.8, A26), `Localized`
   (`ComponentData.localized_of_lemmaA26` from `KSLocal.lemmaA26_params`); for useful `G` and
   RIP `T`: the planted signal `|⟪u(z), v*⟫| ≥ √b/4` on `B̂` (`KSEigen.lemma8_13_signal` on
-  the ball of Lemma A.26, with `|⟪w_G, v*⟫| ≥ √(b−ν)` from the useful event, first step of
-  (8.28), and `prm.signal_margin`).
+  the ball of Lemma A26, with `|⟪w_G, v*⟫| ≥ √(b−ν)` from the useful event, first step of
+  (8.21), and `prm.signal_margin`).
 
 ## Deviations from the paper
 
 * As recorded in `KSA37Utility`, term 2 is stated for the comparison family `P̄_G` (the paper
-  writes `P_G`); (A.42) controls `P̄_G`.
-* The comparison (A.42) is used at `e^{ξ/8}` (proved in `KSField`) and weakened to `e^{ξ}`
+  writes `P_G`); (E42) controls `P̄_G`.
+* The comparison (E42) is used at `e^{ξ/8}` (proved in `KSField`) and weakened to `e^{ξ}`
   in the constant `e^{ξ}2^{1−α}(1+θ_n)^α` of `a62_term2`.
 * The decoder of the full powered law is any measurable unit vector field equal to `u` on
-  `B̂`. Lemma 8.16 holds for every such decoder, so the bound does not depend on the
+  `B̂`. Lemma 8.11 holds for every such decoder, so the bound does not depend on the
   tie-breaking of the top eigenvector off `B̂`.
 -/
 
@@ -134,7 +134,7 @@ private lemma fullDensity_eq_gibbs (μ : Measure (E n)) (ν : Measure (E m)) (s 
   rw [e, normalizedValue_smul μ _ hc0 hct]
   rfl
 
-/-- The comparison law `p_G^{B_R}` of Lemma 8.18 is a density measure on `ℬ_R`. -/
+/-- The comparison law `p_G^{B_R}` of Lemma 8.13 is a density measure on `ℬ_R`. -/
 private lemma comparisonBallLaw_eq (ν : Measure (E m)) [IsProbabilityMeasure ν]
     (φ : E m → E n) (hφ1 : ∀ z, ‖φ z‖ = 1) (α σ R : ℝ) (hα : 0 ≤ α) (hR : 0 < R) :
     (KSUtility.comparisonBallLaw ν φ hφ1 α σ R hα hR : Measure (E n)) =
@@ -144,7 +144,7 @@ private lemma comparisonBallLaw_eq (ν : Measure (E m)) [IsProbabilityMeasure ν
   unfold KSUtility.comparisonBallLaw poweredGaussianLaw
   exact normalizedDensity_eq_withDensity _ _ _ _
 
-/-- The rounding kernel (8.34) of Lemma 8.18 is the algorithm's rounding kernel (A.46). -/
+/-- The rounding kernel (8.27) of Lemma 8.13 is the algorithm's rounding kernel (E46). -/
 private lemma roundingKernel_eq {M : ℝ} (hM : 0 < M) :
     (KSUtility.roundingKernel (n := n) M) = fun y => KSWalkSim.roundKernel M y := by
   funext y
@@ -158,7 +158,7 @@ private lemma roundingKernel_eq {M : ℝ} (hM : 0 < M) :
   have := hM.ne'
   field_simp
 
-/-- The failure event of Lemma 8.18 is the failure event of Theorem 8.1. -/
+/-- The failure event of Lemma 8.13 is the failure event of Theorem 1.1. -/
 private lemma overlap_set_eq (x : KSMain.Label n) (c : ℝ) :
     {ω : Fin n → Bool | |KS1694Rounding.overlap (fun i => KSMain.sign (x i)) ω| < c} =
       {ω | KSMain.absOverlap ω x < c} := by
@@ -192,7 +192,7 @@ private lemma gibbs_compl_eq' {Z0 B : Set (E m)} (hZ0 : MeasurableSet Z0) (hB : 
     tauto
   rw [hset]
 
-/-- The latent tail of Lemma A.26 for the Gibbs law: `μ_G(B̂ᶜ) ≤ e^{-9n}`. -/
+/-- The latent tail of Lemma A26 for the Gibbs law: `μ_G(B̂ᶜ) ≤ e^{-9n}`. -/
 private lemma gibbs_tail_le {D : ComponentData m n} {Z0 : Set (E m)} {β : ℝ}
     (hL : D.Localized Z0 β) (hZ0 : MeasurableSet Z0)
     (h0 : densityNormalizer (volume.restrict Z0)
@@ -233,7 +233,7 @@ private lemma ripLaw_ae' {Sk : Type} [Fintype Sk] [Nonempty Sk] [MeasurableSpace
     obtain ⟨T, hT⟩ := hex
     exact h ⟨T, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hT⟩⟩
 
-/-- The (A.50) RIP bound `P(rip) ≥ 1 - e^{-12n}` with `n ≥ 1` gives an RIP sketch. -/
+/-- The (E50) RIP bound `P(rip) ≥ 1 - e^{-12n}` with `n ≥ 1` gives an RIP sketch. -/
 private lemma exists_rip_of_prob' {Sk : Type} [Fintype Sk] [Nonempty Sk] {rip : Sk → Prop}
     (hn : 1 ≤ n)
     (hrip : 1 - Real.exp (-12 * n) ≤ KSMain.eventProb (KSA37.sketchLaw Sk) {T | rip T}) :
@@ -270,20 +270,20 @@ end Glue
 
 /-! ## 2. One graph and one RIP sketch -/
 
-/-- **The public parameters of Lemma 8.18 inside the inputs of Algorithm A.37**: the flattening
-power `α` (A.19), the output radius `R` and smoothing scale `σ` (A.20), and the rounding scale
-`M` (A.21) carried by the inputs `I` (and the `σ` of `FieldParams`) are those of `prm`, which
+/-- **The public parameters of Lemma 8.13 inside the inputs of Algorithm A37**: the flattening
+power `α` (E19), the output radius `R` and smoothing scale `σ` (E20), and the rounding scale
+`M` (E21) carried by the inputs `I` (and the `σ` of `FieldParams`) are those of `prm`, which
 holds by construction when `I` is built from `prm`. -/
 structure Term2Params {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
     (prm : KSParams.KSPublicParams d γ ε K L η RIPConst) {n : ℕ} {Sk Tp : Type}
     (I : KSA37.A37Inputs n Sk Tp) (σ : ℝ) : Prop where
-  /-- (A.19): the flattening power. -/
+  /-- (E19): the flattening power. -/
   α_eq : I.α = (prm.α : ℝ)
-  /-- (A.20): the output radius. -/
+  /-- (E20): the output radius. -/
   R_eq : I.R = (prm.R : ℝ)
-  /-- (A.20): the smoothing scale. -/
+  /-- (E20): the smoothing scale. -/
   σ_eq : σ = (prm.σ : ℝ)
-  /-- (A.21): the rounding scale. -/
+  /-- (E21): the rounding scale. -/
   Mr_eq : I.Mr = (prm.M : ℝ)
 
 section Sketch
@@ -293,7 +293,7 @@ open PurePrivacy1694.KSA37
 variable {n : ℕ} {Sk Tp : Type} [Fintype Sk] [Nonempty Sk] [Fintype Tp] [Nonempty Tp]
   (I : A37Inputs n Sk Tp)
 
-/-- **The comparison law `p̄_{G,T}` of Lemma A.29** as a measure: density `pbarSym` on `ℬ_R`
+/-- **The comparison law `p̄_{G,T}` of Lemma A29** as a measure: density `pbarSym` on `ℬ_R`
 (the symmetrization of the averaged cached law `p̄⁺_{G,T}`). -/
 def pbarMeasure (logJ : KSMain.Graph n → Sk → E n → ℝ) (ζ : ℝ) (G : KSMain.Graph n) (T : Sk) :
     Measure (E n) :=
@@ -316,8 +316,8 @@ private lemma measurable_pbarSym (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ �
   unfold pbarSym
   exact (hav.add (hav.comp measurable_neg)).div_const 2
 
-/-- **The pointwise chain of term 2** on `ℬ_R`: (A.42) at `e^{ξ/8}`, Lemma 8.17 (`2^{1−α}`) and
-Lemma 8.16 (`(1+θ_n)^α`) bound `p̄_{G,T}` by the density of the full powered law of the latent
+/-- **The pointwise chain of term 2** on `ℬ_R`: (E42) at `e^{ξ/8}`, Lemma 8.12 (`2^{1−α}`) and
+Lemma 8.11 (`(1+θ_n)^α`) bound `p̄_{G,T}` by the density of the full powered law of the latent
 Gibbs law with any unit decoder `φ = ±u` on `B̂`. -/
 private lemma pbarSym_le_full (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ ϑ Wout : ℝ}
     (D : KSMain.Graph n → Sk → ComponentData m n) (rip : Sk → Prop)
@@ -364,10 +364,10 @@ private lemma pbarSym_le_full (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ �
   have hum : AEMeasurable (D G T).u
       ((volume.restrict Z0).restrict (closedBall (D G T).c (D G T).ρ)) :=
     (hD.contDiff.continuousOn.mono hD.ball_sub).aemeasurable measurableSet_closedBall
-  -- (A.42)
+  -- (E42)
   have h42 := (pbarSym_symDensity I hPre D rip hP hCσ hA28 hG hT hD
     (Measure.restrict_restrict_of_subset hL.ball_sub) hy).1
-  -- Lemma 8.17
+  -- Lemma 8.12
   obtain ⟨_, ⟨hl0, hltop⟩⟩ := component_normalizer (volume.restrict Z0) _ h0 htop
     measurableSet_closedBall hD.unit hκ hα0 htail (by linarith)
     (volume.restrict (closedBall (0 : E n) I.R)) hμ0 hball
@@ -386,7 +386,7 @@ private lemma pbarSym_le_full (hPre : PrekopaMarginal) {m : ℕ} {β σ Cσ ζ �
     (2 : ℝ) ^ (1 - I.α) * locDensity (volume.restrict (closedBall (0 : E n) I.R))
       (volume.restrict Z0) I.α ((n : ℝ) / σ ^ 2) (fun z => (n : ℝ) * β * (D G T).F z)
       (closedBall (D G T).c (D G T).ρ) (D G T).u y at h817
-  -- Lemma 8.16
+  -- Lemma 8.11
   have h816 := (lemma8_16 (volume.restrict Z0) _ hs h0 htop measurableSet_closedBall (D G T).u φ
     hum hD.unit hφ1 hφu n hκ hα0 htail le_rfl hsmall h9
     (volume.restrict (closedBall (0 : E n) I.R)) hμ0 hball y hy).2
@@ -468,10 +468,10 @@ private lemma pbarMeasure_env {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ →
         exact ENNReal.ofReal_mul hc0
     _ ≤ _ := mul_le_mul' le_rfl ENNReal.ofReal_toReal_le
 
-/-- **Term 2 of (A.62) for one certified graph and one RIP sketch**: if the component data
-`D G T` are valid (Lemmas 8.13, A.26) and localized (latent tail `≤ e^{-9n}` outside the rational
+/-- **Term 2 of (E62) for one certified graph and one RIP sketch**: if the component data
+`D G T` are valid (Lemmas 8.8, A26) and localized (latent tail `≤ e^{-9n}` outside the rational
 ball `B̂`), and the chart has planted signal `|⟪u(z), v*⟫| ≥ √b/4` on `B̂`, then rounding a draw
-from `p̄_{G,T}` with the kernel (A.46) gives absolute overlap below `a_*` with probability at most
+from `p̄_{G,T}` with the kernel (E46) gives absolute overlap below `a_*` with probability at most
 `2e^{2ξ} · 11 e^{-c_u n}`. -/
 theorem term2_sketch {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
     (prm : KSParams.KSPublicParams d γ ε K L η RIPConst) (hn : prm.n0 ≤ n)
@@ -512,7 +512,7 @@ theorem term2_sketch {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → 
     fun z hz => Or.inl (hφin z hz)
   have henv := pbarMeasure_env I prm hPre D rip hP hT2 hξ hCσ hA28 hZc hG hT hD hL φ hφ1 hφu
     h0 htop
-  -- Lemma 8.18 for the latent Gibbs law
+  -- Lemma 8.13 for the latent Gibbs law
   have hBc := gibbs_tail_le hL hZc.measurableSet h0 htop
   have hsigB : ∀ z ∈ closedBall (D G T).c (D G T).ρ, Real.sqrt (prm.b : ℝ) / 4 ≤
       |⟪φ z, KS1694Rounding.normalizedPlanted (fun i => KSMain.sign (x i))⟫| := by
@@ -539,7 +539,7 @@ theorem term2_sketch {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → 
 
 /-! ## 3. The comparison family `P̄_G` -/
 
-/-- **Term 2 of (A.62) for the comparison family on one certified graph**: if every RIP sketch
+/-- **Term 2 of (E62) for the comparison family on one certified graph**: if every RIP sketch
 has valid, localized component data with planted signal `√b/4` on the rational ball, then
 `P̄_G = Pbar …` (the rounded comparison laws averaged over the RIP law of the sketches,
 symmetrized on labels) gives absolute overlap below `a_*` with probability at most
@@ -614,7 +614,7 @@ theorem hterm2_graph {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → 
   exact ENNReal.toReal_le_of_le_ofReal hb0 hout
 
 /-- **The hypothesis `hterm2` of `KSA37.A37UtilityClause`** for the comparison family
-`Pbar I (logJOf β σ C_σ D) ζ rip`: on the useful event (A.29), provided useful graphs are
+`Pbar I (logJOf β σ C_σ D) ζ rip`: on the useful event (E29), provided useful graphs are
 certified (`certified_of_useful`) and the planted-signal input holds on the rational balls. -/
 theorem hterm2_useful {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
     (prm : KSParams.KSPublicParams d γ ε K L η RIPConst) (hn : prm.n0 ≤ n)
@@ -640,7 +640,7 @@ theorem hterm2_useful {d γ ε : ℝ} {K L η : ℚ} {RIPConst : ℚ → ℕ →
 
 end Sketch
 
-/-! ## 4. Utility of Algorithm A.37 with (A.50) and term 2 discharged -/
+/-! ## 4. Utility of Algorithm A37 with (E50) and term 2 discharged -/
 
 section Closure
 
@@ -649,9 +649,9 @@ open PurePrivacy1694.KSA37 PurePrivacy1694KSCertifiedDepth KS1694ActualUsefulGra
 
 variable {d γ ε : ℝ}
 
-/-- **Useful graphs are certified**: on the useful event (A.29), the gap `V − W ≥ 2h` of the
-exact optima and the Lemma A.24 tolerance give the depth `d̃(G) ≥ hn/(8Δ) > 0` of (A.28), for
-every input of Algorithm A.37 built from `prm` and `n ≥ n₀`. -/
+/-- **Useful graphs are certified**: on the useful event (E29), the gap `V − W ≥ 2h` of the
+exact optima and the Lemma A24 tolerance give the depth `d̃(G) ≥ hn/(8Δ) > 0` of (E28), for
+every input of Algorithm A37 built from `prm` and `n ≥ n₀`. -/
 theorem certified_of_useful {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
     (prm : KSParams.KSPublicParams d γ ε K L η RIPConst) (B ℓ k : ℕ) (t s₀ : ℝ) {n : ℕ}
     (hn : prm.n0 ≤ n) {Sk Tp : Type} {I : A37Inputs n Sk Tp} (hm : ParamsMatch prm I)
@@ -681,11 +681,11 @@ theorem certified_of_useful {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
   have hnq : (0 : ℚ) < n := by exact_mod_cast hn0
   exact lt_of_lt_of_le (div_pos (mul_pos hh hnq) (mul_pos (by norm_num) hΔ)) hdQ
 
-/-- **The utility clause of Theorem 8.1 for Algorithm A.37 with (A.50) and term 2 of (A.62)
+/-- **The utility clause of Theorem 1.1 for Algorithm A37 with (E50) and term 2 of (E62)
 discharged**: as `KSA37.A37UtilityClause`, with the comparison family fixed to
 `Pbar I (logJOf β σ C_σ D) ζ rip` and its two hypotheses replaced by the public-parameter facts
 (`FieldParams`, `WalkParams`, `Term2Params`, `0 < C_σ`, `Z0` compact of positive volume), the
-Lemma A.28 specification, the component-data hypotheses (`Valid`, `Localized` on certified
+Lemma A28 specification, the component-data hypotheses (`Valid`, `Localized` on certified
 graphs and RIP sketches, planted signal on useful graphs and RIP sketches) and the RIP
 probability. -/
 def A37UtilityClosed {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
@@ -716,7 +716,7 @@ def A37UtilityClosed {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
         KSMain.eventProb ((KSMain.sbmLaw d γ x).bind (F.a37Law cutoff prm.q0))
           {y | (prm.aStar : ℝ) ≤ KSMain.absOverlap y x}
 
-/-- **`A37UtilityClause` with `hTVin` and `hterm2` discharged**: (A.50) by
+/-- **`A37UtilityClause` with `hTVin` and `hterm2` discharged**: (E50) by
 `KSField.hTVin_A50` and term 2 by `hterm2_useful`, useful graphs being certified by
 `certified_of_useful`. -/
 theorem A37UtilityClause_closed {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
@@ -734,7 +734,7 @@ theorem A37UtilityClause_closed {K L η : ℚ} {RIPConst : ℚ → ℕ → Prop}
     (hterm2_useful I prm hn0 hPre D rip hP hT2 hm.ξ_eq hCσ hA28 hZc hZv hD hL hrip B ℓ k t s₀ x
       (fun G hG => certified_of_useful prm B ℓ k t s₀ hn0 hm hA24 x hG) hsig)
 
-/-- **Utility of Algorithm A.37 from the published inputs of Lemma 8.6, with (A.50) and term 2
+/-- **Utility of Algorithm A37 from the published inputs of Lemma 8.22, with (E50) and term 2
 discharged**: `KSA37.a37Law_utility_rat` followed by `A37UtilityClause_closed`, for a walk
 constant `C` and Prékopa–Leindler. -/
 theorem a37Law_utility_rat_closed (hd : 1 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
@@ -753,7 +753,7 @@ theorem a37Law_utility_rat_closed (hd : 1 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)
   exact ⟨B, ℓ, k, t, s₀, K, L, η, hη, hηK, hL, hrow, hedge,
     fun prm => A37UtilityClause_closed (hU prm) hC0 hC hPre⟩
 
-/-- **Utility of Algorithm A.37 from cited results only**: the published inputs of Lemma 8.6,
+/-- **Utility of Algorithm A37 from cited results only**: the published inputs of Lemma 8.22,
 [LV07, Theorem 2.5 and Lemma 9.1] for the walk constant (`KSCached.exists_walkConstant`) and
 Prékopa–Leindler; the remaining hypotheses are those of `A37UtilityClosed`. -/
 theorem a37Law_utility_rat_closed_LV07 (hd : 1 < d) (hγ0 : 0 < γ) (hγ1 : γ ≤ 1)

@@ -190,7 +190,7 @@ def finiteInputParameters (c : FiniteConstants) (x : Input) : FiniteStageParamet
   chooseFiniteParameters c (inputParameters x) (inputRecords x).length x.1
     (preciseInputBlockCount x) (encInput x).length
 
-/-- Concrete rational and binary implementation of Algorithm 11.57. -/
+/-- Concrete rational and binary implementation of Algorithm 11.46. -/
 def finitePreciseProgram {ks kc : ℕ} {S C : Type}
     (sample : Turing.MultiTapePTM ks Bool S Unit) (count : Turing.MultiTapePTM kc Bool C Unit)
     (solve : SoS.Solver.Input → SoS.Solver.Output)

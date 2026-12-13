@@ -6,7 +6,7 @@ public import MaxCut.Enclosure
 public import SumOfSquaresSolver.Algorithm.Sizes
 
 /-!
-# Rational nuclear-norm recovery for Algorithm A.48
+# Rational nuclear-norm recovery for Algorithm A48
 
 The degree-four problem uses two square factors. Their Gram matrices decode to a
 signed symmetric matrix and the objective is the sum of squared factor entries.

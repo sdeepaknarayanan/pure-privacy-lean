@@ -32,7 +32,7 @@ theorem meshPointQ_cast {n C₀ : ℕ} (v : SketchVertex n C₀) :
   push_cast
   rfl
 
-/-- Every evaluated rational grid point lies in A.18's oracle domain. -/
+/-- Every evaluated rational grid point lies in A18's oracle domain. -/
 theorem meshPointQ_bound {n C₀ : ℕ} (hn : 0 < n) (hC₀ : 0 < C₀) (v : SketchVertex n C₀) :
     ∀ i, |(meshPointQ v i : ℝ)| ≤ (n : ℝ) ^ 3 := by
   have hR : (0 : ℝ) < sketchRadius n := by
@@ -49,7 +49,7 @@ theorem meshPointQ_bound {n C₀ : ℕ} (hn : 0 < n) (hC₀ : 0 < C₀) (v : Ske
 def ValueInterval (v : ℝ) (η : ℚ) (r : ℚ × ℚ) : Prop :=
   (r.1 : ℝ) ≤ v ∧ v ≤ (r.2 : ℝ) ∧ (r.2 : ℝ) - r.1 ≤ (η : ℝ)
 
-/-- The three A.18 calls needed by the single-tape program of A.21. -/
+/-- The three A18 calls needed by the single-tape program of A21. -/
 structure Numerics (C₀ : ℕ) (ε₀ : ℚ) where
   empirical : {n : ℕ} → Graph n → ℚ → ℚ × ℚ
   score : {n : ℕ} → Graph n → SketchSignMap n C₀ → (Fin (C₀ * n) → ℚ) → ℚ → ℚ × ℚ
@@ -68,7 +68,7 @@ namespace Numerics
 
 variable {n C₀ : ℕ} {ε₀ : ℚ}
 
-/-- The exact bit interfaces between A.18 and the scalar and grid samplers. -/
+/-- The exact bit interfaces between A18 and the scalar and grid samplers. -/
 structure Computable (N : Numerics C₀ ε₀) : Prop where
   empirical : ∃ f : RawEmpiricalInput → ℚ × ℚ,
     PolyComputable rawEmpiricalCodec Grid.intervalCodec f ∧

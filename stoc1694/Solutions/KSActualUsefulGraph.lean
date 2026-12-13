@@ -6,8 +6,8 @@ import Solutions.KSRoundingProbability
 /-!
 # Actual SDP maxima and the useful-graph theorem
 
-Source: submitted paper 1694, “Pure privacy for structured problems in
-polynomial time”, Lemma 8.11 (printed p.72) and Lemma A.25 (printed pp.230–231).
+See “Pure privacy for structured problems in
+polynomial time”, Lemma 8.6 and Lemma A25.
 The SDP values below are actual suprema of the specified score on the specified
 matrix sets.  Their maxima exist by compactness and an explicit `I/n` witness.
 The upstream random-graph matrix-certificate probability remains explicit.
@@ -146,7 +146,7 @@ theorem plantedValue_isGreatest {n : ℕ} (hn : 0 < n) (Γ η b : ℝ) (hΓ : 1 
   optimum_isGreatest _ (plantedFeasibleSet_compact Γ b v)
     ⟨barycenter n, barycenter_planted hn hΓ v hv hsize⟩ η Q
 
-/-- The exact matrix-certificate event of Proposition 8.5, with the sorted
+/-- The exact matrix-certificate event of Proposition 8.2, with the sorted
 second eigenvalue and the actual planted quadratic form. -/
 def certificateEvent {n : ℕ} (hn : 2 ≤ n) (η : ℝ)
     (Q : KS1694Graph.GraphBits n → Matrix (Fin n) (Fin n) ℝ)
@@ -166,7 +166,7 @@ theorem restricted_sets_eventually_nonempty {ν ρ : ℝ} (hν : ν < 1) (hρ : 
   filter_upwards [hνevent, hρevent, eventually_ge_atTop 2] with n hnν hnρ hn
   exact ⟨hn, hnν.le, hnρ.le⟩
 
-/-- Lemma 8.11's useful-graph conclusion for the actual SDP, conditional only
+/-- Lemma 8.6's useful-graph conclusion for the actual SDP, conditional only
 on the matrix family's global bounds and its matrix-certificate probability.
 All three exact maxima are constructed by compactness above.  The two
 on-certificate gap bounds are derived from the full deterministic (8.5).
@@ -219,7 +219,7 @@ theorem actual_useful_probability_ge {n : ℕ} (hn : 2 ≤ n)
     hd (mul_pos hΓ0 hL) hη hν hρ hp (fun _ h => h.1) hV hW hU hscore
     (fun G hG => (hgap G hG).1) (fun G hG => (hgap G hG).2) hcert
 
-/-- The exact depth from (8.21), before the appendix's numerical modification. -/
+/-- The exact depth from (8.14), before the appendix's numerical modification. -/
 def scalarDepth (n : ℕ) (Δ h A : ℝ) : ℝ := (n : ℝ) * max (A - h) 0 / (2 * Δ)
 
 def depth {n : ℕ} (Γ ν η L : ℝ) (Q : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
@@ -289,10 +289,10 @@ theorem normalizedPlanted_flat {n : ℕ} (z : Fin n → ℝ)
   rw [div_pow, Real.sq_sqrt (by positivity)]
   rcases hz i with h | h <;> rw [h] <;> norm_num
 
-/-- **Lemma 8.11, actual SBM specialization.**  The graph law has the exact
+/-- **Lemma 8.6, actual SBM specialization.**  The graph law has the exact
 edge probabilities `d(1+γ zᵢzⱼ)/n`, and the planted vector is `z/sqrt(n)`.
 The useful event includes the gap, every exact optimizer's signal, and the
-source depth lower bound.  Proposition 8.5's random matrix-certificate event
+source depth lower bound.  Proposition 8.2's random matrix-certificate event
 is the only remaining probabilistic input.
 
 The global sensitivity and vanishing assertions are `depth_coordinateBound`

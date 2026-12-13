@@ -2,7 +2,7 @@ module
 
 public import ListDecoding.ScoreLaw
 
-/-! The unconditional pointwise comparison and pure-privacy consequence of A.69. -/
+/-! The unconditional pointwise comparison and pure-privacy consequence of A69. -/
 
 @[expose] public section
 
@@ -94,7 +94,7 @@ theorem runScoreSampler_onGrid {ks kc : ℕ} {S C : Type}
   exact levelMixture_gridGate sample count p.grid p.radius _ _ _ _ _ _
     ((mem_levelMixtureGrid_iff p.grid hp p.radius hρ _).1 (zero_mem_scoreGrid p hp hρ))
 
-/-- The pointwise A.69 bound uses the exact law, all failure branches, and the public grid. -/
+/-- The pointwise A69 bound uses the exact law, all failure branches, and the public grid. -/
 theorem scoreSamplerLaw_expBounds {ks kc : ℕ} {S C : Type}
     (sample : Turing.MultiTapePTM ks Bool S Unit) (count : Turing.MultiTapePTM kc Bool C Unit)
     (p : ScoreSamplerParameters) (hd : 0 < p.dimension) (hε : 0 < p.epsilon) (hε₁ : p.epsilon ≤ 1)
@@ -179,7 +179,7 @@ theorem scoreSamplerLaw_expBounds {ks kc : ℕ} {S C : Type}
   rw [hLaw]
   exact levelMixture_absorb_bad_event firstStage lastStage good x hζ hζ₁ hAtom hAtom₁ hbudget hfailure hcond
 
-/-- The A.69 grid law is purely private whenever the deficits come from the certificate score. -/
+/-- The A69 grid law is purely private whenever the deficits come from the certificate score. -/
 theorem certificateGridLaw_private {n d : ℕ} {ι : Type} [DecidableEq ι]
     (p : ScoreSamplerParameters) (hp : p.grid.Valid) (hε : 0 < p.epsilon) (hρ : 0 ≤ p.radius)
     (system : CertificateSystem n d p.grid.dimension ι) (hν : 0 ≤ system.ν)

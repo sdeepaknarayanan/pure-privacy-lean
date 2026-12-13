@@ -2,7 +2,7 @@ module
 
 public import ListDecoding.CertificateTraceIntegration
 
-/-! A polynomial envelope for the exact local errors in the A.64 trace proof. -/
+/-! A polynomial envelope for the exact local errors in the A64 trace proof. -/
 
 @[expose] public section
 
@@ -164,7 +164,7 @@ theorem traceDefect_le
   have h := mul_le_mul_of_nonneg_left hDenom (by positivity : 0 ≤ 6 * R)
   linarith only [heCancel, heRoot, h]
 
-/-- The A.64 residual trace bound in terms of the certificate slack and a
+/-- The A64 residual trace bound in terms of the certificate slack and a
 public coefficient envelope for the local rows and moment Gram equation. -/
 theorem residualTrace_le {d D : ℕ}
     {L : MvPolynomial σ ℝ →ₗ[ℝ] ℝ} {δ c m K B A : ℝ} (k C₀ : ℕ)

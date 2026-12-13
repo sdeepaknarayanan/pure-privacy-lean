@@ -124,7 +124,7 @@ theorem lintegral_midpoint_map (c : EuclideanSpace ℝ (Fin m))
     rw [abs_of_pos (by positivity), one_div, inv_pow, inv_inv]
   rw [h3, smul_eq_mul, ENNReal.ofReal_pow (by norm_num), ENNReal.ofReal_ofNat]
 
-/-- The core estimate behind Lemma 8.12: a midpoint contraction of the score gap toward one
+/-- The core estimate behind Lemma 8.7: a midpoint contraction of the score gap toward one
 point gives a Gibbs tail `2^m exp(-κt/2)` on every measurable set where the gap is at least `t`. -/
 theorem gibbs_tail_of_midpoint (C T : Set (EuclideanSpace ℝ (Fin m)))
     (hC : MeasurableSet C) (hT : MeasurableSet T)
@@ -220,7 +220,7 @@ theorem gibbs_normalizer_ne_top (C : Set (EuclideanSpace ℝ (Fin m))) (hCc : Is
   exact (lt_of_le_of_lt hle (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
     (hCc.measure_lt_top))).ne
 
-/-- The generic Gibbs tail of Lemma 8.12: for a concave continuous `f` on a compact convex
+/-- The generic Gibbs tail of Lemma 8.7: for a concave continuous `f` on a compact convex
 `C` of positive volume, the law `∝ exp(κ f)` on `C` gives mass at most `2^m exp(-κt/2)` to the
 points of `C` whose value is below `max f - t`. -/
 theorem gibbs_tail_of_concave (C : Set (EuclideanSpace ℝ (Fin m))) (hC : Convex ℝ C)

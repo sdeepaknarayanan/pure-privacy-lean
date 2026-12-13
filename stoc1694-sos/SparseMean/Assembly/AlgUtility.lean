@@ -1,7 +1,7 @@
 import SparseMean.Assembly.AlgPrivacy
 
 /-!
-# The union bound over the pipeline of `alg` (`ASSEMBLY_PLAN.md`, utility events and budgets)
+# The union bound over the pipeline of `alg`
 
 On a valid input with enough coins, `lawOf (alg C) coinsN x` is the `pipeline` of the sketch law,
 the two radius laws, the sampler law and decoding (`lawOf_alg`). The failure probability of the
@@ -19,9 +19,9 @@ whole algorithm is at most the sum of the stage failure probabilities:
   indices).
 * `alg_bad_le`: the same for `lawOf (alg C) coinsN x`, with the decoding stage written as the
   sampler law `HKMNScore.lawOf C.S C.coinsS` pushed through `C.dec`.
-* `outBad_sub`: the frozen bad event `α² < ∑ (outVec d y j - μ⋆ j)²` of `Bit.Theorem10_1` lies in
+* `outBad_sub`: the bad event `α² < ∑ (outVec d y j - μ⋆ j)²` of `Bit.Theorem10_1` lies in
   `¬ ‖v - μ⋆‖ ≤ α` for any `v : Vec d` with the coordinates `outVec d y`.
-* `alg_outBad_le`: `alg_bad_le` at the frozen bad event, with the sampler hypothesis in the form
+* `alg_outBad_le`: `alg_bad_le` at the bad event, with the sampler hypothesis in the form
   of `sampler_decode_utility` (a decoder vector `decV` that agrees with `outVec` of `C.dec`).
 * `alg_outBad_le_half`: with `p_sk = β/8`, `p_rad ≤ β/8`, `p_samp ≤ β/8`, the failure
   probability is at most `3β/8 ≤ β/2`.
@@ -137,9 +137,9 @@ theorem alg_bad_le {Cst Sk Rec : Type} (C : Parts Cst Sk Rec) (coinsN : ℕ → 
   rw [Parts.law₃_map_decOut, PMF.toOuterMeasure_map_apply]
   exact hsamp sk hsk' j₁ j₂ hL
 
-/-! ### The frozen bad event -/
+/-! ### The bad event -/
 
-/-- The frozen bad event `α² < ∑ (outVec d y j - μ⋆ j)²` forces `‖v - μ⋆‖ > α` for a vector `v`
+/-- The bad event `α² < ∑ (outVec d y j - μ⋆ j)²` forces `‖v - μ⋆‖ > α` for a vector `v`
 with the coordinates `outVec d y`. -/
 theorem outBad_sub {d : ℕ} (μs : Vec d) (α : ℝ) (y : List ℚ) (v : Vec d)
     (hv : ∀ j, v j = outVec d y j) (hy : α ^ 2 < ∑ j, (outVec d y j - μs j) ^ 2) :
@@ -153,7 +153,7 @@ theorem outBad_sub {d : ℕ} (μs : Vec d) (α : ℝ) (y : List ℚ) (v : Vec d)
   have : ‖v - μs‖ ^ 2 ≤ α ^ 2 := pow_le_pow_left₀ h0 hle 2
   linarith
 
-/-- **The union bound for `alg` at the frozen bad event.** As `alg_bad_le` with
+/-- **The union bound for `alg` at the bad event.** As `alg_bad_le` with
 `Bad = {y | α² < ∑ (outVec d y j - μ⋆ j)²}`, where for every good sketch and every good radius the
 decoder output has the coordinates of a vector `decV θ` whose error event `¬ ‖decV θ - μ⋆‖ ≤ α`
 has sampler mass at most `p_samp` (the form of `sampler_decode_utility`). -/

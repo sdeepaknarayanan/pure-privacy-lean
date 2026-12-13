@@ -159,8 +159,8 @@ private theorem closedBall_scale_radius {d : ℕ} (hd : 0 < d) (c : Vec d)
   simp only [EuclideanSpace.volume_closedBall (Fin d), Fintype.card_fin,
     ENNReal.ofReal_mul hu, mul_pow, ENNReal.ofReal_pow hu, mul_assoc]
 
-/-- Relative lattice-volume estimate with the constants used in Appendix A.70.
-The mesh condition is weaker than the mesh prescribed in Appendix A.6. -/
+/-- Relative lattice-volume estimate with the constants used in step A70.
+The mesh condition is weaker than the mesh prescribed in Appendix A.7. -/
 theorem ballLattice_volume_relative {d : ℕ} (hd : 0 < d) {h R : ℝ}
     (hh : 0 < h) (hR : 0 < R) (hsmall : h * (d : ℝ) ^ 2 ≤ R / 1000) (c : Vec d) :
     let V := volume (closedBall c R)

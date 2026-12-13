@@ -2,12 +2,12 @@ import SparseMean.Score
 import SparseMean.Radius
 
 /-!
-# Privacy of Algorithm 10.19 (proof of Theorem 10.1, "Privacy")
+# Privacy of Algorithm 10.18 (proof of Theorem 10.1, "Privacy")
 
 For every fixed linear sketch `A`, the transcript `(L̂, θ)` of steps 3 and 4 has a probability
 law, and this law is pure `ε`-differentially private: the coarse and the fine crossing runs are
-`ε/4`-private (Lemmas 10.11–10.12), the sampler of step 4 is `ε/2`-private for every fixed `L̂`
-(Lemma 10.15 and the exponential mechanism), and the masses multiply (adaptive composition).
+`ε/4`-private (Lemmas 10.9–10.10), the sampler of step 4 is `ε/2`-private for every fixed `L̂`
+(Lemma 10.13 and the exponential mechanism), and the masses multiply (adaptive composition).
 Post-processing by any measurable map preserves the guarantee.
 -/
 
@@ -67,7 +67,7 @@ theorem thetaLaw_isProbability (k : ℕ) {R η ε Crob : ℝ} (hR : 0 < R) (hε 
   exact gibbs_isProbability h0 htop
 
 /-- Step 4 is `ε/2`-private for every fixed `L` (exponential mechanism with a score of
-sensitivity `1`, Lemma 10.15). -/
+sensitivity `1`, Lemma 10.13). -/
 theorem thetaLaw_le {k : ℕ} {R η ε Crob : ℝ} (hε : 0 ≤ ε) {A : Vec d →ₗ[ℝ] Vec m}
     {X X' : Fin n → Vec d} (hXX : Neighbor X X') (L : ℝ) (B : Set (Vec m)) :
     thetaLaw F k R η ε Crob A X L B ≤
@@ -132,7 +132,7 @@ theorem algLaw_isProbability (k : ℕ) {R η ε Crob : ℝ} (hR : 0 < R) (hε : 
     mul_nonneg (coarseMass_nonneg k R η ε A X _) (fineMass_nonneg k R η ε Crob A X _ _),
     sum_radiusMass, ENNReal.ofReal_one]
 
-/-- **Privacy of Algorithm 10.19** (proof of Theorem 10.1): for every fixed sketch `A`, the law of
+/-- **Privacy of Algorithm 10.18** (proof of Theorem 10.1): for every fixed sketch `A`, the law of
 the transcript `(L̂, θ)` is pure `ε`-differentially private. -/
 theorem algLaw_pureDP (k : ℕ) {R η ε Crob : ℝ} (hη : 0 < η) (hη8 : η ≤ 1 / 8) (hR : 0 ≤ R)
     (hε : 0 ≤ ε) (hC : 0 ≤ Crob) (A : Vec d →ₗ[ℝ] Vec m) :

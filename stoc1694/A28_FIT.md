@@ -1,4 +1,6 @@
-# A.28 fit with the frozen interfaces
+# Bounded log-integral estimates for weak recovery
+
+Step A28 of the [proof of Theorem 1.1](THEOREM_8_1_MAP.md) in Appendix A.4.
 
 ## Volume instance
 
@@ -28,7 +30,7 @@ These estimates supply a polynomial choice of $C,W,j$.
 
 Map a rational query $(x,\delta)$ to $(p_0+sx,s\delta)$. Test the $z$ block against
 $\widehat B$ by the exact rational squared-distance comparison. Inside that ball,
-compute $\widehat h$ within $s\delta/2$ of $\lVert v\rVert+g_y(z)/j$ using the A.27
+compute $\widehat h$ within $s\delta/2$ of $\lVert v\rVert+g_y(z)/j$ using the A27
 score and chart approximations and rational square-root bounds. Accept when
 $\widehat h\le 1+s\delta/2$. `memTest_valid` and `wmem_normBody` give the literal
 `WMEMValid` result for every positive tolerance. Correctness is required at the
@@ -49,5 +51,4 @@ and `uniform_map_takeBlock` gives the exact uniform prefix law. A bounded defaul
 outside the key cube and clamping inside it give the bound for every tape.
 
 The result fits `A28Outputs.Computable` and `A37Inputs.A28Spec` as written.
-The remaining proofs are the polynomial certificate envelope, A.26 and A.27 cost
-and accuracy, and the uniform input, tape, volume, and median assembly.
+[KSContractA28](Solutions/KSContractA28.lean) assembles the polynomial bounds, oracle estimates and tape implementation.

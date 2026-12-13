@@ -65,7 +65,7 @@ theorem liftEntry_mem {n blocks size : ℕ} (A : Fin blocks → AffineBlock n si
   simp only [liftResiduals, List.mem_flatMap, List.mem_map]
   exact ⟨b, List.mem_finRange _, i, List.mem_finRange _, j, List.mem_finRange _, rfl⟩
 
-/-- The concrete A.57 feasibility call returns the verified solver output only when all
+/-- The concrete A57 feasibility call returns the verified solver output only when all
 its rational residuals pass. -/
 def testAffine {n blocks size : ℕ} (solve : Input → Output) (A : Fin blocks → AffineBlock n size)
     (B tol : ℚ) : Option RawPoly :=

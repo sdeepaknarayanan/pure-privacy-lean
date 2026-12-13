@@ -2,7 +2,7 @@ import Solutions.SBMPartialSDPObjective
 import Solutions.SBMPartialSDPGLS
 import Solutions.SBMPartialPenalized
 
-/-! Exact A.18 score, empirical optimum and decoder guarantees from the cited GLS theorem. -/
+/-! Exact A18 score, empirical optimum and decoder guarantees from the cited GLS theorem. -/
 
 namespace PurePrivacy1694.SBMPartial.A18
 

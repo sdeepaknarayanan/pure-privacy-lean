@@ -5,7 +5,7 @@ public import CslibFrontier.Computability.Machines.Turing.MultiTape.Encodings.Le
 public import CslibFrontier.Computability.Machines.Turing.MultiTape.Encodings.Rat
 public import CslibFrontier.Computability.Machines.Turing.MultiTape.ResourceBounds.Polynomial
 
-/-! Polynomial size bounds for the public A.69 schedule and oracle words. -/
+/-! Polynomial size bounds for the public A69 schedule and oracle words. -/
 
 @[expose] public section
 

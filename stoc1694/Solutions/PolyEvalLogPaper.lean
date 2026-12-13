@@ -4,7 +4,7 @@ import Solutions.PolyEvalBallLogExecutable
 
 set_option autoImplicit false
 
-/-! The complete elementary evaluation of the paper's A.28 log formula. -/
+/-! The complete elementary evaluation of the paper's A28 log formula. -/
 
 namespace PurePrivacy1694.PolyEval
 

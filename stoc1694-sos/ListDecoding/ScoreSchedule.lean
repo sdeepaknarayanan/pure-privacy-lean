@@ -3,7 +3,7 @@ module
 public import ListDecoding.ScoreOptimizers
 
 /-!
-# Finite schedule of A.69
+# Finite schedule of A69
 
 The low-ball search always returns a threshold in the clipped interval.
 The computed component bound covers the baseline and every counted level,

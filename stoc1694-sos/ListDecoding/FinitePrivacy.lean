@@ -169,7 +169,7 @@ private theorem mix_private {D R B : Type} {Adj : D → D → Prop} {ε : ℝ}
   exact DifferentiallyPrivate.iff_apply_le.mp (h coins) hxy r
 
 /-- Privacy after fixing the first-stage frame. The width assumption concerns only
-the length of the supplied padding for the approved DensestBall machine. It may
+the length of the supplied padding for the DensestBall machine. It may
 depend on the encoded input length, since all extra bits are discarded. -/
 theorem finiteProjectionTailLaw_private {D : Type} {Adj : D → D → Prop} {d q : ℕ}
     (solve : SoS.Solver.Input → SoS.Solver.Output)

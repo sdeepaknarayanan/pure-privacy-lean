@@ -4,7 +4,7 @@ public import ListDecoding.CertificateBiasMoment
 public import ListDecoding.CertificateBiasBudgets
 public import ListDecoding.CertificateWeightVariance
 
-/-! Public coefficient envelopes for the normalized A.64 high moment. -/
+/-! Public coefficient envelopes for the normalized A64 high moment. -/
 
 @[expose] public section
 

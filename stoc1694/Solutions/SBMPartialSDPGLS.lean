@@ -1,7 +1,7 @@
 import Solutions.SBMPartialSDPSeparationCost
 import Solutions.SBMPartialSDPGeometry
 
-/-! One GLS family for the rational A.18 score and decoder bodies. -/
+/-! One GLS family for the rational A18 score and decoder bodies. -/
 
 namespace PurePrivacy1694.SBMPartial.A18
 

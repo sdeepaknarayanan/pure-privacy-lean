@@ -19,7 +19,7 @@ namespace PurePrivacy1694.SBMPartial
 
 variable {n p : ℕ}
 
-/-- Normalizing the stored point gives exactly the residual used by A.18. -/
+/-- Normalizing the stored point gives exactly the residual used by A18. -/
 theorem residual_eq_eNorm (ξ : Fin p → Fin n → Fin n → Bool)
     (X : Matrix (Fin n) (Fin n) ℝ) (w : SketchSpace p) :
     residual ξ X w =

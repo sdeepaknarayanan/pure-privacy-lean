@@ -1,37 +1,37 @@
 import Mathlib
 
 /-!
-# Public rational parameters of the finite KS algorithm (WP-C)
+# Public rational parameters of the finite KS algorithm
 
-This file records the constants that Algorithm A.37 of Submission 1694 ("Finite-bit private
-weak recovery above KS") fixes once and for all, and proves that the paper's choices exist.
-Equation numbers are those of the submitted PDF (commit `eb5d2df`).
+The finite algorithm of Appendix A.4 fixes its public parameters before seeing
+the graph. This file proves that the stated choices exist. See THEOREM_8_1_MAP.md
+for the local formula tags and the steps of the implementation.
 
-* (A.16) `Γ = 2 + 4K/η`, `Δ = ΓL`, `b = η/(16K)`, a rational `r` with
+* (E16) `Γ = 2 + 4K/η`, `Δ = ΓL`, `b = η/(16K)`, a rational `r` with
   `√b/2000 ≤ r ≤ √b/1000` (equivalently `b/(4·10⁶) ≤ r² ≤ b/10⁶`), `δ_T = r`,
   `ν = r²/10⁶`, `h = ην/16`.
-* (A.17) `k_T = ⌈√(C_T n)⌉`, `m = k_T² ≤ 4 C_T n`, where `C_T` is large enough for rank-two RIP
+* (E17) `k_T = ⌈√(C_T n)⌉`, `m = k_T² ≤ 4 C_T n`, where `C_T` is large enough for rank-two RIP
   of distortion `r` [CP11, Theorem 2.3].
-* (A.18) `a = h/(100(1+r))`, `w = 1 + 1000h/r²`, `β = 200(4C_T + 10)/h`, and
+* (E18) `a = h/(100(1+r))`, `w = 1 + 1000h/r²`, `β = 200(4C_T + 10)/h`, and
   `m log 2 − nβh/200 ≤ −10n`.
-* (A.19) `α = min{1/2, ε̄/(32βΔ)}`, `ξ = ε̄/64`, `ε_a = ε̄/4`, `ε_p = s = ε̄/2`.
-* (A.20) an integer `σ ≥ 1` (found by doubling), the least integer `R` with
+* (E19) `α = min{1/2, ε̄/(32βΔ)}`, `ξ = ε̄/64`, `ε_a = ε̄/4`, `ε_p = s = ε̄/2`.
+* (E20) an integer `σ ≥ 1` (found by doubling), the least integer `R` with
   `R² ≥ 16(1+σ²/α)`, and `2R/σ² ≤ 9/2`, `6(R+2)(1+r)/σ² ≤ 2βa`, `b_σ = αR/σ² ≤ sh/(32Δ)`.
-* (A.21) `t_b = 1000r`, `M = 16R²/t_b`, `a_* = t_b/(32M) = t_b²/(512R²) ≥ b/(2048R²)`.
-* (A.22) `n₀ ≥ max{4, 4Δ/h, (1+γ)d}` and, for `n ≥ n₀`, `(1+e^{2βΔ})e^{-9n} ≤ 1/2`,
+* (E21) `t_b = 1000r`, `M = 16R²/t_b`, `a_* = t_b/(32M) = t_b²/(512R²) ≥ b/(2048R²)`.
+* (E22) `n₀ ≥ max{4, 4Δ/h, (1+γ)d}` and, for `n ≥ n₀`, `(1+e^{2βΔ})e^{-9n} ≤ 1/2`,
   `α log(1+θ_n) ≤ ξ`, `α log(1 + 2e^{2βΔ}e^{-9n/2}) ≤ ξ`, and the factor `A_σ` of the proof of
-  Lemma 8.18 is at most two.
-* (A.60) an integer `q₀ ≥ 2/ε̄` and `λ_n^fin = 2q₀2^{-29n} ≤ 1/2` for `n ≥ n₀`.
+  Lemma 8.13 is at most two.
+* (E60) an integer `q₀ ≥ 2/ε̄` and `λ_n^fin = 2q₀2^{-29n} ≤ 1/2` for `n ≥ n₀`.
 
-The exact-arithmetic counterparts are (8.19), (8.23), (8.29)–(8.31) and §8.2.7.
+The exact-arithmetic counterparts are (8.12), (8.16), (8.22)–(8.24) and §8.2.7.
 
 `KSParamChoices` holds the choices themselves: the defining equations and the conditions that
 the paper imposes on `r`, `C_T`, `σ`, `R`, `q₀` and `n₀`.  `KSPublicParams` extends it by every
-inequality between the constants that the proofs of Lemmas 8.10–8.18, 4.2, A.24–A.27, A.36,
-(A.53)–(A.56) and Proposition A.23 use.  `KSParamChoices.toPublic` proves all of them from the
+inequality between the constants that the proofs of Lemmas 8.5–8.13, 4.2, A24–A27, A36,
+(E53)–(E56) and Proposition A23 use.  `KSParamChoices.toPublic` proves all of them from the
 choices, and `exists_publicParams` constructs the choices explicitly.  The cutoff can be enlarged
 afterwards (`KSPublicParams.withCutoff`) to absorb any further eventually-true condition, such as
-the probability bound of Lemma A.25 or the final enlargement after (A.62).
+the probability bound of Lemma A25 or the final enlargement after (E62).
 
 The constant `C_T` depends on `r`.  It is therefore a field, and the requirement of
 [CP11, Theorem 2.3] enters through an abstract predicate `RIPConst δ C` ("`C` is a sufficient
@@ -51,18 +51,18 @@ theorem ratCast_le {a b : ℚ} (h : a ≤ b) : (a : ℝ) ≤ (b : ℝ) := Rat.ca
 theorem exists_sq_ge (CT n : ℕ) : ∃ k : ℕ, CT * n ≤ k ^ 2 :=
   ⟨CT * n, Nat.le_self_pow two_ne_zero _⟩
 
-/-- `k_T = ⌈√(C_T n)⌉` of (A.17): the least natural number whose square is at least `C_T n`. -/
+/-- `k_T = ⌈√(C_T n)⌉` of (E17): the least natural number whose square is at least `C_T n`. -/
 def kT (CT n : ℕ) : ℕ := Nat.find (exists_sq_ge CT n)
 
-/-- The sketch dimension `m = k_T²` of (A.17). -/
+/-- The sketch dimension `m = k_T²` of (E17). -/
 def sketchDim (CT n : ℕ) : ℕ := kT CT n ^ 2
 
-/-- (A.17): the sketch dimension is at least `C_T n`. -/
+/-- (E17): the sketch dimension is at least `C_T n`. -/
 theorem le_sketchDim (CT n : ℕ) : CT * n ≤ sketchDim CT n := by
   unfold sketchDim kT
   exact Nat.find_spec (exists_sq_ge CT n)
 
-/-- (A.17): `m = k_T² ≤ 4 C_T n`. -/
+/-- (E17): `m = k_T² ≤ 4 C_T n`. -/
 theorem sketchDim_le (CT n : ℕ) : sketchDim CT n ≤ 4 * CT * n := by
   unfold sketchDim
   rcases Nat.eq_zero_or_pos (kT CT n) with h0 | hpos
@@ -75,11 +75,11 @@ theorem sketchDim_le (CT n : ℕ) : sketchDim CT n ≤ 4 * CT * n := by
     zify at hx ⊢
     nlinarith [sq_nonneg ((j : ℤ) - 1), sq_nonneg (j : ℤ)]
 
-/-- `θ_n = 2e^{-9n/2}`, the quantity of Lemma 8.16 used in (A.22). -/
+/-- `θ_n = 2e^{-9n/2}`, the quantity of Lemma 8.11 used in (E22). -/
 noncomputable def theta (n : ℕ) : ℝ := 2 * Real.exp (-9 * (n : ℝ) / 2)
 
-/-- The factor `A_σ = (1 + β/(1-β) exp((8n/σ²) max{1, σ/√θ}))^θ` of Lemma 4.2, after (4.6)
-(printed p.26), as used in the proof of Lemma 8.18: flattening power `θ = α` and failure
+/-- The factor `A_σ = (1 + β/(1-β) exp((8n/σ²) max{1, σ/√θ}))^θ` of Lemma 4.2, after (4.6),
+as used in the proof of Lemma 8.13: flattening power `θ = α` and failure
 probability `β = e^{-9n}`. -/
 noncomputable def Asigma (α σ : ℝ) (n : ℕ) : ℝ :=
   (1 + Real.exp (-9 * (n : ℝ)) / (1 - Real.exp (-9 * (n : ℝ))) *
@@ -93,7 +93,7 @@ theorem exists_radius (α : ℚ) (σ : ℕ) : ∃ R : ℕ, 16 * (1 + (σ : ℚ) 
   push_cast
   nlinarith
 
-/-- The least natural number `R` with `R² ≥ 16(1 + σ²/α)` (A.4.3, before (A.20)). -/
+/-- The least natural number `R` with `R² ≥ 16(1 + σ²/α)` (A.4, before (E20)). -/
 def leastRadius (α : ℚ) (σ : ℕ) : ℕ := Nat.find (exists_radius α σ)
 
 /-- The least radius satisfies its defining inequality. -/
@@ -111,7 +111,7 @@ theorem leastRadius_le {α : ℚ} {σ N : ℕ} (h : 16 * (1 + (σ : ℚ) ^ 2 / �
     leastRadius α σ ≤ N :=
   Nat.find_min' (exists_radius α σ) h
 
-/-- The three stopping tests (A.20) of the doubling search at scale `σ`, with the least radius. -/
+/-- The three stopping tests (E20) of the doubling search at scale `σ`, with the least radius. -/
 def ScaleOK (α β a r s h Δ : ℚ) (σ : ℕ) : Prop :=
   2 * (leastRadius α σ : ℚ) / (σ : ℚ) ^ 2 ≤ 9 / 2 ∧
     6 * ((leastRadius α σ : ℚ) + 2) * (1 + r) / (σ : ℚ) ^ 2 ≤ 2 * β * a ∧
@@ -120,7 +120,7 @@ def ScaleOK (α β a r s h Δ : ℚ) (σ : ℕ) : Prop :=
 instance (α β a r s h Δ : ℚ) : DecidablePred (ScaleOK α β a r s h Δ) := fun _ => by
   unfold ScaleOK; infer_instance
 
-/-- The doubling search of (A.20), started at `σ = 1`, terminates. -/
+/-- The doubling search of (E20), started at `σ = 1`, terminates. -/
 theorem exists_scaleOK {α β a r s h Δ : ℚ} (hα : 0 < α) (hα1 : α ≤ 1 / 2) (hβ : 0 < β)
     (ha : 0 < a) (hr : 0 < r) (hs : 0 < s) (hh : 0 < h) (hΔ : 0 < Δ) :
     ∃ j : ℕ, ScaleOK α β a r s h Δ (2 ^ j) := by
@@ -189,7 +189,7 @@ theorem exists_scaleOK {α β a r s h Δ : ℚ} (hα : 0 < α) (hα1 : α ≤ 1 
     rw [div_mul_eq_mul_div, le_div_iff₀ hΔ32]
     linarith
 
-/-- An explicit dyadic choice of `r` in (A.16): `r = 2^{-j}/1000` with `j` least such that
+/-- An explicit dyadic choice of `r` in (E16): `r = 2^{-j}/1000` with `j` least such that
 `4^{-j} ≤ b`. -/
 theorem exists_dyadic_radius {b : ℚ} (hb0 : 0 < b) (hb1 : b < 1) :
     ∃ j : ℕ, b / (4 * 10 ^ 6) ≤ (1 / (1000 * 2 ^ j) : ℚ) ^ 2 ∧
@@ -217,7 +217,7 @@ theorem exists_dyadic_radius {b : ℚ} (hb0 : 0 < b) (hb1 : b < 1) :
     nlinarith
   · nlinarith
 
-/-- The size conditions of (A.22) hold as soon as `n ≥ 2βΔ + 1/ξ`. -/
+/-- The size conditions of (E22) hold as soon as `n ≥ 2βΔ + 1/ξ`. -/
 theorem cutoff_conditions {B ξ α : ℝ} (hB : 0 ≤ B) (hξ : 0 < ξ) (hξ1 : ξ ≤ 1 / 64)
     (hα : α ≤ 1 / 2) (n : ℕ) (hn : B + 1 / ξ ≤ n) :
     (1 + Real.exp B) * Real.exp (-9 * n) ≤ 1 / 2 ∧
@@ -264,7 +264,7 @@ theorem cutoff_conditions {B ξ α : ℝ} (hB : 0 ≤ B) (hξ : 0 < ξ) (hξ1 : 
       _ = Real.exp B * Real.exp (-9 * (n : ℝ) / 2) := by ring
       _ ≤ ξ := hkey
 
-/-- `4q₀ ≤ 2^{29n}` once `n ≥ max{4, q₀}`; this gives (A.60). -/
+/-- `4q₀ ≤ 2^{29n}` once `n ≥ max{4, q₀}`; this gives (E60). -/
 theorem repair_of_large {q0 n : ℕ} (h4 : 4 ≤ n) (hq : q0 ≤ n) : 4 * q0 ≤ 2 ^ (29 * n) := by
   have h1 : n < 2 ^ n := Nat.lt_two_pow_self
   have h2 : 2 ^ (n + 2) ≤ 2 ^ (29 * n) := Nat.pow_le_pow_right (by norm_num) (by omega)
@@ -347,7 +347,7 @@ theorem sqrt_one_add_le {x : ℝ} (hx : x ≤ 1 / 4000) :
     Real.sqrt (1 + x) ≤ 1 + 1 / 1000 :=
   (Real.sqrt_le_left (by norm_num)).mpr (by nlinarith)
 
-/-- The center margin in the proof of Lemma A.26. -/
+/-- The center margin in the proof of Lemma A26. -/
 theorem center_margin_aux {x : ℝ} (hx0 : 0 < x) (hx : x ≤ 1 / 4000) :
     2 * Real.sqrt (1 + x) * (x / 1000 + Real.sqrt (6 * (x ^ 2 / 10 ^ 6))) < x / 50 := by
   have h6 : Real.sqrt (6 * (x ^ 2 / 10 ^ 6)) ≤ 3 * x / 1000 :=
@@ -362,7 +362,7 @@ theorem center_margin_aux {x : ℝ} (hx0 : 0 < x) (hx : x ≤ 1 / 4000) :
     _ ≤ 2 * 2 * (x / 1000 + 3 * x / 1000) := by linarith
     _ < x / 50 := by linarith
 
-/-- The spectral part of the localization radius in Lemmas 8.12 and A.26. -/
+/-- The spectral part of the localization radius in Lemmas 8.7 and A26. -/
 theorem loc_spectral_aux {x : ℝ} (hx0 : 0 < x) (hx : x ≤ 1 / 4000) :
     2 * Real.sqrt (5 * (1 + x) * (x ^ 2 / 10 ^ 6)) ≤ x / 200 := by
   have : Real.sqrt (5 * (1 + x) * (x ^ 2 / 10 ^ 6)) ≤ x / 400 :=
@@ -370,7 +370,7 @@ theorem loc_spectral_aux {x : ℝ} (hx0 : 0 < x) (hx : x ≤ 1 / 4000) :
       (by nlinarith [mul_nonneg (sq_nonneg x) (by linarith : (0 : ℝ) ≤ 1 / 4 - x)])
   linarith
 
-/-- The residual part of the localization radius in Lemmas 8.12 and A.26. -/
+/-- The residual part of the localization radius in Lemmas 8.7 and A26. -/
 theorem loc_residual_aux {x hh w : ℝ} (hx0 : 0 < x) (hh0 : 0 < hh)
     (hw : w = 1 + 1000 * hh / x ^ 2) : Real.sqrt (hh / (50 * w)) ≤ x / 200 := by
   have hx2 : 0 < x ^ 2 := by positivity
@@ -381,7 +381,7 @@ theorem loc_residual_aux {x hh w : ℝ} (hx0 : 0 < x) (hh0 : 0 < hh)
   rw [div_le_iff₀ (by positivity)]
   nlinarith
 
-/-- The anchor margin in the proof of Lemma A.26. -/
+/-- The anchor margin in the proof of Lemma A26. -/
 theorem anchor_margin_aux {x : ℝ} (hx0 : 0 < x) :
     x / 1000 + Real.sqrt (12 * (x ^ 2 / 10 ^ 6)) < x / 200 := by
   have hx2 : 0 < x ^ 2 := by positivity
@@ -389,7 +389,7 @@ theorem anchor_margin_aux {x : ℝ} (hx0 : 0 < x) :
     (Real.sqrt_lt' (by positivity)).mpr (by nlinarith)
   linarith
 
-/-- The planted-signal margin in the proof of Lemma 8.13, (8.28). -/
+/-- The planted-signal margin in the proof of Lemma 8.8, (8.21). -/
 theorem signal_aux {b ν x : ℝ} (hb : 0 ≤ b) (hν : ν ≤ b / 10 ^ 12)
     (hx : x ≤ Real.sqrt b / 1000) : Real.sqrt b / 4 ≤ Real.sqrt (b - ν) - 3 * x := by
   have hs : 9 / 10 * Real.sqrt b ≤ Real.sqrt (b - ν) := by
@@ -399,7 +399,7 @@ theorem signal_aux {b ν x : ℝ} (hb : 0 ≤ b) (hν : ν ≤ b / 10 ^ 12)
   have := Real.sqrt_nonneg b
   linarith
 
-/-- The eigenvector distance bound in the proof of Lemma 8.13. -/
+/-- The eigenvector distance bound in the proof of Lemma 8.8. -/
 theorem eigvec_distance_aux {x : ℝ} (hx0 : 0 < x) :
     Real.sqrt 2 * ((2 + 1 / 50) * x) < 3 * x := by
   have h2 : Real.sqrt 2 < 29 / 20 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
@@ -409,260 +409,260 @@ theorem eigvec_distance_aux {x : ℝ} (hx0 : 0 < x) :
 
 /-! ## The parameter choices -/
 
-/-- The public constants of Algorithm A.37 as the paper chooses them in (A.16)–(A.22) and
-(A.60), from the certificate constants `K, L, η` of Proposition 8.5 and the privacy target `ε`.
+/-- The public constants of Algorithm A37 as the paper chooses them in (E16)–(E22) and
+(E60), from the certificate constants `K, L, η` of Proposition 8.2 and the privacy target `ε`.
 `RIPConst δ C` stands for the requirement of [CP11, Theorem 2.3] on `C_T`. -/
 structure KSParamChoices (d γ ε : ℝ) (K L η : ℚ) (RIPConst : ℚ → ℕ → Prop) where
-  /-- Certificate constants of Proposition 8.5 (fixed rationals). -/
+  /-- Certificate constants of Proposition 8.2 (fixed rationals). -/
   K_pos : 0 < K
   L_pos : 0 < L
   η_pos : 0 < η
-  /-- `η ≤ K` (A.4.3: the certificate event is nonempty). -/
+  /-- `η ≤ K` (A.4: the certificate event is nonempty). -/
   η_le_K : η ≤ K
   /-- The rational privacy level `ε̄` of the comparison law, `0 < ε̄ ≤ min{1, ε/2}`. -/
   εbar : ℚ
   εbar_pos : 0 < εbar
   εbar_le_one : εbar ≤ 1
   εbar_le_half : (εbar : ℝ) ≤ ε / 2
-  /-- (A.16) diagonal cap `Γ = 2 + 4K/η`. -/
+  /-- (E16) diagonal cap `Γ = 2 + 4K/η`. -/
   Γ : ℚ
   Γ_eq : Γ = 2 + 4 * K / η
-  /-- (A.16) score sensitivity `Δ = ΓL`. -/
+  /-- (E16) score sensitivity `Δ = ΓL`. -/
   Δ : ℚ
   Δ_eq : Δ = Γ * L
-  /-- (A.16) overlap threshold `b = η/(16K)`. -/
+  /-- (E16) overlap threshold `b = η/(16K)`. -/
   b : ℚ
   b_eq : b = η / (16 * K)
-  /-- (A.16) localization radius `r`, rational with `b/(4·10⁶) ≤ r² ≤ b/10⁶`. -/
+  /-- (E16) localization radius `r`, rational with `b/(4·10⁶) ≤ r² ≤ b/10⁶`. -/
   r : ℚ
   r_pos : 0 < r
   r_sq_ge : b / (4 * 10 ^ 6) ≤ r ^ 2
   r_sq_le : r ^ 2 ≤ b / 10 ^ 6
-  /-- (A.16) RIP distortion `δ_T = r`. -/
+  /-- (E16) RIP distortion `δ_T = r`. -/
   δT : ℚ
   δT_eq : δT = r
-  /-- (A.16) spectral tolerance `ν = r²/10⁶`. -/
+  /-- (E16) spectral tolerance `ν = r²/10⁶`. -/
   ν : ℚ
   ν_eq : ν = r ^ 2 / 10 ^ 6
-  /-- (A.16) score threshold `h = ην/16`. -/
+  /-- (E16) score threshold `h = ην/16`. -/
   h : ℚ
   h_eq : h = η * ν / 16
-  /-- (A.17) sketch constant `C_T ≥ 1`, sufficient for rank-two RIP of distortion `r`. -/
+  /-- (E17) sketch constant `C_T ≥ 1`, sufficient for rank-two RIP of distortion `r`. -/
   CT : ℕ
   one_le_CT : 1 ≤ CT
   CT_rip : RIPConst r CT
-  /-- (A.18) regularization `a = h/(100(1+r))`. -/
+  /-- (E18) regularization `a = h/(100(1+r))`. -/
   a : ℚ
   a_eq : a = h / (100 * (1 + r))
-  /-- (A.18) residual weight `w = 1 + 1000h/r²`. -/
+  /-- (E18) residual weight `w = 1 + 1000h/r²`. -/
   w : ℚ
   w_eq : w = 1 + 1000 * h / r ^ 2
-  /-- (A.18) inverse temperature `β = 200(4C_T + 10)/h`. -/
+  /-- (E18) inverse temperature `β = 200(4C_T + 10)/h`. -/
   β : ℚ
   β_eq : β = 200 * (4 * (CT : ℚ) + 10) / h
-  /-- (A.19) flattening power `α = min{1/2, ε̄/(32βΔ)}`. -/
+  /-- (E19) flattening power `α = min{1/2, ε̄/(32βΔ)}`. -/
   α : ℚ
   α_eq : α = min (1 / 2) (εbar / (32 * β * Δ))
-  /-- (A.19) sampler tolerance `ξ = ε̄/64`. -/
+  /-- (E19) sampler tolerance `ξ = ε̄/64`. -/
   ξ : ℚ
   ξ_eq : ξ = εbar / 64
-  /-- (A.19) comparison privacy budget `ε_a = ε̄/4`. -/
+  /-- (E19) comparison privacy budget `ε_a = ε̄/4`. -/
   εa : ℚ
   εa_eq : εa = εbar / 4
-  /-- (A.19) repaired privacy budget `ε_p = ε̄/2`. -/
+  /-- (E19) repaired privacy budget `ε_p = ε̄/2`. -/
   εp : ℚ
   εp_eq : εp = εbar / 2
-  /-- (A.19) extension rate `s = ε̄/2`. -/
+  /-- (E19) extension rate `s = ε̄/2`. -/
   s : ℚ
   s_eq : s = εbar / 2
-  /-- (A.20) smoothing scale, an integer `σ ≥ 1`. -/
+  /-- (E20) smoothing scale, an integer `σ ≥ 1`. -/
   σ : ℕ
   one_le_σ : 1 ≤ σ
-  /-- (A.20) output radius: the least integer `R` with `R² ≥ 16(1 + σ²/α)`. -/
+  /-- (E20) output radius: the least integer `R` with `R² ≥ 16(1 + σ²/α)`. -/
   R : ℕ
   R_sq : 16 * (1 + (σ : ℚ) ^ 2 / α) ≤ (R : ℚ) ^ 2
   R_least : ∀ R' : ℕ, R' < R → (R' : ℚ) ^ 2 < 16 * (1 + (σ : ℚ) ^ 2 / α)
-  /-- (A.20) Gaussian envelope rate `b_σ = αR/σ²`. -/
+  /-- (E20) Gaussian envelope rate `b_σ = αR/σ²`. -/
   bσ : ℚ
   bσ_eq : bσ = α * R / (σ : ℚ) ^ 2
-  /-- (A.20), first test: `2R/σ² ≤ 9/2`. -/
+  /-- (E20), first test: `2R/σ² ≤ 9/2`. -/
   scale_one : 2 * (R : ℚ) / (σ : ℚ) ^ 2 ≤ 9 / 2
-  /-- (A.20), second test: `6(R+2)(1+r)/σ² ≤ 2βa`. -/
+  /-- (E20), second test: `6(R+2)(1+r)/σ² ≤ 2βa`. -/
   scale_two : 6 * ((R : ℚ) + 2) * (1 + r) / (σ : ℚ) ^ 2 ≤ 2 * β * a
-  /-- (A.20), third test: `b_σ ≤ sh/(32Δ)`. -/
+  /-- (E20), third test: `b_σ ≤ sh/(32Δ)`. -/
   scale_three : bσ ≤ s * h / (32 * Δ)
-  /-- (A.21) rounding threshold `t_b = 1000r`. -/
+  /-- (E21) rounding threshold `t_b = 1000r`. -/
   tb : ℚ
   tb_eq : tb = 1000 * r
-  /-- (A.21) rounding scale `M = 16R²/t_b`. -/
+  /-- (E21) rounding scale `M = 16R²/t_b`. -/
   M : ℚ
   M_eq : M = 16 * (R : ℚ) ^ 2 / tb
-  /-- (A.21) overlap level `a_* = t_b/(32M)`. -/
+  /-- (E21) overlap level `a_* = t_b/(32M)`. -/
   aStar : ℚ
   aStar_eq : aStar = tb / (32 * M)
-  /-- (A.60) repair numerator, an integer `q₀ ≥ 2/ε̄`. -/
+  /-- (E60) repair numerator, an integer `q₀ ≥ 2/ε̄`. -/
   q0 : ℕ
   q0_ge : 2 ≤ (q0 : ℚ) * εbar
   /-- The public size cutoff `n₀`. -/
   n0 : ℕ
-  /-- A.4.3: `n₀ ≥ 4`. -/
+  /-- A.4: `n₀ ≥ 4`. -/
   four_le_n0 : 4 ≤ n0
-  /-- A.4.3: `n₀ ≥ 4Δ/h` (used in Lemma A.25). -/
+  /-- A.4: `n₀ ≥ 4Δ/h` (used in Lemma A25). -/
   depth_le_n0 : 4 * Δ / h ≤ (n0 : ℚ)
-  /-- A.4.3: `n₀ ≥ (1+γ)d` (valid SBM edge probabilities). -/
+  /-- A.4: `n₀ ≥ (1+γ)d` (valid SBM edge probabilities). -/
   edge_le_n0 : (1 + γ) * d ≤ (n0 : ℝ)
-  /-- (A.22), first condition (size assumption of Lemma 8.15). -/
+  /-- (E22), first condition (size assumption of Lemma 8.10). -/
   cutoff_size : ∀ n : ℕ, n0 ≤ n → (1 + Real.exp (2 * β * Δ)) * Real.exp (-9 * n) ≤ 1 / 2
-  /-- (A.22), third condition (tail term of (8.38)). -/
+  /-- (E22), third condition (tail term of (8.31)). -/
   cutoff_tail : ∀ n : ℕ, n0 ≤ n →
     (α : ℝ) * Real.log (1 + 2 * Real.exp (2 * β * Δ) * Real.exp (-9 * n / 2)) ≤ ξ
-  /-- (A.60): `λ_n^fin = 2q₀2^{-29n} ≤ 1/2`. -/
+  /-- (E60): `λ_n^fin = 2q₀2^{-29n} ≤ 1/2`. -/
   cutoff_repair : ∀ n : ℕ, n0 ≤ n → 2 * (q0 : ℝ) / (2 : ℝ) ^ (29 * n) ≤ 1 / 2
 
-/-- The public constants of Algorithm A.37 together with every inequality between them that the
+/-- The public constants of Algorithm A37 together with every inequality between them that the
 paper's proofs use. -/
 structure KSPublicParams (d γ ε : ℝ) (K L η : ℚ) (RIPConst : ℚ → ℕ → Prop) extends
     KSParamChoices d γ ε K L η RIPConst where
-  /-- Lemma A.24: the diagonal-cap margin `(Γ-1)/n ≥ 1/n`. -/
+  /-- Lemma A24: the diagonal-cap margin `(Γ-1)/n ≥ 1/n`. -/
   Γ_ge_two : 2 ≤ Γ
   Δ_pos : 0 < Δ
   b_pos : 0 < b
-  /-- A.4.3: `b ≤ 1/16`. -/
+  /-- A.4: `b ≤ 1/16`. -/
   b_le : b ≤ 1 / 16
-  /-- Lemma A.25: `b = ρ²/8` with `ρ² = η/(2K)`. -/
+  /-- Lemma A25: `b = ρ²/8` with `ρ² = η/(2K)`. -/
   b_eq_rho : b = η / (2 * K) / 8
-  /-- (A.16): `r ≤ √b/1000`. -/
+  /-- (E16): `r ≤ √b/1000`. -/
   r_le_sqrt_b : (r : ℝ) ≤ Real.sqrt b / 1000
-  /-- (A.16): `√b/2000 ≤ r`. -/
+  /-- (E16): `√b/2000 ≤ r`. -/
   sqrt_b_le_r : Real.sqrt b / 2000 ≤ (r : ℝ)
-  /-- A.4.3: `r ≤ 1/4000`. -/
+  /-- A.4: `r ≤ 1/4000`. -/
   r_le : r ≤ 1 / 4000
   ν_pos : 0 < ν
-  /-- A.4.3 and Lemma 8.13: `ν ≤ b/10¹²`. -/
+  /-- A.4 and Lemma 8.8: `ν ≤ b/10¹²`. -/
   ν_le_b : ν ≤ b / 10 ^ 12
-  /-- Lemma A.26: `λ₂ ≤ ν < 1/4`. -/
+  /-- Lemma A26: `λ₂ ≤ ν < 1/4`. -/
   ν_lt_quarter : ν < 1 / 4
-  /-- Lemma A.26: `λ₁ > 1 - ν ≥ 1/2`. -/
+  /-- Lemma A26: `λ₁ > 1 - ν ≥ 1/2`. -/
   one_sub_ν_ge : 1 / 2 ≤ 1 - ν
-  /-- Lemma A.26: the power-method ratio `λ₂/λ₁ ≤ ν/(1-ν) ≤ 1/2`. -/
+  /-- Lemma A26: the power-method ratio `λ₂/λ₁ ≤ ν/(1-ν) ≤ 1/2`. -/
   power_ratio : ν / (1 - ν) ≤ 1 / 2
   h_pos : 0 < h
-  /-- Lemma A.25: `ην/8 = 2h`. -/
+  /-- Lemma A25: `ην/8 = 2h`. -/
   two_h_eq : 2 * h = η * ν / 8
   a_pos : 0 < a
-  /-- Lemma 8.12: `a(1+δ_T) + h/100 = h/50`. -/
+  /-- Lemma 8.7: `a(1+δ_T) + h/100 = h/50`. -/
   latent_value_gap : a * (1 + δT) + h / 100 = h / 50
   one_le_w : 1 ≤ w
   β_pos : 0 < β
-  /-- (A.18): `βh = 200(4C_T + 10)`. -/
+  /-- (E18): `βh = 200(4C_T + 10)`. -/
   β_mul_h : β * h = 200 * (4 * (CT : ℚ) + 10)
-  /-- (A.17): `m ≥ C_T n`. -/
+  /-- (E17): `m ≥ C_T n`. -/
   le_sketchDim' : ∀ n : ℕ, CT * n ≤ sketchDim CT n
-  /-- (A.17): `m ≤ 4C_T n`. -/
+  /-- (E17): `m ≤ 4C_T n`. -/
   sketchDim_le' : ∀ n : ℕ, sketchDim CT n ≤ 4 * CT * n
-  /-- (A.18): `m log 2 − nβh/200 ≤ −10n` (latent tail, Lemmas 8.12 and A.26). -/
+  /-- (E18): `m log 2 − nβh/200 ≤ −10n` (latent tail, Lemmas 8.7 and A26). -/
   latent_tail : ∀ n : ℕ,
     (sketchDim CT n : ℝ) * Real.log 2 - n * β * h / 200 ≤ -10 * n
   α_pos : 0 < α
   α_le_half : α ≤ 1 / 2
-  /-- (A.19) and §A.4.9: `ε_i = 2αβΔ ≤ ε̄/16`. -/
+  /-- (E19) and §A.4: `ε_i = 2αβΔ ≤ ε̄/16`. -/
   εi_le : 2 * α * β * Δ ≤ εbar / 16
-  /-- §A.4.9: `ε_i + 4ξ ≤ ε̄/8`. -/
+  /-- §A.4: `ε_i + 4ξ ≤ ε̄/8`. -/
   comparison_budget : 2 * α * β * Δ + 4 * ξ ≤ εbar / 8
-  /-- §A.4.9: `ε̄/8 ≤ ε_a`. -/
+  /-- §A.4: `ε̄/8 ≤ ε_a`. -/
   budget_le_εa : εbar / 8 ≤ εa
   εa_pos : 0 < εa
-  /-- Lemma 8.20: `ε_a ≤ ε_p`. -/
+  /-- Lemma 8.15: `ε_a ≤ ε_p`. -/
   εa_le_εp : εa ≤ εp
-  /-- §A.4.9: the extension gives `(ε_p + s) = ε̄`. -/
+  /-- §A.4: the extension gives `(ε_p + s) = ε̄`. -/
   εp_add_s : εp + s = εbar
-  /-- Lemma A.36: `2ε̄ ≤ ε`. -/
+  /-- Lemma A36: `2ε̄ ≤ ε`. -/
   two_εbar_le : 2 * (εbar : ℝ) ≤ ε
   ξ_pos : 0 < ξ
-  /-- Lemmas 8.19 and A.28: `ξ ≤ 1` (indeed `ξ ≤ 1/64`). -/
+  /-- Lemmas 8.14 and A28: `ξ ≤ 1` (indeed `ξ ≤ 1/64`). -/
   ξ_le : ξ ≤ 1 / 64
   s_pos : 0 < s
   /-- Lemma 4.2: `R ≥ R_σ ≥ 4`. -/
   four_le_R : 4 ≤ R
-  /-- Proof of Lemma 8.18: the norm threshold `4 max{1, σ/√α}` is at most `R`. -/
+  /-- Proof of Lemma 8.13: the norm threshold `4 max{1, σ/√α}` is at most `R`. -/
   norm_threshold : 4 * max 1 ((σ : ℝ) / Real.sqrt α) ≤ R
-  /-- Proof of Proposition A.23: `R ≥ 4√(1 + σ²/α)`. -/
+  /-- Proof of Proposition A23: `R ≥ 4√(1 + σ²/α)`. -/
   radius_ge : 4 * Real.sqrt (1 + (σ : ℝ) ^ 2 / α) ≤ R
-  /-- (A.53): proposals have expected squared norm `σ²/α ≤ R²/16`. -/
+  /-- (E53): proposals have expected squared norm `σ²/α ≤ R²/16`. -/
   reference_markov : (σ : ℚ) ^ 2 / α ≤ (R : ℚ) ^ 2 / 16
   bσ_nonneg : 0 ≤ bσ
-  /-- (A.62): `sh/(8Δ) − b_σ ≥ 3sh/(32Δ)`. -/
+  /-- (E62): `sh/(8Δ) − b_σ ≥ 3sh/(32Δ)`. -/
   extension_rate : 3 * s * h / (32 * Δ) ≤ s * h / (8 * Δ) - bσ
-  /-- (A.62): the extension exponent is positive. -/
+  /-- (E62): the extension exponent is positive. -/
   extension_exponent_pos : 0 < 3 * s * h / (32 * Δ)
   tb_pos : 0 < tb
   M_pos : 0 < M
   aStar_pos : 0 < aStar
-  /-- (A.21): `a_* = t_b²/(512R²)`. -/
+  /-- (E21): `a_* = t_b²/(512R²)`. -/
   aStar_eq_sq : aStar = tb ^ 2 / (512 * (R : ℚ) ^ 2)
-  /-- (A.21): `a_* ≥ b/(2048R²)`. -/
+  /-- (E21): `a_* ≥ b/(2048R²)`. -/
   aStar_ge : b / (2048 * (R : ℚ) ^ 2) ≤ aStar
-  /-- (A.21): `t_b ≤ √b`. -/
+  /-- (E21): `t_b ≤ √b`. -/
   tb_le_sqrt_b : (tb : ℝ) ≤ Real.sqrt b
-  /-- (A.21): `√b/2 ≤ t_b`. -/
+  /-- (E21): `√b/2 ≤ t_b`. -/
   sqrt_b_le_two_tb : Real.sqrt b ≤ 2 * (tb : ℝ)
-  /-- Proof of Proposition A.23: `√b/(8M) − R²/M² ≥ t_b/(16M) = 2a_*`. -/
+  /-- Proof of Proposition A23: `√b/(8M) − R²/M² ≥ t_b/(16M) = 2a_*`. -/
   rounding_margin : 2 * (aStar : ℝ) ≤ Real.sqrt b / (8 * M) - (R : ℝ) ^ 2 / (M : ℝ) ^ 2
-  /-- Lemma A.26 and (A.35): `√(1+r) < 2`. -/
+  /-- Lemma A26 and (E35): `√(1+r) < 2`. -/
   rip_sqrt_lt_two : Real.sqrt (1 + r) < 2
-  /-- Lemma 8.12: `√(1+δ_T) + r < 3`, so `B_G ⊆ 3𝔹_m ⊆ 𝒵`. -/
+  /-- Lemma 8.7: `√(1+δ_T) + r < 3`, so `B_G ⊆ 3𝔹_m ⊆ 𝒵`. -/
   ball_in_cube : Real.sqrt (1 + r) + r < 3
-  /-- Lemma 8.13: `δ_T + √(1+δ_T) r ≤ (2 + 1/1000) r`. -/
+  /-- Lemma 8.8: `δ_T + √(1+δ_T) r ≤ (2 + 1/1000) r`. -/
   weyl_perturbation : (r : ℝ) + Real.sqrt (1 + r) * r ≤ (2 + 1 / 1000) * r
-  /-- Lemma 8.13: eigengap `1 − 6r > 0.99`. -/
+  /-- Lemma 8.8: eigengap `1 − 6r > 0.99`. -/
   eigengap_margin : 99 / 100 < 1 - 6 * r
-  /-- Lemma 8.13: `(2 + 1/1000) r/(1 − 3r) ≤ (2 + 1/50) r`. -/
+  /-- Lemma 8.8: `(2 + 1/1000) r/(1 − 3r) ≤ (2 + 1/50) r`. -/
   eigvec_angle : (2 + 1 / 1000) * r / (1 - 3 * r) ≤ (2 + 1 / 50) * r
-  /-- Lemma 8.13: sine at most `(2 + 1/50) r` gives distance `< 3r`. -/
+  /-- Lemma 8.8: sine at most `(2 + 1/50) r` gives distance `< 3r`. -/
   eigvec_distance : Real.sqrt 2 * ((2 + 1 / 50) * r) < 3 * r
-  /-- Lemma 8.13, (8.28): `√(b − ν) − 3r ≥ √b/4`. -/
+  /-- Lemma 8.8, (8.21): `√(b − ν) − 3r ≥ √b/4`. -/
   signal_margin : Real.sqrt b / 4 ≤ Real.sqrt (b - ν) - 3 * r
-  /-- Lemmas 8.12 and A.26: `2√(5(1+δ_T)ν) ≤ r/200`. -/
+  /-- Lemmas 8.7 and A26: `2√(5(1+δ_T)ν) ≤ r/200`. -/
   localization_spectral : 2 * Real.sqrt (5 * (1 + δT) * ν) ≤ r / 200
-  /-- Lemmas 8.12 and A.26: `√(h/(50w)) ≤ r/200`. -/
+  /-- Lemmas 8.7 and A26: `√(h/(50w)) ≤ r/200`. -/
   localization_residual : Real.sqrt (h / (50 * w)) ≤ r / 200
-  /-- Lemma A.26, (A.31): `2√(1+r)(r/1000 + √(6ν)) < r/50`. -/
+  /-- Lemma A26, (E31): `2√(1+r)(r/1000 + √(6ν)) < r/50`. -/
   center_margin : 2 * Real.sqrt (1 + r) * ((r : ℝ) / 1000 + Real.sqrt (6 * ν)) < r / 50
-  /-- Lemma A.26: `r/1000 + √(12ν) < r/200`. -/
+  /-- Lemma A26: `r/1000 + √(12ν) < r/200`. -/
   anchor_margin : (r : ℝ) / 1000 + Real.sqrt (12 * ν) < r / 200
-  /-- Lemmas A.26 and A.27: `1 − (3 + 1/200) r > 9/10`. -/
+  /-- Lemmas A26 and A27: `1 − (3 + 1/200) r > 9/10`. -/
   anchor_orientation : 9 / 10 < 1 - (3 + 1 / 200) * r
-  /-- Lemma A.27: `(1+3r)/(2−3r) < 3/4`. -/
+  /-- Lemma A27: `(1+3r)/(2−3r) < 3/4`. -/
   chart_ratio : (1 + 3 * r) / (2 - 3 * r) < 3 / 4
-  /-- (A.22), second condition. -/
+  /-- (E22), second condition. -/
   cutoff_loc : ∀ n : ℕ, n0 ≤ n → (α : ℝ) * Real.log (1 + theta n) ≤ ξ
-  /-- A.4.3: `A_σ ≤ 2` for `n ≥ n₀` (it holds for every `n ≥ 1`). -/
+  /-- A.4: `A_σ ≤ 2` for `n ≥ n₀` (it holds for every `n ≥ 1`). -/
   cutoff_Asigma : ∀ n : ℕ, n0 ≤ n → Asigma α σ n ≤ 2
-  /-- (A.60): the repair coin threshold `2q₀ ≤ 2^{29n}`. -/
+  /-- (E60): the repair coin threshold `2q₀ ≤ 2^{29n}`. -/
   repair_threshold : ∀ n : ℕ, n0 ≤ n → 2 * q0 ≤ 2 ^ (29 * n)
-  /-- Lemma A.25: `2Δ/n ≤ h/2` for `n ≥ n₀`. -/
+  /-- Lemma A25: `2Δ/n ≤ h/2` for `n ≥ n₀`. -/
   depth_margin : ∀ n : ℕ, n0 ≤ n → 2 * Δ / n ≤ h / 2
-  /-- A.4.3: `(d/n)(1+γ) ≤ 1` for `n ≥ n₀`. -/
+  /-- A.4: `(d/n)(1+γ) ≤ 1` for `n ≥ n₀`. -/
   edge_prob_le_one : ∀ n : ℕ, n0 ≤ n → d / n * (1 + γ) ≤ 1
-  /-- Lemma A.24: the spectral-cap margin `1 − ν − 1/n ≥ 1/2` for `n ≥ n₀`. -/
+  /-- Lemma A24: the spectral-cap margin `1 − ν − 1/n ≥ 1/2` for `n ≥ n₀`. -/
   spectral_cap_margin : ∀ n : ℕ, n0 ≤ n → 1 / 2 ≤ 1 - ν - 1 / (n : ℚ)
-  /-- (8.41) with the present parameters: the tail factor `t_n ≤ 2e^{2βΔ}e^{-9n/2}`. -/
+  /-- (8.34) with the present parameters: the tail factor `t_n ≤ 2e^{2βΔ}e^{-9n/2}`. -/
   phase_tail : ∀ n : ℕ, n0 ≤ n →
     Real.exp (2 * β * Δ) * Real.exp (-9 * n) /
         (1 - (1 + Real.exp (2 * β * Δ)) * Real.exp (-9 * n)) *
         Real.exp (2 * n * R / (σ : ℝ) ^ 2) ≤
       2 * Real.exp (2 * β * Δ) * Real.exp (-9 * n / 2)
-  /-- Proof of Proposition A.23: `e^ξ 2^{1−α}(1+θ_n)^α ≤ 2e^{2ξ}` for `n ≥ n₀`. -/
+  /-- Proof of Proposition A23: `e^ξ 2^{1−α}(1+θ_n)^α ≤ 2e^{2ξ}` for `n ≥ n₀`. -/
   utility_envelope : ∀ n : ℕ, n0 ≤ n →
     Real.exp ξ * (2 : ℝ) ^ (1 - (α : ℝ)) * (1 + theta n) ^ (α : ℝ) ≤ 2 * Real.exp (2 * ξ)
-  /-- (A.56): `K_n + τ_n^in 2^n ≤ 5e^{b_σ n + 2ξ}`. -/
+  /-- (E56): `K_n + τ_n^in 2^n ≤ 5e^{b_σ n + 2ξ}`. -/
   outer_envelope : ∀ n : ℕ,
     4 * Real.exp (bσ * n + 2 * ξ) + Real.exp (-10 * n) * 2 ^ n ≤ 5 * Real.exp (bσ * n + 2 * ξ)
-  /-- Lemma A.36: `1 + e^{ε̄} < 4`. -/
+  /-- Lemma A36: `1 + e^{ε̄} < 4`. -/
   final_privacy_const : 1 + Real.exp εbar < 4
-  /-- Lemma A.36: `e^{2ε̄} − 1 ≥ 2ε̄`. -/
+  /-- Lemma A36: `e^{2ε̄} − 1 ≥ 2ε̄`. -/
   exp_two_εbar : 2 * (εbar : ℝ) ≤ Real.exp (2 * εbar) - 1
-  /-- Lemma A.36: `q₀ε̄ ≥ 1`. -/
+  /-- Lemma A36: `q₀ε̄ ≥ 1`. -/
   q0_εbar_ge_one : 1 ≤ (q0 : ℚ) * εbar
 
 namespace KSParamChoices
@@ -779,7 +779,7 @@ theorem β_pos : 0 < C.β := by
 theorem β_mul_h : C.β * C.h = 200 * (4 * (C.CT : ℚ) + 10) := by
   rw [C.β_eq, div_mul_cancel₀ _ C.h_pos.ne']
 
-/-- (A.18): `m log 2 − nβh/200 ≤ −10n`. -/
+/-- (E18): `m log 2 − nβh/200 ≤ −10n`. -/
 theorem latent_tail (n : ℕ) :
     (sketchDim C.CT n : ℝ) * Real.log 2 - n * C.β * C.h / 200 ≤ -10 * n := by
   have hβh : (C.β : ℝ) * C.h = 200 * (4 * C.CT + 10) := by
@@ -1044,7 +1044,7 @@ private theorem βΔ_nonneg : (0 : ℝ) ≤ 2 * C.β * C.Δ := by
   have hΔ : (0 : ℝ) < C.Δ := by exact_mod_cast C.Δ_pos
   positivity
 
-/-- (A.22), second condition, from the third. -/
+/-- (E22), second condition, from the third. -/
 theorem cutoff_loc (n : ℕ) (hn : C.n0 ≤ n) : (C.α : ℝ) * Real.log (1 + theta n) ≤ C.ξ := by
   refine le_trans ?_ (C.cutoff_tail n hn)
   have hα : (0 : ℝ) ≤ C.α := by exact_mod_cast C.α_pos.le
@@ -1103,7 +1103,7 @@ theorem spectral_cap_margin (n : ℕ) (hn : C.n0 ≤ n) : 1 / 2 ≤ 1 - C.ν - 1
     rw [div_le_div_iff₀ hnpos (by norm_num)]; linarith
   linarith [C.ν_lt_quarter]
 
-/-- (8.41): `t_n ≤ 2e^{2βΔ}e^{-9n/2}` for `n ≥ n₀`. -/
+/-- (8.34): `t_n ≤ 2e^{2βΔ}e^{-9n/2}` for `n ≥ n₀`. -/
 theorem phase_tail (n : ℕ) (hn : C.n0 ≤ n) :
     Real.exp (2 * C.β * C.Δ) * Real.exp (-9 * n) /
         (1 - (1 + Real.exp (2 * C.β * C.Δ)) * Real.exp (-9 * n)) *
@@ -1162,7 +1162,7 @@ theorem utility_envelope (n : ℕ) (hn : C.n0 ≤ n) :
     _ = 2 * Real.exp (2 * C.ξ) := by
         rw [show (2 : ℝ) * C.ξ = C.ξ + C.ξ by ring, Real.exp_add]; ring
 
-/-- (A.56): `4e^{b_σ n + 2ξ} + e^{-10n}2^n ≤ 5e^{b_σ n + 2ξ}`. -/
+/-- (E56): `4e^{b_σ n + 2ξ} + e^{-10n}2^n ≤ 5e^{b_σ n + 2ξ}`. -/
 theorem outer_envelope (n : ℕ) :
     4 * Real.exp (C.bσ * n + 2 * C.ξ) + Real.exp (-10 * n) * 2 ^ n ≤
       5 * Real.exp (C.bσ * n + 2 * C.ξ) := by
@@ -1290,7 +1290,7 @@ end KSParamChoices
 /-! ## Existence of the paper's choices -/
 
 /-- The paper's choices exist: `ε̄ = 1/N_ε` with `N_ε = ⌈2/ε⌉ + 1`, the dyadic `r` of
-`exists_dyadic_radius`, `C_T` from the RIP hypothesis, `σ = 2^j` with `j` least such that (A.20)
+`exists_dyadic_radius`, `C_T` from the RIP hypothesis, `σ = 2^j` with `j` least such that (E20)
 holds for the least radius `R`, `q₀ = 2N_ε = 2/ε̄`, and
 `n₀ = 4 + ⌈4Δ/h⌉ + ⌈(1+γ)d⌉ + ⌈2βΔ + 1/ξ⌉ + q₀`. -/
 theorem exists_paramChoices (d γ : ℝ) {ε : ℝ} (hε : 0 < ε) {K L η : ℚ} (hK : 0 < K)
@@ -1315,7 +1315,7 @@ theorem exists_paramChoices (d γ : ℝ) {ε : ℝ} (hε : 0 < ε) {K L η : ℚ
     rw [div_le_div_iff₀ hN0 (by norm_num)]
     have := (div_le_iff₀ hε).mp hNεε
     linarith
-  -- (A.16)
+  -- (E16)
   set Γ : ℚ := 2 + 4 * K / η with hΓ
   set Δ : ℚ := Γ * L with hΔ
   set b : ℚ := η / (16 * K) with hb
@@ -1335,9 +1335,9 @@ theorem exists_paramChoices (d γ : ℝ) {ε : ℝ} (hε : 0 < ε) {K L η : ℚ
   set h : ℚ := η * ν / 16 with hh
   have hν0 : 0 < ν := by rw [hν]; positivity
   have hh0 : 0 < h := by rw [hh]; exact div_pos (mul_pos hη hν0) (by norm_num)
-  -- (A.17)
+  -- (E17)
   obtain ⟨CT, hCT1, hCTrip⟩ := hrip r hr0 hr1
-  -- (A.18), (A.19)
+  -- (E18), (E19)
   set a : ℚ := h / (100 * (1 + r)) with ha
   set w : ℚ := 1 + 1000 * h / r ^ 2 with hw
   set β : ℚ := 200 * (4 * (CT : ℚ) + 10) / h with hβ
@@ -1353,14 +1353,14 @@ theorem exists_paramChoices (d γ : ℝ) {ε : ℝ} (hε : 0 < ε) {K L η : ℚ
   have hs0 : 0 < s := by rw [hs]; linarith
   have hξ0 : 0 < ξ := by rw [hξ]; linarith
   have hξ1 : ξ ≤ 1 / 64 := by rw [hξ]; linarith
-  -- (A.20): doubling search from `σ = 1`
+  -- (E20): doubling search from `σ = 1`
   have hex := exists_scaleOK hα0 hα1 hβ0 ha0 hr0 hs0 hh0 hΔ0
   set σ : ℕ := 2 ^ Nat.find hex with hσ
   have hσok : ScaleOK α β a r s h Δ σ := Nat.find_spec hex
   unfold ScaleOK at hσok
   obtain ⟨hsc1, hsc2, hsc3⟩ := hσok
   set R : ℕ := leastRadius α σ with hR
-  -- (A.21), (A.60)
+  -- (E21), (E60)
   set q0 : ℕ := 2 * Nε with hq0
   have hq0e : (q0 : ℚ) * εb = 2 := by
     rw [hq0, hεb]; push_cast
@@ -1477,7 +1477,7 @@ theorem exists_paramChoices (d γ : ℝ) {ε : ℝ} (hε : 0 < ε) {K L η : ℚ
       rw [div_le_iff₀ (by positivity)]
       linarith }⟩
 
-/-- WP-C: for all admissible inputs the public parameters of Algorithm A.37 exist. -/
+/-- For all admissible inputs the public parameters of Algorithm A37 exist. -/
 theorem exists_publicParams (d γ : ℝ) {ε : ℝ} (hε : 0 < ε) {K L η : ℚ} (hK : 0 < K)
     (hL : 0 < L) (hη : 0 < η) (hηK : η ≤ K) {RIPConst : ℚ → ℕ → Prop}
     (hrip : ∀ δ : ℚ, 0 < δ → δ < 1 → ∃ C : ℕ, 1 ≤ C ∧ RIPConst δ C) :
@@ -1510,8 +1510,8 @@ theorem withCutoff_toKSParamChoices (P : KSPublicParams d γ ε K L η RIPConst)
 @[simp] theorem withCutoff_n0 (P : KSPublicParams d γ ε K L η RIPConst) (N : ℕ)
     (hN : P.n0 ≤ N) : (P.withCutoff N hN).n0 = N := rfl
 
-/-- Any eventually-true condition on `n` (for instance the probability bound of Lemma A.25, or
-the final bound after (A.62)) can be added to the cutoff conditions by enlarging `n₀`. -/
+/-- Any eventually-true condition on `n` (for instance the probability bound of Lemma A25, or
+the final bound after (E62)) can be added to the cutoff conditions by enlarging `n₀`. -/
 theorem exists_withCutoff_eventually (P : KSPublicParams d γ ε K L η RIPConst)
     {Q : ℕ → Prop} (hQ : ∃ N, ∀ n, N ≤ n → Q n) :
     ∃ (N : ℕ) (hN : P.n0 ≤ N), ∀ n, (P.withCutoff N hN).n0 ≤ n → Q n := by

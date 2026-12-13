@@ -12,8 +12,8 @@ vertices. In particular a balanced labelling has a permutation that exchanges
 its two communities.
 
 These are the measure-level facts behind "the probability estimates are
-uniform over balanced planted vectors" in Lemma 8.8 and Proposition 8.5 of
-STOC 2027 submission 1694 (printed pp.68-70).
+uniform over balanced planted vectors" in Lemma 8.24 and Proposition 8.2 of
+Section 8.
 -/
 
 open MeasureTheory ProbabilityTheory

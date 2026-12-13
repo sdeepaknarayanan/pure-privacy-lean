@@ -4,17 +4,17 @@ import Solutions.KSEliminationBound
 set_option autoImplicit false
 
 /-!
-# Lemma A.24 as a `PolyBit` oracle, from [GLS93, Corollary (4.2.7)] (layer [C])
+# Lemma A24 as a `PolyBit` oracle, from [GLS93, Corollary (4.2.7)] (layer [C])
 
-Source: STOC 2027 submission 1694, Lemma A.24 "Feasible rational lower optima" (printed p.229,
-proof pp.229–230), whose proof repeats the argument of Lemma A.13 (printed pp.208–210). The cited
+See Lemma A24 "Feasible rational lower optima" in
+Appendix A.4, whose proof repeats the argument of Lemma A13. The cited
 result is M. Grötschel, L. Lovász, A. Schrijver, *Geometric Algorithms and Combinatorial
-Optimization*, 2nd ed., Springer 1993, Corollary (4.2.7) (printed p.106), stated in this tree as
+Optimization*, 2nd ed., Springer 1993, Corollary (4.2.7), stated in this tree as
 `Cited.GLSWeakOptimization` (Solutions/CitedAlgorithms.lean).
 
-## Fit check: the instance of `Cited.GLSWeakOptimization` used by the proof of A.24
+## Fit check: the instance of `Cited.GLSWeakOptimization` used by the proof of A24
 
-The bodies are (A.23): `𝒦 = {X ⪰ 0, Tr X = 1, Xᵢᵢ ≤ Γ/n}` (for `V_G`) and
+The bodies are (E23): `𝒦 = {X ⪰ 0, Tr X = 1, Xᵢᵢ ≤ Γ/n}` (for `V_G`) and
 `𝒦 ∩ {X ⪯ (1 - ν) I}` (for `W_G`), with `Γ = 2 + 4K/η`, rational `ν`, and the score
 `s_G(X) = ⟨Q_G, X⟩ - (ηn/4) ∑ᵢ Xᵢᵢ²`.
 
@@ -28,7 +28,7 @@ The bodies are (A.23): `𝒦 = {X ⪰ 0, Tr X = 1, Xᵢᵢ ≤ Γ/n}` (for `V_G`
    antisymmetric directions (which carry objective coefficient `0`). Its image in `(X, u)` is the
    paper's body; only the bookkeeping differs (chosen for an explicit row-major index order).
 2. **Objective.** `s_G` is not linear. The paper adds `u` with the Schur-complement constraint
-   `[[u, diag(X)ᵀ], [diag(X), I]] ⪰ 0` (equivalently `u ≥ ∑ᵢ Xᵢᵢ²`) and `0 ≤ u ≤ 2` (A.25), and
+   `[[u, diag(X)ᵀ], [diag(X), I]] ⪰ 0` (equivalently `u ≥ ∑ᵢ Xᵢᵢ²`) and `0 ≤ u ≤ 2` (E25), and
    maximizes the affine function `ℓ_G = ⟨Q_G, X⟩ - (ηn/4) u` (its constant `Q_nn` comes from the trace
    slot; GLS needs a linear `cᵀx`, the constant is added back). Since `η ≥ 0`, `ℓ_G ≤ s_G(X)` on the
    lifted body, with equality at `u = ∑ᵢ Xᵢᵢ² ≤ 1`, so the maxima are `V_G` and `W_G`
@@ -36,27 +36,27 @@ The bodies are (A.23): `𝒦 = {X ⪰ 0, Tr X = 1, Xᵢᵢ ≤ Γ/n}` (for `V_G`
 3. **Radii.** Interior ball: radius `r = 1/(100 n²)` about `c = (I/n, u = 1)`, as in the paper;
    proved here for `n ≥ 4`, `Γ ≥ 2`, `ν ≤ 1/4` (`ball_subset_body`; the paper's margins are
    `(Γ - 1)/n ≥ 1/n` and `1 - ν - 1/n ≥ 1/2`). Outer radius: the paper gives `U = 4n` about `c`, but
-   [GLS93, (2.1.16)(b)] (p.53) and `Cited.CircumscribedBody` need `K ⊆ S(0, R)` about the ORIGIN,
+   [GLS93, (2.1.16)(b)] and `Cited.CircumscribedBody` need `K ⊆ S(0, R)` about the ORIGIN,
    which the paper does not state (`R = U + ‖c‖` works). Here `R = 2N` (`outerR`; every coordinate
    lies in `[-2, 2]`, `coord_bound`). Not a gap.
 4. **Encoding.** One family per public bundle: instance `(N, R, name)` with `N` in unary
    (`Cited.instanceCode`), `R = outerR m`, `name = nameCode m b` (cap flag, then `m = n - 1` in
    unary); `Γ, ν` are constants of the oracle. The objective `c = objCoef η m Q` (from the rational
    certificate `Q_G`) and the precision `ε` are the query, as in GLS (2.1.10).
-5. **Precision.** WOPT (2.1.10) (p.50) returns `y ∈ S(K, ε)` with `cᵀx ≤ cᵀy + ε` only for
+5. **Precision.** WOPT (2.1.10) returns `y ∈ S(K, ε)` with `cᵀx ≤ cᵀy + ε` only for
    `x ∈ S(K, -ε)`, with an absolute (unnormalized) error `ε`. The paper's form
    `ℓ_G(p) ≥ max_C ℓ_G - Bε(1 + U/r)` is NOT the literal GLS output; it follows from it by the
-   erosion argument written out in Lemma A.13 (printed p.209: shrink an optimizer toward the centre
-   by `ε/r`), which needs the interior ball and `B ≥ max{1, ‖ℓ_G‖}`; A.24 cites it as "the form used
-   in Lemma A.13". The paper's `B = n(2K + η + 1)` does bound `‖ℓ_G‖` on every graph, because (8.12)
+   erosion argument written out in Lemma A13 (shrink an optimizer toward the centre
+   by `ε/r`), which needs the interior ball and `B ≥ max{1, ‖ℓ_G‖}`; A24 cites it as "the form used
+   in Lemma A13". The paper's `B = n(2K + η + 1)` does bound `‖ℓ_G‖` on every graph, because (8.2)
    holds on every graph. This file uses instead `B = ‖objCoef‖₁` (`bOne`), the sup-norm radius `3`
    about `c`, and `ε = r · min{τ, 1}/(20(B + 1))` (`epsA24`); the total loss is `≤ (7/20) τ`
    (`a24_core`). The alternative answer (ii) of WOPT, `S(K, -ε) = ∅`, is impossible since `ε ≤ r`
    (the paper does not mention it; `ε_geom ≤ r_SDP/2` excludes it).
-6. **Exact feasibility.** GLS returns only a weakly feasible point (`y ∈ S(K, ε)`), while A.24 needs
+6. **Exact feasibility.** GLS returns only a weakly feasible point (`y ∈ S(K, ε)`), while A24 needs
    `X̄_G ∈ 𝒦` exactly. The paper contracts `p' = (1 - θ)p + θc`, `θ = ε/(r + ε)`, using the interior
    ball (`contract_mem`). Matches.
-7. **Separation oracle.** GLS needs a weak separation oracle (2.1.13) (p.51): answer `y ∈ S(K, δ)` or
+7. **Separation oracle.** GLS needs a weak separation oracle (2.1.13): answer `y ∈ S(K, δ)` or
    a rational `c` with `‖c‖_∞ = 1` and `cᵀx ≤ cᵀy + δ` on `S(K, -δ)`. The paper supplies a strong one
    (scalar constraints directly; `X ⪰ 0` and `(1 - ν)I - X ⪰ 0` by rational symmetric elimination,
    the witness `v` giving the cut `vᵀM(x, u)v ≥ 0`). After normalization by the rational `‖·‖_∞` a
@@ -66,11 +66,11 @@ The bodies are (A.23): `𝒦 = {X ⪰ 0, Tr X = 1, Xᵢᵢ ≤ Γ/n}` (for `V_G`
    Matches.
 8. **Uniformity.** `GLSWeakOptimization` gives one `PolyBit` map `opt` for one `PolyBit` map `sep`
    on a whole family; GLS's oracle-polynomial bound holds for each fixed polynomial bounding the
-   oracle's answer lengths (GLS (1.2.1), p.26), here `PolyBit.length_le` of `sep`. The A.24 family is
+   oracle's answer lengths (GLS (1.2.1)), here `PolyBit.length_le` of `sep`. The A24 family is
    uniform in `n` (dimension in unary) and the precision has encoding length polynomial in `n`, the
-   encoding of `Q_G` and `log(1/τ)`, as in A.24's complexity claim. Matches.
+   encoding of `Q_G` and `log(1/τ)`, as in A24's complexity claim. Matches.
 
-**Verdict.** The transcription `Cited.GLSWeakOptimization` fits the use in the proof of A.24; no
+**Verdict.** The transcription `Cited.GLSWeakOptimization` fits the use in the proof of A24; no
 mismatch was found. The paper leaves implicit only the outer radius about the origin (item 3) and
 answer (ii) of WOPT (item 5); both are handled here.
 
@@ -85,7 +85,7 @@ answer (ii) of WOPT (item 5); both are handled here.
 * `SepOracleComputable pub`: the `PolyBit` contract of the oracle (`sep`) and of its rational glue
   (`query`: objective and precision; `post`: contraction, exact evaluation, output encoding). The
   glue is needed because the cost layer of this tree has no `PolyBit` rational arithmetic; all three
-  fields are to be discharged from Codex's packages A (rational arithmetic) and B (`poly_eliminate`).
+  fields use the implementations of rational arithmetic and exact elimination (`poly_eliminate`).
 * `contractA24_of_GLS : GLSWeakOptimization → (∀ pub, SepOracleComputable pub) → ∀ pub,
   ContractA24 pub`, with `A24Outputs.Spec` proved for every `n ≥ 4` (in particular `n ≥ n₀`); the
   near-optimality `X̄_G ∈ 𝒦`, `s_G(X̄_G) ≥ ℓ_V` holds on every graph, not only on `C̃`.
@@ -277,7 +277,7 @@ def capMat {n : ℕ} {𝕜 : Type*} [CommRing 𝕜] (ν : 𝕜) (X : Matrix (Fin
     Matrix (Fin n) (Fin n) 𝕜 :=
   Matrix.of fun i j => (if i = j then 1 - ν else 0) - X i j
 
-/-- **The lifted body of (A.25)** for graph size `n = m + 1`, in the coordinates of `matOf`:
+/-- **The lifted body of (E25)** for graph size `n = m + 1`, in the coordinates of `matOf`:
 `X(z) ⪰ 0`, `X(z)ᵢᵢ ≤ Γ/n`, `u ≤ 2`, `∑ᵢ X(z)ᵢᵢ² ≤ u`, the box `zᵢⱼ - zⱼᵢ ≤ 1` on the
 antisymmetric coordinates, and, when `capped`, `(1 - ν) I - X(z) ⪰ 0`. -/
 def body (Γ ν : ℚ) (m : ℕ) (capped : Bool) : Set (Fin (dimA m) → ℝ) :=
@@ -370,7 +370,7 @@ private theorem abs_center_le (k : Fin (dimA m)) : |(center m k : ℝ)| ≤ 1 :=
     · simp
   exact_mod_cast h
 
-/-- The interior radius `r = 1/(100 n²)` of A.24. -/
+/-- The interior radius `r = 1/(100 n²)` of A24. -/
 def rBall (m : ℕ) : ℚ := 1 / (100 * ((m : ℚ) + 1) ^ 2)
 
 private theorem rBall_pos (m : ℕ) : 0 < rBall m := by unfold rBall; positivity
@@ -455,7 +455,7 @@ private theorem qf_sq_le {n : ℕ} (H : Matrix (Fin n) (Fin n) ℝ) (x : Fin n �
   rw [e1, ← e2]
   exact h1
 
-/-- **The interior ball (A.24): the Euclidean ball of radius `r = 1/(100 n²)` about the centre lies
+/-- **The interior ball (E24): the Euclidean ball of radius `r = 1/(100 n²)` about the centre lies
 in both bodies** (for `n ≥ 4`, `Γ ≥ 2`, `0 ≤ ν ≤ 1/4`). -/
 theorem ball_subset_body {Γ ν : ℚ} (hm : 3 ≤ m) (hΓ : 2 ≤ Γ) (hν : ν ≤ 1 / 4)
     (b : Bool) (w : Fin (dimA m) → ℝ)
@@ -843,7 +843,7 @@ section Family
 /-- The name of an instance: the cap flag, then `m` in unary. -/
 def nameCode (m : ℕ) (b : Bool) : List Bool := b :: List.replicate m true
 
-/-- **The family of the A.24 bodies** for fixed `Γ, ν`: the instance `(dimA m, R, nameCode m b)`
+/-- **The family of the A24 bodies** for fixed `Γ, ν`: the instance `(dimA m, R, nameCode m b)`
 is `body Γ ν m b` (for every `R`); every other instance is empty. -/
 def a24Family (Γ ν : ℚ) : (N : ℕ) → ℚ → List Bool → Set (Fin N → ℝ) := fun N _ name =>
   {z | ∃ (m : ℕ) (b : Bool) (h : dimA m = N), name = nameCode m b ∧
@@ -955,7 +955,7 @@ theorem liftZ_mem {Γ ν : ℚ} {b : Bool} {X : Matrix (Fin (m + 1)) (Fin (m + 1
       rw [if_neg hll, if_neg hji, hs]; simp
   · rw [hM, capMat_eq]; exact qf_of_posSemidef _ (hcap hb) x
 
-/-- The coefficient vector of the linear objective `ℓ_G(z) = ⟨Q, X(z)⟩ - (ηn/4) u` of (A.25)
+/-- The coefficient vector of the linear objective `ℓ_G(z) = ⟨Q, X(z)⟩ - (ηn/4) u` of (E25)
 (its constant term is `Q_nn`). -/
 def objCoef (η : ℚ) (m : ℕ) (Q : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ) : Fin (dimA m) → ℚ :=
   fun k => coef Q k - (if k = slot m (Fin.last m) (Fin.last m) then η * ((m : ℚ) + 1) / 4 else 0)
@@ -1215,7 +1215,7 @@ def cutQ (Γ ν : ℚ) (m : ℕ) (capped : Bool) (z : Fin (dimA m) → ℚ) :
   (boxCut z).or ((uCut z).or ((diagCut Γ z).or ((schurCut z).or
     ((psdCut z).or (if capped then capCut ν z else none)))))
 
-/-- **The separation oracle of A.24** for `body Γ ν m capped`: `none` (the query lies in the body)
+/-- **The separation oracle of A24** for `body Γ ν m capped`: `none` (the query lies in the body)
 or the normalized direction `-α/‖α‖_∞` of the first violated constraint. -/
 def sepOracle (Γ ν : ℚ) (m : ℕ) (capped : Bool) (y : Fin (dimA m) → ℚ) :
     Option (Fin (dimA m) → ℚ) :=
@@ -1547,7 +1547,7 @@ private theorem pairing_sub_le {N : ℕ} (a : Fin N → ℚ) (x y : Fin N → �
     _ = |(a k : ℝ)| * |x k - y k| := abs_mul _ _
     _ ≤ |(a k : ℝ)| * U := mul_le_mul_of_nonneg_left (h k) (abs_nonneg _)
 
-/-- **Contraction to exact feasibility** (proof of A.24, after (A.25)): a point within distance
+/-- **Contraction to exact feasibility** (proof of A24, after (E25)): a point within distance
 `ε` of the body, moved toward the centre by `θ = ε/(r + ε)`, lies in the body. -/
 theorem contract_mem {Γ ν : ℚ} (hm : 3 ≤ m) (hΓ : 2 ≤ Γ) (hν : ν ≤ 1 / 4)
     {b : Bool} {eps : ℚ} (heps : 0 < eps) {y : Fin (dimA m) → ℚ}
@@ -1588,7 +1588,7 @@ theorem contract_mem {Γ ν : ℚ} (hm : 3 ≤ m) (hΓ : 2 ≤ Γ) (hν : ν ≤
   rw [hcomb]
   exact body_convex Γ ν b hy0 hvK (by linarith) hθ0 (by ring)
 
-/-- **Erosion** (proof of Lemma A.13): a body point moved toward the centre by `λ = ε/r` has its
+/-- **Erosion** (proof of Lemma A13): a body point moved toward the centre by `λ = ε/r` has its
 `ε`-ball inside the body. -/
 theorem eroded_mem {Γ ν : ℚ} (hm : 3 ≤ m) (hΓ : 2 ≤ Γ) (hν : ν ≤ 1 / 4)
     {b : Bool} {eps : ℚ} (heps : 0 < eps) (hepsr : eps ≤ rBall m) {z : Fin (dimA m) → ℝ}
@@ -1622,7 +1622,7 @@ theorem eroded_mem {Γ ν : ℚ} (hm : 3 ≤ m) (hΓ : 2 ≤ Γ) (hν : ν ≤ 1
   rw [hcomb]
   exact body_convex Γ ν b hz hvK (by linarith) hl0.le (by ring)
 
-/-- **The core of Lemma A.24 for one body**: from a valid weak optimization answer at precision
+/-- **The core of Lemma A24 for one body**: from a valid weak optimization answer at precision
 `ε = epsA24 τ m a`, the point `solPoint` lies in the body exactly, and its objective value is within
 `τ` of the objective at every body point. -/
 theorem a24_core {Γ ν η τ : ℚ} (hm : 3 ≤ m) (hΓ : 2 ≤ Γ) (hν : ν ≤ 1 / 4)
@@ -1742,7 +1742,7 @@ theorem a24_core {Γ ν η τ : ℚ} (hm : 3 ≤ m) (hΓ : 2 ≤ Γ) (hν : ν �
 
 end Contraction
 
-/-! ## 9. Lemma A.24 as a `PolyBit` oracle -/
+/-! ## 9. Lemma A24 as a `PolyBit` oracle -/
 
 section Contract
 
@@ -1751,14 +1751,14 @@ variable {d γ ε : ℝ}
 /-- The diagonal cap `Γ = 2 + 4K/η` of the public data. -/
 abbrev gamA (pub : A37Public d γ ε) : ℚ := KSGlue.ksGamma pub.K pub.η
 
-/-- The tolerance `τ = min{Δ/n, h/4}` of (A.26) at size `n`. -/
+/-- The tolerance `τ = min{Δ/n, h/4}` of (E26) at size `n`. -/
 abbrev tauA (pub : A37Public d γ ε) (n : ℕ) : ℚ := certificateTolerance n pub.prm.Δ pub.prm.h
 
-/-- The precision of both A.24 queries at size `m + 1`. -/
+/-- The precision of both A24 queries at size `m + 1`. -/
 abbrev epsAt (pub : A37Public d γ ε) (m : ℕ) (Q : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ) : ℚ :=
   epsA24 (tauA pub (m + 1)) m (objCoef pub.η m Q)
 
-/-- The A.24 values `(ℓ_V, ℓ_W, X̄_G)` at size `m + 1`, computed from the two weak optimization
+/-- The A24 values `(ℓ_V, ℓ_W, X̄_G)` at size `m + 1`, computed from the two weak optimization
 answers (uncapped and capped body) by contraction and exact evaluation. -/
 def a24Vals (pub : A37Public d γ ε) (m : ℕ) (Q : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ)
     (aV aW : Option (Fin (dimA m) → ℚ)) : ℚ × ℚ × Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ :=
@@ -1769,7 +1769,7 @@ def a24Vals (pub : A37Public d γ ε) (m : ℕ) (Q : Matrix (Fin (m + 1)) (Fin (
 def encA24 {n : ℕ} (v : ℚ × ℚ × Matrix (Fin n) (Fin n) ℚ) : List Bool :=
   bitPair (Cited.encRat v.1) (bitPair (Cited.encRat v.2.1) (encQMat v.2.2))
 
-/-- **The `PolyBit` contract of the A.24 oracle** (to be discharged from Codex's packages A,
+/-- **The `PolyBit` contract of the A24 oracle** (to be discharged from packages A,
 rational arithmetic, and B, `poly_eliminate` simulating `Elim.eliminate`):
 * `sep`: one `PolyBit` map answers every separation query `(y, δ)` on every instance
   `(dimA m, outerR m, nameCode m b)` with the encoding of `sepOracle`;
@@ -1799,7 +1799,7 @@ structure SepOracleComputable (pub : A37Public d γ ε) : Prop where
       p (bitPair (encQMat Q) (bitPair (Cited.encOptVec aV) (Cited.encOptVec aW))) =
         encA24 (a24Vals pub m Q aV aW)
 
-/-- The answer of `opt` to the A.24 query, when it is a valid weak optimization answer. -/
+/-- The answer of `opt` to the A24 query, when it is a valid weak optimization answer. -/
 noncomputable def gAns (pub : A37Public d γ ε) (opt : List Bool → List Bool) (m : ℕ) (b : Bool)
     (Q : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ) : Option (Fin (dimA m) → ℚ) := by
   classical
@@ -1808,7 +1808,7 @@ noncomputable def gAns (pub : A37Public d γ ε) (opt : List Bool → List Bool)
       Cited.WOPTValid (body (gamA pub) pub.prm.ν m b) (objCoef pub.η m Q) (epsAt pub m Q) a
     then Classical.choose h else none
 
-/-- The A.24 values at every size (zeros for `n < 4`). -/
+/-- The A24 values at every size (zeros for `n < 4`). -/
 noncomputable def valsAt (pub : A37Public d γ ε) (opt : List Bool → List Bool)
     (Qof : (n : ℕ) → KSMain.Graph n → Matrix (Fin n) (Fin n) ℚ) :
     (n : ℕ) → KSMain.Graph n → ℚ × ℚ × Matrix (Fin n) (Fin n) ℚ
@@ -1818,7 +1818,7 @@ noncomputable def valsAt (pub : A37Public d γ ε) (opt : List Bool → List Boo
         (gAns pub opt m true (Qof (m + 1) G))
     else (0, 0, 0)
 
-/-- The A.24 outputs built from `opt` and the certificate matrices. -/
+/-- The A24 outputs built from `opt` and the certificate matrices. -/
 noncomputable def outputsOf (pub : A37Public d γ ε) (opt : List Bool → List Bool)
     (Qof : (n : ℕ) → KSMain.Graph n → Matrix (Fin n) (Fin n) ℚ) : A24Outputs where
   lowerV n G := (valsAt pub opt Qof n G).1
@@ -1845,7 +1845,7 @@ private theorem epsA24_pos {τ : ℚ} (hτ : 0 < τ) (m : ℕ) (a : Fin (dimA m)
   unfold epsA24
   positivity
 
-/-- **[GLS93, Corollary (4.2.7)] applied to the A.24 family**: one `PolyBit` map answers the weak
+/-- **[GLS93, Corollary (4.2.7)] applied to the A24 family**: one `PolyBit` map answers the weak
 optimization problem on both bodies at every size `n = m + 1 ≥ 4`. -/
 theorem gls_answer (hGLS : Cited.GLSWeakOptimization) (pub : A37Public d γ ε)
     (s : List Bool → List Bool) (hs : PolyBit s)
@@ -1867,7 +1867,7 @@ theorem gls_answer (hGLS : Cited.GLSWeakOptimization) (pub : A37Public d γ ε)
   rw [hK] at h
   exact h
 
-/-- **Lemma A.24 (feasible rational lower optima) as a `PolyBit` oracle, from [GLS93, Corollary
+/-- **Lemma A24 (feasible rational lower optima) as a `PolyBit` oracle, from [GLS93, Corollary
 (4.2.7)]** for one public bundle. -/
 theorem contractA24_of_GLS_pub (hGLS : Cited.GLSWeakOptimization) (pub : A37Public d γ ε)
     (hS : SepOracleComputable pub) : ContractA24 pub := by
@@ -2005,7 +2005,7 @@ theorem contractA24_of_GLS_pub (hGLS : Cited.GLSWeakOptimization) (pub : A37Publ
       exact ⟨by linarith, le_trans hls hsv⟩
     refine ⟨fun G => ⟨(hV G).1, hW G⟩, fun G _ => ⟨(hV G).2.1, (hV G).2.2⟩⟩
 
-/-- **Lemma A.24 as a `PolyBit` oracle** (Lemma A.24, printed p.229; the template of Lemma A.13;
+/-- **Lemma A24 as a `PolyBit` oracle** (Lemma A24; the template of Lemma A13;
 [GLS93, Corollary (4.2.7)]): the cited weak-optimization theorem and the `PolyBit` contract of the
 separation oracle and its rational glue give `ContractA24` for every public bundle. -/
 theorem contractA24_of_GLS (hGLS : Cited.GLSWeakOptimization)

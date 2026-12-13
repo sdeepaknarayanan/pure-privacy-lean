@@ -5,7 +5,7 @@ import Mathlib.Tactic.Ring
 
 namespace PurePrivacy1694Utility
 
-/-- Mixing weight in the scalar utility estimate for paper 1694, Lemma 5.1. -/
+/-- Mixing weight in the scalar utility estimate for Lemma 5.1. -/
 noncomputable def mixingWeight (R s t : ℝ) : ℝ :=
   (Real.exp (s * t) - 1) / (Real.exp (s * t) + R - 1)
 

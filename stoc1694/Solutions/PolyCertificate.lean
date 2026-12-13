@@ -18,7 +18,7 @@ open Polynomial PolyComputable
 open PolyElimination (gridCodec Grid)
 open PolyMatrix (encodeRect)
 
-/-- The rational values of the submitted certificate. -/
+/-- The rational values of the certificate. -/
 def certQRat {n : ℕ} (B l k : ℕ) (t s : ℚ) (G : KSMain.Graph n) :
     Matrix (Fin n) (Fin n) ℚ :=
   certFormula k t (certK0Rat B t) s (truncAdjRat B G) (retainedDegreesRat B G)

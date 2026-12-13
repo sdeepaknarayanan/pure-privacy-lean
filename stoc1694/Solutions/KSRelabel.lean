@@ -5,10 +5,10 @@ set_option autoImplicit false
 /-!
 # Relabelling the vertices of a graph
 
-Interface for the symmetry arguments in Lemma 8.8 and Proposition 8.5 of STOC
-2027 submission 1694 (printed pp.68-70): "all operations are
+Interface for the symmetry arguments in Lemma 8.24 and Proposition 8.2 of
+the paper: "all operations are
 permutation-equivariant, so the probability estimates are uniform over
-balanced planted vectors", and the community-exchange symmetry behind (8.16).
+balanced planted vectors", and the community-exchange symmetry behind (8.59).
 
 `relabel π G` renames vertex `i` of `G` to `π i`. A matrix-valued map `F` of
 graphs is `MatEquivariant` when `F (relabel π G)` is `F G` with rows and

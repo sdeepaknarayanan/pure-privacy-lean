@@ -4,7 +4,7 @@ public import ListDecoding.CertificateSubstitution
 public import ListDecoding.DecoderJensen
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-/-! Explicit bounded squares for the numerical Hölder substitute of Lemma A.61. -/
+/-! Explicit bounded squares for the numerical Hölder substitute of Lemma A61. -/
 
 @[expose] public section
 
@@ -188,7 +188,7 @@ theorem conditionedSelectorSquare_lower {ι : Type*}
   rw [hEq]
   exact h
 
-/-- The A.61 substitution in the notation used by the A.64 bias calculation. -/
+/-- The A61 substitution in the notation used by the A64 bias calculation. -/
 theorem holder_of_selector_certificate {ι : Type*}
     (L : MvPolynomial σ ℝ →ₗ[ℝ] ℝ) (I : Finset ι) (w : ι → σ)
     {D t k : ℕ} (ht : t = 2 * k + 2) (hD : t + 1 ≤ D)

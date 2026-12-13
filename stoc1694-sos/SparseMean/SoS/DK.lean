@@ -8,8 +8,8 @@ import SparseMean.Main
 
 * `dkEncoding`: the encoding `𝒱_Y` of Section 10.2 (DKKPP22, Definition 38 with `t = 4`, plus the
   sum-of-squares multiplier of `k - ∑ zᵢ`), with (P1)–(P3).
-* `paperFamily := sosFamily dkEncoding`: the certifiable means `𝓜_T(X)` of Definition 10.5.
-* `theorem10_1_law_paper`: Milestone 1's Theorem 10.1 for this family.
+* `paperFamily := sosFamily dkEncoding`: the certifiable means `𝓜_T(X)` of Definition 10.3.
+* `theorem10_1_law_paper`: the ideal law of Theorem 10.1 for this family.
 * Size: the nonzero equations are coefficients of monomials of degree at most `4`
   (`dkEqs_mem_monSet`), so there are at most `(2d + 1)⁴` of them (`card_monSet_le`), and
   `card_dkAux_le` bounds the number of auxiliary coefficients.
@@ -31,11 +31,11 @@ def dkEncoding (n d k : ℕ) (η : ℝ) : SparseEncoding n d k η where
   extend_norm y c := dk_extend_norm y c
   derive u hu hs := dk_derive η u hu hs
 
-/-- **The certifiable means of the paper** (Definition 10.5 with the encoding of Section 10.2). -/
+/-- **The certifiable means of the paper** (Definition 10.3 with the encoding of Section 10.2). -/
 def paperFamily : CertFamily := sosFamily dkEncoding
 
-/-- Theorem 10.1 at law level for the paper's family of certifiable means, from Lemma 10.8 for
-this family and Fact 6.24. -/
+/-- Theorem 10.1 at law level for the paper's family of certifiable means, from Lemma 10.6 for
+this family and Fact 6.26. -/
 theorem theorem10_1_law_paper (hS : SparseSound paperFamily) (hR : SparseRIP) :
     Theorem10_1_Law paperFamily :=
   theorem10_1_law paperFamily hS hR

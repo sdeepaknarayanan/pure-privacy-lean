@@ -4,7 +4,7 @@ import Solutions.SBMPartialParameters
 set_option autoImplicit false
 
 /-!
-# Privacy and partial recovery for the finite law of Algorithm A.21
+# Privacy and partial recovery for the finite law of Algorithm A21
 
 The independent scalar releases are composed before evaluating the rational
 gate. The accepted branch uses a fresh uniform sign map, the conditional
@@ -95,7 +95,7 @@ theorem recoveryLaw_private [Fintype E] [Fintype S] [Fintype W]
 
 /-- The utility guarantee holds for every planting and every valid public
 accuracy word. The probability guarantee retains the sharper intermediate
-constant of Proposition A.22. -/
+constant of Proposition A22. -/
 theorem recoveryLaw_utility (hGroth : Cited.RealGrothendieck)
     (hn : 2 ≤ n) (C₀ : ℕ) {α d γ ε : ℝ} {m : ℕ} {ε₀ : ℚ}
     (hα : 0 < α) (hαhalf : α < 1 / 2) (hm : AccuracyEncoding α m)

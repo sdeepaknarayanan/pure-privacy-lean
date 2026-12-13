@@ -2,11 +2,11 @@ import Mathlib.Tactic
 import Mathlib.Algebra.Order.Group.MinMax
 
 /-!
-# Certified rational KS depth (submitted paper 1694, Lemma A.25)
+# Certified rational KS depth (Lemma A25)
 
-The executable rational definition is exactly equations (A.26)–(A.27), printed
-p. 230. The deterministic assertions of Lemma A.25 (printed pp. 230–231) are
-proved from the one-sided lower optimum certificates of Lemma A.24 and the
+The executable rational definition is exactly equations (E26)–(E27)
+in the implementation index. The deterministic assertions of Lemma A25 are
+proved from the one-sided lower optimum certificates of Lemma A24 and the
 pointwise score sensitivity on common feasible sets. No sensitivity of the
 numerical oracle is assumed. No SDP oracle implementation, running-time claim,
 or SBM concentration theorem is supplied by this file.
@@ -20,7 +20,7 @@ def guard (n : ℕ) (Δ : ℚ) : ℚ := Δ / n
 /-- The requested tolerance of the two lower optimum computations. -/
 def certificateTolerance (n : ℕ) (Δ h : ℚ) : ℚ := min (guard n Δ) (h / 4)
 
-/-- Exact rational implementation of equation (A.27). -/
+/-- Exact rational implementation of equation (E27). -/
 def numericalDepth (n : ℕ) (Δ h lowerV lowerW : ℚ) : ℚ :=
   (n : ℚ) * max (lowerV - lowerW - h - guard n Δ) 0 / (4 * Δ)
 
@@ -28,7 +28,7 @@ def numericalDepth (n : ℕ) (Δ h lowerV lowerW : ℚ) : ℚ :=
 def certifiedTest (n : ℕ) (Δ h lowerV lowerW : ℚ) : Bool :=
   decide (0 < numericalDepth n Δ h lowerV lowerW)
 
-/-- The one-sided error guarantee returned by Lemma A.24. This is a mathematical
+/-- The one-sided error guarantee returned by Lemma A24. This is a mathematical
 certificate for the returned rational value, not an implementation of the SDP oracle. -/
 def CertifiedLower (value : ℝ) (lower tolerance : ℚ) : Prop :=
   value - (tolerance : ℝ) ≤ (lower : ℝ) ∧ (lower : ℝ) ≤ value
@@ -106,7 +106,7 @@ theorem certified_numerical_gap_sensitivity
   have hq : |(a - b) - (c - d)| ≤ 4 * guard n Δ := by exact_mod_cast hr
   simpa [guard, mul_div_assoc] using hq
 
-/-- The every-neighbor sensitivity conclusion of Lemma A.25. -/
+/-- The every-neighbor sensitivity conclusion of Lemma A25. -/
 theorem numericalDepth_sensitivity
     (n : ℕ) (Δ h a b c d : ℚ) (V W V' W' : ℝ)
     (hn : 0 < n) (hΔ : 0 < Δ)
@@ -177,7 +177,7 @@ theorem guard_le_quarter (n : ℕ) (Δ h : ℚ) (hn : 0 < n) (hh : 0 < h)
   apply (div_le_iff₀ hnQ).mpr
   nlinarith
 
-/-- Equation (A.28), with the exact constants of the submitted appendix. -/
+/-- Equation (E28), with the exact constants of the finite construction. -/
 theorem numericalDepth_deep_margin (n : ℕ) (Δ h a b : ℚ) (V W : ℝ)
     (hn : 0 < n) (hΔ : 0 < Δ) (hh : 0 < h)
     (hcutoff : 4 * Δ / h ≤ (n : ℚ))

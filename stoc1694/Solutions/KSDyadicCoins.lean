@@ -4,10 +4,10 @@ import Solutions.SBMFiniteWalk
 import Solutions.SBMTransitionAccuracy
 
 /-!
-# Dyadic coins and the adaptive union bound (Lemma A.30, coin part)
+# Dyadic coins and the adaptive union bound (Lemma A30, coin part)
 
-Submitted paper #1694, "Pure privacy for structured problems in polynomial time",
-Lemma A.30 (Bounded evaluation and dyadic coins), printed p.240 (PDF pp.241–242).
+Appendix A.4, finite implementation of weak recovery,
+Lemma A30 (Bounded evaluation and dyadic coins).
 This file proves the coin assertions of that lemma. The interval evaluations of
 square roots, logarithms, exponentials and trigonometric functions are not treated here.
 
@@ -296,7 +296,7 @@ theorem totalVariation_bernoulliCoin {p q : ℝ} (hp : p ∈ Set.Icc (0 : ℝ) 1
     show 1 - p - (1 - q) = -(p - q) by ring, abs_neg]
   ring
 
-/-- Lemma A.30 (coupling): a coupling of the ideal coin of probability `p` with the finite
+/-- Lemma A30 (coupling): a coupling of the ideal coin of probability `p` with the finite
 dyadic coin whose mismatch probability is `|p - a/2^b| ≤ η`. -/
 theorem dyadicCoin_coupling {p η : ℝ} (hp : p ∈ Set.Icc (0 : ℝ) 1) {a b : ℕ}
     (hab : a ≤ 2 ^ b) (hη : |p - (a : ℝ) / 2 ^ b| ≤ η) :
@@ -316,7 +316,7 @@ theorem totalVariation_bernoulliCoin_dyadicCoin {p : ℝ} (hp : p ∈ Set.Icc (0
     totalVariation (bernoulliCoin p) (dyadicCoin a b) = |p - (a : ℝ) / 2 ^ b| := by
   rw [dyadicCoin_eq_bernoulliCoin hab, totalVariation_bernoulliCoin hp (dyadic_mem_Icc hab)]
 
-/-- Lemma A.30 (TV form): the ideal coin and the finite dyadic coin are within `η` in
+/-- Lemma A30 (TV form): the ideal coin and the finite dyadic coin are within `η` in
 total variation; the proof goes through the coupling inequality. -/
 theorem totalVariation_dyadicCoin_le {p η : ℝ} (hp : p ∈ Set.Icc (0 : ℝ) 1) {a b : ℕ}
     (hab : a ≤ 2 ^ b) (hη : |p - (a : ℝ) / 2 ^ b| ≤ η) :
@@ -380,7 +380,7 @@ private theorem nearestDyadicNumerator_cast (k : ℕ) (x : ℝ) :
   · push_cast
     rfl
 
-/-- Lemma A.30 (rounding): if `p ∈ [0,1]` and `|x - p| ≤ 2^{-(k+2)}`, then the nearest grid
+/-- Lemma A30 (rounding): if `p ∈ [0,1]` and `|x - p| ≤ 2^{-(k+2)}`, then the nearest grid
 point `a / 2^(k+2)` to `x` in `[0,1]` satisfies `|p - a / 2^(k+2)| ≤ 2^{-k}`. -/
 theorem abs_sub_nearestDyadic_le {p x : ℝ} (hp : p ∈ Set.Icc (0 : ℝ) 1) (k : ℕ)
     (hx : |x - p| ≤ (2 : ℝ) ^ (-((k : ℤ) + 2))) :
@@ -426,7 +426,7 @@ theorem exists_dyadic_approx {p : ℝ} (hp : p ∈ Set.Icc (0 : ℝ) 1) (k : ℕ
   ⟨nearestDyadicNumerator k p, nearestDyadicNumerator_le k p,
     abs_sub_nearestDyadic_le hp k (by simp; positivity)⟩
 
-/-- Lemma A.30 (single coin, end to end): from an enclosure point `x` with
+/-- Lemma A30 (single coin, end to end): from an enclosure point `x` with
 `|x - p| ≤ 2^{-(k+2)}`, the finite coin on `k + 2` fair bits is within `2^{-k}` of the
 ideal coin in total variation. -/
 theorem totalVariation_roundedCoin_le {p x : ℝ} (hp : p ∈ Set.Icc (0 : ℝ) 1) (k : ℕ)
@@ -529,7 +529,7 @@ noncomputable def adaptiveLaw (K : ∀ j, S j → PMF (S (j + 1))) (μ : PMF (S 
   | 0 => μ
   | J + 1 => (adaptiveLaw K μ J).bind (K J)
 
-/-- Lemma A.30 (adaptive union bound, general form): if at each step `j < J` the two
+/-- Lemma A30 (adaptive union bound, general form): if at each step `j < J` the two
 kernels are within `δ j` in TV on the support of the first process, the laws after `J`
 steps are within `TV(μ, ν) + ∑ δ j`. -/
 theorem adaptiveLaw_totalVariation_le (K L : ∀ j, S j → PMF (S (j + 1)))
@@ -547,7 +547,7 @@ theorem adaptiveLaw_totalVariation_le (K L : ∀ j, S j → PMF (S (j + 1)))
     simp only [adaptiveLaw, Finset.sum_range_succ]
     linarith
 
-/-- Lemma A.30 (adaptive union bound, uniform form): with a common start and stepwise TV
+/-- Lemma A30 (adaptive union bound, uniform form): with a common start and stepwise TV
 at most `δ j` uniformly over states, the laws after `J` steps are within `∑_{j<J} δ j`. -/
 theorem adaptiveLaw_totalVariation_le_sum (K L : ∀ j, S j → PMF (S (j + 1)))
     (μ : PMF (S 0)) (δ : ℕ → ℝ) (J : ℕ)
@@ -572,7 +572,7 @@ theorem coinProcess_totalVariation_le (ideal finite : ∀ j, S j → PMF Bool)
   intro j hj s
   exact (PurePrivacy1694.SBM.totalVariation_map_le _ _ _).trans (hcoin j hj s)
 
-/-- Lemma A.30 (adaptive dyadic coins): replacing every ideal coin of probability
+/-- Lemma A30 (adaptive dyadic coins): replacing every ideal coin of probability
 `prob j s ∈ [0,1]` by the dyadic coin `num j s / 2^(bits j s)` with error at most `δ j`
 changes the state law after `J` steps by at most `∑_{j<J} δ j` in TV. -/
 theorem dyadicCoinProcess_totalVariation_le (prob : ∀ j, S j → ℝ)
@@ -613,7 +613,7 @@ noncomputable def coinHistoryLaw (coin : ∀ j, (Fin j → Bool) → PMF Bool) (
     (coinStep (S := fun j => Fin j → Bool) coin (fun _ h b => Fin.snoc h b))
     (PMF.pure finZeroElim) J
 
-/-- Lemma A.30 (adaptive union bound for histories): if every conditional coin pair at
+/-- Lemma A30 (adaptive union bound for histories): if every conditional coin pair at
 step `j` is within `δ j` in TV, the laws of the whole histories of `J` coins are within
 `∑_{j<J} δ j`. -/
 theorem coinHistoryLaw_totalVariation_le (ideal finite : ∀ j, (Fin j → Bool) → PMF Bool)

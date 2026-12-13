@@ -5,22 +5,22 @@ set_option autoImplicit false
 /-!
 # Cited results from analysis, stated as hypotheses
 
-Theorem 8.1 of STOC 2027 submission 1694 uses three published results about
-log-concave functions and random walks. This file states each one as a `Prop`.
-NOTHING HERE IS PROVED OR ASSUMED: a theorem that needs one of these results
-takes the corresponding `Prop` as an explicit hypothesis.
+The proof of Theorem 1.1 uses three results about log-concave functions
+and random walks. Each is a proposition. `KSTheorem81Seven` takes the first
+two as explicit hypotheses and uses `LV07MixingProof` to discharge the
+third. The statement of an input alone introduces no axiom.
 
 Source: L. Lovász and S. Vempala, *The geometry of logconcave functions and
 sampling algorithms*, Random Structures & Algorithms 30 (2007), cited as
-[LV07]. Transcribed from the revised preprint of March 2005 (`logcon.pdf` in
-the formalization folder). Each statement below is either the cited statement
-or a special case of it; every deviation is listed in its docstring.
+[LV07]. The formulations here follow the revised preprint of March 2005.
+The individual docstrings specify the restrictions on each result and
+the extra regularity hypotheses used in this development.
 
 * `PrekopaMarginal`: [LV07, Theorem 5.1], first assertion, credited there to
-  Dinghas, Leindler and Prékopa. Used in Lemma 8.14 (submitted p.75), where it
-  is applied without a citation, and in Appendix A.4.2 and Lemma A.29.
+  Dinghas, Leindler and Prékopa. Used in Lemma 8.9 of Section 8.2 and in
+  the cached comparison walk (step A29 of Appendix A.4).
 * `LV07Isoperimetry`: [LV07, Theorem 2.5], for densities with bounded support.
-  Used in Appendix A.4.2 (p.224) and Lemma A.29 (p.239).
+  Used in Appendix A.4 and Lemma A29.
 * `LV07Mixing`: [LV07, Lemma 9.1], which is [Lovász–Simonovits 1993,
   Corollary 1.6(b)], for lazy reversible walks with an atom-free stationary
   law and `s ≤ 1/4`. Used in the same places.

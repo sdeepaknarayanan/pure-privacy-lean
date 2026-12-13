@@ -3,7 +3,7 @@ module
 public import ListDecoding.ExactCertificateMixture
 
 /-!
-# A.63 for the actual certificate score
+# A63 for the actual certificate score
 -/
 
 @[expose] public section
