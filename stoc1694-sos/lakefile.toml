@@ -1,0 +1,48 @@
+name = "stoc1694-sos"
+version = "0.1.0"
+defaultTargets = ["MaxCut", "Solutions"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# sos-lean's solver package brings the SoS core (and with it Mathlib and Tau Ceti) and
+# cslib-frontier (CSLib's multitape Turing machines and polynomial time). Pinned to one commit.
+[[require]]
+name = "sum-of-squares-solver"
+git = "https://github.com/raresbuhai/sos-lean"
+rev = "13b34721bc0969efa46f814a7f72c2f7605da988"
+subDir = "solver"
+
+# Remote caches of prebuilt outputs (same endpoints as sos-lean's lakefiles).
+[[cache_service]]
+name = "complexitylib"
+kind = "s3"
+artifactEndpoint = "https://storage.googleapis.com/complexitylib-lake-cache/a0"
+revisionEndpoint = "https://storage.googleapis.com/complexitylib-lake-cache/r0"
+
+[[cache_service]]
+name = "tauceti"
+kind = "s3"
+artifactEndpoint = "https://cache.taucetiproject.org/artifacts"
+revisionEndpoint = "https://cache.taucetiproject.org/revisions"
+
+[[lean_lib]]
+name = "MaxCut"
+
+# The generic grid sampler and finite privacy tools, ported from the Theorem 7.1 development in
+# `../stoc1694/Solutions` (module names unchanged), without its PolyBit cost layer.
+[[lean_lib]]
+name = "Solutions"
+
+# Theorem 10.1 (private sparse mean estimation) in the law and finite-bit models.
+[[lean_lib]]
+name = "SparseMean"
+# Lake 4.37 replays the "module system" import warnings once per import path in every trace;
+# this flag suppresses exactly those warnings (no effect on elaboration or checking).
+allowNonModules = true
+
+[[lean_lib]]
+name = "ListDecoding"

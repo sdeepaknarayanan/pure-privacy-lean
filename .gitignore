@@ -1,0 +1,19 @@
+# Lake build caches and dependency checkouts
+.lake/
+**/.lake/
+*.olean
+*.ilean
+*.trace
+*.c.o
+*.c.o.export
+
+# OS and editor artifacts
+.DS_Store
+**/.DS_Store
+*.swp
+*~
+.vscode/
+
+# Logs and temporary files
+*.log
+__pycache__/
