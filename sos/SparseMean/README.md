@@ -1,6 +1,6 @@
 # Theorem 10.1 · Private sparse mean estimation
 
-Section 10 analyzes the ideal law. Appendix A.6 describes the algorithm on encoded records. Run `./verify.sh --stoc1694-sos` from the [repository root](../../README.md) to check both versions and the public-sketch variant.
+Section 10 analyzes the ideal law. Appendix A.6 describes the algorithm on encoded records. Run `./verify.sh --sos` from the [repository root](../../README.md) to check both versions and the public-sketch variant.
 
 ## What the theorems assume
 

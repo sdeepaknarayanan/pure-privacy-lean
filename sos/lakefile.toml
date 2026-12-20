@@ -1,4 +1,4 @@
-name = "stoc1694-sos"
+name = "sos"
 version = "0.1.0"
 defaultTargets = ["MaxCut", "Solutions"]
 
@@ -33,7 +33,7 @@ revisionEndpoint = "https://cache.taucetiproject.org/revisions"
 name = "MaxCut"
 
 # The generic grid sampler and finite privacy tools, ported from the Theorem 7.1 development in
-# `../stoc1694/Solutions` (module names unchanged), without its PolyBit cost layer.
+# `../sbm/Solutions` (module names unchanged), without its PolyBit cost layer.
 [[lean_lib]]
 name = "Solutions"
 

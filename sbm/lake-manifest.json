@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "paper1694",
+  "name": "sbm",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

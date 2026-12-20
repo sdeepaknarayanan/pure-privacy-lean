@@ -5,12 +5,12 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 usage() {
   cat <<'EOF'
-Usage: ./verify.sh [--audit-only | --stoc1694 | --stoc1694-sos | --all]
+Usage: ./verify.sh [--audit-only | --sbm | --sos | --all]
 
 Options:
   --audit-only    Run static source hygiene check across all .lean files (no build).
-  --stoc1694      Run static check, then build and axiom-audit stoc1694/.
-  --stoc1694-sos  Run static check, then build and axiom-audit stoc1694-sos/.
+  --sbm           Run static check, then build and axiom-audit sbm/.
+  --sos           Run static check, then build and axiom-audit sos/.
   --all           Run static check, then build and axiom-audit both packages (default).
 EOF
 }
@@ -88,7 +88,7 @@ def strip_comments(text: str) -> str:
 
 hits = []
 total_files = 0
-for pkg in ("stoc1694", "stoc1694-sos"):
+for pkg in ("sbm", "sos"):
     pkg_dir = os.path.join(root, pkg)
     for dp, dns, fns in os.walk(pkg_dir):
         dns[:] = [d for d in sorted(dns) if d not in (".lake", ".git")]
@@ -132,10 +132,10 @@ check_axioms_output() {
   echo "PASS: All $expected_count declarations depend only on [propext, Classical.choice, Quot.sound]."
 }
 
-verify_stoc1694() {
-  echo "==> Building and auditing stoc1694..."
+verify_sbm() {
+  echo "==> Building and auditing sbm..."
   (
-    cd "$ROOT_DIR/stoc1694"
+    cd "$ROOT_DIR/sbm"
     lake exe cache get
     lake build Solutions.KSTheorem81Seven Solutions.KSTheorem82 Solutions.SBMPartialFinal \
                Solutions.Lemma41 Solutions.PrivacyExtension
@@ -157,10 +157,10 @@ EOF
   )
 }
 
-verify_stoc1694_sos() {
-  echo "==> Building and auditing stoc1694-sos..."
+verify_sos() {
+  echo "==> Building and auditing sos..."
   (
-    cd "$ROOT_DIR/stoc1694-sos"
+    cd "$ROOT_DIR/sos"
     lake build MaxCut SparseMean ListDecoding
     out=$(lake env lean --stdin <<'EOF'
 import MaxCut.Theorem91
@@ -188,18 +188,18 @@ case "$MODE" in
   --audit-only)
     static_audit
     ;;
-  --stoc1694)
+  --sbm)
     static_audit
-    verify_stoc1694
+    verify_sbm
     ;;
-  --stoc1694-sos)
+  --sos)
     static_audit
-    verify_stoc1694_sos
+    verify_sos
     ;;
   --all)
     static_audit
-    verify_stoc1694
-    verify_stoc1694_sos
+    verify_sbm
+    verify_sos
     ;;
   -h|--help)
     usage

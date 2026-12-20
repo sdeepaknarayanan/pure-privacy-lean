@@ -10,19 +10,19 @@ Install [elan](https://github.com/leanprover/elan), Git, Bash, and Python 3. Fro
 ./verify.sh --all
 ```
 
-The first build needs network access for the pinned toolchains, dependencies, and available build caches. The script runs `lake exe cache get` for the SBM project. The second project configures Lake artifact caches in its [lakefile](stoc1694-sos/lakefile.toml). The two projects use different versions of Lean. Run individual Lake commands from the appropriate package directory.
+The first build needs network access for the pinned toolchains, dependencies, and available build caches. The script runs `lake exe cache get` for the SBM project. The second project configures Lake artifact caches in its [lakefile](sos/lakefile.toml). The two projects use different versions of Lean. Run individual Lake commands from the appropriate package directory.
 
 | Command | Checks |
 |---|---|
 | `./verify.sh --audit-only` | Scan Lean sources in both packages for placeholders, axiom declarations and selected unsafe constructs |
-| `./verify.sh --stoc1694` | Scan both packages, build the privacy and SBM targets, inspect 6 declarations |
-| `./verify.sh --stoc1694-sos` | Scan both packages, build MaxCut, SparseMean and ListDecoding, inspect 11 declarations |
+| `./verify.sh --sbm` | Scan both packages, build the privacy and SBM targets, inspect 6 declarations |
+| `./verify.sh --sos` | Scan both packages, build MaxCut, SparseMean and ListDecoding, inspect 11 declarations |
 | `./verify.sh --all` | Run the scan and both sets of builds and axiom checks |
 
 [verify.sh](verify.sh) prints the dependencies of each of the 17 declarations with `#print axioms` and checks them against `propext`, `Classical.choice` and `Quot.sound`. Explicit assumptions appear in the **type** of a theorem. To inspect both the type and the axioms, for example, run this after the build.
 
 ```sh
-cd stoc1694
+cd sbm
 lake env lean --stdin <<'EOF'
 import Solutions.KSTheorem81Seven
 #check @PurePrivacy1694.theorem8_1_seven
@@ -34,38 +34,38 @@ EOF
 
 The first column uses current manuscript numbers. Declaration names and filenames retain their original numbering for compatibility. In particular, `theorem8_1_seven` is the general theorem, `theorem8_2` is its constant-privacy consequence, and `theorem11_58` is the finite-bit counterpart of Theorem 11.47.
 
-### [stoc1694](stoc1694/) · Lean v4.33.1 · 336 files
+### [sbm](sbm/) · Lean v4.33.1 · 336 files
 
 All declarations in this table have namespace `PurePrivacy1694`.
 
 | Paper | Declaration and proof | Hypotheses |
 |---|---|---|
-| Lemma 4.1 · A.2 | [`lemma4_1` and `lemma4_1_exponential`](stoc1694/Solutions/Lemma41.lean) | None |
-| Lemma 5.1 · A.2 | [`lemma_5_1`](stoc1694/Solutions/PrivacyExtension.lean) | None |
-| Theorem 7.1 · A.3 | [`theorem7_1`](stoc1694/Solutions/SBMPartialFinal.lean) | GLS93, CP11, FNT12, Pis11 |
-| Theorem 1.1 · Section 8, A.4 | [`theorem8_1_seven`](stoc1694/Solutions/KSTheorem81Seven.lean) | MRW24, BLM18, CP11, two LV07 inputs, GLS93, LV06 |
-| Theorem 8.1 · A.4 | [`theorem8_2`](stoc1694/Solutions/KSTheorem82.lean) | Same seven inputs, specializing Theorem 1.1 to ε = 1 |
+| Lemma 4.1 · A.2 | [`lemma4_1` and `lemma4_1_exponential`](sbm/Solutions/Lemma41.lean) | None |
+| Lemma 5.1 · A.2 | [`lemma_5_1`](sbm/Solutions/PrivacyExtension.lean) | None |
+| Theorem 7.1 · A.3 | [`theorem7_1`](sbm/Solutions/SBMPartialFinal.lean) | GLS93, CP11, FNT12, Pis11 |
+| Theorem 1.1 · Section 8, A.4 | [`theorem8_1_seven`](sbm/Solutions/KSTheorem81Seven.lean) | MRW24, BLM18, CP11, two LV07 inputs, GLS93, LV06 |
+| Theorem 8.1 · A.4 | [`theorem8_2`](sbm/Solutions/KSTheorem82.lean) | Same seven inputs, specializing Theorem 1.1 to ε = 1 |
 
-The two general tools concern probability laws. The SBM algorithms use [`PolyBit` and `RandAlg`](stoc1694/Solutions/PolyBit.lean). Appendix A.8 proves their equivalence with polynomial-time Turing machines on paper. [Theorem 7.1](stoc1694/THEOREM_7_1_STATEMENT.md) has a machine for each fixed ε in Lean. Appendix A.3 gives the separate uniform running-time argument with a dyadic privacy input. The constant-privacy corollary establishes the guarantee of Section 8.1 using the general construction of Section 8.2.
+The two general tools concern probability laws. The SBM algorithms use [`PolyBit` and `RandAlg`](sbm/Solutions/PolyBit.lean). Appendix A.8 proves their equivalence with polynomial-time Turing machines on paper. [Theorem 7.1](sbm/THEOREM_7_1_STATEMENT.md) has a machine for each fixed ε in Lean. Appendix A.3 gives the separate uniform running-time argument with a dyadic privacy input. The constant-privacy corollary establishes the guarantee of Section 8.1 using the general construction of Section 8.2.
 
-See the [package guide](stoc1694/README.md), [amplification statement](stoc1694/LEMMA_4_1_STATEMENT.md), [partial recovery proof](stoc1694/THEOREM_7_1_STATEMENT.md), [weak recovery proof](stoc1694/THEOREM_8_1_MAP.md), and [volume oracle](stoc1694/A28_FIT.md).
+See the [package guide](sbm/README.md), [amplification statement](sbm/LEMMA_4_1_STATEMENT.md), [partial recovery proof](sbm/THEOREM_7_1_STATEMENT.md), [weak recovery proof](sbm/THEOREM_8_1_MAP.md), and [volume oracle](sbm/A28_FIT.md).
 
-### [stoc1694-sos](stoc1694-sos/) · Lean v4.37.0-rc1 · 492 files
+### [sos](sos/) · Lean v4.37.0-rc1 · 492 files
 
 This package uses CSLib multitape machines and the verified [sum-of-squares solver](https://github.com/raresbuhai/sos-lean). Resource bounds apply to the encoded inputs and prescribed coin lengths in each statement.
 
 | Paper | Declaration and proof | Hypotheses |
 |---|---|---|
-| Theorem 9.1 · A.5 | [`MaxCut.theorem9_1`](stoc1694-sos/MaxCut/Theorem91.lean) | Weighted Poincaré and random-sign RIP |
-| Theorem 10.1 · A.6, ideal law | [`SparseMean.theorem10_1`](stoc1694-sos/SparseMean/Robust/Sound.lean) | Gaussian resilience and sparse RIP |
-| Theorem 10.1 · A.6, bit model | [`SparseMean.theorem10_1_bit` and `theorem10_1_bit_publicSketch`](stoc1694-sos/SparseMean/Theorem10_1_bit.lean) | HKMN score sampler, `GaussianCore`, sparse RIP |
-| Theorems 11.6, 11.7, 11.47 · A.7 | [`ListDecoding.theorem11_6`, `theorem11_7` and `theorem11_58`](stoc1694-sos/ListDecoding/MainTheorems.lean) | Random-sign RIP, matrix concentration, private DensestBall, convex-body sampling and counting |
-| Distributional consequences · A.7 | [`ListDecoding.corollaryA` through `corollaryD`](stoc1694-sos/ListDecoding/Theorems.lean) | As above, plus empirical moments, stability or certifiability as specified in the [statement map](stoc1694-sos/STATEMENT_NOTES.md) |
+| Theorem 9.1 · A.5 | [`MaxCut.theorem9_1`](sos/MaxCut/Theorem91.lean) | Weighted Poincaré and random-sign RIP |
+| Theorem 10.1 · A.6, ideal law | [`SparseMean.theorem10_1`](sos/SparseMean/Robust/Sound.lean) | Gaussian resilience and sparse RIP |
+| Theorem 10.1 · A.6, bit model | [`SparseMean.theorem10_1_bit` and `theorem10_1_bit_publicSketch`](sos/SparseMean/Theorem10_1_bit.lean) | HKMN score sampler, `GaussianCore`, sparse RIP |
+| Theorems 11.6, 11.7, 11.47 · A.7 | [`ListDecoding.theorem11_6`, `theorem11_7` and `theorem11_58`](sos/ListDecoding/MainTheorems.lean) | Random-sign RIP, matrix concentration, private DensestBall, convex-body sampling and counting |
+| Distributional consequences · A.7 | [`ListDecoding.corollaryA` through `corollaryD`](sos/ListDecoding/Theorems.lean) | As above, plus empirical moments, stability or certifiability as specified in the [statement map](sos/STATEMENT_NOTES.md) |
 
-- **MaxCut.** Read the [specification](stoc1694-sos/MaxCut/Statement.lean) and the comparison with Algorithm 9.6 in the [final proof](stoc1694-sos/MaxCut/Theorem91.lean).
-- **Sparse mean.** The [bit theorems](stoc1694-sos/SparseMean/README.md) assume the probabilistic part of Lemma 10.21 through the minimax step ([`GaussianCore`](stoc1694-sos/SparseMean/GaussianCore.lean)). Lean constructs the degree-four certificate. Appendix A.6 bounds the length of the records of real observations on paper.
-- **List decoding.** For even $t\ge4$, the [formal sample condition](stoc1694-sos/ListDecoding/Statement.lean) uses $r^t$ in the block size. Section 11.9.1 proves the sharper $r^{t/2}$ bound. For $t=2$ both use $r$. The finite program reads rational inputs and charges for their encoded length. Section 11.9.4 proves attainment of the ideal score on paper.
-- **Oracle algorithms.** The finite-bit formulations of the cited algorithms are explicit hypotheses. See [SBM](stoc1694/Solutions/CitedAlgorithms.lean), [sparse mean](stoc1694-sos/SparseMean/Bit/Cited.lean), and [list decoding](stoc1694-sos/ListDecoding/Cited.lean). The two packages have separate copies of the grid sampler and finite privacy tools under `Solutions/`.
+- **MaxCut.** Read the [specification](sos/MaxCut/Statement.lean) and the comparison with Algorithm 9.6 in the [final proof](sos/MaxCut/Theorem91.lean).
+- **Sparse mean.** The [bit theorems](sos/SparseMean/README.md) assume the probabilistic part of Lemma 10.21 through the minimax step ([`GaussianCore`](sos/SparseMean/GaussianCore.lean)). Lean constructs the degree-four certificate. Appendix A.6 bounds the length of the records of real observations on paper.
+- **List decoding.** For even $t\ge4$, the [formal sample condition](sos/ListDecoding/Statement.lean) uses $r^t$ in the block size. Section 11.9.1 proves the sharper $r^{t/2}$ bound. For $t=2$ both use $r$. The finite program reads rational inputs and charges for their encoded length. Section 11.9.4 proves attainment of the ideal score on paper.
+- **Oracle algorithms.** The finite-bit formulations of the cited algorithms are explicit hypotheses. See [SBM](sbm/Solutions/CitedAlgorithms.lean), [sparse mean](sos/SparseMean/Bit/Cited.lean), and [list decoding](sos/ListDecoding/Cited.lean). The two packages have separate copies of the grid sampler and finite privacy tools under `Solutions/`.
 
 ## Authorship
 
@@ -85,7 +85,7 @@ OpenAI Codex and Anthropic Claude Code produced the Lean developments under the 
 - **[HKMN23]** S. B. Hopkins, G. Kamath, M. Majid, S. Narayanan, *Robustness implies privacy in statistical estimation*, STOC 2023 (Theorem 4.1, Definition 4.3 and Lemmas 4.4–4.5, 4.7, used in the finite-bit sampling and counting hypotheses).
 - **[HL18]** S. B. Hopkins, J. Li, *Mixture models, robustness, and sum of squares proofs*, STOC 2018 (Lemma 4.1 and used in `ListDecoding.corollaryA`, `corollaryC`, `corollaryD`).
 - **[LV06]** L. Lovász, S. Vempala, *Simulated annealing in convex bodies and an $O^*(n^4)$ volume algorithm*, JCSS 72(2), 2006 (Theorem 1.1).
-- **[LV07]** L. Lovász, S. Vempala, *The geometry of logconcave functions and sampling algorithms*, Random Structures & Algorithms 30(3), 2007 (Theorem 2.5 isoperimetry on bounded support; Theorem 5.1 Prékopa marginal). [LV07MixingProof.lean](stoc1694/Solutions/LV07MixingProof.lean) proves the mixing input used in `theorem8_1_seven`.
+- **[LV07]** L. Lovász, S. Vempala, *The geometry of logconcave functions and sampling algorithms*, Random Structures & Algorithms 30(3), 2007 (Theorem 2.5 isoperimetry on bounded support; Theorem 5.1 Prékopa marginal). [LV07MixingProof.lean](sbm/Solutions/LV07MixingProof.lean) proves the mixing input used in `theorem8_1_seven`.
 - **[MRW24]** S. Mohanty, P. Raghavendra, J. Wu, *Robust recovery for stochastic block models, simplified and generalized*, STOC 2024 (Algorithm 4.1, Lemmas 5.4, 5.11, 5.14).
 - **[Pis11]** G. Pisier, *Grothendieck's theorem, past and present*, Bull. AMS 49(2), 2012.
 - **[Tro12]** J. A. Tropp, *User-friendly tail bounds for sums of random matrices*, Found. Comput. Math. 12(4), 2012 (Theorems 1.3–1.4).

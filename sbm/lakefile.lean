@@ -1,7 +1,7 @@
 import Lake
 open Lake DSL
 
-package «paper1694» where
+package «sbm» where
   leanOptions := #[⟨`autoImplicit, false⟩]
 
 require mathlib from git

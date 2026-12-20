@@ -1,6 +1,6 @@
 # Privacy tools and stochastic block models
 
-This package covers Appendix A.2–A.4 of *Pure privacy for structured problems in polynomial time*. Run `./verify.sh --stoc1694` from the [repository root](../README.md) to build these targets and inspect the axioms of all six declarations. Run individual Lake commands from this directory with the toolchain in [lean-toolchain](lean-toolchain).
+This package covers Appendix A.2–A.4 of *Pure privacy for structured problems in polynomial time*. Run `./verify.sh --sbm` from the [repository root](../README.md) to build these targets and inspect the axioms of all six declarations. Run individual Lake commands from this directory with the toolchain in [lean-toolchain](lean-toolchain).
 
 All names below are in `PurePrivacy1694`.
 
