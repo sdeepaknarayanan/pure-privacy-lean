@@ -1,6 +1,6 @@
 # Weak recovery above the Kesten–Stigum threshold
 
-Theorem 1.1 is the general guarantee proved in Section 8.2. Theorem 8.1 is the constant-privacy result in Section 8.1. Appendix A.4 describes the finite algorithm. The names `theorem8_1_seven` and `theorem8_2` retain the earlier numbering.
+Theorem 1.1 is the general guarantee proved in Section 8.2. Theorem 8.2 is the constant-privacy result in Section 8.1. Appendix A.4 describes the finite algorithm. The names `theorem8_1_seven` and `theorem8_2` retain the earlier numbering.
 
 ## What is proved
 
@@ -46,8 +46,8 @@ The five contracts in [`KSTheorem81`](Solutions/KSTheorem81.lean) separate the l
 
 | Paper | Proof in Lean |
 |---|---|
-| Lemmas 8.3 and 8.4 | [`KSRoundingProbability`](Solutions/KSRoundingProbability.lean) proves the clipped rounding tail. [`KSSparseConcentration`](Solutions/KSSparseConcentration.lean) controls a function of independent edges using its sensitivity. |
-| Proposition 8.2 and Lemmas 8.22–8.25 | [`KSLemma8_6Rational`](Solutions/KSLemma8_6Rational.lean), [`KSLocalBounds`](Solutions/KSLocalBounds.lean), [`KSBalancedWitness`](Solutions/KSBalancedWitness.lean), [`KSCrossTerm`](Solutions/KSCrossTerm.lean) and [`KSPivot`](Solutions/KSPivot.lean) turn the spectral inputs into the certificate. [`KSCertificate`](Solutions/KSCertificate.lean) treats all graphs and [`KSCertificateProbability`](Solutions/KSCertificateProbability.lean) treats the planted graph. |
+| Lemmas 6.29 and 8.4 | [`KSRoundingProbability`](Solutions/KSRoundingProbability.lean) proves the clipped rounding tail. [`KSSparseConcentration`](Solutions/KSSparseConcentration.lean) controls a function of independent edges using its sensitivity. |
+| Proposition 8.3 and Lemmas 8.22–8.25 | [`KSLemma8_6Rational`](Solutions/KSLemma8_6Rational.lean), [`KSLocalBounds`](Solutions/KSLocalBounds.lean), [`KSBalancedWitness`](Solutions/KSBalancedWitness.lean), [`KSCrossTerm`](Solutions/KSCrossTerm.lean) and [`KSPivot`](Solutions/KSPivot.lean) turn the spectral inputs into the certificate. [`KSCertificate`](Solutions/KSCertificate.lean) treats all graphs and [`KSCertificateProbability`](Solutions/KSCertificateProbability.lean) treats the planted graph. |
 | Lemmas 8.5–8.7 | [`KSCertifiedDirection`](Solutions/KSCertifiedDirection.lean), [`KSUsefulGraph`](Solutions/KSUsefulGraph.lean), [`KSLatentScore`](Solutions/KSLatentScore.lean) and [`KSLocalization`](Solutions/KSLocalization.lean) connect the SDP gap, planted signal and latent score. |
 | Lemmas 8.8 and 8.9 | [`KSLemma8_13`](Solutions/KSLemma8_13.lean) and [`KSLemma8_14`](Solutions/KSLemma8_14.lean) establish the smooth eigenvector and the localized log-concave components. |
 | Lemmas 8.10–8.13 | [`KSPrivacyComparisons`](Solutions/KSPrivacyComparisons.lean) compares the powered laws. [`KSUtility`](Solutions/KSUtility.lean) derives the overlap guarantee from Lemma 4.2. |

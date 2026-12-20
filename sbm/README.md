@@ -10,7 +10,7 @@ All names below are in `PurePrivacy1694`.
 | Lemma 5.1, privacy extension | [PrivacyExtension](Solutions/PrivacyExtension.lean) | [`lemma_5_1`](Solutions/PrivacyExtension.lean) | [Type check](Solutions/PrivacyExtensionAudit.lean) |
 | Theorem 7.1, partial recovery | [SBMPartialStatement](Solutions/SBMPartialStatement.lean) | [`theorem7_1`](Solutions/SBMPartialFinal.lean) | [Algorithm and assumptions](THEOREM_7_1_STATEMENT.md) |
 | Theorem 1.1, weak recovery | [KSMainStatement](Solutions/KSMainStatement.lean) | [`theorem8_1_seven`](Solutions/KSTheorem81Seven.lean) | [Proof and assumptions](THEOREM_8_1_MAP.md) |
-| Theorem 8.1, constant privacy | [KSTheorem82](Solutions/KSTheorem82.lean) | [`theorem8_2`](Solutions/KSTheorem82.lean) | [Specialization](THEOREM_8_1_MAP.md) |
+| Theorem 8.2, constant privacy | [KSTheorem82](Solutions/KSTheorem82.lean) | [`theorem8_2`](Solutions/KSTheorem82.lean) | [Specialization](THEOREM_8_1_MAP.md) |
 
 The [bit model](Solutions/PolyBit.lean) starts with six operations on strings and closes them under pairing, composition, case analysis and bounded iteration. A `RandAlg` applies a `PolyBit` function to the input and a polynomial-length tape of fair bits. Appendix A.8 proves the Turing-machine characterization on paper.
 
