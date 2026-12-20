@@ -1,6 +1,6 @@
 # Pure privacy for structured problems in polynomial time
 
-Lean 4 proofs accompanying Appendix A of the paper. The two Lake packages contain **828 Lean files** (211,859 lines). The results below concern probability laws, randomized bit algorithms, and multitape Turing machines with fair coins. The last column lists mathematical inputs and assumed algorithmic guarantees. Lean checks the implications from those hypotheses.
+Lean 4 proofs accompanying Appendix A of the arXiv version of the paper (for the STOC 2027 submission numbering, see [README_STOC.md](README_STOC.md)). The two Lake packages contain **828 Lean files** (211,859 lines). The results below concern probability laws, randomized bit algorithms, and multitape Turing machines with fair coins. The last column lists mathematical inputs and assumed algorithmic guarantees. Lean checks the implications from those hypotheses.
 
 ## Reproducing the verification
 
@@ -32,7 +32,7 @@ EOF
 
 ## Results and proof files
 
-The first column uses current manuscript numbers. Declaration names and filenames retain their original numbering for compatibility. In particular, `theorem8_1_seven` is the general theorem, `theorem8_2` is its constant-privacy consequence, and `theorem11_58` is the finite-bit counterpart of Theorem 11.46.
+The first column gives the current arXiv manuscript numbers, with the corresponding STOC 2027 submission numbers in parentheses (see also [README_STOC.md](README_STOC.md)). Declaration names and filenames follow the STOC 2027 numbering for compatibility (in particular, `theorem8_1_seven` corresponds to Theorem 1.1 / STOC Theorem 8.1, `theorem8_2` to Theorem 8.2 / STOC Theorem 8.2, and `theorem11_58` to Theorem 11.46 / STOC Theorem 11.58).
 
 ### [sbm](sbm/) · Lean v4.33.1 · 336 files
 
@@ -40,11 +40,11 @@ All declarations in this table have namespace `PurePrivacy1694`.
 
 | Paper | Declaration and proof | Hypotheses |
 |---|---|---|
-| Lemma 4.1 · A.2 | [`lemma4_1` and `lemma4_1_exponential`](sbm/Solutions/Lemma41.lean) | None |
-| Lemma 5.1 · A.2 | [`lemma_5_1`](sbm/Solutions/PrivacyExtension.lean) | None |
-| Theorem 7.1 · A.3 | [`theorem7_1`](sbm/Solutions/SBMPartialFinal.lean) | GLS93, CP11, FNT12, Pis11 |
-| Theorem 1.1 · Section 8, A.4 | [`theorem8_1_seven`](sbm/Solutions/KSTheorem81Seven.lean) | MRW24, BLM18, CP11, two LV07 inputs, GLS93, LV06 |
-| Theorem 8.2 · A.4 | [`theorem8_2`](sbm/Solutions/KSTheorem82.lean) | Same seven inputs, specializing Theorem 1.1 to ε = 1 |
+| Lemma 4.1 · A.2 (STOC: Lemma 4.1) | [`lemma4_1` and `lemma4_1_exponential`](sbm/Solutions/Lemma41.lean) | None |
+| Lemma 5.1 · A.2 (STOC: Lemma 5.1) | [`lemma_5_1`](sbm/Solutions/PrivacyExtension.lean) | None |
+| Theorem 7.1 · A.3 (STOC: Theorem 7.1) | [`theorem7_1`](sbm/Solutions/SBMPartialFinal.lean) | GLS93, CP11, FNT12, Pis11 |
+| Theorem 1.1 · Section 8, A.4 (STOC: Theorem 8.1) | [`theorem8_1_seven`](sbm/Solutions/KSTheorem81Seven.lean) | MRW24, BLM18, CP11, two LV07 inputs, GLS93, LV06 |
+| Theorem 8.2 · A.4 (STOC: Theorem 8.2) | [`theorem8_2`](sbm/Solutions/KSTheorem82.lean) | Same seven inputs, specializing Theorem 1.1 to ε = 1 |
 
 The two general tools concern probability laws. The SBM algorithms use [`PolyBit` and `RandAlg`](sbm/Solutions/PolyBit.lean). Appendix A.8 proves their equivalence with polynomial-time Turing machines on paper. [Theorem 7.1](sbm/THEOREM_7_1_STATEMENT.md) has a machine for each fixed ε in Lean. Appendix A.3 gives the separate uniform running-time argument with a dyadic privacy input. The constant-privacy corollary establishes the guarantee of Section 8.1 using the general construction of Section 8.2.
 
@@ -56,11 +56,11 @@ This package uses CSLib multitape machines and the verified [sum-of-squares solv
 
 | Paper | Declaration and proof | Hypotheses |
 |---|---|---|
-| Theorem 9.1 · A.5 | [`MaxCut.theorem9_1`](sos/MaxCut/Theorem91.lean) | Weighted Poincaré and random-sign RIP |
-| Theorem 10.1 · A.6, ideal law | [`SparseMean.theorem10_1`](sos/SparseMean/Robust/Sound.lean) | Gaussian resilience and sparse RIP |
-| Theorem 10.1 · A.6, bit model | [`SparseMean.theorem10_1_bit` and `theorem10_1_bit_publicSketch`](sos/SparseMean/Theorem10_1_bit.lean) | HKMN score sampler, `GaussianCore`, sparse RIP |
-| Theorems 11.6, 11.7, 11.46 · A.7 | [`ListDecoding.theorem11_6`, `theorem11_7` and `theorem11_58`](sos/ListDecoding/MainTheorems.lean) | Random-sign RIP, matrix concentration, private DensestBall, convex-body sampling and counting |
-| Distributional consequences · A.7 | [`ListDecoding.corollaryA` through `corollaryD`](sos/ListDecoding/Theorems.lean) | As above, plus empirical moments, stability or certifiability as specified in the [statement map](sos/STATEMENT_NOTES.md) |
+| Theorem 9.1 · A.5 (STOC: Theorem 9.1) | [`MaxCut.theorem9_1`](sos/MaxCut/Theorem91.lean) | Weighted Poincaré and random-sign RIP |
+| Theorem 10.1 · A.6, ideal law (STOC: Theorem 10.1) | [`SparseMean.theorem10_1`](sos/SparseMean/Robust/Sound.lean) | Gaussian resilience and sparse RIP |
+| Theorem 10.1 · A.6, bit model (STOC: Theorem 10.1) | [`SparseMean.theorem10_1_bit` and `theorem10_1_bit_publicSketch`](sos/SparseMean/Theorem10_1_bit.lean) | HKMN score sampler, `GaussianCore`, sparse RIP |
+| Theorems 11.6, 11.7, 11.46 · A.7 (STOC: Theorems 11.6, 11.7, 11.58) | [`ListDecoding.theorem11_6`, `theorem11_7` and `theorem11_58`](sos/ListDecoding/MainTheorems.lean) | Random-sign RIP, matrix concentration, private DensestBall, convex-body sampling and counting |
+| Distributional consequences · A.7 (STOC: Corollaries 11.8, 11.9 & §11.1) | [`ListDecoding.corollaryA` through `corollaryD`](sos/ListDecoding/Theorems.lean) | As above, plus empirical moments, stability or certifiability as specified in the [statement map](sos/STATEMENT_NOTES.md) |
 
 - **MaxCut.** Read the [specification](sos/MaxCut/Statement.lean) and the comparison with Algorithm 9.6 in the [final proof](sos/MaxCut/Theorem91.lean).
 - **Sparse mean.** The [bit theorems](sos/SparseMean/README.md) assume the probabilistic part of Lemma 10.21 through the minimax step ([`GaussianCore`](sos/SparseMean/GaussianCore.lean)). Lean constructs the degree-four certificate. Appendix A.6 bounds the length of the records of real observations on paper.
